@@ -23,7 +23,10 @@ const categories = {
     symbol: '🎶',
     intro: 'Find devotional songs by deity and language, with lyrics presented in a clear, readable format.',
     items: [
-      {id:'ayyappa-bhajans',title:'Ayyappa Bhajans',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'1 bhajan'}
+      {id:'ayyappa-bhajans',title:'Ayyappa Bhajans',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'8 bhajans'},
+      {id:'shiva-bhajans',title:'Shiva Bhajans',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'2 bhajans'},
+      {id:'ganesh-bhajans',title:'Ganesh Bhajans',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'1 bhajan'},
+      {id:'subramanya-bhajans',title:'Subramanya Bhajans',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'1 bhajan'}
     ]
   },
   scripture: {
@@ -191,6 +194,41 @@ function renderItem(id, categoryKey) {
       .catch(() => {
         const target = document.getElementById('ayyappaBhajans');
         if (target) target.innerHTML = '<p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+      });
+    return;
+  }
+
+  const bhajanCollections = {
+    'shiva-bhajans': {file:'shiva-bhajans.html',heading:'శివ భజనలు',symbol:'🔱',invocation:'ఓం నమః శివాయ'},
+    'ganesh-bhajans': {file:'ganesh-bhajans.html',heading:'గణేశ భజనలు',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః'},
+    'subramanya-bhajans': {file:'subramanya-bhajans.html',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'}
+  };
+  if (bhajanCollections[id]) {
+    const collection = bhajanCollections[id];
+    const targetId = 'bhajanCollectionContent';
+    main.innerHTML = `
+      <section class="inner-page detail-page">
+        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
+        <div class="detail-heading">
+          <span class="page-symbol">${collection.symbol}</span>
+          <p class="eyebrow">TATTVA · BHAJANS · ${item.title.toUpperCase()}</p>
+          <h1>${collection.heading}</h1>
+          <p>భక్తితో పాడండి · ${collection.invocation}</p>
+        </div>
+        <div id="${targetId}" class="pooja-handbook"><p class="page-note">భజనలు లోడ్ అవుతున్నాయి…</p></div>
+      </section>`;
+    fetch('./data/' + collection.file)
+      .then(response => {
+        if (!response.ok) throw new Error('Unable to load bhajan collection');
+        return response.text();
+      })
+      .then(html => {
+        const target = document.getElementById(targetId);
+        if (target && currentRoute.type === 'item' && currentRoute.id === id) target.innerHTML = html;
+      })
+      .catch(() => {
+        const target = document.getElementById(targetId);
+        if (target) target.innerHTML = '<p class="page-note">భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
       });
     return;
   }
