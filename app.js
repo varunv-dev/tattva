@@ -66,6 +66,17 @@ const main = document.querySelector('main');
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
 
+function closeDrawer() {
+  document.body.classList.remove('drawer-open');
+  document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
+  document.getElementById('sideDrawer')?.setAttribute('aria-hidden', 'true');
+}
+function openDrawer() {
+  document.body.classList.add('drawer-open');
+  document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'true');
+  document.getElementById('sideDrawer')?.setAttribute('aria-hidden', 'false');
+}
+
 function setNavigation(current) {
   document.querySelectorAll('[data-nav]').forEach(item => {
     item.classList.toggle('active', item.dataset.nav === current);
@@ -315,6 +326,11 @@ function renderSaved() {
 }
 
 document.addEventListener('click', event => {
+  if (event.target.closest('#menuToggle')) { openDrawer(); return; }
+  if (event.target.closest('#drawerClose') || event.target.closest('#drawerBackdrop')) { closeDrawer(); return; }
+  const drawerCategory = event.target.closest('[data-drawer-category]');
+  if (drawerCategory) { const key = drawerCategory.dataset.drawerCategory; closeDrawer(); navigate('#category/' + key); return; }
+  if (event.target.closest('[data-drawer-saved]')) { closeDrawer(); navigate('#saved'); return; }
   const categoryButton = event.target.closest('.category-card');
   if (categoryButton) {
     navigate(`#category/${categoryButton.dataset.category}`);
@@ -366,6 +382,7 @@ document.addEventListener('click', event => {
     navigate('#home');
   }
 });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
 
 document.addEventListener('input', event => {
   if (event.target.id !== 'searchInput') return;
