@@ -23,7 +23,7 @@ const categories = {
     symbol: '🎶',
     intro: 'Find devotional songs by deity and language, with lyrics presented in a clear, readable format.',
     items: [
-      {id:'bhajana-library',title:'Bhajana Lyrics Library',subtitle:'Telugu, Sanskrit and more languages',symbol:'🎶',status:'Being prepared'}
+      {id:'ayyappa-bhajans',title:'Ayyappa Bhajans',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'1 bhajan'}
     ]
   },
   scripture: {
@@ -166,6 +166,34 @@ function renderItem(id, categoryKey) {
   if (!item || !category) return renderHome();
   currentRoute = {type:'item',id,categoryKey};
   setNavigation('library');
+
+  if (id === 'ayyappa-bhajans') {
+    main.innerHTML = `
+      <section class="inner-page detail-page">
+        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
+        <div class="detail-heading">
+          <span class="page-symbol">🙏</span>
+          <p class="eyebrow">TATTVA · BHAJANS · AYYAPPA</p>
+          <h1>అయ్యప్ప భజనలు</h1>
+          <p>భక్తితో పాడండి · స్వామియే శరణం అయ్యప్ప</p>
+        </div>
+        <div id="ayyappaBhajans" class="pooja-handbook"><p class="page-note">భజన లోడ్ అవుతోంది…</p></div>
+      </section>`;
+    fetch('./data/ayyappa-bhajans.html')
+      .then(response => {
+        if (!response.ok) throw new Error('Unable to load bhajan');
+        return response.text();
+      })
+      .then(html => {
+        const target = document.getElementById('ayyappaBhajans');
+        if (target && currentRoute.type === 'item' && currentRoute.id === id) target.innerHTML = html;
+      })
+      .catch(() => {
+        const target = document.getElementById('ayyappaBhajans');
+        if (target) target.innerHTML = '<p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+      });
+    return;
+  }
 
   if (id !== 'ayyappa-pooja') {
     main.innerHTML = `
