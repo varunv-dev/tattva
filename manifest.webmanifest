@@ -8,6 +8,6 @@
   "background_color": "#101c18",
   "theme_color": "#101c18",
   "icons": [
-    {"src":"assets/tattva-hero.jpeg","sizes":"any","type":"image/jpeg","purpose":"any"}
+    {"src":"assets/tattva-app-icon.png","sizes":"180x180","type":"image/png","purpose":"any"}
   ]
 }
