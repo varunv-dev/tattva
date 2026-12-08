@@ -23,12 +23,27 @@
     } catch (_) {}
   </script>
   <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <a class="brand" href="#home" aria-label="TATTVA home">
       <span class="brand-mark">ॐ</span>
       <span class="brand-name">TATTVA<small>తత్త్వ · THE ESSENCE</small></span>
     </a>
     <button class="icon-button" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme"><span class="theme-glyph">☼</span></button>
   </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Explore TATTVA" aria-hidden="true">
+    <div class="drawer-heading"><span class="drawer-om">ॐ</span><div><strong>Explore TATTVA</strong><small>DEVOTION · WISDOM · TRADITION</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
+    <nav class="drawer-links" aria-label="Library sections">
+      <button type="button" data-drawer-category="pooja"><span>🪔</span>Pooja Vidhanams<small>›</small></button>
+      <button type="button" data-drawer-category="mantra"><span>🙏</span>Mantras &amp; Stotrams<small>›</small></button>
+      <button type="button" data-drawer-category="bhajan"><span>🎶</span>Bhajana Lyrics<small>›</small></button>
+      <button type="button" data-drawer-category="scripture"><span>📖</span>Scriptures<small>›</small></button>
+      <button type="button" data-drawer-category="practice"><span>🧘</span>Daily Sadhana<small>›</small></button>
+      <button type="button" data-drawer-saved><span class="drawer-heart">♡</span>My Favourites<small>›</small></button>
+    </nav>
+    <p class="drawer-footer">Rooted in tradition. Open to every seeker.</p>
+  </aside>
 
   <main id="home">
     <section class="hero">
@@ -63,15 +78,7 @@
         <input id="searchInput" type="search" placeholder="Search poojas, mantras, bhajans…" autocomplete="off">
         <kbd>⌘ K</kbd>
       </label>
-      <div class="category-grid" id="categoryGrid">
-        <button class="category-card" data-category="pooja"><span class="category-icon">🪔</span><span class="category-copy"><strong>Pooja Vidhanams</strong><small>Worship & rituals</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="mantra"><span class="category-icon">🙏</span><span class="category-copy"><strong>Mantras & Stotrams</strong><small>Chants & prayers</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="bhajan"><span class="category-icon">🎶</span><span class="category-copy"><strong>Bhajana Lyrics</strong><small>Songs of devotion</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="scripture"><span class="category-icon">📖</span><span class="category-copy"><strong>Scriptures</strong><small>Gita & sacred texts</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="practice"><span class="category-icon">🧘</span><span class="category-copy"><strong>Daily Sadhana</strong><small>Japa & meditation</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="favourites"><span class="category-icon favourite-icon">♡</span><span class="category-copy"><strong>My Favourites</strong><small>Your saved collection</small></span><span class="category-arrow">↗</span></button>
-      </div>
-    </section>
+   </section>
 
     <section class="section-wrap collection-section">
       <div class="section-heading">
