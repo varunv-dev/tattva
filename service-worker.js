@@ -1,5 +1,50 @@
-const CACHE='tattva-shell-v18';
+const CACHE='tattva-shell-v19';
 const FILES=['./','./index.html','./styles.css','./app.js','./data/ayyappa-pooja.html','./data/ayyappa-bhajans.html','./data/shiva-bhajans.html','./data/ganesh-bhajans.html','./data/subramanya-bhajans.html','./manifest.webmanifest','./assets/tattva-hero.jpeg','./assets/tattva-app-icon.png','./apple-touch-icon.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match('./index.html'))))});
+
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await cache.addAll(FILES);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(key=>key.startsWith('tattva-shell-')&&key!==CACHE).map(key=>caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  if(url.origin!==self.location.origin)return;
+
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+
+    if(request.mode==='navigate'){
+      try{
+        const response=await fetch(request);
+        if(response.ok)await cache.put('./index.html',response.clone());
+        return response;
+      }catch(_){
+        return await cache.match('./index.html')||Response.error();
+      }
+    }
+
+    const cached=await cache.match(request);
+    if(cached)return cached;
+
+    try{
+      const response=await fetch(request);
+      if(response.ok)await cache.put(request,response.clone());
+      return response;
+    }catch(_){
+      return Response.error();
+    }
+  })());
+});
