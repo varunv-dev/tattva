@@ -325,3 +325,8 @@ body.dark .pooja-handbook .mantra{
   #subrahmanya-anga .mantra,
   #ayyappa-anga .mantra{font-size:15px;padding:18px}
 }
+
+
+/* Compact reading size for the long Mantra Pushpam passage */
+#mantrapushpam .mantra{font-size:13px;line-height:2.05;padding:13px 12px}
+@media(min-width:700px){#mantrapushpam .mantra{font-size:14px;padding:16px 18px}}
