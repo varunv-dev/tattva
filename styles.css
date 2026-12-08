@@ -491,3 +491,22 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
   }
   .page-intro h1,.detail-heading h1{font-size:25px}
 }
+
+
+/* Optional Telugu explanations within each pooja section */
+.pooja-handbook .meaning-accordion{margin:14px 0 2px;border:1px solid rgba(185,154,91,.38);border-radius:12px;background:rgba(245,239,225,.62);overflow:hidden}
+.pooja-handbook .meaning-accordion summary{min-height:48px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;user-select:none}
+.pooja-handbook .meaning-accordion summary::-webkit-details-marker{display:none}
+.pooja-handbook .meaning-label{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;font-weight:700;color:#806638}
+.pooja-handbook .meaning-accordion .accordion-chevron{font-size:20px;color:#a4864d;transition:transform .2s ease}
+.pooja-handbook .meaning-accordion[open] .accordion-chevron{transform:rotate(180deg)}
+.pooja-handbook .meaning-content{padding:12px 14px 14px;border-top:1px solid rgba(185,154,91,.25)}
+.pooja-handbook .meaning-content p,.pooja-handbook .meaning-content li{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12.5px;line-height:2;color:var(--ink)}
+.pooja-handbook .meaning-content p{margin:7px 0 10px}
+.pooja-handbook .meaning-content ol,.pooja-handbook .meaning-content ul{padding-left:22px;margin:8px 0}
+.pooja-handbook .meaning-content li{padding:3px 0}
+.pooja-handbook .meaning-content strong{color:#765c2d}
+.pooja-handbook .meaning-content .small{font-size:10.5px!important;color:var(--muted)!important}
+body.dark .pooja-handbook .meaning-accordion{background:rgba(40,52,43,.8);border-color:rgba(190,164,111,.3)}
+body.dark .pooja-handbook .meaning-label,body.dark .pooja-handbook .meaning-content strong{color:#dfc58e}
+@media(prefers-reduced-motion:reduce){.pooja-handbook .meaning-accordion .accordion-chevron{transition:none}}
