@@ -302,3 +302,26 @@ body.dark .pooja-handbook .mantra{
   .pooja-handbook .section,.pooja-handbook .note,.pooja-handbook .source{padding:23px}
   .pooja-handbook .mantra{font-size:17px;padding:20px 22px}
 }
+
+
+/* Anga puja: keep every invocation as its own readable wrapped line */
+#vinayaka-anga .mantra,
+#subrahmanya-anga .mantra,
+#ayyappa-anga .mantra{
+  font-size:12.5px;
+  line-height:2.05;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  padding:14px 12px;
+}
+@media(min-width:390px){
+  #vinayaka-anga .mantra,
+  #subrahmanya-anga .mantra,
+  #ayyappa-anga .mantra{font-size:13px}
+}
+@media(min-width:700px){
+  #vinayaka-anga .mantra,
+  #subrahmanya-anga .mantra,
+  #ayyappa-anga .mantra{font-size:15px;padding:18px}
+}
