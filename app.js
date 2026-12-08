@@ -127,29 +127,56 @@ function renderItem(id, categoryKey) {
   const item = allItems.find(entry => entry.id === id);
   if (!item || !category) return renderHome();
   currentRoute = {type:'item',id,categoryKey};
-  const isSaved = saved.has(item.id);
+  setNavigation('library');
+
+  if (id !== 'ayyappa-pooja') {
+    main.innerHTML = `
+      <section class="inner-page detail-page">
+        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
+        <div class="detail-heading"><span class="page-symbol">${item.symbol}</span><p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1><p>${item.subtitle}</p></div>
+        <div class="content-status"><span>✳</span><div><strong>Content is being prepared</strong><p>We are building this guide carefully, with clear steps, authentic text, meanings and references wherever applicable.</p></div></div>
+      </section>`;
+    return;
+  }
+
   main.innerHTML = `
-    <section class="inner-page detail-page">
+    <section class="inner-page detail-page pooja-detail">
       <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
       <div class="detail-heading">
-        <span class="page-symbol">${item.symbol}</span>
-        <p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p>
-        <h1>${item.title}</h1>
-        <p>${item.subtitle}</p>
-        <button class="detail-save" type="button" data-save-item="${item.id}">${isSaved ? '♥ Saved to favourites' : '♡ Save to favourites'}</button>
+        <span class="page-symbol">🪔</span>
+        <p class="eyebrow">TATTVA · AYYAPPA SWAMY</p>
+        <h1>శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము</h1>
+        <p>సాంప్రదాయ తెలుగు గృహ పూజా విధానం</p>
+        <p class="pooja-invocation">స్వామియే శరణం అయ్యప్ప</p>
       </div>
-      <div class="content-status"><span>✳</span><div><strong>Content is being prepared</strong><p>We are building this guide carefully, with clear steps, authentic text, meanings and references wherever applicable.</p></div></div>
-      <div class="content-outline">
-        <p class="eyebrow">WHAT THIS PAGE WILL INCLUDE</p>
-        <div class="outline-row"><span>01</span><div><strong>Introduction</strong><small>Purpose and background</small></div></div>
-        <div class="outline-row"><span>02</span><div><strong>Complete text and procedure</strong><small>Presented in an easy-to-follow format</small></div></div>
-        <div class="outline-row"><span>03</span><div><strong>Meaning and explanation</strong><small>Understand what you are reciting or doing</small></div></div>
-        <div class="outline-row"><span>04</span><div><strong>Sources and references</strong><small>Traditional and textual references where available</small></div></div>
-      </div>
+      <div id="poojaHandbook" class="pooja-handbook"><p class="page-note">పూజా విధానం లోడ్ అవుతోంది…</p></div>
     </section>`;
-  setNavigation('library');
-}
 
+  fetch('./data/ayyappa-pooja.html')
+    .then(response => {
+      if (!response.ok) throw new Error('Unable to load pooja content');
+      return response.text();
+    })
+    .then(html => {
+      const target = document.getElementById('poojaHandbook');
+      if (target && currentRoute.type === 'item' && currentRoute.id === id) {
+        target.innerHTML = html;
+        target.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', event => {
+            const targetSection = target.querySelector(link.getAttribute('href'));
+            if (targetSection) {
+              event.preventDefault();
+              targetSection.scrollIntoView({behavior:'smooth',block:'start'});
+            }
+          });
+        });
+      }
+    })
+    .catch(() => {
+      const target = document.getElementById('poojaHandbook');
+      if (target) target.innerHTML = '<p class="page-note">పూజా విధానం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+    });
+}
 function navigate(hash, push = true) {
   if (push) history.pushState({}, '', hash);
   const route = hash.replace(/^#/, '');
