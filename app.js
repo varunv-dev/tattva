@@ -1,19 +1,53 @@
-const items = [
-  {id:'ayyappa-pooja',title:'Ayyappa Pooja Vidhanam',type:'pooja',subtitle:'Our first pooja collection · Content to be added',symbol:'🪔'},
-  {id:'daily-mantras',title:'Daily Prarthana & Mantras',type:'mantra',subtitle:'A growing collection of daily prayers',symbol:'🙏'},
-  {id:'bhajana-library',title:'Bhajana Lyrics',type:'bhajan',subtitle:'Telugu, Sanskrit and more languages',symbol:'🎶'},
-  {id:'bhagavad-gita',title:'Bhagavad Gita',type:'scripture',subtitle:'Verses, translations and explanations',symbol:'📖'},
-  {id:'daily-sadhana',title:'Daily Sadhana',type:'practice',subtitle:'Japa, meditation and personal practice',symbol:'🧘'}
-];
-
-const categoryNames = {
-  pooja:'Pooja Vidhanams',
-  mantra:'Mantras & Stotrams',
-  bhajan:'Bhajana Lyrics',
-  scripture:'Scriptures',
-  practice:'Daily Sadhana',
-  favourites:'My Favourites'
+const categories = {
+  pooja: {
+    title: 'Pooja Vidhanams',
+    subtitle: 'Traditional worship, explained step by step.',
+    symbol: '🪔',
+    intro: 'Explore the preparations, procedures, mantras and offerings used in traditional poojas.',
+    items: [
+      {id:'ayyappa-pooja',title:'Ayyappa Pooja Vidhanam',subtitle:'A devotional worship guide',symbol:'🪔',status:'Being prepared'}
+    ]
+  },
+  mantra: {
+    title: 'Mantras & Stotrams',
+    subtitle: 'Sacred chants, prayers and their meanings.',
+    symbol: '🙏',
+    intro: 'A growing collection of mantras and stotrams with transliteration, meaning and chanting guidance.',
+    items: [
+      {id:'daily-mantras',title:'Daily Prarthana & Mantras',subtitle:'A collection for everyday prayer',symbol:'🙏',status:'Being prepared'}
+    ]
+  },
+  bhajan: {
+    title: 'Bhajana Lyrics',
+    subtitle: 'Sing with devotion. Understand every verse.',
+    symbol: '🎶',
+    intro: 'Find devotional songs by deity and language, with lyrics presented in a clear, readable format.',
+    items: [
+      {id:'bhajana-library',title:'Bhajana Lyrics Library',subtitle:'Telugu, Sanskrit and more languages',symbol:'🎶',status:'Being prepared'}
+    ]
+  },
+  scripture: {
+    title: 'Scriptures',
+    subtitle: 'Timeless teachings for thoughtful living.',
+    symbol: '📖',
+    intro: 'Explore sacred texts with verses, translations, explanations and references.',
+    items: [
+      {id:'bhagavad-gita',title:'Bhagavad Gita',subtitle:'Verses, translations and explanations',symbol:'📖',status:'Being prepared'}
+    ]
+  },
+  practice: {
+    title: 'Daily Sadhana',
+    subtitle: 'Make space for a steady spiritual practice.',
+    symbol: '🧘',
+    intro: 'Simple practices for japa, meditation, reflection and a mindful daily routine.',
+    items: [
+      {id:'daily-sadhana',title:'Daily Sadhana',subtitle:'Japa, meditation and personal practice',symbol:'🧘',status:'Being prepared'}
+    ]
+  }
 };
+
+const allItems = Object.values(categories).flatMap(category => category.items);
+const categoryNames = Object.fromEntries(Object.entries(categories).map(([key, value]) => [key, value.title]));
 
 function readSavedItems() {
   try {
@@ -25,113 +59,191 @@ function readSavedItems() {
 }
 
 const saved = readSavedItems();
-let active = 'all';
-
-const list = document.getElementById('collectionList');
-const title = document.getElementById('collectionTitle');
-const empty = document.getElementById('emptyState');
-const searchInput = document.getElementById('searchInput');
-const categoryButtons = [...document.querySelectorAll('.category-card')];
-const navItems = [...document.querySelectorAll('[data-nav]')];
+const main = document.querySelector('main');
+const homeMarkup = main.innerHTML;
+let currentRoute = {type:'home'};
 
 function setNavigation(current) {
-  navItems.forEach(item => item.classList.toggle('active', item.dataset.nav === current));
-}
-
-function setCategorySelection() {
-  categoryButtons.forEach(button => {
-    button.classList.toggle('selected', button.dataset.category === active);
+  document.querySelectorAll('[data-nav]').forEach(item => {
+    item.classList.toggle('active', item.dataset.nav === current);
   });
 }
 
-function render(query = '') {
-  const q = query.trim().toLocaleLowerCase();
-  const visible = items.filter(item => {
-    const inCategory = active === 'all'
-      || (active === 'favourites' && saved.has(item.id))
-      || item.type === active;
-    const searchable = `${item.title} ${item.subtitle} ${categoryNames[item.type] || ''}`.toLocaleLowerCase();
-    return inCategory && (!q || searchable.includes(q));
-  });
-
-  title.textContent = active === 'all' ? 'Featured collections' : (categoryNames[active] || 'Search results');
-  list.replaceChildren();
-
-  visible.forEach(item => {
-    const row = document.createElement('article');
-    row.className = 'collection-item';
-
-    const symbol = document.createElement('div');
-    symbol.className = 'item-symbol';
-    symbol.setAttribute('aria-hidden', 'true');
-    symbol.textContent = item.symbol;
-
-    const copy = document.createElement('div');
-    copy.className = 'item-copy';
-
-    const name = document.createElement('strong');
-    name.textContent = item.title;
-
-    const subtitle = document.createElement('small');
-    subtitle.textContent = item.subtitle;
-    copy.append(name, subtitle);
-
-    const saveButton = document.createElement('button');
-    saveButton.className = 'save-button';
-    saveButton.type = 'button';
-    saveButton.textContent = saved.has(item.id) ? '♥' : '♡';
-    saveButton.setAttribute('aria-label', saved.has(item.id) ? `Remove ${item.title} from favourites` : `Save ${item.title} to favourites`);
-    saveButton.title = saved.has(item.id) ? 'Remove from favourites' : 'Save to favourites';
-    saveButton.addEventListener('click', () => {
-      if (saved.has(item.id)) saved.delete(item.id);
-      else saved.add(item.id);
-      localStorage.setItem('tattva-saved', JSON.stringify([...saved]));
-      render(searchInput.value);
-    });
-
-    row.append(symbol, copy, saveButton);
-    list.appendChild(row);
-  });
-
-  empty.hidden = visible.length !== 0;
+function saveItems() {
+  localStorage.setItem('tattva-saved', JSON.stringify([...saved]));
 }
 
-function showCollection(category = 'all', nav = 'library') {
-  active = category;
-  setCategorySelection();
-  setNavigation(nav);
-  render(searchInput.value);
-  document.querySelector('.collection-section').scrollIntoView({behavior:'smooth', block:'start'});
+function itemCard(item, categoryKey) {
+  const isSaved = saved.has(item.id);
+  return `
+    <article class="library-entry" data-open-item="${item.id}" data-category="${categoryKey}">
+      <div class="entry-symbol">${item.symbol}</div>
+      <div class="entry-copy">
+        <strong>${item.title}</strong>
+        <small>${item.subtitle}</small>
+        <span class="entry-status">${item.status || 'Collection'}</span>
+      </div>
+      <button class="save-button" type="button" data-save-item="${item.id}" aria-label="${isSaved ? 'Remove from' : 'Add to'} favourites">${isSaved ? '♥' : '♡'}</button>
+      <span class="entry-arrow">›</span>
+    </article>`;
 }
 
-categoryButtons.forEach(button => {
-  button.addEventListener('click', () => showCollection(button.dataset.category, 'library'));
-});
-
-searchInput.addEventListener('input', event => {
-  active = 'all';
-  setCategorySelection();
-  setNavigation('library');
-  render(event.target.value);
-});
-
-document.getElementById('showAll').addEventListener('click', () => {
-  active = 'all';
-  searchInput.value = '';
-  setCategorySelection();
-  setNavigation('library');
-  render();
-});
-
-document.getElementById('navLibrary').addEventListener('click', () => showCollection('all', 'library'));
-document.getElementById('navSaved').addEventListener('click', () => showCollection('favourites', 'saved'));
-
-document.querySelector('[data-nav="home"]').addEventListener('click', () => {
-  active = 'all';
-  searchInput.value = '';
-  setCategorySelection();
+function renderHome() {
+  currentRoute = {type:'home'};
+  main.innerHTML = homeMarkup;
+  const list = document.getElementById('collectionList');
+  const featured = allItems.slice(0, 5);
+  list.innerHTML = featured.map(item => {
+    const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
+    return itemCard(item, key);
+  }).join('');
   setNavigation('home');
-  render();
+}
+
+function renderCategory(key) {
+  const category = categories[key];
+  if (!category) return renderHome();
+  currentRoute = {type:'category',key};
+  const entries = category.items;
+  main.innerHTML = `
+    <section class="inner-page">
+      <button class="back-link" type="button" data-go-back><span>←</span> Back to TATTVA</button>
+      <div class="page-intro">
+        <span class="page-symbol">${category.symbol}</span>
+        <p class="eyebrow">EXPLORE THE LIBRARY</p>
+        <h1>${category.title}</h1>
+        <p>${category.subtitle}</p>
+      </div>
+      <div class="page-description">${category.intro}</div>
+      <div class="page-list-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>${entries.length} ${entries.length === 1 ? 'collection' : 'collections'}</h2></div></div>
+      <div class="page-entry-list">${entries.map(item => itemCard(item, key)).join('')}</div>
+      <p class="page-note">More collections will be added as the TATTVA library grows.</p>
+    </section>`;
+  setNavigation('library');
+}
+
+function renderItem(id, categoryKey) {
+  const category = categories[categoryKey];
+  const item = allItems.find(entry => entry.id === id);
+  if (!item || !category) return renderHome();
+  currentRoute = {type:'item',id,categoryKey};
+  const isSaved = saved.has(item.id);
+  main.innerHTML = `
+    <section class="inner-page detail-page">
+      <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
+      <div class="detail-heading">
+        <span class="page-symbol">${item.symbol}</span>
+        <p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p>
+        <h1>${item.title}</h1>
+        <p>${item.subtitle}</p>
+        <button class="detail-save" type="button" data-save-item="${item.id}">${isSaved ? '♥ Saved to favourites' : '♡ Save to favourites'}</button>
+      </div>
+      <div class="content-status"><span>✳</span><div><strong>Content is being prepared</strong><p>We are building this guide carefully, with clear steps, authentic text, meanings and references wherever applicable.</p></div></div>
+      <div class="content-outline">
+        <p class="eyebrow">WHAT THIS PAGE WILL INCLUDE</p>
+        <div class="outline-row"><span>01</span><div><strong>Introduction</strong><small>Purpose and background</small></div></div>
+        <div class="outline-row"><span>02</span><div><strong>Complete text and procedure</strong><small>Presented in an easy-to-follow format</small></div></div>
+        <div class="outline-row"><span>03</span><div><strong>Meaning and explanation</strong><small>Understand what you are reciting or doing</small></div></div>
+        <div class="outline-row"><span>04</span><div><strong>Sources and references</strong><small>Traditional and textual references where available</small></div></div>
+      </div>
+    </section>`;
+  setNavigation('library');
+}
+
+function navigate(hash, push = true) {
+  if (push) history.pushState({}, '', hash);
+  const route = hash.replace(/^#/, '');
+  if (!route || route === 'home') return renderHome();
+  const parts = route.split('/');
+  if (parts[0] === 'category') return renderCategory(parts[1]);
+  if (parts[0] === 'item') {
+    const item = allItems.find(entry => entry.id === parts[1]);
+    const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
+    return renderItem(parts[1], categoryKey);
+  }
+  if (parts[0] === 'saved') return renderSaved();
+  renderHome();
+}
+
+function renderSaved() {
+  currentRoute = {type:'saved'};
+  const entries = allItems.filter(item => saved.has(item.id));
+  main.innerHTML = `
+    <section class="inner-page">
+      <button class="back-link" type="button" data-go-back><span>←</span> Back to TATTVA</button>
+      <div class="page-intro"><span class="page-symbol">♡</span><p class="eyebrow">YOUR PERSONAL LIBRARY</p><h1>My Favourites</h1><p>Keep the prayers and teachings you return to.</p></div>
+      <div class="page-entry-list">${entries.map(item => {
+        const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
+        return itemCard(item, key);
+      }).join('')}</div>
+      ${entries.length ? '' : '<p class="page-note">Your saved collections will appear here. Tap the heart on any collection to save it.</p>'}
+    </section>`;
+  setNavigation('saved');
+}
+
+document.addEventListener('click', event => {
+  const categoryButton = event.target.closest('.category-card');
+  if (categoryButton) {
+    navigate(`#category/${categoryButton.dataset.category}`);
+    return;
+  }
+
+  const saveButton = event.target.closest('[data-save-item]');
+  if (saveButton) {
+    const id = saveButton.dataset.saveItem;
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    saveItems();
+    if (currentRoute.type === 'category') renderCategory(currentRoute.key);
+    else if (currentRoute.type === 'item') renderItem(currentRoute.id, currentRoute.categoryKey);
+    else if (currentRoute.type === 'saved') renderSaved();
+    else renderHome();
+    return;
+  }
+
+  const entry = event.target.closest('[data-open-item]');
+  if (entry && !event.target.closest('button')) {
+    navigate(`#item/${entry.dataset.openItem}`);
+    return;
+  }
+
+  if (event.target.closest('[data-go-back]')) {
+    navigate('#home');
+    return;
+  }
+
+  const backCategory = event.target.closest('[data-go-category]');
+  if (backCategory) {
+    navigate(`#category/${backCategory.dataset.goCategory}`);
+    return;
+  }
+
+  if (event.target.closest('#showAll') || event.target.closest('#navLibrary')) {
+    navigate('#home');
+    document.getElementById('library')?.scrollIntoView({behavior:'smooth'});
+    return;
+  }
+
+  if (event.target.closest('#navSaved')) {
+    navigate('#saved');
+    return;
+  }
+
+  if (event.target.closest('[data-nav="home"]')) {
+    navigate('#home');
+  }
+});
+
+document.addEventListener('input', event => {
+  if (event.target.id !== 'searchInput') return;
+  const query = event.target.value.trim().toLocaleLowerCase();
+  const list = document.getElementById('collectionList');
+  if (!list) return;
+  const matches = allItems.filter(item => `${item.title} ${item.subtitle}`.toLocaleLowerCase().includes(query));
+  list.innerHTML = matches.map(item => {
+    const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
+    return itemCard(item, key);
+  }).join('');
 });
 
 document.getElementById('themeToggle').addEventListener('click', () => {
@@ -139,14 +251,10 @@ document.getElementById('themeToggle').addEventListener('click', () => {
   localStorage.setItem('tattva-dark', document.body.classList.contains('dark'));
 });
 
-if (localStorage.getItem('tattva-dark') === 'true') {
-  document.body.classList.add('dark');
-}
-
-render();
+if (localStorage.getItem('tattva-dark') === 'true') document.body.classList.add('dark');
+window.addEventListener('popstate', () => navigate(window.location.hash || '#home', false));
+navigate(window.location.hash || '#home', false);
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 }
