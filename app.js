@@ -423,5 +423,17 @@ window.addEventListener('popstate', () => navigate(window.location.hash || '#hom
 navigate(window.location.hash || '#home', false);
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+  let refreshingForWorker = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshingForWorker) return;
+    refreshingForWorker = true;
+    window.location.reload();
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./service-worker.js', {updateViaCache:'none'});
+      await registration.update();
+    } catch (_) {}
+  });
 }
