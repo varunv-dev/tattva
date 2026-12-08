@@ -167,3 +167,13 @@ body.dark{color-scheme:dark;--bg:#101c18;--surface:#1a2922;--surface-2:#26382e;-
 .pooja-handbook footer{text-align:center;color:var(--gold);padding:20px 5px;font-family:var(--font-display)}
 body.dark .pooja-handbook .section h2,body.dark .pooja-handbook .source h2{color:#e5d4ad}
 @media(min-width:700px){.pooja-handbook .section,.pooja-handbook .note,.pooja-handbook .source{padding:20px}.pooja-handbook .mantra{font-size:15px}}
+
+
+/* Keep each original mantra line and blank stanza exactly as authored */
+.pooja-handbook .mantra{
+  display:block;
+  white-space:pre-wrap!important;
+  overflow-wrap:normal;
+  word-break:normal;
+  tab-size:4;
+}
