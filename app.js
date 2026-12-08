@@ -313,12 +313,29 @@ document.addEventListener('input', event => {
   }).join('');
 });
 
-document.getElementById('themeToggle').addEventListener('click', () => {
-  document.body.classList.toggle('dark');
-  localStorage.setItem('tattva-dark', document.body.classList.contains('dark'));
-});
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.body.classList.toggle('dark', isDark);
+  const toggle = document.getElementById('themeToggle');
+  const glyph = toggle?.querySelector('.theme-glyph');
+  if (glyph) glyph.textContent = isDark ? '☼' : '☾';
+  if (toggle) {
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#101c18' : '#f5f1e8');
+}
 
-if (localStorage.getItem('tattva-dark') === 'true') document.body.classList.add('dark');
+const savedTheme = localStorage.getItem('tattva-theme');
+const legacyTheme = localStorage.getItem('tattva-dark');
+const initialTheme = savedTheme || (legacyTheme === 'false' ? 'light' : 'dark');
+applyTheme(initialTheme);
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const nextTheme = document.body.classList.contains('dark') ? 'light' : 'dark';
+  localStorage.setItem('tattva-theme', nextTheme);
+  applyTheme(nextTheme);
+});
 window.addEventListener('popstate', () => navigate(window.location.hash || '#home', false));
 navigate(window.location.hash || '#home', false);
 
