@@ -5,7 +5,7 @@ const categories = {
     symbol: '🪔',
     intro: 'Explore the preparations, procedures, mantras and offerings used in traditional poojas.',
     items: [
-      {id:'ayyappa-pooja',title:'Ayyappa Pooja Vidhanam',subtitle:'A devotional worship guide',symbol:'🪔',status:'Being prepared'}
+      {id:'ayyappa-pooja',title:'Ayyappa Pooja Vidhanam',subtitle:'A devotional worship guide',symbol:'🪔',icon:'assets/tattva-hero.jpeg',status:'Being prepared'}
     ]
   },
   mantra: {
@@ -73,11 +73,17 @@ function saveItems() {
   localStorage.setItem('tattva-saved', JSON.stringify([...saved]));
 }
 
+function itemIcon(item, className = 'entry-symbol') {
+  return item.icon
+    ? `<div class="${className} deity-icon"><img src="./${item.icon}" alt="${item.title} deity icon"></div>`
+    : `<div class="${className}">${item.symbol}</div>`;
+}
+
 function itemCard(item, categoryKey) {
   const isSaved = saved.has(item.id);
   return `
     <article class="library-entry" data-open-item="${item.id}" data-category="${categoryKey}">
-      <div class="entry-symbol">${item.symbol}</div>
+      ${itemIcon(item)}
       <div class="entry-copy">
         <strong>${item.title}</strong>
         <small>${item.subtitle}</small>
@@ -122,6 +128,38 @@ function renderCategory(key) {
   setNavigation('library');
 }
 
+function makePoojaSectionsCollapsible(target) {
+  target.querySelectorAll('section.section').forEach(section => {
+    const heading = section.querySelector(':scope > h2');
+    if (!heading) return;
+    const details = document.createElement('details');
+    details.className = 'pooja-accordion';
+    details.id = section.id;
+    const summary = document.createElement('summary');
+    const check = heading.querySelector('input.check');
+    const title = document.createElement('span');
+    title.className = 'accordion-title';
+    title.textContent = heading.textContent.replace(/^\\s*\\d+\\.\\s*/, '').trim();
+    const chevron = document.createElement('span');
+    chevron.className = 'accordion-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    chevron.textContent = '⌄';
+    if (check) {
+      check.setAttribute('aria-label', 'Mark section complete');
+      check.addEventListener('click', event => event.stopPropagation());
+      summary.append(check);
+    }
+    summary.append(title, chevron);
+    const content = document.createElement('div');
+    content.className = 'accordion-content';
+    Array.from(section.children).forEach(child => {
+      if (child !== heading) content.append(child);
+    });
+    details.append(summary, content);
+    section.replaceWith(details);
+  });
+}
+
 function renderItem(id, categoryKey) {
   const category = categories[categoryKey];
   const item = allItems.find(entry => entry.id === id);
@@ -133,7 +171,7 @@ function renderItem(id, categoryKey) {
     main.innerHTML = `
       <section class="inner-page detail-page">
         <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
-        <div class="detail-heading"><span class="page-symbol">${item.symbol}</span><p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1><p>${item.subtitle}</p></div>
+        <div class="detail-heading">${itemIcon(item, 'page-symbol')}<p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1><p>${item.subtitle}</p></div>
         <div class="content-status"><span>✳</span><div><strong>Content is being prepared</strong><p>We are building this guide carefully, with clear steps, authentic text, meanings and references wherever applicable.</p></div></div>
       </section>`;
     return;
@@ -143,7 +181,7 @@ function renderItem(id, categoryKey) {
     <section class="inner-page detail-page pooja-detail">
       <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
       <div class="detail-heading">
-        <span class="page-symbol">🪔</span>
+        ${itemIcon(item, 'page-symbol')}
         <p class="eyebrow">TATTVA · AYYAPPA SWAMY</p>
         <h1>శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము</h1>
         <p>సాంప్రదాయ తెలుగు గృహ పూజా విధానం</p>
@@ -161,11 +199,13 @@ function renderItem(id, categoryKey) {
       const target = document.getElementById('poojaHandbook');
       if (target && currentRoute.type === 'item' && currentRoute.id === id) {
         target.innerHTML = html;
+        makePoojaSectionsCollapsible(target);
         target.querySelectorAll('a[href^="#"]').forEach(link => {
           link.addEventListener('click', event => {
             const targetSection = target.querySelector(link.getAttribute('href'));
             if (targetSection) {
               event.preventDefault();
+              if (targetSection.tagName === 'DETAILS') targetSection.open = true;
               targetSection.scrollIntoView({behavior:'smooth',block:'start'});
             }
           });
