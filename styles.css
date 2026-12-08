@@ -147,3 +147,23 @@ body.dark{color-scheme:dark;--bg:#101c18;--surface:#1a2922;--surface-2:#26382e;-
 .outline-row strong{font-size:11px}
 .outline-row small{font-size:10px;color:var(--muted)}
 @media(min-width:700px){.inner-page{max-width:820px;margin:auto;padding:24px 30px 50px}.page-intro{padding-top:28px}.page-entry-list{gap:13px}}
+
+
+/* Ayyappa pooja handbook — preserve the original Telugu text and sequence */
+.pooja-detail .detail-heading{padding-bottom:18px}
+.pooja-invocation{font-family:var(--font-display);color:var(--gold)!important;font-weight:600;margin-top:10px!important}
+.pooja-handbook{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;line-height:1.9}
+.pooja-handbook .note,.pooja-handbook .section,.pooja-handbook .source{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 4px 16px rgba(35,48,38,.035)}
+.pooja-handbook .section h2,.pooja-handbook .source h2{font-family:inherit;font-size:16px;line-height:1.6;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 12px}
+.pooja-handbook .section p,.pooja-handbook .note p,.pooja-handbook .source p{font-size:12px;line-height:1.9;color:var(--ink)}
+.pooja-handbook .small{font-size:11px!important;color:var(--muted)!important}
+.pooja-handbook .mantra{white-space:pre-line;overflow-wrap:anywhere;background:var(--surface-2);border-left:3px solid var(--gold);border-radius:9px;padding:13px 14px;margin:11px 0;font-size:14px;line-height:2.15;color:var(--ink)}
+.pooja-handbook nav ol{padding-left:22px;margin:8px 0}
+.pooja-handbook nav li{padding:3px 0;font-size:12px}
+.pooja-handbook a{color:var(--gold)}
+.pooja-handbook .actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pooja-handbook .btn{border:1px solid var(--gold);background:var(--surface-2);color:var(--ink);padding:9px 12px;border-radius:9px;font:inherit;font-size:11px}
+.pooja-handbook .check{margin-right:8px;accent-color:var(--gold);width:16px;height:16px;vertical-align:middle}
+.pooja-handbook footer{text-align:center;color:var(--gold);padding:20px 5px;font-family:var(--font-display)}
+body.dark .pooja-handbook .section h2,body.dark .pooja-handbook .source h2{color:#e5d4ad}
+@media(min-width:700px){.pooja-handbook .section,.pooja-handbook .note,.pooja-handbook .source{padding:20px}.pooja-handbook .mantra{font-size:15px}}
