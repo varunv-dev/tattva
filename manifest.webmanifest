@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f3ec",
-  "theme_color": "#102c2b",
+  "background_color": "#101c18",
+  "theme_color": "#101c18",
   "icons": [
     {"src":"assets/tattva-hero.jpeg","sizes":"any","type":"image/jpeg","purpose":"any"}
   ]
