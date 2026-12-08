@@ -1,0 +1,13 @@
+{
+  "name": "TATTVA — Devotion & Wisdom",
+  "short_name": "TATTVA",
+  "description": "A sacred space for devotion, prayer and spiritual wisdom.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#102c2b",
+  "icons": [
+    {"src":"assets/tattva-hero.jpeg","sizes":"any","type":"image/jpeg","purpose":"any"}
+  ]
+}
