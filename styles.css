@@ -177,3 +177,128 @@ body.dark .pooja-handbook .section h2,body.dark .pooja-handbook .source h2{color
   word-break:normal;
   tab-size:4;
 }
+
+
+/* Devotional reading surface — calm parchment, restrained temple-gold details */
+.pooja-detail{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(214,190,137,.18),transparent 42%),
+    linear-gradient(180deg,#f7f1e5 0%,#f2ecdf 48%,#f8f4eb 100%);
+  border-radius:22px 22px 0 0;
+}
+body.dark .pooja-detail{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(184,151,91,.12),transparent 42%),
+    linear-gradient(180deg,#1d2a24 0%,#17231e 52%,#1c2923 100%);
+}
+.pooja-detail .detail-heading{
+  text-align:center;
+  padding:26px 14px 24px;
+  margin:0 -3px 18px;
+  border-bottom:1px solid rgba(185,154,91,.32);
+}
+.pooja-detail .detail-heading .page-symbol{
+  margin:0 auto 18px;
+  width:66px;height:66px;border-radius:50%;
+  background:linear-gradient(145deg,#f4e8ca,#e8d7ad);
+  border:1px solid rgba(171,137,72,.48);
+  box-shadow:0 6px 22px rgba(112,83,35,.12);
+}
+.pooja-detail .detail-heading h1{
+  font-size:clamp(29px,7.5vw,39px);
+  line-height:1.38;
+  letter-spacing:0;
+}
+.pooja-detail .detail-heading>p:last-of-type{
+  margin-left:auto;margin-right:auto;
+}
+.pooja-detail .pooja-invocation{
+  display:inline-block;
+  margin-top:15px!important;
+  padding:8px 18px;
+  border:1px solid rgba(185,154,91,.38);
+  border-radius:30px;
+  background:rgba(255,252,244,.62);
+  letter-spacing:.4px;
+}
+body.dark .pooja-detail .pooja-invocation{background:rgba(255,255,255,.04)}
+.pooja-handbook{
+  padding:2px 0 30px;
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  line-height:2;
+}
+.pooja-handbook .note,
+.pooja-handbook .section,
+.pooja-handbook .source{
+  background:rgba(255,253,247,.88);
+  border:1px solid rgba(194,174,132,.42);
+  border-radius:17px;
+  padding:18px 16px;
+  margin:16px 0;
+  box-shadow:0 7px 24px rgba(76,61,35,.045);
+}
+body.dark .pooja-handbook .note,
+body.dark .pooja-handbook .section,
+body.dark .pooja-handbook .source{
+  background:rgba(33,47,39,.94);
+  border-color:rgba(190,164,111,.24);
+}
+.pooja-handbook .section h2,
+.pooja-handbook .source h2{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:16px;
+  line-height:1.7;
+  color:#315445;
+  border-bottom:1px solid rgba(185,154,91,.28);
+  padding:0 0 12px;
+  margin:0 0 14px;
+}
+body.dark .pooja-handbook .section h2,
+body.dark .pooja-handbook .source h2{color:#e4d2a9}
+.pooja-handbook .mantra{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:14px 0;
+  padding:17px 15px;
+  border:1px solid rgba(188,161,105,.28);
+  border-left:3px solid #b99a5b;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f3eddf 0%,#faf7ef 100%);
+  color:#263c32;
+  font-family:"Noto Sans Telugu","Nirmala UI",serif;
+  font-size:16px;
+  font-weight:500;
+  line-height:2.35;
+  letter-spacing:.05px;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  tab-size:4;
+}
+body.dark .pooja-handbook .mantra{
+  color:#f1eadb;
+  background:linear-gradient(135deg,#26372e 0%,#202f27 100%);
+  border-color:rgba(190,164,111,.25);
+  border-left-color:#c7aa70;
+}
+.pooja-handbook .section p,
+.pooja-handbook .note p,
+.pooja-handbook .source p{
+  font-size:13px;
+  line-height:1.95;
+}
+.pooja-handbook .small{font-size:11px!important;line-height:1.8!important}
+.pooja-handbook nav ol{padding-left:24px}
+.pooja-handbook nav li{padding:5px 0;line-height:1.65}
+.pooja-handbook nav a{text-decoration:none}
+.pooja-handbook .check{accent-color:#9d7b3f}
+.pooja-handbook .actions .btn{min-height:42px}
+.pooja-handbook .source{border-top:2px solid #b99a5b}
+.pooja-handbook footer{padding:30px 8px 14px;font-size:17px}
+@media(min-width:700px){
+  .pooja-handbook .section,.pooja-handbook .note,.pooja-handbook .source{padding:23px}
+  .pooja-handbook .mantra{font-size:17px;padding:20px 22px}
+}
