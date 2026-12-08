@@ -3,17 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102c27">
+  <meta name="theme-color" content="#101c18">
   <meta name="description" content="TATTVA — a sacred space for devotion, prayer and spiritual wisdom.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/tattva-hero.jpeg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('tattva-theme');
+        const legacy = localStorage.getItem('tattva-dark');
+        if (saved === 'dark' || (!saved && legacy !== 'false')) document.documentElement.classList.add('dark');
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
-<body>
+<body class="dark">
   <header class="topbar">
     <a class="brand" href="#home" aria-label="TATTVA home">
       <span class="brand-mark">ॐ</span>
