@@ -360,3 +360,24 @@ body.dark .pooja-handbook .mantra{
 body.dark .pooja-handbook .pooja-accordion{background:var(--surface)}
 body.dark .pooja-handbook .accordion-title{color:#e5d4ad}
 @media(prefers-reduced-motion:reduce){.pooja-handbook .accordion-chevron{transition:none}}
+
+
+/* Left-side navigation drawer */
+.topbar{justify-content:flex-start;gap:15px}
+.menu-toggle{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer}
+.menu-toggle span{display:block;width:17px;height:1.5px;border-radius:2px;background:var(--green);transition:transform .2s ease,opacity .2s ease}
+.brand{margin-right:auto}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(7,17,13,.48);z-index:19;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.side-drawer{position:fixed;z-index:20;inset:0 auto 0 0;width:min(82vw,330px);padding:calc(22px + env(safe-area-inset-top)) 19px calc(22px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:12px 0 38px rgba(0,0,0,.16);transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.75,.25,1);display:flex;flex-direction:column}
+body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;visibility:visible}body.drawer-open .side-drawer{transform:translateX(0)}
+.drawer-heading{display:flex;align-items:center;gap:12px;padding:8px 2px 23px;border-bottom:1px solid var(--line)}
+.drawer-om{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--font-display);font-size:25px;flex:none}
+.drawer-heading>div{display:flex;flex-direction:column;gap:5px;min-width:0}.drawer-heading strong{font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--ink)}.drawer-heading small{font-size:7px;letter-spacing:1.2px;color:var(--muted);font-weight:700}
+.drawer-close{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:29px;line-height:1;padding:4px 7px}
+.drawer-links{display:grid;gap:7px;padding-top:19px}.drawer-links button{width:100%;min-height:53px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);display:flex;align-items:center;gap:12px;text-align:left;padding:9px 11px;font-size:12px;font-weight:600}
+.drawer-links button:active,.drawer-links button:focus-visible{background:var(--surface-2);border-color:var(--line);outline:none}.drawer-links button>span{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--surface-2);font-size:18px;flex:none}.drawer-links button>small{margin-left:auto;color:var(--gold);font-size:21px;font-weight:400}.drawer-links .drawer-heart{font-family:var(--font-display);font-size:25px;color:var(--gold)}
+.drawer-footer{margin-top:auto;padding:17px 3px 4px;border-top:1px solid var(--line);color:var(--muted);font-family:var(--font-display);font-size:12px;text-align:center}#themeToggle{margin-left:0;flex:none}
+/* Align section symbols beside their headings */
+.page-intro,.detail-heading{position:relative;padding-left:76px;min-height:78px}.page-intro .page-symbol,.detail-heading .page-symbol{position:absolute;left:0;top:20px;margin:0}.page-intro .eyebrow,.detail-heading .eyebrow{padding-top:1px}.detail-heading .page-symbol.deity-icon{width:64px;height:64px;top:20px}
+@media(min-width:700px){.side-drawer{width:330px}.topbar{gap:17px}}
+@media(max-width:360px){.page-intro,.detail-heading{padding-left:68px}.page-intro .page-symbol,.detail-heading .page-symbol{width:54px;height:54px}.detail-heading .page-symbol.deity-icon{width:54px;height:54px}}
