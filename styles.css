@@ -620,3 +620,56 @@ body.dark .pooja-handbook .meaning-label,body.dark .pooja-handbook .meaning-cont
 .panchanga-section-title{font-family:var(--font-display);font-size:19px;font-weight:500;margin:24px 0 9px}
 .panchanga-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:10px;line-height:1.6}
 @media(min-width:700px){.home-hero{grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;padding-top:42px}.home-date-card{max-width:320px;width:100%;justify-self:end}.panchanga-essentials{grid-template-columns:repeat(4,1fr)}.inner-page{max-width:820px;margin:auto;padding-top:20px}.library-category-list{grid-template-columns:1fr 1fr}}
+
+
+/* Devotional home: compact Ayyappa portrait, followed by the two daily prayers */
+.home-devotional{padding-top:13px;padding-bottom:8px}
+.home-ayyappa-frame{height:clamp(150px,43vw,190px);position:relative;overflow:hidden;border-radius:17px;background:#102c27;box-shadow:0 7px 22px rgba(20,35,28,.12)}
+.home-ayyappa-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.88)}
+.home-ayyappa-frame:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(5,20,17,.78),transparent)}
+.home-ayyappa-caption{position:absolute;z-index:1;left:17px;right:17px;bottom:13px;display:flex;flex-direction:column;gap:3px;color:#f2e5c7}
+.home-ayyappa-caption span{font-size:10px;font-weight:700;letter-spacing:1.6px}
+.home-ayyappa-caption small{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:11px}
+.home-invocations{display:grid;gap:8px;margin-top:10px}
+.home-invocation-card{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.home-verse-label{display:block;font-size:8px;letter-spacing:1.1px;font-weight:700;color:var(--gold);margin-bottom:7px}
+.home-invocation-verse{font-family:"Noto Serif Devanagari","Noto Sans Telugu",Georgia,serif;font-size:15px;line-height:1.85;color:var(--ink);margin:0 0 5px}
+.home-invocation-meaning{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
+.home-invocation-meaning span{display:block;margin-top:3px;color:var(--gold);font-family:"Noto Serif Devanagari",serif}
+.tattvamasi-card .home-invocation-verse{font-family:var(--font-display);font-size:20px;letter-spacing:.15px}
+.home-verse-source{display:block;margin-top:5px;font-size:9px;color:var(--gold);letter-spacing:.3px}
+.home-hero{padding-top:18px;padding-bottom:13px;gap:13px}
+.home-greeting h1{font-size:clamp(29px,7.2vw,37px);line-height:1.13;margin:6px 0 8px}
+.home-greeting>p:last-child{font-size:13px}
+.home-date-card{padding:14px 15px}
+.home-date-card>div strong{font-size:19px}
+.home-date-card time{font-size:15px}
+.section-wrap.daily-panchanga,.section-wrap.daily-wisdom,.section-wrap.daily-practice,.section-wrap.library-teaser{padding-top:11px;padding-bottom:18px}
+#home .section-heading h2{font-size:24px;line-height:1.2;letter-spacing:-.25px}
+#home .section-heading{margin-bottom:13px}
+#home .eyebrow{font-size:8px;letter-spacing:1.7px;margin-bottom:8px}
+.panchanga-essential{padding:12px}
+.panchanga-essential span{font-size:11px;line-height:1.35}
+.panchanga-essential strong{font-size:13px;line-height:1.4}
+.panchanga-foot{font-size:11px}
+.data-integrity-note{font-size:10px;line-height:1.6}
+.wisdom-verse{font-size:19px;line-height:1.8}
+.wisdom-meaning{font-size:13px;line-height:1.65}
+.wisdom-source{font-size:11px;line-height:1.6}
+.practice-card{padding:14px}
+.practice-card strong{font-size:13px}
+.practice-card p{font-size:11px;line-height:1.6}
+.library-teaser>.muted{font-size:12px;line-height:1.65}
+.panchanga-grid article span{font-size:10px}
+.panchanga-grid article strong{font-size:13px;line-height:1.45}
+.panchanga-status strong{font-size:12px}
+.panchanga-status p{font-size:11px}
+.panchanga-section-title{font-size:18px}
+.panchanga-empty{font-size:11px}
+@media(min-width:700px){
+  .home-devotional{padding-top:18px}
+  .home-ayyappa-frame{height:220px}
+  .home-invocations{grid-template-columns:1.35fr 1fr}
+  .home-invocation-card{padding:15px 17px}
+  .home-invocation-verse{font-size:16px}
+}
