@@ -481,7 +481,7 @@ document.addEventListener('click', event => {
   }
 
   if (event.target.closest('[data-go-back]')) {
-    navigate('#home');
+    navigate(currentRoute.type === 'category' ? '#library' : '#home');
     return;
   }
 
