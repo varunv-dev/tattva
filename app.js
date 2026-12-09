@@ -66,6 +66,84 @@ const main = document.querySelector('main');
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
 
+// Curated daily content. Selection is deterministic by the India calendar date.
+const dailyWisdomEntries = [
+  {
+    reference:'BHAGAVAD GITA · 2.47',
+    verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
+    meaning:'You have the right to perform your duty, but not to claim its results. Do not let results be your only motive, and do not become attached to inaction.',
+    reflection:'Give your best to the work in front of you; let go of the need to control every outcome.'
+  },
+  {
+    reference:'BHAGAVAD GITA · 2.48',
+    verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
+    meaning:'Established in inner balance, perform your actions without attachment. Remain steady in success and failure; such equanimity is called yoga.',
+    reflection:'Meet both success and setback with a steady mind, and continue doing what is right.'
+  },
+  {
+    reference:'BHAGAVAD GITA · 6.5',
+    verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
+    meaning:'Let a person lift oneself through one’s own effort, and not lower oneself. The mind can be one’s friend, and the mind can be one’s enemy.',
+    reflection:'Take one constructive step today. Encourage your mind rather than allowing it to discourage you.'
+  },
+  {
+    reference:'BHAGAVAD GITA · 2.14',
+    verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
+    meaning:'Experiences of heat and cold, pleasure and pain arise through the senses. They come and go; they are temporary. Learn to endure them with patience.',
+    reflection:'A difficult moment is not permanent. Pause, stay patient and respond thoughtfully.'
+  }
+];
+
+const dailyPracticeEntries = [
+  {
+    symbol:'ॐ',
+    title:'Pause. Breathe. Remember.',
+    description:'Sit quietly for five minutes. Follow your natural breath and gently bring your attention back whenever the mind wanders.'
+  },
+  {
+    symbol:'🙏',
+    title:'Begin with gratitude.',
+    description:'Recall three things you are grateful for. Offer a quiet prayer of thanks before beginning your day.'
+  },
+  {
+    symbol:'🕉',
+    title:'Make time for japa.',
+    description:'Choose a mantra you know and repeat it mindfully for five minutes, giving your attention to each repetition.'
+  }
+];
+
+function getIndiaDateKey(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA',{
+    timeZone:PANCHANGA_ZONE,year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type,part.value]));
+  return values.year + '-' + values.month + '-' + values.day;
+}
+
+function getDailyIndex(dateKey, length, offset = 0) {
+  const [year,month,day] = dateKey.split('-').map(Number);
+  const utcDay = Math.floor(Date.UTC(year,month-1,day) / 86400000);
+  return ((utcDay + offset) % length + length) % length;
+}
+
+function renderDailyContent(date = new Date()) {
+  const dateKey = getIndiaDateKey(date);
+  const wisdom = dailyWisdomEntries[getDailyIndex(dateKey,dailyWisdomEntries.length)];
+  const practice = dailyPracticeEntries[getDailyIndex(dateKey,dailyPracticeEntries.length,1)];
+  const set = (id,value) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = value;
+  };
+  set('dailyWisdomReference',wisdom.reference);
+  set('dailyWisdomVerse',wisdom.verse);
+  set('dailyWisdomMeaning',wisdom.meaning);
+  set('dailyWisdomReflection',wisdom.reflection);
+  set('dailyPracticeSymbol',practice.symbol);
+  set('dailyPracticeTitle',practice.title);
+  set('dailyPracticeDescription',practice.description);
+}
+
+
 function closeDrawer() {
   document.body.classList.remove('drawer-open');
   document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
@@ -108,16 +186,255 @@ function itemCard(item, categoryKey) {
     </article>`;
 }
 
+const PANCHANGA_ENGINE_URL = 'https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
+const PANCHANGA_ZONE = 'Asia/Kolkata';
+const PANCHANGA_LOCATION = {latitude:17.3850,longitude:78.4867};
+let panchangaEnginePromise = null;
+let panchangaRenderToken = 0;
+
+function hyderabadDateKey(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone:PANCHANGA_ZONE,year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type,part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+function dateForPanchanga(date) {
+  return new Date(`${hyderabadDateKey(date)}T12:00:00+05:30`);
+}
+async function getPanchangaResult(date) {
+  if (!panchangaEnginePromise) {
+    panchangaEnginePromise = import(PANCHANGA_ENGINE_URL).then(module => {
+      if (typeof module.getDailyPanchang !== 'function') throw new Error('Panchanga engine entry point is unavailable.');
+      return module.getDailyPanchang;
+    }).catch(error => {
+      panchangaEnginePromise = null;
+      throw error;
+    });
+  }
+  const calculate = await panchangaEnginePromise;
+  return calculate(dateForPanchanga(date), PANCHANGA_LOCATION, {
+    timezone:PANCHANGA_ZONE,
+    ayanamsa:'lahiri',
+    language:'en',
+    masaSystem:'amanta',
+    region:'telangana'
+  });
+}
+function localClock(value) {
+  return value ? value.slice(11,16) : '—';
+}
+function periodClock(period) {
+  if (!period?.startLocal || !period?.endLocal) return '—';
+  return `${localClock(period.startLocal)} – ${localClock(period.endLocal)}`;
+}
+function angaLabel(item) {
+  if (!item) return '—';
+  const end = localClock(item.endTimeLocal);
+  return end === '—' ? item.name : `${item.name} · ${end}`;
+}
+function setText(id,value) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = value ?? '—';
+}
+function renderHomePanchanga() {
+  const token = ++panchangaRenderToken;
+  const system = localStorage.getItem('tattva-panchanga-system') || 'drik';
+  if (system !== 'drik') {
+    setText('homePanchangaNote','Traditional calculations are being prepared. Drik values are not mixed into this view.');
+    return;
+  }
+  setText('homePanchangaNote','Calculating the sunrise-based Panchangam for Hyderabad…');
+  (async () => {
+    try {
+      const now = new Date();
+  renderDailyContent(now);
+      let result = await getPanchangaResult(now);
+      if (result?.sun?.rise && now < result.sun.rise) {
+        const previousDate = new Date(now.getTime() - 86400000);
+        result = await getPanchangaResult(previousDate);
+      }
+      if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
+      if (!result) throw new Error('No sunrise is available for this date and location.');
+      const tithi = result.angas.tithis[0];
+      const nakshatra = result.angas.nakshatras[0];
+      setText('homeTithi',tithi?.name || '—');
+      setText('homeNakshatra',nakshatra?.name || '—');
+      setText('homeMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—');
+      setText('homeVara',result.angas.vara.englishName || result.angas.vara.name || '—');
+      setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
+    } catch (error) {
+      if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
+      setText('homeTithi','Unavailable');
+      setText('homeNakshatra','Unavailable');
+      setText('homeMasa','Unavailable');
+      setText('homeVara','—');
+      setText('homePanchangaNote','Panchangam could not be loaded. Connect to the internet and reopen this page; no estimated values are shown.');
+    }
+  })();
+}
+
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
-  const list = document.getElementById('collectionList');
-  const featured = allItems.slice(0, 5);
-  list.innerHTML = featured.map(item => {
-    const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
-    return itemCard(item, key);
-  }).join('');
+  const now = new Date();
+  const dateOptions = {day:'numeric',month:'long',year:'numeric'};
+  const weekday = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const dateText = new Intl.DateTimeFormat('en-IN',{...dateOptions,timeZone:PANCHANGA_ZONE}).format(now);
+  const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
+  const systemTag = document.querySelector('.panchanga-system-tag');
+  if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
+  const weekdayNode = document.getElementById('todayWeekday');
+  const dateNode = document.getElementById('todayDate');
+  if (weekdayNode) weekdayNode.textContent = weekday;
+  if (dateNode) dateNode.textContent = dateText;
   setNavigation('home');
+  renderHomePanchanga();
+}
+
+function renderLibrary() {
+  currentRoute = {type:'library'};
+  const cards = Object.entries(categories).map(([key,category]) => `
+    <button class="library-category-card" type="button" data-library-category="${key}">
+      <span class="library-category-symbol">${category.symbol}</span>
+      <span class="library-category-copy"><strong>${category.title}</strong><small>${category.subtitle}</small><em>${category.items.length} ${category.items.length===1?'collection':'collections'}</em></span>
+      <span class="entry-arrow">›</span>
+    </button>`).join('');
+  main.innerHTML = `
+    <section class="inner-page library-page">
+      <div class="page-intro"><span class="page-symbol">▤</span><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1><p>Explore prayers, songs and timeless teachings.</p></div>
+      <div class="library-category-list">${cards}</div>
+    </section>`;
+  setNavigation('library');
+}
+
+function renderPanchangam() {
+  currentRoute = {type:'panchangam'};
+  main.innerHTML = `
+    <section class="inner-page panchangam-page">
+      <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
+      <div class="page-intro"><span class="page-symbol">☼</span><p class="eyebrow">DAILY CALENDAR</p><h1>దిన పంచాంగం</h1><p>Detailed Panchangam · Hyderabad, India</p></div>
+      <div class="panchanga-controls">
+        <label for="panchangaSystem">Panchanga System</label>
+        <select id="panchangaSystem" class="tattva-select">
+          <option value="drik">Drik Panchangam (Default)</option>
+          <option value="traditional">Traditional Panchangam</option>
+        </select>
+        <div id="siddhantaWrap" hidden>
+          <label for="siddhantaSelect">Siddhanta</label>
+          <select id="siddhantaSelect" class="tattva-select">
+            <option value="surya">Surya Siddhanta</option>
+            <option value="other" disabled>Other Siddhanta · Coming soon</option>
+          </select>
+          <p class="select-note">Additional verified traditions will be introduced in future updates.</p>
+        </div>
+      </div>
+      <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div><div class="date-stepper"><button type="button" id="previousDay" aria-label="Previous day">‹</button><button type="button" id="nextDay" aria-label="Next day">›</button></div></div>
+      <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Loading Drik calculations…</strong><p id="panchangaStatusText">Calculating the Panchangam for Hyderabad using Lahiri ayanamsa and the Telugu Amanta month convention.</p></div></div>
+      <div class="panchanga-grid">
+        <article><span>విక్రమ సంవత్ · Vikram Samvat</span><strong id="pcVikram">—</strong></article>
+        <article><span>శక సంవత్సరం · Shaka Samvat</span><strong id="pcShaka">—</strong></article>
+        <article><span>చాంద్రమాసం · Lunar Masa</span><strong id="pcMasa">—</strong></article>
+        <article><span>పక్షం · Paksha</span><strong id="pcPaksha">—</strong></article>
+        <article><span>తిథి · Tithi</span><strong id="pcTithi">—</strong></article>
+        <article><span>వారం · Vara</span><strong id="pcVara">—</strong></article>
+        <article><span>నక్షత్రం · Nakshatra</span><strong id="pcNakshatra">—</strong></article>
+        <article><span>యోగం · Yoga</span><strong id="pcYoga">—</strong></article>
+        <article><span>కరణం · Karana</span><strong id="pcKarana">—</strong></article>
+      </div>
+      <h2 class="panchanga-section-title">Sun & Moon</h2>
+      <div class="panchanga-grid two-col">
+        <article><span>Sunrise</span><strong id="pcSunrise">—</strong></article><article><span>Sunset</span><strong id="pcSunset">—</strong></article>
+        <article><span>Moonrise</span><strong id="pcMoonrise">—</strong></article><article><span>Moonset</span><strong id="pcMoonset">—</strong></article>
+      </div>
+      <h2 class="panchanga-section-title">Daily Timings</h2>
+      <div class="panchanga-grid two-col">
+        <article><span>Rahu Kalam</span><strong id="pcRahu">—</strong></article><article><span>Yamagandam</span><strong id="pcYama">—</strong></article>
+        <article><span>Gulika Kalam</span><strong id="pcGulika">—</strong></article><article><span>Abhijit Muhurtham</span><strong id="pcAbhijit">—</strong></article>
+      </div>
+      <h2 class="panchanga-section-title">Festivals & Observances</h2>
+      <div class="panchanga-empty" id="panchangaFestivals">Loading regional observances…</div>
+      <p class="data-integrity-note panchanga-method-note">Method: Drik Ganita · panchang-ts v5.4.0 (MIT) · Lahiri (Chitrapaksha) ayanamsa · Amanta lunar month · Telangana regional observances. The five angas are read at local sunrise; transition times shown are end times.</p>
+    </section>`;
+  const savedSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
+  const savedSiddhanta = localStorage.getItem('tattva-siddhanta') || 'surya';
+  const systemSelect = document.getElementById('panchangaSystem');
+  const siddhantaSelect = document.getElementById('siddhantaSelect');
+  if (systemSelect) systemSelect.value = savedSystem;
+  if (siddhantaSelect) siddhantaSelect.value = savedSiddhanta;
+  const siddhantaWrap = document.getElementById('siddhantaWrap');
+  if (siddhantaWrap) siddhantaWrap.hidden = savedSystem !== 'traditional';
+  const dateNode = document.getElementById('panchangaDate');
+  if (dateNode) dateNode.textContent = new Intl.DateTimeFormat('en-IN',{timeZone:PANCHANGA_ZONE,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateForPanchanga(panchangaSelectedDate));
+  setNavigation('home');
+  const token = ++panchangaRenderToken;
+  if (savedSystem === 'traditional') {
+    setText('panchangaStatusTitle','Traditional Panchangam is planned');
+    setText('panchangaStatusText','Selected tradition: ' + (savedSiddhanta === 'surya' ? 'Surya Siddhanta' : 'Other Siddhanta') + '. Its calculation source is not connected yet; Drik values are intentionally not substituted.');
+    setText('panchangaFestivals','Verified traditional observances will appear when the selected Siddhanta source is implemented.');
+    return;
+  }
+  (async () => {
+    try {
+      const result = await getPanchangaResult(panchangaSelectedDate);
+      if (token !== panchangaRenderToken || currentRoute.type !== 'panchangam') return;
+      if (!result) throw new Error('No sunrise is available for this date and location.');
+      const tithi = result.angas.tithis[0];
+      const nakshatra = result.angas.nakshatras[0];
+      const yoga = result.angas.yogas[0];
+      const karana = result.angas.karanas[0];
+      setText('pcVikram',result.calendar.samvat.vikramSamvat);
+      setText('pcShaka',result.calendar.samvat.shakaSamvat);
+      setText('pcMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name);
+      setText('pcPaksha',tithi?.paksha || '—');
+      setText('pcTithi',angaLabel(tithi));
+      setText('pcVara',result.angas.vara.englishName || result.angas.vara.name);
+      setText('pcNakshatra',angaLabel(nakshatra));
+      setText('pcYoga',angaLabel(yoga));
+      setText('pcKarana',angaLabel(karana));
+      setText('pcSunrise',localClock(result.sun.riseLocal));
+      setText('pcSunset',localClock(result.sun.setLocal));
+      setText('pcMoonrise',localClock(result.moon.riseLocal));
+      setText('pcMoonset',localClock(result.moon.setLocal));
+      setText('pcRahu',periodClock(result.inauspicious.rahuKalam));
+      setText('pcYama',periodClock(result.inauspicious.yamaganda));
+      setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));
+      setText('pcAbhijit',periodClock(result.muhurtas.abhijit));
+      const festivals = Array.isArray(result.festivals) ? result.festivals : [];
+      const festivalNode = document.getElementById('panchangaFestivals');
+      if (festivalNode) festivalNode.textContent = festivals.length
+        ? festivals.map(festival => festival.name).join(' · ')
+        : 'No listed observances for this day in the Telangana regional calendar.';
+      setText('panchangaStatusTitle','Drik Panchangam calculated');
+      setText('panchangaStatusText','Computed with panchang-ts v5.4.0 for Hyderabad at local sunrise. The first tithi, nakshatra, yoga and karana shown are the ones active at sunrise; times beside them mark their end.');
+    } catch (error) {
+      if (token !== panchangaRenderToken || currentRoute.type !== 'panchangam') return;
+      setText('panchangaStatusTitle','Panchangam could not be calculated');
+      setText('panchangaStatusText','The calculation engine could not be loaded or this date has no sunrise result. Check your connection and try again. No estimated values are displayed.');
+      setText('panchangaFestivals','Regional observances are unavailable until the calculation succeeds.');
+    }
+  })();
+}
+
+let panchangaSelectedDate = new Date();
+function renderSearch(query='') {
+  currentRoute = {type:'search',query};
+  const q = query.trim().toLocaleLowerCase();
+  const matches = allItems.filter(item => `${item.title} ${item.subtitle} ${categoryNames[Object.keys(categories).find(key=>categories[key].items.some(entry=>entry.id===item.id))]}`.toLocaleLowerCase().includes(q));
+  const results = q ? matches.map(item => {
+    const key = Object.keys(categories).find(k=>categories[k].items.some(entry=>entry.id===item.id));
+    return itemCard(item,key);
+  }).join('') : '<p class="page-note">Search across poojas, mantras, bhajans, scriptures and daily practice.</p>';
+  main.innerHTML = `
+    <section class="inner-page search-page">
+      <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
+      <div class="page-intro"><span class="page-symbol">⌕</span><p class="eyebrow">FIND YOUR WAY</p><h1>Search TATTVA</h1><p>Discover devotional content across the library.</p></div>
+      <label class="global-search"><span>⌕</span><input id="globalSearchInput" type="search" placeholder="Search poojas, mantras, bhajans…" value="${query.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" autocomplete="off"></label>
+      <div id="searchResults" class="page-entry-list">${results}</div>
+      ${q && !matches.length ? '<p class="page-note">No matching collections yet. Try another word.</p>' : ''}
+    </section>`;
+  setNavigation('library');
+  document.getElementById('globalSearchInput')?.focus({preventScroll:true});
 }
 
 function renderCategory(key) {
@@ -300,6 +617,9 @@ function navigate(hash, push = true) {
   if (!route || route === 'home') return renderHome();
   const parts = route.split('/');
   if (parts[0] === 'category') return renderCategory(parts[1]);
+  if (parts[0] === 'library') return renderLibrary();
+  if (parts[0] === 'panchangam') return renderPanchangam();
+  if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
   if (parts[0] === 'item') {
     const item = allItems.find(entry => entry.id === parts[1]);
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
@@ -331,6 +651,13 @@ document.addEventListener('click', event => {
   const drawerCategory = event.target.closest('[data-drawer-category]');
   if (drawerCategory) { const key = drawerCategory.dataset.drawerCategory; closeDrawer(); navigate('#category/' + key); return; }
   if (event.target.closest('[data-drawer-saved]')) { closeDrawer(); navigate('#saved'); return; }
+  if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
+  if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
+  if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
+  const libraryCategory = event.target.closest('[data-library-category]');
+  if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  if (event.target.closest('#previousDay')) { panchangaSelectedDate.setDate(panchangaSelectedDate.getDate()-1); renderPanchangam(); return; }
+  if (event.target.closest('#nextDay')) { panchangaSelectedDate.setDate(panchangaSelectedDate.getDate()+1); renderPanchangam(); return; }
   const categoryButton = event.target.closest('.category-card');
   if (categoryButton) {
     navigate(`#category/${categoryButton.dataset.category}`);
@@ -357,7 +684,7 @@ document.addEventListener('click', event => {
   }
 
   if (event.target.closest('[data-go-back]')) {
-    navigate('#home');
+    navigate(currentRoute.type === 'category' ? '#library' : '#home');
     return;
   }
 
@@ -368,8 +695,7 @@ document.addEventListener('click', event => {
   }
 
   if (event.target.closest('#showAll') || event.target.closest('#navLibrary')) {
-    navigate('#home');
-    document.getElementById('library')?.scrollIntoView({behavior:'smooth'});
+    navigate('#library');
     return;
   }
 
@@ -385,15 +711,26 @@ document.addEventListener('click', event => {
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
 
 document.addEventListener('input', event => {
-  if (event.target.id !== 'searchInput') return;
+  if (event.target.id !== 'globalSearchInput') return;
   const query = event.target.value.trim().toLocaleLowerCase();
-  const list = document.getElementById('collectionList');
+  const list = document.getElementById('searchResults');
   if (!list) return;
-  const matches = allItems.filter(item => `${item.title} ${item.subtitle}`.toLocaleLowerCase().includes(query));
+  const matches = allItems.filter(item => `${item.title} ${item.subtitle} ${categoryNames[Object.keys(categories).find(key=>categories[key].items.some(entry=>entry.id===item.id))]}`.toLocaleLowerCase().includes(query));
   list.innerHTML = matches.map(item => {
     const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
     return itemCard(item, key);
-  }).join('');
+  }).join('') || '<p class="page-note">No matching collections yet. Try another word.</p>';
+});
+document.addEventListener('change', event => {
+  if (event.target.id === 'panchangaSystem') {
+    localStorage.setItem('tattva-panchanga-system', event.target.value);
+    renderPanchangam();
+    return;
+  }
+  if (event.target.id === 'siddhantaSelect') {
+    localStorage.setItem('tattva-siddhanta', event.target.value);
+    renderPanchangam();
+  }
 });
 
 function applyTheme(theme) {
