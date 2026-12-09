@@ -111,13 +111,110 @@ function itemCard(item, categoryKey) {
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
-  const list = document.getElementById('collectionList');
-  const featured = allItems.slice(0, 5);
-  list.innerHTML = featured.map(item => {
-    const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
-    return itemCard(item, key);
-  }).join('');
+  const now = new Date();
+  const dateOptions = {day:'numeric',month:'long',year:'numeric'};
+  const weekday = new Intl.DateTimeFormat('en-IN',{weekday:'long'}).format(now);
+  const dateText = new Intl.DateTimeFormat('en-IN',dateOptions).format(now);
+  const weekdayNode = document.getElementById('todayWeekday');
+  const dateNode = document.getElementById('todayDate');
+  const varaNode = document.getElementById('todayVara');
+  if (weekdayNode) weekdayNode.textContent = weekday;
+  if (dateNode) dateNode.textContent = dateText;
+  if (varaNode) varaNode.textContent = weekday;
   setNavigation('home');
+}
+
+function renderLibrary() {
+  currentRoute = {type:'library'};
+  const cards = Object.entries(categories).map(([key,category]) => `
+    <button class="library-category-card" type="button" data-library-category="${key}">
+      <span class="library-category-symbol">${category.symbol}</span>
+      <span class="library-category-copy"><strong>${category.title}</strong><small>${category.subtitle}</small><em>${category.items.length} ${category.items.length===1?'collection':'collections'}</em></span>
+      <span class="entry-arrow">›</span>
+    </button>`).join('');
+  main.innerHTML = `
+    <section class="inner-page library-page">
+      <div class="page-intro"><span class="page-symbol">▤</span><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1><p>Explore prayers, songs and timeless teachings.</p></div>
+      <div class="library-category-list">${cards}</div>
+    </section>`;
+  setNavigation('library');
+}
+
+function renderPanchangam() {
+  currentRoute = {type:'panchangam'};
+  main.innerHTML = `
+    <section class="inner-page panchangam-page">
+      <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
+      <div class="page-intro"><span class="page-symbol">☼</span><p class="eyebrow">DAILY CALENDAR</p><h1>దిన పంచాంగం</h1><p>Detailed Panchangam · Hyderabad, India</p></div>
+      <div class="panchanga-controls">
+        <label for="panchangaSystem">Panchanga System</label>
+        <select id="panchangaSystem" class="tattva-select">
+          <option value="drik">Drik Panchangam (Default)</option>
+          <option value="traditional">Traditional Panchangam</option>
+        </select>
+        <div id="siddhantaWrap" hidden>
+          <label for="siddhantaSelect">Siddhanta</label>
+          <select id="siddhantaSelect" class="tattva-select">
+            <option value="surya">Surya Siddhanta</option>
+            <option value="other" disabled>Other Siddhanta · Coming soon</option>
+          </select>
+          <p class="select-note">Additional verified traditions will be introduced in future updates.</p>
+        </div>
+      </div>
+      <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div><div class="date-stepper"><button type="button" id="previousDay" aria-label="Previous day">‹</button><button type="button" id="nextDay" aria-label="Next day">›</button></div></div>
+      <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Drik calculation source not connected yet</strong><p id="panchangaStatusText">The page structure is ready. We will connect a verified location-based astronomical engine before displaying tithi, nakshatra or muhurta timings.</p></div></div>
+      <div class="panchanga-grid">
+        <article><span>సంవత్సరం · Samvatsara</span><strong>—</strong></article>
+        <article><span>ఆయనం · Ayana</span><strong>—</strong></article>
+        <article><span>ఋతువు · Ritu</span><strong>—</strong></article>
+        <article><span>మాసం · Masa</span><strong>—</strong></article>
+        <article><span>పక్షం · Paksha</span><strong>—</strong></article>
+        <article><span>తిథి · Tithi</span><strong>—</strong></article>
+        <article><span>వారం · Vara</span><strong id="panchangaVara">—</strong></article>
+        <article><span>నక్షత్రం · Nakshatra</span><strong>—</strong></article>
+        <article><span>యోగం · Yoga</span><strong>—</strong></article>
+        <article><span>కరణం · Karana</span><strong>—</strong></article>
+      </div>
+      <h2 class="panchanga-section-title">Sun & Moon</h2>
+      <div class="panchanga-grid two-col">
+        <article><span>Sunrise</span><strong>—</strong></article><article><span>Sunset</span><strong>—</strong></article>
+        <article><span>Moonrise</span><strong>—</strong></article><article><span>Moonset</span><strong>—</strong></article>
+      </div>
+      <h2 class="panchanga-section-title">Daily Timings</h2>
+      <div class="panchanga-grid two-col">
+        <article><span>Rahukalam</span><strong>—</strong></article><article><span>Yamagandam</span><strong>—</strong></article>
+        <article><span>Gulika</span><strong>—</strong></article><article><span>Abhijit Muhurtham</span><strong>—</strong></article>
+      </div>
+      <h2 class="panchanga-section-title">Festivals & Observances</h2>
+      <div class="panchanga-empty">Verified festival and vrata observances will appear here.</div>
+    </section>`;
+  const date = new Date(panchangaSelectedDate);
+  const dateNode = document.getElementById('panchangaDate');
+  if (dateNode) dateNode.textContent = new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);
+  const vara = document.getElementById('panchangaVara');
+  if (vara) vara.textContent = new Intl.DateTimeFormat('en-IN',{weekday:'long'}).format(date);
+  setNavigation('home');
+}
+
+let panchangaSelectedDate = new Date();
+function renderSearch(query='') {
+  currentRoute = {type:'search',query};
+  const q = query.trim().toLocaleLowerCase();
+  const matches = allItems.filter(item => `${item.title} ${item.subtitle} ${categoryNames[Object.keys(categories).find(key=>categories[key].items.some(entry=>entry.id===item.id))]}`.toLocaleLowerCase().includes(q));
+  const results = q ? matches.map(item => {
+    const key = Object.keys(categories).find(k=>categories[k].items.some(entry=>entry.id===item.id));
+    return itemCard(item,key);
+  }).join('') : '<p class="page-note">Search across poojas, mantras, bhajans, scriptures and daily practice.</p>';
+  main.innerHTML = `
+    <section class="inner-page search-page">
+      <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
+      <div class="page-intro"><span class="page-symbol">⌕</span><p class="eyebrow">FIND YOUR WAY</p><h1>Search TATTVA</h1><p>Discover devotional content across the library.</p></div>
+      <label class="global-search"><span>⌕</span><input id="globalSearchInput" type="search" placeholder="Search poojas, mantras, bhajans…" value="${query.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" autocomplete="off"></label>
+      <div id="searchResults" class="page-entry-list">${results}</div>
+      ${q && !matches.length ? '<p class="page-note">No matching collections yet. Try another word.</p>' : ''}
+    </section>`;
+  setNavigation('library');
+  document.getElementById('globalSearchInput')?.focus({preventScroll:true});
 }
 
 function renderCategory(key) {
@@ -300,6 +397,9 @@ function navigate(hash, push = true) {
   if (!route || route === 'home') return renderHome();
   const parts = route.split('/');
   if (parts[0] === 'category') return renderCategory(parts[1]);
+  if (parts[0] === 'library') return renderLibrary();
+  if (parts[0] === 'panchangam') return renderPanchangam();
+  if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
   if (parts[0] === 'item') {
     const item = allItems.find(entry => entry.id === parts[1]);
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
@@ -331,6 +431,13 @@ document.addEventListener('click', event => {
   const drawerCategory = event.target.closest('[data-drawer-category]');
   if (drawerCategory) { const key = drawerCategory.dataset.drawerCategory; closeDrawer(); navigate('#category/' + key); return; }
   if (event.target.closest('[data-drawer-saved]')) { closeDrawer(); navigate('#saved'); return; }
+  if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
+  if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
+  if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
+  const libraryCategory = event.target.closest('[data-library-category]');
+  if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  if (event.target.closest('#previousDay')) { panchangaSelectedDate.setDate(panchangaSelectedDate.getDate()-1); renderPanchangam(); return; }
+  if (event.target.closest('#nextDay')) { panchangaSelectedDate.setDate(panchangaSelectedDate.getDate()+1); renderPanchangam(); return; }
   const categoryButton = event.target.closest('.category-card');
   if (categoryButton) {
     navigate(`#category/${categoryButton.dataset.category}`);
@@ -368,8 +475,7 @@ document.addEventListener('click', event => {
   }
 
   if (event.target.closest('#showAll') || event.target.closest('#navLibrary')) {
-    navigate('#home');
-    document.getElementById('library')?.scrollIntoView({behavior:'smooth'});
+    navigate('#library');
     return;
   }
 
@@ -385,15 +491,26 @@ document.addEventListener('click', event => {
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
 
 document.addEventListener('input', event => {
-  if (event.target.id !== 'searchInput') return;
+  if (event.target.id !== 'globalSearchInput') return;
   const query = event.target.value.trim().toLocaleLowerCase();
-  const list = document.getElementById('collectionList');
+  const list = document.getElementById('searchResults');
   if (!list) return;
-  const matches = allItems.filter(item => `${item.title} ${item.subtitle}`.toLocaleLowerCase().includes(query));
+  const matches = allItems.filter(item => `${item.title} ${item.subtitle} ${categoryNames[Object.keys(categories).find(key=>categories[key].items.some(entry=>entry.id===item.id))]}`.toLocaleLowerCase().includes(query));
   list.innerHTML = matches.map(item => {
     const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
     return itemCard(item, key);
-  }).join('');
+  }).join('') || '<p class="page-note">No matching collections yet. Try another word.</p>';
+});
+document.addEventListener('change', event => {
+  if (event.target.id === 'panchangaSystem') {
+    const traditional = event.target.value === 'traditional';
+    const wrap = document.getElementById('siddhantaWrap');
+    if (wrap) wrap.hidden = !traditional;
+    const title = document.getElementById('panchangaStatusTitle');
+    const note = document.getElementById('panchangaStatusText');
+    if (title) title.textContent = traditional ? 'Traditional Panchangam is planned' : 'Drik calculation source not connected yet';
+    if (note) note.textContent = traditional ? 'Choose a Siddhanta below. Verified traditional calculation sources will be added in a later phase; no unverified values will be shown.' : 'The page structure is ready. We will connect a verified location-based astronomical engine before displaying tithi, nakshatra or muhurta timings.';
+  }
 });
 
 function applyTheme(theme) {
