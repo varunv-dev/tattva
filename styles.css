@@ -510,3 +510,60 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 body.dark .pooja-handbook .meaning-accordion{background:rgba(40,52,43,.8);border-color:rgba(190,164,111,.3)}
 body.dark .pooja-handbook .meaning-label,body.dark .pooja-handbook .meaning-content strong{color:#dfc58e}
 @media(prefers-reduced-motion:reduce){.pooja-handbook .meaning-accordion .accordion-chevron{transition:none}}
+
+
+/* Compact floating bottom navigation */
+.bottom-nav{
+  position:fixed;
+  left:50%;
+  right:auto;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(300px,calc(100% - 36px));
+  height:62px;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(255,253,248,.94);
+  box-shadow:0 8px 28px rgba(20,35,28,.18);
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:4px;
+  z-index:10;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.bottom-nav a,.bottom-nav button{
+  flex:1;
+  min-width:0;
+  height:100%;
+  border:0;
+  border-radius:999px;
+  background:none;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-weight:500;
+}
+.bottom-nav span{font-size:19px;line-height:1}
+.bottom-nav .active{color:var(--green);font-weight:700}
+.dark .bottom-nav{
+  background:rgba(23,37,30,.96);
+  border-color:var(--line);
+  box-shadow:0 8px 28px rgba(0,0,0,.34);
+}
+@media(min-width:700px){
+  .bottom-nav{
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    width:min(300px,calc(100% - 36px));
+    border-radius:999px;
+  }
+}
