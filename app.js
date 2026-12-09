@@ -66,6 +66,84 @@ const main = document.querySelector('main');
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
 
+// Curated daily content. Selection is deterministic by the India calendar date.
+const dailyWisdomEntries = [
+  {
+    reference:'BHAGAVAD GITA · 2.47',
+    verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
+    meaning:'You have the right to perform your duty, but not to claim its results. Do not let results be your only motive, and do not become attached to inaction.',
+    reflection:'Give your best to the work in front of you; let go of the need to control every outcome.'
+  },
+  {
+    reference:'BHAGAVAD GITA · 2.48',
+    verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
+    meaning:'Established in inner balance, perform your actions without attachment. Remain steady in success and failure; such equanimity is called yoga.',
+    reflection:'Meet both success and setback with a steady mind, and continue doing what is right.'
+  },
+  {
+    reference:'BHAGAVAD GITA · 6.5',
+    verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
+    meaning:'Let a person lift oneself through one’s own effort, and not lower oneself. The mind can be one’s friend, and the mind can be one’s enemy.',
+    reflection:'Take one constructive step today. Encourage your mind rather than allowing it to discourage you.'
+  },
+  {
+    reference:'BHAGAVAD GITA · 2.14',
+    verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
+    meaning:'Experiences of heat and cold, pleasure and pain arise through the senses. They come and go; they are temporary. Learn to endure them with patience.',
+    reflection:'A difficult moment is not permanent. Pause, stay patient and respond thoughtfully.'
+  }
+];
+
+const dailyPracticeEntries = [
+  {
+    symbol:'ॐ',
+    title:'Pause. Breathe. Remember.',
+    description:'Sit quietly for five minutes. Follow your natural breath and gently bring your attention back whenever the mind wanders.'
+  },
+  {
+    symbol:'🙏',
+    title:'Begin with gratitude.',
+    description:'Recall three things you are grateful for. Offer a quiet prayer of thanks before beginning your day.'
+  },
+  {
+    symbol:'🕉',
+    title:'Make time for japa.',
+    description:'Choose a mantra you know and repeat it mindfully for five minutes, giving your attention to each repetition.'
+  }
+];
+
+function getIndiaDateKey(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA',{
+    timeZone:PANCHANGA_ZONE,year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type,part.value]));
+  return values.year + '-' + values.month + '-' + values.day;
+}
+
+function getDailyIndex(dateKey, length, offset = 0) {
+  const [year,month,day] = dateKey.split('-').map(Number);
+  const utcDay = Math.floor(Date.UTC(year,month-1,day) / 86400000);
+  return ((utcDay + offset) % length + length) % length;
+}
+
+function renderDailyContent(date = new Date()) {
+  const dateKey = getIndiaDateKey(date);
+  const wisdom = dailyWisdomEntries[getDailyIndex(dateKey,dailyWisdomEntries.length)];
+  const practice = dailyPracticeEntries[getDailyIndex(dateKey,dailyPracticeEntries.length,1)];
+  const set = (id,value) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = value;
+  };
+  set('dailyWisdomReference',wisdom.reference);
+  set('dailyWisdomVerse',wisdom.verse);
+  set('dailyWisdomMeaning',wisdom.meaning);
+  set('dailyWisdomReflection',wisdom.reflection);
+  set('dailyPracticeSymbol',practice.symbol);
+  set('dailyPracticeTitle',practice.title);
+  set('dailyPracticeDescription',practice.description);
+}
+
+
 function closeDrawer() {
   document.body.classList.remove('drawer-open');
   document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
@@ -170,6 +248,7 @@ function renderHomePanchanga() {
   (async () => {
     try {
       const now = new Date();
+  renderDailyContent(now);
       let result = await getPanchangaResult(now);
       if (result?.sun?.rise && now < result.sun.rise) {
         const previousDate = new Date(now.getTime() - 86400000);
