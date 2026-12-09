@@ -645,18 +645,12 @@ document.addEventListener('input', event => {
 document.addEventListener('change', event => {
   if (event.target.id === 'panchangaSystem') {
     localStorage.setItem('tattva-panchanga-system', event.target.value);
-    const traditional = event.target.value === 'traditional';
-    const wrap = document.getElementById('siddhantaWrap');
-    if (wrap) wrap.hidden = !traditional;
-    const title = document.getElementById('panchangaStatusTitle');
-    const note = document.getElementById('panchangaStatusText');
-    if (title) title.textContent = traditional ? 'Traditional Panchangam is planned' : 'Drik calculation source not connected yet';
-    if (note) note.textContent = traditional ? 'Choose a Siddhanta below. Verified traditional calculation sources will be added in a later phase; no unverified values will be shown.' : 'The page structure is ready. We will connect a verified location-based astronomical engine before displaying tithi, nakshatra or muhurta timings.';
+    renderPanchangam();
+    return;
   }
   if (event.target.id === 'siddhantaSelect') {
     localStorage.setItem('tattva-siddhanta', event.target.value);
-    const note = document.getElementById('panchangaStatusText');
-    if (note) note.textContent = 'Selected tradition: ' + (event.target.value === 'surya' ? 'Surya Siddhanta' : 'Other Siddhanta') + '. Verified traditional calculation sources will be added in a later phase.';
+    renderPanchangam();
   }
 });
 
