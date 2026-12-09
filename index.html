@@ -48,6 +48,26 @@
   </aside>
 
   <main id="home">
+    <section class="home-devotional section-wrap" aria-label="Ayyappa and daily prayers">
+      <div class="home-ayyappa-frame">
+        <img src="./assets/tattva-hero.jpeg" alt="Lord Ayyappa" fetchpriority="high">
+        <div class="home-ayyappa-caption"><span>SWAMIYE SARANAM AYYAPPA</span><small>స్వామియే శరణం అయ్యప్ప</small></div>
+      </div>
+      <div class="home-invocations">
+        <article class="home-invocation-card">
+          <span class="home-verse-label">A PRAYER FOR ALL BEINGS</span>
+          <p class="home-invocation-verse">ॐ सर्वे भवन्तु सुखिनः। सर्वे सन्तु निरामयाः।<br>सर्वे भद्राणि पश्यन्तु। मा कश्चिद्दुःखभाग्भवेत्॥</p>
+          <p class="home-invocation-meaning">May all be happy and free from illness. May all see what is auspicious, and may none suffer. <span>ॐ शान्तिः शान्तिः शान्तिः॥</span></p>
+        </article>
+        <article class="home-invocation-card tattvamasi-card">
+          <span class="home-verse-label">THE GREAT UPANISHADIC TEACHING</span>
+          <p class="home-invocation-verse">तत्त्वमसि · Tat Tvam Asi</p>
+          <p class="home-invocation-meaning">“That thou art.” The deepest truth within you is one with the ultimate reality.</p>
+          <small class="home-verse-source">Chāndogya Upanishad · 6.8.7</small>
+        </article>
+      </div>
+    </section>
+
     <section class="home-hero section-wrap">
       <div class="home-greeting">
         <p class="eyebrow">A MOMENT FOR THE SOUL</p>
@@ -67,16 +87,16 @@
         <span class="panchanga-system-tag">DRIK</span>
       </div>
       <div class="panchanga-essentials">
-        <div class="panchanga-essential"><span>తిథి · Tithi</span><strong>Calculation pending</strong></div>
-        <div class="panchanga-essential"><span>నక్షత్రం · Nakshatra</span><strong>Calculation pending</strong></div>
-        <div class="panchanga-essential"><span>మాసం · Masa</span><strong>Calculation pending</strong></div>
-        <div class="panchanga-essential"><span>వారం · Vara</span><strong id="todayVara">—</strong></div>
+        <div class="panchanga-essential"><span>తిథి · Tithi</span><strong id="homeTithi">Calculating…</strong></div>
+        <div class="panchanga-essential"><span>నక్షత్రం · Nakshatra</span><strong id="homeNakshatra">Calculating…</strong></div>
+        <div class="panchanga-essential"><span>మాసం · Masa</span><strong id="homeMasa">Calculating…</strong></div>
+        <div class="panchanga-essential"><span>వారం · Vara</span><strong id="homeVara">—</strong></div>
       </div>
       <div class="panchanga-foot">
-        <span>Location-based Drik calculations</span>
+        <span>Hyderabad · Local sunrise</span>
         <button type="button" class="text-button" data-open-panchangam>Detailed Panchangam <span>→</span></button>
       </div>
-      <p class="data-integrity-note">Tithi, nakshatra and masa will appear when a verified astronomical calculation source is connected. We won't display estimated values.</p>
+      <p class="data-integrity-note" id="homePanchangaNote">Calculating the day's Panchangam using the selected system.</p>
     </section>
 
     <section class="section-wrap daily-wisdom">
