@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v19';
+const CACHE='tattva-shell-v20';
 const FILES=['./','./index.html','./styles.css','./app.js','./data/ayyappa-pooja.html','./data/ayyappa-bhajans.html','./data/shiva-bhajans.html','./data/ganesh-bhajans.html','./data/subramanya-bhajans.html','./manifest.webmanifest','./assets/tattva-hero.jpeg','./assets/tattva-app-icon.png','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
