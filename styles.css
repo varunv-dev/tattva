@@ -673,3 +673,17 @@ body.dark .pooja-handbook .meaning-label,body.dark .pooja-handbook .meaning-cont
   .home-invocation-card{padding:15px 17px}
   .home-invocation-verse{font-size:16px}
 }
+
+
+/* Home opening view: Tattvamasi on the portrait and a concise universal blessing */
+.home-ayyappa-frame{height:clamp(170px,47vw,210px)}
+.home-ayyappa-caption{bottom:13px}
+.home-ayyappa-caption span{font-family:"Noto Serif Devanagari",var(--font-display),serif;font-size:17px;letter-spacing:1.1px;color:#f4e5c4;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.home-invocations{display:block;margin-top:7px}
+.home-sarve-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:0;padding:2px 2px;font-size:10px;line-height:1.4}
+.home-sarve-sanskrit{font-family:"Noto Serif Devanagari",serif;font-size:13px;color:var(--gold);font-weight:600}
+.home-hero{padding-top:11px;padding-bottom:11px;gap:10px}
+.home-greeting h1{font-family:"Noto Serif Devanagari",var(--font-display),serif;font-size:clamp(25px,6vw,31px);line-height:1.2;font-weight:500;margin:0 0 3px;color:var(--ink)}
+.home-greeting>p:last-child{font-size:11px;line-height:1.45}
+.home-date-card{padding:11px 14px}
+@media(min-width:700px){.home-ayyappa-frame{height:235px}.home-sarve-label{font-size:11px}.home-sarve-sanskrit{font-size:14px}}
