@@ -183,7 +183,7 @@ function renderHomePanchanga() {
       setText('homeNakshatra',nakshatra?.name || '—');
       setText('homeMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—');
       setText('homeVara',result.angas.vara.englishName || result.angas.vara.name || '—');
-      setText('homePanchangaNote','Drik Ganita · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
+      setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
       setText('homeTithi','Unavailable');
@@ -327,7 +327,7 @@ function renderPanchangam() {
         ? festivals.map(festival => festival.name).join(' · ')
         : 'No listed observances for this day in the Telangana regional calendar.';
       setText('panchangaStatusTitle','Drik Panchangam calculated');
-      setText('panchangaStatusText','Computed for Hyderabad at local sunrise. The first tithi, nakshatra, yoga and karana shown are the ones active at sunrise; times beside them mark their end.');
+      setText('panchangaStatusText','Computed with panchang-ts v5.4.0 for Hyderabad at local sunrise. The first tithi, nakshatra, yoga and karana shown are the ones active at sunrise; times beside them mark their end.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'panchangam') return;
       setText('panchangaStatusTitle','Panchangam could not be calculated');
