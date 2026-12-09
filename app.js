@@ -108,23 +108,109 @@ function itemCard(item, categoryKey) {
     </article>`;
 }
 
+const PANCHANGA_ENGINE_URL = 'https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
+const PANCHANGA_ZONE = 'Asia/Kolkata';
+const PANCHANGA_LOCATION = {latitude:17.3850,longitude:78.4867};
+let panchangaEnginePromise = null;
+let panchangaRenderToken = 0;
+
+function hyderabadDateKey(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone:PANCHANGA_ZONE,year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type,part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+function dateForPanchanga(date) {
+  return new Date(`${hyderabadDateKey(date)}T12:00:00+05:30`);
+}
+async function getPanchangaResult(date) {
+  if (!panchangaEnginePromise) {
+    panchangaEnginePromise = import(PANCHANGA_ENGINE_URL).then(module => {
+      if (typeof module.getDailyPanchang !== 'function') throw new Error('Panchanga engine entry point is unavailable.');
+      return module.getDailyPanchang;
+    }).catch(error => {
+      panchangaEnginePromise = null;
+      throw error;
+    });
+  }
+  const calculate = await panchangaEnginePromise;
+  return calculate(dateForPanchanga(date), PANCHANGA_LOCATION, {
+    timezone:PANCHANGA_ZONE,
+    ayanamsa:'lahiri',
+    language:'en',
+    masaSystem:'amanta',
+    region:'telangana'
+  });
+}
+function localClock(value) {
+  return value ? value.slice(11,16) : '—';
+}
+function periodClock(period) {
+  if (!period?.startLocal || !period?.endLocal) return '—';
+  return `${localClock(period.startLocal)} – ${localClock(period.endLocal)}`;
+}
+function angaLabel(item) {
+  if (!item) return '—';
+  const end = localClock(item.endTimeLocal);
+  return end === '—' ? item.name : `${item.name} · ${end}`;
+}
+function setText(id,value) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = value ?? '—';
+}
+function renderHomePanchanga() {
+  const token = ++panchangaRenderToken;
+  const system = localStorage.getItem('tattva-panchanga-system') || 'drik';
+  if (system !== 'drik') {
+    setText('homePanchangaNote','Traditional calculations are being prepared. Drik values are not mixed into this view.');
+    return;
+  }
+  setText('homePanchangaNote','Calculating the sunrise-based Panchangam for Hyderabad…');
+  (async () => {
+    try {
+      const now = new Date();
+      let result = await getPanchangaResult(now);
+      if (result?.sun?.rise && now < result.sun.rise) {
+        const previousDate = new Date(now.getTime() - 86400000);
+        result = await getPanchangaResult(previousDate);
+      }
+      if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
+      if (!result) throw new Error('No sunrise is available for this date and location.');
+      const tithi = result.angas.tithis[0];
+      const nakshatra = result.angas.nakshatras[0];
+      setText('homeTithi',tithi?.name || '—');
+      setText('homeNakshatra',nakshatra?.name || '—');
+      setText('homeMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—');
+      setText('homeVara',result.angas.vara.englishName || result.angas.vara.name || '—');
+      setText('homePanchangaNote','Drik Ganita · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
+    } catch (error) {
+      if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
+      setText('homeTithi','Unavailable');
+      setText('homeNakshatra','Unavailable');
+      setText('homeMasa','Unavailable');
+      setText('homeVara','—');
+      setText('homePanchangaNote','Panchangam could not be loaded. Connect to the internet and reopen this page; no estimated values are shown.');
+    }
+  })();
+}
+
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
   const now = new Date();
   const dateOptions = {day:'numeric',month:'long',year:'numeric'};
-  const weekday = new Intl.DateTimeFormat('en-IN',{weekday:'long'}).format(now);
-  const dateText = new Intl.DateTimeFormat('en-IN',dateOptions).format(now);
+  const weekday = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const dateText = new Intl.DateTimeFormat('en-IN',{...dateOptions,timeZone:PANCHANGA_ZONE}).format(now);
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
   const weekdayNode = document.getElementById('todayWeekday');
   const dateNode = document.getElementById('todayDate');
-  const varaNode = document.getElementById('todayVara');
   if (weekdayNode) weekdayNode.textContent = weekday;
   if (dateNode) dateNode.textContent = dateText;
-  if (varaNode) varaNode.textContent = weekday;
   setNavigation('home');
+  renderHomePanchanga();
 }
 
 function renderLibrary() {
@@ -165,33 +251,32 @@ function renderPanchangam() {
         </div>
       </div>
       <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div><div class="date-stepper"><button type="button" id="previousDay" aria-label="Previous day">‹</button><button type="button" id="nextDay" aria-label="Next day">›</button></div></div>
-      <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Drik calculation source not connected yet</strong><p id="panchangaStatusText">The page structure is ready. We will connect a verified location-based astronomical engine before displaying tithi, nakshatra or muhurta timings.</p></div></div>
+      <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Loading Drik calculations…</strong><p id="panchangaStatusText">Calculating the Panchangam for Hyderabad using Lahiri ayanamsa and the Telugu Amanta month convention.</p></div></div>
       <div class="panchanga-grid">
-        <article><span>సంవత్సరం · Samvatsara</span><strong>—</strong></article>
-        <article><span>ఆయనం · Ayana</span><strong>—</strong></article>
-        <article><span>ఋతువు · Ritu</span><strong>—</strong></article>
-        <article><span>మాసం · Masa</span><strong>—</strong></article>
-        <article><span>పక్షం · Paksha</span><strong>—</strong></article>
-        <article><span>తిథి · Tithi</span><strong>—</strong></article>
-        <article><span>వారం · Vara</span><strong id="panchangaVara">—</strong></article>
-        <article><span>నక్షత్రం · Nakshatra</span><strong>—</strong></article>
-        <article><span>యోగం · Yoga</span><strong>—</strong></article>
-        <article><span>కరణం · Karana</span><strong>—</strong></article>
+        <article><span>విక్రమ సంవత్ · Vikram Samvat</span><strong id="pcVikram">—</strong></article>
+        <article><span>శక సంవత్సరం · Shaka Samvat</span><strong id="pcShaka">—</strong></article>
+        <article><span>చాంద్రమాసం · Lunar Masa</span><strong id="pcMasa">—</strong></article>
+        <article><span>పక్షం · Paksha</span><strong id="pcPaksha">—</strong></article>
+        <article><span>తిథి · Tithi</span><strong id="pcTithi">—</strong></article>
+        <article><span>వారం · Vara</span><strong id="pcVara">—</strong></article>
+        <article><span>నక్షత్రం · Nakshatra</span><strong id="pcNakshatra">—</strong></article>
+        <article><span>యోగం · Yoga</span><strong id="pcYoga">—</strong></article>
+        <article><span>కరణం · Karana</span><strong id="pcKarana">—</strong></article>
       </div>
       <h2 class="panchanga-section-title">Sun & Moon</h2>
       <div class="panchanga-grid two-col">
-        <article><span>Sunrise</span><strong>—</strong></article><article><span>Sunset</span><strong>—</strong></article>
-        <article><span>Moonrise</span><strong>—</strong></article><article><span>Moonset</span><strong>—</strong></article>
+        <article><span>Sunrise</span><strong id="pcSunrise">—</strong></article><article><span>Sunset</span><strong id="pcSunset">—</strong></article>
+        <article><span>Moonrise</span><strong id="pcMoonrise">—</strong></article><article><span>Moonset</span><strong id="pcMoonset">—</strong></article>
       </div>
       <h2 class="panchanga-section-title">Daily Timings</h2>
       <div class="panchanga-grid two-col">
-        <article><span>Rahukalam</span><strong>—</strong></article><article><span>Yamagandam</span><strong>—</strong></article>
-        <article><span>Gulika</span><strong>—</strong></article><article><span>Abhijit Muhurtham</span><strong>—</strong></article>
+        <article><span>Rahu Kalam</span><strong id="pcRahu">—</strong></article><article><span>Yamagandam</span><strong id="pcYama">—</strong></article>
+        <article><span>Gulika Kalam</span><strong id="pcGulika">—</strong></article><article><span>Abhijit Muhurtham</span><strong id="pcAbhijit">—</strong></article>
       </div>
       <h2 class="panchanga-section-title">Festivals & Observances</h2>
-      <div class="panchanga-empty">Verified festival and vrata observances will appear here.</div>
+      <div class="panchanga-empty" id="panchangaFestivals">Loading regional observances…</div>
+      <p class="data-integrity-note panchanga-method-note">Method: Drik Ganita · Lahiri (Chitrapaksha) ayanamsa · Amanta lunar month · Telangana regional observances. The five angas are read at local sunrise; transition times shown are end times.</p>
     </section>`;
-  const date = new Date(panchangaSelectedDate);
   const savedSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const savedSiddhanta = localStorage.getItem('tattva-siddhanta') || 'surya';
   const systemSelect = document.getElementById('panchangaSystem');
@@ -200,17 +285,56 @@ function renderPanchangam() {
   if (siddhantaSelect) siddhantaSelect.value = savedSiddhanta;
   const siddhantaWrap = document.getElementById('siddhantaWrap');
   if (siddhantaWrap) siddhantaWrap.hidden = savedSystem !== 'traditional';
-  const statusTitle = document.getElementById('panchangaStatusTitle');
-  const statusText = document.getElementById('panchangaStatusText');
-  if (savedSystem === 'traditional') {
-    if (statusTitle) statusTitle.textContent = 'Traditional Panchangam is planned';
-    if (statusText) statusText.textContent = 'Selected tradition: ' + (savedSiddhanta === 'surya' ? 'Surya Siddhanta' : 'Other Siddhanta') + '. Verified traditional calculation sources will be added in a later phase.';
-  }
   const dateNode = document.getElementById('panchangaDate');
-  if (dateNode) dateNode.textContent = new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);
-  const vara = document.getElementById('panchangaVara');
-  if (vara) vara.textContent = new Intl.DateTimeFormat('en-IN',{weekday:'long'}).format(date);
+  if (dateNode) dateNode.textContent = new Intl.DateTimeFormat('en-IN',{timeZone:PANCHANGA_ZONE,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateForPanchanga(panchangaSelectedDate));
   setNavigation('home');
+  const token = ++panchangaRenderToken;
+  if (savedSystem === 'traditional') {
+    setText('panchangaStatusTitle','Traditional Panchangam is planned');
+    setText('panchangaStatusText','Selected tradition: ' + (savedSiddhanta === 'surya' ? 'Surya Siddhanta' : 'Other Siddhanta') + '. Its calculation source is not connected yet; Drik values are intentionally not substituted.');
+    setText('panchangaFestivals','Verified traditional observances will appear when the selected Siddhanta source is implemented.');
+    return;
+  }
+  (async () => {
+    try {
+      const result = await getPanchangaResult(panchangaSelectedDate);
+      if (token !== panchangaRenderToken || currentRoute.type !== 'panchangam') return;
+      if (!result) throw new Error('No sunrise is available for this date and location.');
+      const tithi = result.angas.tithis[0];
+      const nakshatra = result.angas.nakshatras[0];
+      const yoga = result.angas.yogas[0];
+      const karana = result.angas.karanas[0];
+      setText('pcVikram',result.calendar.samvat.vikramSamvat);
+      setText('pcShaka',result.calendar.samvat.shakaSamvat);
+      setText('pcMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name);
+      setText('pcPaksha',tithi?.paksha || '—');
+      setText('pcTithi',angaLabel(tithi));
+      setText('pcVara',result.angas.vara.englishName || result.angas.vara.name);
+      setText('pcNakshatra',angaLabel(nakshatra));
+      setText('pcYoga',angaLabel(yoga));
+      setText('pcKarana',angaLabel(karana));
+      setText('pcSunrise',localClock(result.sun.riseLocal));
+      setText('pcSunset',localClock(result.sun.setLocal));
+      setText('pcMoonrise',localClock(result.moon.riseLocal));
+      setText('pcMoonset',localClock(result.moon.setLocal));
+      setText('pcRahu',periodClock(result.inauspicious.rahuKalam));
+      setText('pcYama',periodClock(result.inauspicious.yamaganda));
+      setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));
+      setText('pcAbhijit',periodClock(result.muhurtas.abhijit));
+      const festivals = Array.isArray(result.festivals) ? result.festivals : [];
+      const festivalNode = document.getElementById('panchangaFestivals');
+      if (festivalNode) festivalNode.textContent = festivals.length
+        ? festivals.map(festival => festival.name).join(' · ')
+        : 'No listed observances for this day in the Telangana regional calendar.';
+      setText('panchangaStatusTitle','Drik Panchangam calculated');
+      setText('panchangaStatusText','Computed for Hyderabad at local sunrise. The first tithi, nakshatra, yoga and karana shown are the ones active at sunrise; times beside them mark their end.');
+    } catch (error) {
+      if (token !== panchangaRenderToken || currentRoute.type !== 'panchangam') return;
+      setText('panchangaStatusTitle','Panchangam could not be calculated');
+      setText('panchangaStatusText','The calculation engine could not be loaded or this date has no sunrise result. Check your connection and try again. No estimated values are displayed.');
+      setText('panchangaFestivals','Regional observances are unavailable until the calculation succeeds.');
+    }
+  })();
 }
 
 let panchangaSelectedDate = new Date();
