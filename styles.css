@@ -687,3 +687,15 @@ body.dark .pooja-handbook .meaning-label,body.dark .pooja-handbook .meaning-cont
 .home-greeting>p:last-child{font-size:11px;line-height:1.45}
 .home-date-card{padding:11px 14px}
 @media(min-width:700px){.home-ayyappa-frame{height:235px}.home-sarve-label{font-size:11px}.home-sarve-sanskrit{font-size:14px}}
+
+
+/* Compact library/category intro: bring the collection higher on screen */
+.inner-page{padding-top:8px}
+.back-link{padding:4px 0 6px;line-height:1.35}
+.page-intro,.detail-heading{padding-top:7px;padding-bottom:12px;row-gap:2px}
+.page-description{padding:12px 14px;margin-bottom:18px;line-height:1.6}
+.page-list-heading{margin-bottom:10px}
+@media(min-width:700px){
+  .inner-page{padding-top:12px}
+  .page-intro,.detail-heading{padding-top:10px;padding-bottom:16px}
+}
