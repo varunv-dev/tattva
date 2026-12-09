@@ -1,10 +1,15 @@
-const CACHE='tattva-shell-v21';
+const CACHE='tattva-shell-v22';
+const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 const FILES=['./','./index.html','./styles.css','./app.js','./data/ayyappa-pooja.html','./data/ayyappa-bhajans.html','./data/shiva-bhajans.html','./data/ganesh-bhajans.html','./data/subramanya-bhajans.html','./manifest.webmanifest','./assets/tattva-hero.jpeg','./assets/tattva-app-icon.png','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     await cache.addAll(FILES);
+    try {
+      const engineResponse=await fetch(PANCHANGA_ENGINE_URL,{mode:'cors'});
+      if(engineResponse.ok)await cache.put(PANCHANGA_ENGINE_URL,engineResponse.clone());
+    } catch (_) {}
     await self.skipWaiting();
   })());
 });
@@ -21,6 +26,19 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET')return;
   const url=new URL(request.url);
+  if(url.origin==='https://cdn.jsdelivr.net'&&url.pathname.startsWith('/npm/')){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      const cached=await cache.match(request);
+      if(cached)return cached;
+      try{
+        const response=await fetch(request);
+        if(response.ok)await cache.put(request,response.clone());
+        return response;
+      }catch(_){return Response.error();}
+    })());
+    return;
+  }
   if(url.origin!==self.location.origin)return;
 
   event.respondWith((async()=>{
