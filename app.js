@@ -275,7 +275,7 @@ function renderPanchangam() {
       </div>
       <h2 class="panchanga-section-title">Festivals & Observances</h2>
       <div class="panchanga-empty" id="panchangaFestivals">Loading regional observances…</div>
-      <p class="data-integrity-note panchanga-method-note">Method: Drik Ganita · Lahiri (Chitrapaksha) ayanamsa · Amanta lunar month · Telangana regional observances. The five angas are read at local sunrise; transition times shown are end times.</p>
+      <p class="data-integrity-note panchanga-method-note">Method: Drik Ganita · panchang-ts v5.4.0 (MIT) · Lahiri (Chitrapaksha) ayanamsa · Amanta lunar month · Telangana regional observances. The five angas are read at local sunrise; transition times shown are end times.</p>
     </section>`;
   const savedSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const savedSiddhanta = localStorage.getItem('tattva-siddhanta') || 'surya';
