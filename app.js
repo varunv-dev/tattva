@@ -267,19 +267,31 @@ function renderHomePanchanga() {
       }
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
       if (!result) throw new Error('No sunrise is available for this date and location.');
+      const dateKey = hyderabadDateKey(now);
       const tithi = result.angas.tithis[0];
       const nakshatra = result.angas.nakshatras[0];
-      setText('homeTithi',tithi?.name || '—');
-      setText('homeNakshatra',nakshatra?.name || '—');
-      setText('homeMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—');
-      setText('homeVara',result.angas.vara.englishName || result.angas.vara.name || '—');
+      const masa = result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—';
+      const varaEnglish = result.angas.vara.englishName || result.angas.vara.name || '—';
+      const varaIndex = new Date(dateKey + 'T12:00:00+05:30').getDay();
+      setText('homeTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey));
+      setText('homeTithiEnglish',angaLabel(tithi));
+      setText('homeNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey));
+      setText('homeNakshatraEnglish',angaLabel(nakshatra));
+      setText('homeMasa',pcTe(PC_TE_MASA,masa));
+      setText('homeMasaEnglish',masa);
+      setText('homeVara',PC_TE_WEEKDAYS[varaIndex] || '—');
+      setText('homeVaraEnglish',varaEnglish);
       setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
-      setText('homeTithi','Unavailable');
-      setText('homeNakshatra','Unavailable');
-      setText('homeMasa','Unavailable');
+      setText('homeTithi','లభ్యం కాదు');
+      setText('homeTithiEnglish','Unavailable');
+      setText('homeNakshatra','లభ్యం కాదు');
+      setText('homeNakshatraEnglish','Unavailable');
+      setText('homeMasa','లభ్యం కాదు');
+      setText('homeMasaEnglish','Unavailable');
       setText('homeVara','—');
+      setText('homeVaraEnglish','—');
       setText('homePanchangaNote','Panchangam could not be loaded. Connect to the internet and reopen this page; no estimated values are shown.');
     }
   })();
