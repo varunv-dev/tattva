@@ -460,6 +460,9 @@ function renderPanchangam() {
                 <div class="pc-detail-row"><span>Brahma Muhurtham</span><strong id="pcBrahma">—</strong></div>
                 <div class="pc-detail-row"><span>Durmuhurtham</span><strong id="pcDurmuhurta">—</strong></div>
                 <div class="pc-detail-row"><span>Varjyam</span><strong id="pcVarjyam">—</strong></div>
+                <div class="pc-detail-row"><span>Amrit Kalam</span><strong id="pcAmrit">—</strong></div>
+                <div class="pc-detail-row"><span>Bhadra · Vishti</span><strong id="pcBhadra">—</strong></div>
+                <div class="pc-detail-row"><span>Panchaka</span><strong id="pcPanchaka">—</strong></div>
               </div>
             </section>
             <section class="pc-slide" data-pc-panel="3" aria-label="Today's festivals">
@@ -521,7 +524,7 @@ function renderPanchangam() {
   if(savedSystem==='traditional'){
     setText('panchangaStatusTitle','Traditional Panchangam is not connected');
     setText('panchangaStatusText','Traditional calculations are not yet available. Drik values are not substituted.');
-    ['pcSamvatsara','pcVikram','pcShaka','pcAyana','pcMasa','pcPaksha','pcTithi','pcVara','pcNakshatra','pcYoga','pcKarana','pcSunrise','pcSunset','pcMoonrise','pcMoonset','pcRahu','pcYama','pcGulika','pcAbhijit','pcBrahma','pcDurmuhurta','pcVarjyam'].forEach(id=>setText(id,'—'));
+    ['pcSamvatsara','pcVikram','pcShaka','pcAyana','pcMasa','pcPaksha','pcTithi','pcVara','pcNakshatra','pcYoga','pcKarana','pcSunrise','pcSunset','pcMoonrise','pcMoonset','pcRahu','pcYama','pcGulika','pcAbhijit','pcBrahma','pcDurmuhurta','pcVarjyam','pcAmrit','pcBhadra','pcPanchaka'].forEach(id=>setText(id,'—'));
     setText('pcSankalpam','సాంప్రదాయ పంచాంగ గణన అందుబాటులో లేదు.');
     setText('pcSankalpamMeaning','Traditional Panchangam calculations are not connected yet.');
     return;
@@ -555,7 +558,7 @@ function renderPanchangam() {
       setText('pcSunrise',localClock(result.sun.riseLocal));setText('pcSunset',localClock(result.sun.setLocal));
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
-      setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));setText('pcBrahma',periodClock(result.muhurtas.brahma));setText('pcDurmuhurta',(result.inauspicious.durMuhurta||[]).map(periodClock).filter(x=>x!=='—').join(' · ')||'—');setText('pcVarjyam',(result.inauspicious.varjyam||[]).map(periodClock).filter(x=>x!=='—').join(' · ')||'—');
+      setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));setText('pcBrahma',periodClock(result.muhurtas.brahma));setText('pcDurmuhurta',(result.inauspicious.durMuhurta||[]).map(periodClock).filter(x=>x!=='—').join(' · ')||'—');setText('pcVarjyam',(result.inauspicious.varjyam||[]).map(periodClock).filter(x=>x!=='—').join(' · ')||'—');setText('pcAmrit',periodClock(result.muhurtas.amritKala));setText('pcBhadra',result.inauspicious.bhadra?periodClock(result.inauspicious.bhadra):'—');setText('pcPanchaka',result.inauspicious.panchaka?'ప్రమాణంలో ఉంది · Active':'లేదు · Not active');
       pcMakeSankalpam(result,dateKey);
       setText('panchangaStatusTitle','Drik Panchangam calculated · దృక్ పంచాంగం');
       setText('panchangaStatusText','Hyderabad · Lahiri ayanamsa · Telugu Amanta month. Angas are read at local sunrise.');
