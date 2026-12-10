@@ -499,6 +499,12 @@ function renderPanchangam() {
               <div class="pc-festival-list" id="pcUpcomingFestivals">Festival calendar is loading…</div>
               <p class="pc-festival-source">Hyderabad-specific dates · next 10 days only · regional cross-checks where available</p>
             </section>
+            <section class="pc-slide" data-pc-panel="5" aria-label="Sankalpam">
+              <h2 class="pc-slide-heading">Sankalpam</h2>
+              <p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p>
+              <p id="pcSankalpamMeaning" class="pc-hint"></p>
+              <button type="button" id="pcCopySankalpam" class="pc-copy">సంకల్పం కాపీ చేయండి · Copy Sankalpam</button>
+            </section>
             <section class="pc-slide" data-pc-panel="6" aria-label="Additional auspicious muhurtas">
               <h2 class="pc-slide-heading">Auspicious Muhurtas</h2>
               <div class="pc-detail-list">
@@ -519,12 +525,6 @@ function renderPanchangam() {
               <h2 class="pc-slide-heading">Special Yogas</h2>
               <div class="pc-detail-list"><div class="pc-detail-row"><span>Anandadi Yoga</span><strong id="pcAnandadi">—</strong></div></div>
               <div id="pcSpecialYogas" class="pc-special-yogas"><p>Special yoga information is loading…</p></div>
-            </section>
-            <section class="pc-slide" data-pc-panel="5" aria-label="Sankalpam">
-              <h2 class="pc-slide-heading">Sankalpam</h2>
-              <p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p>
-              <p id="pcSankalpamMeaning" class="pc-hint"></p>
-              <button type="button" id="pcCopySankalpam" class="pc-copy">సంకల్పం కాపీ చేయండి · Copy Sankalpam</button>
             </section>
           </div>
         </div>
@@ -610,8 +610,11 @@ function renderPanchangam() {
       pcSetBi('pcKarana',pcAngaValue(karana,PC_TE_KARANA,dateKey),'');
       setText('pcSunrise',localClock(result.sun.riseLocal));setText('pcSunset',localClock(result.sun.setLocal));
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
-      setText('pcMoonRashi',result.moon.rashi?.name||'—');
-      setText('pcSunRashi',result.sun.rashi?.name||'—');
+      const rashiNames=['మేషం','వృషభం','మిథునం','కర్కాటకం','సింహం','కన్య','తుల','వృశ్చికం','ధనుస్సు','మకరం','కుంభం','మీనం'];
+      const moonRashiIndex=Number.isFinite(result.moon.rashi?.index)?result.moon.rashi.index:Math.floor((result.moon.siderealLongitude||0)/30)%12;
+      const sunRashiIndex=Math.floor((((result.sun.siderealLongitude||0)%360)+360)%360/30);
+      setText('pcMoonRashi',rashiNames[moonRashiIndex]||result.moon.rashi?.name||'—');
+      setText('pcSunRashi',rashiNames[sunRashiIndex]||'—');
       setText('pcSunNakshatra',result.sun.nakshatra?.name||'—');
       const pada=nakshatra?.pada?' · పాదం '+nakshatra.pada:'';
       setText('pcNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey)+pada);
