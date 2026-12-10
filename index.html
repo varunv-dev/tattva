@@ -48,24 +48,19 @@
   </aside>
 
   <main id="home">
-    <section class="home-devotional section-wrap" aria-label="Ayyappa and daily prayer">
-      <div class="home-ayyappa-frame">
-        <img src="./assets/tattva-hero.jpeg" alt="Lord Ayyappa" fetchpriority="high">
-        <div class="home-ayyappa-caption"><span>तत्त्वमसि · TATTVAMASI</span></div>
-      </div>
-      <div class="home-invocations">
-        <p class="home-invocation-meaning home-sarve-label"><span class="home-sarve-sanskrit">ॐ सर्वे भवन्तु सुखिनः।</span>May all be happy and well.</p>
-      </div>
-    </section>
-
     <section class="home-hero section-wrap">
       <div class="home-greeting">
         <h1>नमस्कारः</h1>
         <p>Ancient wisdom for a mindful day.</p>
       </div>
-      <div class="home-date-card">
-        <div><span class="eyebrow">ఈ రోజు · TODAY</span><strong id="todayWeekday">—</strong><small id="todayWeekdayEnglish">—</small></div>
-        <time id="todayDate">—</time>
+      <div class="home-date-card" aria-label="Today's date">
+        <div class="home-date-tile"><strong id="todayDateDay">—</strong><small id="todayDateMonthShort">—</small></div>
+        <div class="home-date-copy">
+          <strong id="todayWeekday">—</strong>
+          <small id="todayWeekdayEnglish">—</small>
+          <span id="todayDateMonthYear">—</span>
+          <small id="todayDateMonthYearEnglish">—</small>
+        </div>
         <span class="home-location">⌖ Hyderabad, India</span>
       </div>
     </section>
@@ -88,22 +83,46 @@
       <p class="data-integrity-note" id="homePanchangaNote">Calculating the day's Panchangam using the selected system.</p>
     </section>
 
-    <section class="section-wrap daily-wisdom">
-      <div class="section-heading"><div><p class="eyebrow">A VERSE TO REFLECT ON</p><h2>Daily Wisdom</h2></div><span class="section-index">01</span></div>
-      <article class="wisdom-card" id="dailyWisdomCard">
-        <span class="wisdom-label" id="dailyWisdomReference">BHAGAVAD GITA</span>
-        <p class="wisdom-verse" id="dailyWisdomVerse"></p>
-        <p class="wisdom-meaning wisdom-transliteration" id="dailyWisdomMeaning"></p>
-        <details class="wisdom-bhavam">
-          <summary>భావం <small>Bhavam · Explanation</small></summary>
-          <p class="wisdom-source" id="dailyWisdomReflection"></p>
-        </details>
-      </article>
-    </section>
-
-    <section class="section-wrap daily-practice">
-      <div class="section-heading"><div><p class="eyebrow">A SIMPLE BEGINNING</p><h2>Today's Practice</h2></div></div>
-      <div class="practice-card" id="dailyPracticeCard"><span class="practice-symbol" id="dailyPracticeSymbol">ॐ</span><div><strong id="dailyPracticeTitle"></strong><p id="dailyPracticeDescription"></p></div></div>
+    <section class="section-wrap home-devotional devotional-carousel" aria-label="Daily devotion carousel">
+      <div class="devotional-panel-heading">
+        <strong>నేటి భక్తి</strong>
+        <span id="devotionalSlideLabel">Ayyappa Darshan</span>
+      </div>
+      <div class="devotional-carousel-viewport" id="devotionalCarouselViewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Ayyappa Darshan, Daily Wisdom and Today's Practice">
+        <div class="devotional-carousel-track" id="devotionalCarouselTrack">
+          <article class="devotional-slide devotional-darshan" data-devotional-slide="0" aria-label="Slide 1 of 3">
+            <div class="home-ayyappa-frame">
+              <img src="./assets/tattva-hero.jpeg" alt="Lord Ayyappa Swamy" fetchpriority="high">
+              <div class="home-ayyappa-caption">
+                <span>స్వామియే శరణం అయ్యప్ప</span>
+                <small>Swamiye Saranam Ayyappa</small>
+              </div>
+            </div>
+          </article>
+          <article class="devotional-slide devotional-wisdom" data-devotional-slide="1" aria-label="Slide 2 of 3">
+            <article class="wisdom-card" id="dailyWisdomCard">
+              <span class="wisdom-label" id="dailyWisdomReference">BHAGAVAD GITA</span>
+              <p class="wisdom-verse" id="dailyWisdomVerse"></p>
+              <p class="wisdom-meaning wisdom-transliteration" id="dailyWisdomMeaning"></p>
+              <details class="wisdom-bhavam">
+                <summary>భావం <small>Bhavam · Explanation</small></summary>
+                <p class="wisdom-source" id="dailyWisdomReflection"></p>
+              </details>
+            </article>
+          </article>
+          <article class="devotional-slide devotional-practice" data-devotional-slide="2" aria-label="Slide 3 of 3">
+            <div class="practice-card" id="dailyPracticeCard">
+              <span class="practice-symbol" id="dailyPracticeSymbol">ॐ</span>
+              <div><strong id="dailyPracticeTitle"></strong><p id="dailyPracticeDescription"></p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="devotional-carousel-dots" role="group" aria-label="Choose devotional slide">
+        <button type="button" data-devotional-dot="0" aria-label="Show Ayyappa Darshan" aria-current="true"></button>
+        <button type="button" data-devotional-dot="1" aria-label="Show Daily Wisdom" aria-current="false"></button>
+        <button type="button" data-devotional-dot="2" aria-label="Show Today's Practice" aria-current="false"></button>
+      </div>
     </section>
 
     <section class="section-wrap library-teaser">
