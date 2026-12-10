@@ -72,26 +72,26 @@ const dailyWisdomEntries = [
   {
     reference:'BHAGAVAD GITA · 2.47',
     verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
-    meaning:'You have the right to perform your duty, but not to claim its results. Do not let results be your only motive, and do not become attached to inaction.',
-    reflection:'Give your best to the work in front of you; let go of the need to control every outcome.'
+    meaning:'karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.',
+    reflection:'This verse teaches disciplined action without attachment to outcomes. Our responsibility is to act sincerely and wisely; the results depend on many factors beyond our control. It cautions against making reward the sole motive for work, while also reminding us not to retreat into inaction. The practical ideal is wholehearted effort, humility about results, and steadiness in every circumstance.'
   },
   {
     reference:'BHAGAVAD GITA · 2.48',
     verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
-    meaning:'Established in inner balance, perform your actions without attachment. Remain steady in success and failure; such equanimity is called yoga.',
-    reflection:'Meet both success and setback with a steady mind, and continue doing what is right.'
+    meaning:'yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate.',
+    reflection:'Krishna asks Arjuna to act from inner balance rather than from anxiety, pride, or fear. Success and failure are both part of action, and neither should disturb our clarity or sense of duty. Equanimity does not mean indifference; it means giving our best while remaining composed, fair, and grounded regardless of the outcome.'
   },
   {
     reference:'BHAGAVAD GITA · 6.5',
     verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
-    meaning:'Let a person lift oneself through one’s own effort, and not lower oneself. The mind can be one’s friend, and the mind can be one’s enemy.',
-    reflection:'Take one constructive step today. Encourage your mind rather than allowing it to discourage you.'
+    meaning:'uddhared ātmanātmānaṃ nātmānam avasādayet, ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ.',
+    reflection:'This verse encourages self-elevation through awareness, discipline, and constructive effort. The mind can support our growth when guided with patience, or become an obstacle when ruled by restless habits and discouraging thoughts. Spiritual practice begins with taking responsibility for our own direction, treating ourselves with honesty and compassion, and steadily choosing what strengthens clarity.'
   },
   {
     reference:'BHAGAVAD GITA · 2.14',
     verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
-    meaning:'Experiences of heat and cold, pleasure and pain arise through the senses. They come and go; they are temporary. Learn to endure them with patience.',
-    reflection:'A difficult moment is not permanent. Pause, stay patient and respond thoughtfully.'
+    meaning:'mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.',
+    reflection:'Pleasant and unpleasant experiences arise through contact between the senses and the world. They are changing by nature: comfort does not last forever, and neither does discomfort. Krishna teaches patient endurance—not suppression or denial—so that temporary experiences do not take away our judgment, courage, or commitment to what is right.'
   }
 ];
 
@@ -303,8 +303,9 @@ function renderHome() {
   main.innerHTML = homeMarkup;
   const now = new Date();
   const dateOptions = {day:'numeric',month:'long',year:'numeric'};
-  const weekday = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
-  const dateText = new Intl.DateTimeFormat('en-IN',{...dateOptions,timeZone:PANCHANGA_ZONE}).format(now);
+  const weekday = new Intl.DateTimeFormat('te-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const weekdayEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const dateText = new Intl.DateTimeFormat('te-IN',{day:'numeric',month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
@@ -312,6 +313,7 @@ function renderHome() {
   const dateNode = document.getElementById('todayDate');
   if (weekdayNode) weekdayNode.textContent = weekday;
   if (dateNode) dateNode.textContent = dateText;
+  setText('todayWeekdayEnglish',weekdayEnglish);
   setNavigation('home');
   renderHomePanchanga();
 }
