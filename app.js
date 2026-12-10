@@ -251,6 +251,39 @@ function setText(id,value) {
   const node = document.getElementById(id);
   if (node) node.textContent = value ?? '—';
 }
+async function renderHomeSignificance(dateKey) {
+  const label = document.getElementById('homeSignificanceLabel');
+  const title = document.getElementById('homeSignificanceTitle');
+  const detail = document.getElementById('homeSignificanceDetail');
+  if (!label || !title || !detail) return;
+  label.textContent = 'ఈ రోజు విశేషం';
+  title.textContent = 'లోడ్ అవుతోంది…';
+  detail.textContent = '';
+  try {
+    const calendar = await pcGetFestivalCalendar();
+    const events = calendar.events || [];
+    const todays = events.filter(event => event.date === dateKey);
+    const next = todays.length ? null : events.find(event => event.date > dateKey);
+    const event = todays[0] || next;
+    if (!event) {
+      title.textContent = 'ప్రత్యేక నమోదు లేదు';
+      detail.textContent = 'No listed observance';
+      return;
+    }
+    if (!todays.length) {
+      label.textContent = 'తదుపరి విశేషం';
+      detail.textContent = new Intl.DateTimeFormat('en-IN', {day:'numeric', month:'short', timeZone:PANCHANGA_ZONE}).format(pcDateFromKey(event.date));
+    } else {
+      detail.textContent = 'Today';
+    }
+    title.textContent = event.telugu || event.name || '—';
+    detail.textContent = (todays.length ? 'Today · ' : detail.textContent + ' · ') + (event.name || '');
+  } catch (_) {
+    title.textContent = 'వివరాలు అందుబాటులో లేవు';
+    detail.textContent = 'Observance calendar unavailable';
+  }
+}
+
 function renderHomePanchanga() {
   const token = ++panchangaRenderToken;
   const system = localStorage.getItem('tattva-panchanga-system') || 'drik';
@@ -271,6 +304,7 @@ function renderHomePanchanga() {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
       if (!result) throw new Error('No sunrise is available for this date and location.');
       const dateKey = hyderabadDateKey(panchangaDate);
+      renderHomeSignificance(dateKey);
       const tithi = result.angas.tithis[0];
       const nakshatra = result.angas.nakshatras[0];
       const masa = result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—';
@@ -425,7 +459,7 @@ const PC_TE_WEEKDAYS=['ఆదివారం','సోమవారం','మంగ
 const PC_TE_TITHI={pratipada:'పాడ్యమి',dwitiya:'విదియ',tritiya:'తదియ',chaturthi:'చవితి',panchami:'పంచమి',shashthi:'షష్ఠి',saptami:'సప్తమి',ashtami:'అష్టమి',navami:'నవమి',dashami:'దశమి',ekadashi:'ఏకాదశి',dwadashi:'ద్వాదశి',trayodashi:'త్రయోదశి',chaturdashi:'చతుర్దశి',purnima:'పౌర్ణమి',amavasya:'అమావాస్య'};
 const PC_TE_YOGA={vishkambha:'విష్కంభం',priti:'ప్రీతి',ayushman:'ఆయుష్మాన్',saubhagya:'సౌభాగ్యం',shobhana:'శోభనం',atiganda:'అతిగండం',sukarma:'సుకర్మ',dhriti:'ధృతి',shula:'శూలం',ganda:'గండం',vriddhi:'వృద్ధి',dhruva:'ధ్రువం',vyaghata:'వ్యాఘాతం',harshana:'హర్షణం',vajra:'వజ్రం',siddhi:'సిద్ధి',vyatipata:'వ్యతీపాతం',variyan:'వరీయాన్',parigha:'పరిఘం',shiva:'శివం',siddha:'సిద్ధం',sadhya:'సాధ్యం',shubha:'శుభం',shukla:'శుక్లం',brahma:'బ్రహ్మ',indra:'ఇంద్రం',vaidhriti:'వైధృతి'};
 const PC_TE_KARANA={bava:'బవ',balava:'బాలవ',kaulava:'కౌలవ',taitila:'తైతుల',gara:'గరజ',vanija:'వణిజ',vishti:'విష్టి',shakuni:'శకుని',chatushpada:'చతుష్పాద',naga:'నాగ',kimstughna:'కింస్తుఘ్న'};
-const PC_TE_MASA={Chaitra:'చైత్రం',Vaishakha:'వైశాఖం',Jyeshtha:'జ్యేష్ఠం',Ashadha:'ఆషాఢం',Shravana:'శ్రావణం',Bhadrapada:'భాద్రపదం',Ashwayuja:'ఆశ్వయుజం',Ashvina:'ఆశ్వయుజం',Kartika:'కార్తీకం',Margashirsha:'మార్గశిరం',Pausha:'పుష్యం',Magha:'మాఘం',Phalguna:'ఫాల్గుణం'};
+const PC_TE_MASA={chaitra:'చైత్రం',vaishakha:'వైశాఖం',jyeshtha:'జ్యేష్ఠం',ashadha:'ఆషాఢం',shravana:'శ్రావణం',bhadrapada:'భాద్రపదం',ashwayuja:'ఆశ్వయుజం',ashvina:'ఆశ్వయుజం',kartika:'కార్తీకం',margashirsha:'మార్గశిరం',pausha:'పుష్యం',magha:'మాఘం',phalguna:'ఫాల్గుణం'};
 function pcSetBi(id,te,en){const node=document.getElementById(id);if(node)node.textContent=te||'—'}
 const PC_TE_NAK={ashwini:'అశ్విని',bharani:'భరణి',krittika:'కృత్తిక',rohini:'రోహిణి',mrigashira:'మృగశిర',ardra:'ఆరుద్ర',punarvasu:'పునర్వసు',pushya:'పుష్యమి',ashlesha:'ఆశ్లేష',magha:'మఖ',purva_phalguni:'పుబ్బ',uttara_phalguni:'ఉత్తర',hasta:'హస్త',chitra:'చిత్త',swati:'స్వాతి',vishakha:'విశాఖ',anuradha:'అనూరాధ',jyeshtha:'జ్యేష్ఠ',mula:'మూల',purva_ashadha:'పూర్వాషాఢ',uttara_ashadha:'ఉత్తరాషాఢ',shravana:'శ్రవణం',dhanishta:'ధనిష్ఠ',shatabhisha:'శతభిషం',purva_bhadrapada:'పూర్వాభాద్ర',uttara_bhadrapada:'ఉత్తరాభాద్ర',revati:'రేవతి'};
 const PC_TE_FEST={ugadi:'ఉగాది',rama_navami:'శ్రీరామ నవమి',akshaya_tritiya:'అక్షయ తృతీయ',guru_purnima:'గురు పౌర్ణమి',nag_panchami:'నాగ పంచమి',raksha_bandhan:'రక్షాబంధన్',krishna_janmashtami:'శ్రీకృష్ణ జన్మాష్టమి',ganesh_chaturthi:'వినాయక చవితి',ganesha_chaturthi:'వినాయక చవితి',mahalaya_amavasya:'మహాలయ అమావాస్య',navratri:'శరన్నవరాత్రులు',durga_ashtami:'దుర్గాష్టమి',vijaya_dashami:'విజయదశమి',dussehra:'దసరా',dhanteras:'ధనత్రయోదశి',narak_chaturdashi:'నరక చతుర్దశి',diwali:'దీపావళి',holika_dahan:'హోలికా దహనం',holi:'హోలీ',maha_shivaratri:'మహాశివరాత్రి',sankranti:'సంక్రాంతి',makara_sankranti:'మకర సంక్రాంతి',pongal:'పొంగల్',ratha_saptami:'రథసప్తమి',skanda_shashthi:'స్కంద షష్ఠి',ayyappa_makara_jyothi:'అయ్యప్ప మకరజ్యోతి',onam:'ఓణం',karthigai_deepam:'కార్తీక దీపం',ekadashi:'ఏకాదశి',pradosha:'ప్రదోష వ్రతం',masik_shivaratri:'మాస శివరాత్రి',sankashti_chaturthi:'సంకష్టహర చతుర్థి',vaikuntha_ekadashi:'వైకుంఠ ఏకాదశి'};
