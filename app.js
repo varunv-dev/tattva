@@ -410,6 +410,7 @@ function renderPanchangam() {
             <section class="pc-slide" data-pc-panel="4" aria-label="Upcoming festivals">
               <h2 class="pc-slide-heading">Upcoming Festivals</h2>
               <div class="pc-festival-list" id="pcUpcomingFestivals">Festival calendar is loading…</div>
+              <p class="pc-festival-source">Hyderabad-specific dates · cross-checked regional calendars · next 30 days</p>
             </section>
             <section class="pc-slide" data-pc-panel="5" aria-label="Sankalpam">
               <h2 class="pc-slide-heading">Sankalpam</h2>
