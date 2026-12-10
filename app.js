@@ -362,12 +362,13 @@ function renderPanchangam() {
       <section class="pc-calendar-card" aria-label="Monthly calendar">
         <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
         <div class="pc-calendar-grid" id="pcMonthGrid"></div>
-        <div class="pc-calendar-foot"><small>Festival markers temporarily hidden while dates are verified</small><button type="button" id="pcToday">Today</button></div>
+        <div class="pc-calendar-foot"><small>Gold dots mark listed Hyderabad observances</small><button type="button" id="pcToday">Today</button></div>
       </section>
       <section class="pc-slider-card" aria-label="Panchangam details">
         <div class="pc-slider-viewport" id="pcSliderViewport">
           <div class="pc-slider-track" id="pcSliderTrack">
             <section class="pc-slide" data-pc-panel="0" aria-label="Panchangam">
+              <h2 class="pc-slide-heading">Panchanga Details</h2>
               <div class="pc-detail-list">
                 <div class="pc-detail-row"><span>Vikram Samvat</span><strong id="pcVikram">—</strong></div>
                 <div class="pc-detail-row"><span>Shaka Samvat</span><strong id="pcShaka">—</strong></div>
@@ -381,6 +382,7 @@ function renderPanchangam() {
               </div>
             </section>
             <section class="pc-slide" data-pc-panel="1" aria-label="Sun and Moon">
+              <h2 class="pc-slide-heading">Sun &amp; Moon</h2>
               <div class="pc-detail-list">
                 <div class="pc-detail-row"><span>Sunrise</span><strong id="pcSunrise">—</strong></div>
                 <div class="pc-detail-row"><span>Sunset</span><strong id="pcSunset">—</strong></div>
@@ -389,6 +391,7 @@ function renderPanchangam() {
               </div>
             </section>
             <section class="pc-slide" data-pc-panel="2" aria-label="Daily timings">
+              <h2 class="pc-slide-heading">Daily Timings</h2>
               <div class="pc-detail-list">
                 <div class="pc-detail-row"><span>Rahu Kalam</span><strong id="pcRahu">—</strong></div>
                 <div class="pc-detail-row"><span>Yamagandam</span><strong id="pcYama">—</strong></div>
@@ -397,12 +400,15 @@ function renderPanchangam() {
               </div>
             </section>
             <section class="pc-slide" data-pc-panel="3" aria-label="Today's festivals">
-              <div class="pc-festival-verification"><strong>Festival dates are being verified</strong><p>We are checking the Telangana festival calendar against a reliable local almanac. Unverified dates are intentionally not shown.</p></div>
+              <h2 class="pc-slide-heading">Today's Festivals</h2>
+              <div class="pc-festival-list" id="pcTodayFestivals">Festival calendar is loading…</div>
             </section>
             <section class="pc-slide" data-pc-panel="4" aria-label="Upcoming festivals">
-              <div class="pc-festival-verification"><strong>Upcoming festivals · verification in progress</strong><p>The previous future-date feed was unreliable. We have temporarily withheld its dates rather than show incorrect festival information.</p></div>
+              <h2 class="pc-slide-heading">Upcoming Festivals</h2>
+              <div class="pc-festival-list" id="pcUpcomingFestivals">Festival calendar is loading…</div>
             </section>
             <section class="pc-slide" data-pc-panel="5" aria-label="Sankalpam">
+              <h2 class="pc-slide-heading">Sankalpam</h2>
               <p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p>
               <p id="pcSankalpamMeaning" class="pc-hint"></p>
               <button type="button" id="pcCopySankalpam" class="pc-copy">సంకల్పం కాపీ చేయండి · Copy Sankalpam</button>
@@ -448,16 +454,26 @@ function renderPanchangam() {
       pcSetBi('pcShaka',String(result.calendar.samvat.shakaSamvat??'—'),'');
       pcSetBi('pcMasa',PC_TE_MASA[masa]||masa,'');
       pcSetBi('pcPaksha',String(tithi?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం','');
-      pcSetBi('pcTithi',pcTe(PC_TE_TITHI,tithi?.name),'');
+      pcSetBi('pcTithi',pcAngaValue(tithi,PC_TE_TITHI),'');
       pcSetBi('pcVara',PC_TE_WEEKDAYS[dateForPanchanga(panchangaSelectedDate).getDay()],'');
-      pcSetBi('pcNakshatra',pcTe(PC_TE_NAK,nakshatra?.name),'');
-      pcSetBi('pcYoga',pcTe(PC_TE_YOGA,yoga?.name),'');
-      pcSetBi('pcKarana',pcTe(PC_TE_KARANA,karana?.name),'');
+      pcSetBi('pcNakshatra',pcAngaValue(nakshatra,PC_TE_NAK),'');
+      pcSetBi('pcYoga',pcAngaValue(yoga,PC_TE_YOGA),'');
+      pcSetBi('pcKarana',pcAngaValue(karana,PC_TE_KARANA),'');
       setText('pcSunrise',localClock(result.sun.riseLocal));setText('pcSunset',localClock(result.sun.setLocal));
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
       setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));
       pcMakeSankalpam(result,dateKey);
+      try {
+        const festivalCalendar=await pcGetFestivalCalendar();
+        if(token!==panchangaRenderToken||currentRoute.type!=='panchangam')return;
+        pcRenderFestivalPanels(festivalCalendar,dateKey);
+      } catch(festivalError) {
+        console.error('Festival calendar failed:',festivalError);
+        pcDrawCalendar([]);
+        pcFestivalList('pcTodayFestivals',[],'Festival calendar could not be loaded. No estimated dates are shown.',false);
+        pcFestivalList('pcUpcomingFestivals',[],'Festival calendar could not be loaded. No estimated dates are shown.',false);
+      }
       setText('panchangaStatusTitle','Drik Panchangam calculated · దృక్ పంచాంగం');
       setText('panchangaStatusText','Hyderabad · Lahiri ayanamsa · Telugu Amanta month. Angas are read at local sunrise.');
     }catch(error){
