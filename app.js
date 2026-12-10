@@ -14,7 +14,7 @@ const categories = {
     symbol: '🙏',
     intro: 'A growing collection of mantras and stotrams with transliteration, meaning and chanting guidance.',
     items: [
-      {id:'daily-mantras',title:'Daily Prarthana & Mantras',subtitle:'Achamanam, food prayers, Vishnu names and deity Gayatri mantras',symbol:'🙏',status:'20 mantras'}
+      {id:'daily-mantras',title:'Daily Prarthana & Mantras',subtitle:'Achamanam, food prayers, Vishnu names and deity Gayatri mantras',symbol:'🙏',status:'25 mantras'}
     ]
   },
   bhajan: {
