@@ -820,3 +820,6 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 .pc-slide .pc-festival strong{font-size:12px;line-height:1.45}
 .pc-slide .pc-festival strong small{display:block;font-size:9px}
 .pc-slide .pc-festival strong em{display:block;font-size:9px;font-style:normal;color:var(--muted);font-weight:500;margin-top:2px}
+
+.pc-slide[data-pc-panel="4"] .pc-festival-list{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.pc-festival-source{margin:7px 2px 0;font-size:9px;line-height:1.5;color:var(--muted)}
