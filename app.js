@@ -392,11 +392,33 @@ function pcRenderFestivalPanels(calendar,dateKey){
   pcFestivalDetailsList('pcTodayFestivalDetailsList',today,'No festival details are listed for this date.');
   pcFestivalDetailsList('pcUpcomingFestivalDetailsList',upcoming,'No listed observances in the next 10 days.');
 }
+function pcEscapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function pcRenderTimeSystems(result){
+  const root=document.getElementById('pcTimeSystems');if(!root)return;
+  const groups=[
+    {title:'Choghadiya · పగలు',rows:result.periods?.choghadiya?.day||[]},
+    {title:'Choghadiya · రాత్రి',rows:result.periods?.choghadiya?.night||[]},
+    {title:'Gowri Panchangam · పగలు',rows:result.periods?.gowri?.day||[]},
+    {title:'Gowri Panchangam · రాత్రి',rows:result.periods?.gowri?.night||[]},
+    {title:'Hora · పగలు',rows:result.periods?.hora?.day||[]},
+    {title:'Hora · రాత్రి',rows:result.periods?.hora?.night||[]}
+  ];
+  root.innerHTML=groups.map(group=>{
+    const rows=group.rows;
+    const body=rows.length?rows.map(row=>'<div class="pc-time-row"><strong>'+pcEscapeHTML(row.name||row.planet||'—')+'</strong><span>'+pcEscapeHTML(row.qualityName||'')+'</span><time>'+pcEscapeHTML(periodClock({startLocal:row.startLocal,endLocal:row.endLocal}))+'</time></div>').join(''):'<p class="pc-time-empty">No periods listed.</p>';
+    return '<details class="pc-time-group"><summary>'+pcEscapeHTML(group.title)+' <b>'+rows.length+'</b></summary><div class="pc-time-rows">'+body+'</div></details>';
+  }).join('');
+}
+function pcRenderSpecialYogas(result){
+  const root=document.getElementById('pcSpecialYogas');if(!root)return;
+  const rows=result.specialYogas||[];
+  root.innerHTML=rows.length?rows.map(yoga=>'<div class="pc-special-yoga"><strong>'+pcEscapeHTML(yoga.name||'Yoga')+'</strong><small>'+pcEscapeHTML(String(yoga.type||'').replace(/_/g,' '))+'</small></div>').join(''):'<p class="pc-time-empty">No special yoga is formed on this date.</p>';
+}
 function pcMakeSankalpam(result,key){const t=result.angas.tithis[0],n=result.angas.nakshatras[0],y=result.angas.yogas[0],c=result.angas.karanas[0],day=PC_TE_WEEKDAYS[pcDateFromKey(key).getDay()],masa=result.calendar.chandramasa.amantaName||result.calendar.chandramasa.name||'—',masaTe=PC_TE_MASA[masa]||masa,paksha=String(t?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం';setText('pcSankalpam','శుభే శోభనే ముహూర్తే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, '+masaTe+' మాసే, '+paksha+', '+pcTe(PC_TE_TITHI,t?.name)+' తిథౌ, '+day+' వాసరే, '+pcTe(PC_TE_NAK,n?.name)+' నక్షత్రే, '+pcTe(PC_TE_YOGA,y?.name)+' యోగే, '+pcTe(PC_TE_KARANA,c?.name)+' కరణే, మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం నిత్యపూజాం కరిష్యే।');setText('pcSankalpamMeaning','For '+key+' ('+day+'), in '+masaTe+' ('+masa+'), '+paksha+', '+(t?.name||'—')+' tithi, '+(n?.name||'—')+' nakshatra, '+(y?.name||'—')+' yoga and '+(c?.name||'—')+' karana, I begin this daily worship with devotion to the Divine.')}
 function pcSelectDate(key){panchangaSelectedDate=pcDateFromKey(key);pcCalendarMonth=new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1);renderPanchangam()}
 let pcActiveSlide=0;
 function pcSetActiveSlide(index){
-  pcActiveSlide=Math.max(0,Math.min(5,index));
+  pcActiveSlide=Math.max(0,Math.min(8,index));
   const track=document.getElementById('pcSliderTrack');
   if(track)track.style.transform='translateX(-'+(pcActiveSlide*100)+'%)';
   document.querySelectorAll('[data-pc-slide]').forEach((dot,i)=>{
@@ -428,11 +450,11 @@ function renderPanchangam() {
             <section class="pc-slide" data-pc-panel="0" aria-label="Panchangam">
               <h2 class="pc-slide-heading">Panchanga Details</h2>
               <div class="pc-detail-list">
-                <div class="pc-detail-row"><span>Samvatsara</span><strong id="pcSamvatsara">—</strong></div>
+                <div class="pc-detail-row"><span>శక నామ సంవత్సరం · Samvatsara</span><strong id="pcSamvatsara">—</strong></div>
                 <div class="pc-detail-row"><span>Vikram Samvat</span><strong id="pcVikram">—</strong></div>
                 <div class="pc-detail-row"><span>Shaka Samvat</span><strong id="pcShaka">—</strong></div>
-                <div class="pc-detail-row"><span>Ayana</span><strong id="pcAyana">—</strong></div>
-                <div class="pc-detail-row"><span>Masa · Ritu</span><strong id="pcMasa">—</strong></div>
+                <div class="pc-detail-row"><span>చాంద్రమానం · Masa / Ritu</span><strong id="pcMasa">—</strong></div>
+                <div class="pc-detail-row"><span>సౌరమాసం · Solar Masa</span><strong id="pcSolarMasa">—</strong></div>
                 <div class="pc-detail-row"><span>Paksha</span><strong id="pcPaksha">—</strong></div>
                 <div class="pc-detail-row"><span>Tithi</span><strong id="pcTithi">—</strong></div>
                 <div class="pc-detail-row"><span>Vara</span><strong id="pcVara">—</strong></div>
@@ -448,6 +470,9 @@ function renderPanchangam() {
                 <div class="pc-detail-row"><span>Sunset</span><strong id="pcSunset">—</strong></div>
                 <div class="pc-detail-row"><span>Moonrise</span><strong id="pcMoonrise">—</strong></div>
                 <div class="pc-detail-row"><span>Moonset</span><strong id="pcMoonset">—</strong></div>
+                <div class="pc-detail-row"><span>చంద్ర రాశి · Moon Rashi</span><strong id="pcMoonRashi">—</strong></div>
+                <div class="pc-detail-row"><span>సూర్య రాశి · Sun Rashi</span><strong id="pcSunRashi">—</strong></div>
+                <div class="pc-detail-row"><span>సూర్య నక్షత్రం · Sun Nakshatra</span><strong id="pcSunNakshatra">—</strong></div>
               </div>
             </section>
             <section class="pc-slide" data-pc-panel="2" aria-label="Daily timings">
@@ -474,6 +499,27 @@ function renderPanchangam() {
               <div class="pc-festival-list" id="pcUpcomingFestivals">Festival calendar is loading…</div>
               <p class="pc-festival-source">Hyderabad-specific dates · next 10 days only · regional cross-checks where available</p>
             </section>
+            <section class="pc-slide" data-pc-panel="6" aria-label="Additional auspicious muhurtas">
+              <h2 class="pc-slide-heading">Auspicious Muhurtas</h2>
+              <div class="pc-detail-list">
+                <div class="pc-detail-row"><span>Vijaya Muhurtham</span><strong id="pcVijaya">—</strong></div>
+                <div class="pc-detail-row"><span>Godhuli Muhurtham</span><strong id="pcGodhuli">—</strong></div>
+                <div class="pc-detail-row"><span>Nishita Muhurtham</span><strong id="pcNishita">—</strong></div>
+                <div class="pc-detail-row"><span>Madhyahna</span><strong id="pcMadhyahna">—</strong></div>
+                <div class="pc-detail-row"><span>Pratah Sandhya</span><strong id="pcPratahSandhya">—</strong></div>
+                <div class="pc-detail-row"><span>Sayahna Sandhya</span><strong id="pcSayahnaSandhya">—</strong></div>
+                <div class="pc-detail-row"><span>Ganda Moola</span><strong id="pcGandaMula">—</strong></div>
+              </div>
+            </section>
+            <section class="pc-slide" data-pc-panel="7" aria-label="Daily time systems">
+              <h2 class="pc-slide-heading">Choghadiya · Gowri · Hora</h2>
+              <div id="pcTimeSystems" class="pc-time-systems"><p>Time periods are loading…</p></div>
+            </section>
+            <section class="pc-slide" data-pc-panel="8" aria-label="Special yogas">
+              <h2 class="pc-slide-heading">Special Yogas</h2>
+              <div class="pc-detail-list"><div class="pc-detail-row"><span>Anandadi Yoga</span><strong id="pcAnandadi">—</strong></div></div>
+              <div id="pcSpecialYogas" class="pc-special-yogas"><p>Special yoga information is loading…</p></div>
+            </section>
             <section class="pc-slide" data-pc-panel="5" aria-label="Sankalpam">
               <h2 class="pc-slide-heading">Sankalpam</h2>
               <p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p>
@@ -483,12 +529,15 @@ function renderPanchangam() {
           </div>
         </div>
         <nav class="pc-slider-dots" aria-label="Choose Panchangam slide">
-          <button type="button" data-pc-slide="0" class="active" aria-label="Slide 1 of 6" aria-current="true"></button>
-          <button type="button" data-pc-slide="1" aria-label="Slide 2 of 6" aria-current="false"></button>
-          <button type="button" data-pc-slide="2" aria-label="Slide 3 of 6" aria-current="false"></button>
-          <button type="button" data-pc-slide="3" aria-label="Slide 4 of 6" aria-current="false"></button>
-          <button type="button" data-pc-slide="4" aria-label="Slide 5 of 6" aria-current="false"></button>
-          <button type="button" data-pc-slide="5" aria-label="Slide 6 of 6" aria-current="false"></button>
+          <button type="button" data-pc-slide="0" class="active" aria-label="Slide 1 of 9" aria-current="true"></button>
+          <button type="button" data-pc-slide="1" class="" aria-label="Slide 2 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="2" class="" aria-label="Slide 3 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="3" class="" aria-label="Slide 4 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="4" class="" aria-label="Slide 5 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="5" class="" aria-label="Slide 6 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="6" class="" aria-label="Slide 7 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="7" class="" aria-label="Slide 8 of 9" aria-current="false"></button>
+          <button type="button" data-pc-slide="8" class="" aria-label="Slide 9 of 9" aria-current="false"></button>
         </nav>
       </section>
       <section class="pc-festival-accordions" aria-label="Festival details">
@@ -524,7 +573,8 @@ function renderPanchangam() {
   if(savedSystem==='traditional'){
     setText('panchangaStatusTitle','Traditional Panchangam is not connected');
     setText('panchangaStatusText','Traditional calculations are not yet available. Drik values are not substituted.');
-    ['pcSamvatsara','pcVikram','pcShaka','pcAyana','pcMasa','pcPaksha','pcTithi','pcVara','pcNakshatra','pcYoga','pcKarana','pcSunrise','pcSunset','pcMoonrise','pcMoonset','pcRahu','pcYama','pcGulika','pcAbhijit','pcBrahma','pcDurmuhurta','pcVarjyam','pcAmrit','pcBhadra','pcPanchaka'].forEach(id=>setText(id,'—'));
+    ['pcSamvatsara','pcVikram','pcShaka','pcMasa','pcSolarMasa','pcPaksha','pcTithi','pcVara','pcNakshatra','pcYoga','pcKarana','pcSunrise','pcSunset','pcMoonrise','pcMoonset','pcMoonRashi','pcSunRashi','pcSunNakshatra','pcRahu','pcYama','pcGulika','pcAbhijit','pcBrahma','pcDurmuhurta','pcVarjyam','pcAmrit','pcBhadra','pcPanchaka','pcVijaya','pcGodhuli','pcNishita','pcMadhyahna','pcPratahSandhya','pcSayahnaSandhya','pcGandaMula','pcAnandadi'].forEach(id=>setText(id,'—'));
+    ['pcTimeSystems','pcSpecialYogas'].forEach(id=>{const node=document.getElementById(id);if(node)node.textContent='—';});
     setText('pcSankalpam','సాంప్రదాయ పంచాంగ గణన అందుబాటులో లేదు.');
     setText('pcSankalpamMeaning','Traditional Panchangam calculations are not connected yet.');
     return;
@@ -537,18 +587,21 @@ function renderPanchangam() {
       const tithi=result.angas.tithis[0],nakshatra=result.angas.nakshatras[0],yoga=result.angas.yogas[0],karana=result.angas.karanas[0];
       const masa=result.calendar.chandramasa.amantaName||result.calendar.chandramasa.name||'—';
       const samvat=result.calendar.samvat||{};
-      const samvatsara=samvat.vikramSamvatsara||samvat.shakaSamvatsara||'—';
+      const samvatsara=samvat.shakaSamvatsara||'—';
+      const vikramName=samvat.vikramSamvatsara||'';
+      const shakaName=samvat.shakaSamvatsara||'';
       const solarMasa=result.calendar.masa?.name||'';
       const solarMasaKey=String(solarMasa).toLowerCase();
       const ayanaMap={makara:'ఉత్తరాయణం',kumbha:'ఉత్తరాయణం',meena:'ఉత్తరాయణం',mesha:'ఉత్తరాయణం',vrishabha:'ఉత్తరాయణం',mithuna:'ఉత్తరాయణం',karka:'దక్షిణాయణం',kataka:'దక్షిణాయణం',simha:'దక్షిణాయణం',kanya:'దక్షిణాయణం',tula:'దక్షిణాయణం',vrischika:'దక్షిణాయణం',dhanu:'దక్షిణాయణం'};
       const ayana=ayanaMap[solarMasaKey]||'—';
       const rituMap={Chaitra:'వసంత ఋతువు',Vaishakha:'వసంత ఋతువు',Jyeshtha:'గ్రీష్మ ఋతువు',Ashadha:'గ్రీష్మ ఋతువు',Shravana:'వర్ష ఋతువు',Bhadrapada:'వర్ష ఋతువు',Ashwayuja:'శరదృతువు',Ashvina:'శరదృతువు',Kartika:'శరదృతువు',Margashirsha:'హేమంత ఋతువు',Pausha:'హేమంత ఋతువు',Magha:'శిశిర ఋతువు',Phalguna:'శిశిర ఋతువు'};
       const ritu=rituMap[masa]||'';
-      pcSetBi('pcSamvatsara',samvatsara,'');
-      pcSetBi('pcVikram',String(samvat.vikramSamvat??'—'),'');
-      pcSetBi('pcShaka',String(samvat.shakaSamvat??'—'),'');
-      pcSetBi('pcAyana',ayana,'');
+      const samvatsaraTe=({parabhava:'పరాభవ',prabhava:'ప్రభవ',vibhava:'విభవ'}[String(shakaName).toLowerCase()]||shakaName);
+      pcSetBi('pcSamvatsara',(samvatsaraTe||'—')+' · '+ayana,'');
+      pcSetBi('pcVikram',String(samvat.vikramSamvat??'—')+(vikramName?' · '+vikramName:''),'');
+      pcSetBi('pcShaka',String(samvat.shakaSamvat??'—')+(shakaName?' · '+shakaName:''),'');
       pcSetBi('pcMasa',(PC_TE_MASA[masa]||masa)+(ritu?' · '+ritu:''),'');
+      pcSetBi('pcSolarMasa',solarMasa||'—','');
       pcSetBi('pcPaksha',String(tithi?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం','');
       pcSetBi('pcTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey),'');
       pcSetBi('pcVara',PC_TE_WEEKDAYS[dateForPanchanga(panchangaSelectedDate).getDay()],'');
@@ -557,6 +610,21 @@ function renderPanchangam() {
       pcSetBi('pcKarana',pcAngaValue(karana,PC_TE_KARANA,dateKey),'');
       setText('pcSunrise',localClock(result.sun.riseLocal));setText('pcSunset',localClock(result.sun.setLocal));
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
+      setText('pcMoonRashi',result.moon.rashi?.name||'—');
+      setText('pcSunRashi',result.sun.rashi?.name||'—');
+      setText('pcSunNakshatra',result.sun.nakshatra?.name||'—');
+      const pada=nakshatra?.pada?' · పాదం '+nakshatra.pada:'';
+      setText('pcNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey)+pada);
+      setText('pcVijaya',periodClock(result.muhurtas.vijaya));
+      setText('pcGodhuli',periodClock(result.muhurtas.godhuli));
+      setText('pcNishita',periodClock(result.muhurtas.nishita));
+      setText('pcMadhyahna',periodClock(result.muhurtas.madhyahna));
+      setText('pcPratahSandhya',periodClock(result.muhurtas.pratahSandhya));
+      setText('pcSayahnaSandhya',periodClock(result.muhurtas.sayahnaSandhya));
+      const gm=result.inauspicious.gandaMula;
+      setText('pcGandaMula',gm?.active?(gm.nakshatraName+' · '+gm.severity):'లేదు · Not active');
+      setText('pcAnandadi',result.anandadiYoga?.name||'—');
+      pcRenderTimeSystems(result);pcRenderSpecialYogas(result);
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
       setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));setText('pcBrahma',periodClock(result.muhurtas.brahma));setText('pcDurmuhurta',(result.inauspicious.durMuhurta||[]).map(periodClock).filter(x=>x!=='—').join(' · ')||'—');setText('pcVarjyam',(result.inauspicious.varjyam||[]).map(periodClock).filter(x=>x!=='—').join(' · ')||'—');setText('pcAmrit',periodClock(result.muhurtas.amritKala));setText('pcBhadra',result.inauspicious.bhadra?periodClock(result.inauspicious.bhadra):'—');setText('pcPanchaka',result.inauspicious.panchaka?'ప్రమాణంలో ఉంది · Active':'లేదు · Not active');
       pcMakeSankalpam(result,dateKey);
