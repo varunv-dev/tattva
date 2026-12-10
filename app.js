@@ -72,26 +72,26 @@ const dailyWisdomEntries = [
   {
     reference:'BHAGAVAD GITA · 2.47',
     verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
-    meaning:'You have the right to perform your duty, but not to claim its results. Do not let results be your only motive, and do not become attached to inaction.',
-    reflection:'Give your best to the work in front of you; let go of the need to control every outcome.'
+    meaning:"karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.",
+    reflection:'This verse teaches disciplined action without attachment to outcomes. Our responsibility is to act sincerely and wisely; the results depend on many factors beyond our control. It cautions against making reward the sole motive for work, while also reminding us not to retreat into inaction. The practical ideal is wholehearted effort, humility about results, and steadiness in every circumstance.'
   },
   {
     reference:'BHAGAVAD GITA · 2.48',
     verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
-    meaning:'Established in inner balance, perform your actions without attachment. Remain steady in success and failure; such equanimity is called yoga.',
-    reflection:'Meet both success and setback with a steady mind, and continue doing what is right.'
+    meaning:'yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate.',
+    reflection:'Krishna asks Arjuna to act from inner balance rather than from anxiety, pride, or fear. Success and failure are both part of action, and neither should disturb our clarity or sense of duty. Equanimity does not mean indifference; it means giving our best while remaining composed, fair, and grounded regardless of the outcome.'
   },
   {
     reference:'BHAGAVAD GITA · 6.5',
     verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
-    meaning:'Let a person lift oneself through one’s own effort, and not lower oneself. The mind can be one’s friend, and the mind can be one’s enemy.',
-    reflection:'Take one constructive step today. Encourage your mind rather than allowing it to discourage you.'
+    meaning:'uddhared ātmanātmānaṃ nātmānam avasādayet, ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ.',
+    reflection:'This verse encourages self-elevation through awareness, discipline, and constructive effort. The mind can support our growth when guided with patience, or become an obstacle when ruled by restless habits and discouraging thoughts. Spiritual practice begins with taking responsibility for our own direction, treating ourselves with honesty and compassion, and steadily choosing what strengthens clarity.'
   },
   {
     reference:'BHAGAVAD GITA · 2.14',
     verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
-    meaning:'Experiences of heat and cold, pleasure and pain arise through the senses. They come and go; they are temporary. Learn to endure them with patience.',
-    reflection:'A difficult moment is not permanent. Pause, stay patient and respond thoughtfully.'
+    meaning:"mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.",
+    reflection:'Pleasant and unpleasant experiences arise through contact between the senses and the world. They are changing by nature: comfort does not last forever, and neither does discomfort. Krishna teaches patient endurance—not suppression or denial—so that temporary experiences do not take away our judgment, courage, or commitment to what is right.'
   }
 ];
 
@@ -192,6 +192,9 @@ const PANCHANGA_ZONE = 'Asia/Kolkata';
 const PANCHANGA_LOCATION = {latitude:17.3850,longitude:78.4867};
 let panchangaEnginePromise = null;
 let panchangaRenderToken = 0;
+let homeDevotionalTimer = null;
+let homeDevotionalIndex = 0;
+let homeDevotionalTouchStartX = 0;
 
 function hyderabadDateKey(date) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -259,48 +262,146 @@ function renderHomePanchanga() {
   (async () => {
     try {
       const now = new Date();
-  renderDailyContent(now);
+      let panchangaDate = now;
       let result = await getPanchangaResult(now);
       if (result?.sun?.rise && now < result.sun.rise) {
-        const previousDate = new Date(now.getTime() - 86400000);
-        result = await getPanchangaResult(previousDate);
+        panchangaDate = new Date(now.getTime() - 86400000);
+        result = await getPanchangaResult(panchangaDate);
       }
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
       if (!result) throw new Error('No sunrise is available for this date and location.');
+      const dateKey = hyderabadDateKey(panchangaDate);
       const tithi = result.angas.tithis[0];
       const nakshatra = result.angas.nakshatras[0];
-      setText('homeTithi',tithi?.name || '—');
-      setText('homeNakshatra',nakshatra?.name || '—');
-      setText('homeMasa',result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—');
-      setText('homeVara',result.angas.vara.englishName || result.angas.vara.name || '—');
+      const masa = result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—';
+      const varaEnglish = result.angas.vara.englishName || result.angas.vara.name || '—';
+      const varaIndex = new Date(dateKey + 'T12:00:00+05:30').getDay();
+      setText('homeTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey));
+      setText('homeTithiEnglish',angaLabel(tithi));
+      setText('homeNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey));
+      setText('homeNakshatraEnglish',angaLabel(nakshatra));
+      setText('homeMasa',pcTe(PC_TE_MASA,masa));
+      setText('homeMasaEnglish',masa);
+      setText('homeVara',PC_TE_WEEKDAYS[varaIndex] || '—');
+      setText('homeVaraEnglish',varaEnglish);
       setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
-      setText('homeTithi','Unavailable');
-      setText('homeNakshatra','Unavailable');
-      setText('homeMasa','Unavailable');
+      setText('homeTithi','లభ్యం కాదు');
+      setText('homeTithiEnglish','Unavailable');
+      setText('homeNakshatra','లభ్యం కాదు');
+      setText('homeNakshatraEnglish','Unavailable');
+      setText('homeMasa','లభ్యం కాదు');
+      setText('homeMasaEnglish','Unavailable');
       setText('homeVara','—');
+      setText('homeVaraEnglish','—');
       setText('homePanchangaNote','Panchangam could not be loaded. Connect to the internet and reopen this page; no estimated values are shown.');
     }
   })();
 }
 
+
+function stopHomeDevotionalTimer() {
+  if (homeDevotionalTimer) clearTimeout(homeDevotionalTimer);
+  homeDevotionalTimer = null;
+}
+function homeDevotionalSlideHeight() {
+  const viewport = document.getElementById('devotionalCarouselViewport');
+  const slides = document.querySelectorAll('[data-devotional-slide]');
+  if (viewport && slides[homeDevotionalIndex]) viewport.style.height = slides[homeDevotionalIndex].scrollHeight + 'px';
+}
+function setHomeDevotionalSlide(index, userInitiated = false) {
+  const track = document.getElementById('devotionalCarouselTrack');
+  const slides = [...document.querySelectorAll('[data-devotional-slide]')];
+  const dots = [...document.querySelectorAll('[data-devotional-dot]')];
+  if (!track || !slides.length) return;
+  homeDevotionalIndex = (index + slides.length) % slides.length;
+  track.style.transform = 'translateX(-' + (homeDevotionalIndex * 100) + '%)';
+  slides.forEach((slide,i) => {
+    slide.setAttribute('aria-hidden',i === homeDevotionalIndex ? 'false' : 'true');
+    slide.inert = i !== homeDevotionalIndex;
+  });
+  dots.forEach((dot,i) => {
+    dot.classList.toggle('active',i === homeDevotionalIndex);
+    dot.setAttribute('aria-current',i === homeDevotionalIndex ? 'true' : 'false');
+  });
+  const label = document.getElementById('devotionalSlideLabel');
+  if (label) label.textContent = ['Ayyappa Darshan','Daily Wisdom',"Today's Practice"][homeDevotionalIndex];
+  requestAnimationFrame(homeDevotionalSlideHeight);
+  if (userInitiated) scheduleHomeDevotionalAdvance(9000);
+}
+function scheduleHomeDevotionalAdvance(delay) {
+  stopHomeDevotionalTimer();
+  if (document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  homeDevotionalTimer = setTimeout(() => {
+    setHomeDevotionalSlide(homeDevotionalIndex + 1);
+    scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
+  },delay);
+}
+function initHomeDevotionalCarousel() {
+  stopHomeDevotionalTimer();
+  homeDevotionalIndex = 0;
+  setHomeDevotionalSlide(0);
+  const viewport = document.getElementById('devotionalCarouselViewport');
+  if (!viewport) return;
+  viewport.addEventListener('keydown',event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); setHomeDevotionalSlide(homeDevotionalIndex + 1,true); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); setHomeDevotionalSlide(homeDevotionalIndex - 1,true); }
+  });
+  viewport.addEventListener('touchstart',event => {
+    homeDevotionalTouchStartX = event.changedTouches[0].clientX;
+    stopHomeDevotionalTimer();
+  },{passive:true});
+  viewport.addEventListener('touchend',event => {
+    const delta = event.changedTouches[0].clientX - homeDevotionalTouchStartX;
+    if (Math.abs(delta) > 45) setHomeDevotionalSlide(homeDevotionalIndex + (delta < 0 ? 1 : -1),true);
+    else scheduleHomeDevotionalAdvance(9000);
+  },{passive:true});
+  viewport.addEventListener('pointerdown',stopHomeDevotionalTimer,{passive:true});
+  viewport.addEventListener('pointerup',() => scheduleHomeDevotionalAdvance(9000),{passive:true});
+  viewport.addEventListener('focusin',stopHomeDevotionalTimer);
+  viewport.addEventListener('focusout',() => scheduleHomeDevotionalAdvance(10000));
+  scheduleHomeDevotionalAdvance(4000);
+}
+document.addEventListener('click',event => {
+  const dot = event.target.closest('[data-devotional-dot]');
+  if (dot) setHomeDevotionalSlide(Number(dot.dataset.devotionalDot),true);
+});
+document.addEventListener('toggle',event => {
+  if (!event.target.matches('.wisdom-bhavam')) return;
+  requestAnimationFrame(homeDevotionalSlideHeight);
+  if (event.target.open) stopHomeDevotionalTimer();
+  else scheduleHomeDevotionalAdvance(10000);
+},true);
+window.addEventListener('resize',homeDevotionalSlideHeight,{passive:true});
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) stopHomeDevotionalTimer();
+  else if (currentRoute.type === 'home') scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
+});
+
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
   const now = new Date();
-  const dateOptions = {day:'numeric',month:'long',year:'numeric'};
-  const weekday = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
-  const dateText = new Intl.DateTimeFormat('en-IN',{...dateOptions,timeZone:PANCHANGA_ZONE}).format(now);
+  const weekday = new Intl.DateTimeFormat('te-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const weekdayEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const dayNumber = new Intl.DateTimeFormat('en-IN',{day:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const monthShort = new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:PANCHANGA_ZONE}).format(now).replace('.','').toUpperCase();
+  const monthYear = new Intl.DateTimeFormat('te-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const monthYearEnglish = new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
-  const weekdayNode = document.getElementById('todayWeekday');
-  const dateNode = document.getElementById('todayDate');
-  if (weekdayNode) weekdayNode.textContent = weekday;
-  if (dateNode) dateNode.textContent = dateText;
+  setText('todayWeekday',weekday);
+  setText('todayWeekdayEnglish',weekdayEnglish);
+  setText('todayDateDay',dayNumber);
+  setText('todayDateMonthShort',monthShort);
+  setText('todayDateMonthYear',monthYear);
+  setText('todayDateMonthYearEnglish',monthYearEnglish);
   setNavigation('home');
+  renderDailyContent(now);
   renderHomePanchanga();
+  initHomeDevotionalCarousel();
 }
 
 function renderLibrary() {
