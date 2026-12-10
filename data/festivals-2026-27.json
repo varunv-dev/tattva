@@ -1,0 +1,265 @@
+{
+  "city": "Hyderabad, Telangana, India",
+  "timezone": "Asia/Kolkata",
+  "coverage": {
+    "start": "2026-12-10",
+    "end": "2027-01-31"
+  },
+  "calendarBasis": "Hyderabad-specific Drik Panchang dates, cross-checked against independent city-calendar sources where available. Observance conventions are retained where sources explicitly distinguish Smarta and Vaishnava dates; dates with differing local rules are not silently merged.",
+  "sources": [
+    "https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1269843",
+    "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027",
+    "https://www.mypanchang.com/en/panchang/2026/12/10/loc/1269843",
+    "https://www.apnapanchang.in/en/panchang/hyderabad/2026/12",
+    "https://www.realpanchang.in/en/panchang/hyderabad/2027/01",
+    "https://tg.tshc.gov.in/documents/splofficer_2026_12_02T17_40_49.pdf",
+    "https://divyakaal.com/vrat-calendar/pradosh/hyderabad/2027?lang=en",
+    "https://astro.dhyayan.com/panchang/hyderabad/2027-01-05"
+  ],
+  "events": [
+    {
+      "date": "2026-12-10",
+      "name": "Chandra Darshana",
+      "telugu": "చంద్ర దర్శనం",
+      "type": "Lunar observance",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "MyPanchang Hyderabad"
+      ],
+      "description": "The first sighting of the waxing crescent Moon after Amavasya. Devotees offer prayers to Chandra and seek well-being."
+    },
+    {
+      "date": "2026-12-14",
+      "name": "Vivaha Panchami",
+      "telugu": "వివాహ పంచమి",
+      "type": "Festival",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "PanchangSaathi Hyderabad"
+      ],
+      "description": "The day commemorating the divine wedding of Sri Rama and Sita, observed with prayers and recitations of the Ramayana."
+    },
+    {
+      "date": "2026-12-14",
+      "name": "Naga Panchami (Telugu observance)",
+      "telugu": "నాగ పంచమి",
+      "type": "Telugu observance",
+      "sources": [
+        "Drik Panchang Hyderabad"
+      ],
+      "description": "A day of reverence for Nagas, with traditional prayers offered to serpent deities for family well-being."
+    },
+    {
+      "date": "2026-12-15",
+      "name": "Subrahmanya Sashti · Champa Shashthi · Skanda Sashti",
+      "telugu": "సుబ్రహ్మణ్య షష్ఠి · చంపా షష్ఠి · స్కంద షష్ఠి",
+      "type": "Festival",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "PanchangSaathi Hyderabad"
+      ],
+      "description": "A sacred day dedicated to Lord Subrahmanya / Skanda, observed with worship, fasting and devotional recitation."
+    },
+    {
+      "date": "2026-12-16",
+      "name": "Dhanu Sankranti",
+      "telugu": "ధనుస్సు సంక్రాంతి",
+      "type": "Solar transition",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "MyPanchang Hyderabad",
+        "Apna Panchang Hyderabad"
+      ],
+      "description": "The Sun’s transition into Dhanu (Sagittarius), marking the beginning of the solar month of Dhanu."
+    },
+    {
+      "date": "2026-12-20",
+      "name": "Gita Jayanti · Mokshada Ekadashi · Vaikuntha Ekadashi",
+      "telugu": "గీతా జయంతి · మోక్షదా ఏకాదశి · వైకుంఠ ఏకాదశి",
+      "type": "Festival · Ekadashi",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "PanchangSaathi Hyderabad"
+      ],
+      "description": "Gita Jayanti honours the revelation of the Bhagavad Gita. Mokshada and Vaikuntha Ekadashi are observed with Vishnu worship and fasting; local observance traditions may differ."
+    },
+    {
+      "date": "2026-12-21",
+      "name": "Soma Pradosha Vratam",
+      "telugu": "సోమ ప్రదోష వ్రతం",
+      "type": "Pradosha vratam",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "Ratnayog Hyderabad"
+      ],
+      "description": "A Pradosha observance falling on Monday, traditionally dedicated to Lord Shiva and worshipped during the evening twilight period."
+    },
+    {
+      "date": "2026-12-23",
+      "name": "Dattatreya Jayanti",
+      "telugu": "దత్తాత్రేయ జయంతి",
+      "type": "Festival",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "PanchangSaathi Hyderabad"
+      ],
+      "description": "The birth anniversary of Lord Dattatreya, honoured as the combined manifestation of the divine trinity."
+    },
+    {
+      "date": "2026-12-24",
+      "name": "Margashirsha Purnima",
+      "telugu": "మార్గశిర పౌర్ణమి",
+      "type": "Purnima",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "PanchangSaathi Hyderabad",
+        "Apna Panchang Hyderabad"
+      ],
+      "description": "The full-moon day of the Margashirsha month, observed with sacred bathing, charity and worship according to family tradition."
+    },
+    {
+      "date": "2026-12-26",
+      "name": "Akhuratha Sankashti Chaturthi",
+      "telugu": "అఖురథ సంకష్టహర చతుర్థి",
+      "type": "Sankashti vratam",
+      "sources": [
+        "Apna Panchang Hyderabad",
+        "Astrolal Hyderabad",
+        "Drik Panchang Hyderabad"
+      ],
+      "description": "A monthly Sankashti observance dedicated to Lord Ganesha, traditionally observed with fasting and Chandra darshan after moonrise."
+    },
+    {
+      "date": "2027-01-03",
+      "name": "Saphala Ekadashi",
+      "telugu": "సఫల ఏకాదశి",
+      "type": "Ekadashi vratam",
+      "sources": [
+        "Drik Panchang Telugu calendar",
+        "RealPanchang Hyderabad"
+      ],
+      "description": "A sacred Ekadashi dedicated to Lord Vishnu, observed through fasting, prayer and remembrance."
+    },
+    {
+      "date": "2027-01-05",
+      "name": "Bhauma Pradosha Vratam",
+      "telugu": "భౌమ ప్రదోష వ్రతం",
+      "type": "Pradosha vratam",
+      "sources": [
+        "Drik Panchang Telugu calendar",
+        "Divyakaal Hyderabad",
+        "Dhyayan Astro Hyderabad"
+      ],
+      "description": "A Pradosha observance on Tuesday, dedicated to Lord Shiva and traditionally worshipped during the evening twilight."
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Pausha Amavasya",
+      "telugu": "పుష్య అమావాస్య",
+      "type": "Amavasya",
+      "sources": [
+        "Drik Panchang Hyderabad",
+        "RealPanchang Hyderabad"
+      ],
+      "description": "The new-moon day of Pausha, often observed for ancestral remembrance, charity and prayer."
+    },
+    {
+      "date": "2027-01-14",
+      "name": "Bhogi",
+      "telugu": "భోగి",
+      "type": "Telangana festival",
+      "sources": [
+        "Telangana High Court 2027 holiday list",
+        "Drik Panchang Telugu calendar"
+      ],
+      "description": "The first day of the Sankranti harvest celebrations in Telangana and Andhra regions, associated with renewal and thanksgiving."
+    },
+    {
+      "date": "2027-01-15",
+      "name": "Makara Sankranti · Pongal",
+      "telugu": "మకర సంక్రాంతి · పొంగల్",
+      "type": "Telangana festival",
+      "sources": [
+        "Telangana High Court 2027 holiday list",
+        "Drik Panchang Telugu calendar"
+      ],
+      "description": "The Sun’s entry into Makara (Capricorn), celebrated as a harvest festival and seasonal transition."
+    },
+    {
+      "date": "2027-01-16",
+      "name": "Kanuma",
+      "telugu": "కనుమ",
+      "type": "Telangana festival",
+      "sources": [
+        "Telangana High Court 2027 holiday list"
+      ],
+      "description": "The third day of the Sankranti festival, traditionally associated with cattle, agriculture and gratitude for the harvest."
+    },
+    {
+      "date": "2027-01-18",
+      "name": "Pausha Putrada Ekadashi (Smarta)",
+      "telugu": "పుష్య పుత్రదా ఏకాదశి (స్మార్త)",
+      "type": "Smarta Ekadashi",
+      "sources": [
+        "Drik Panchang Telugu calendar"
+      ],
+      "description": "A Vishnu-focused Ekadashi observed by Smarta traditions; fasting and puja timings should follow the local family or temple almanac."
+    },
+    {
+      "date": "2027-01-19",
+      "name": "Gauna / Vaishnava Pausha Putrada Ekadashi",
+      "telugu": "గౌణ / వైష్ణవ పుష్య పుత్రదా ఏకాదశి",
+      "type": "Vaishnava Ekadashi",
+      "sources": [
+        "Drik Panchang Telugu calendar"
+      ],
+      "description": "The Vaishnava observance of Pausha Putrada Ekadashi, kept on the date determined by Vaishnava rules."
+    },
+    {
+      "date": "2027-01-20",
+      "name": "Budha Pradosha Vratam",
+      "telugu": "బుధ ప్రదోష వ్రతం",
+      "type": "Pradosha vratam",
+      "sources": [
+        "Drik Panchang Telugu calendar",
+        "Drishti Hyderabad"
+      ],
+      "description": "A Pradosha observance falling on Wednesday, dedicated to Lord Shiva during the evening twilight."
+    },
+    {
+      "date": "2027-01-22",
+      "name": "Pausha Purnima",
+      "telugu": "పుష్య పౌర్ణమి",
+      "type": "Purnima",
+      "sources": [
+        "Drik Panchang Telugu calendar",
+        "RealPanchang Hyderabad"
+      ],
+      "description": "The full-moon day of Pausha, observed with worship, charity and sacred bathing."
+    },
+    {
+      "date": "2027-01-25",
+      "name": "Lambodara Sankashti Chaturthi",
+      "telugu": "లంబోదర సంకష్టహర చతుర్థి",
+      "type": "Sankashti vratam",
+      "sources": [
+        "Drik Panchang Telugu calendar",
+        "Drishti Hyderabad",
+        "Apna Panchang Hyderabad"
+      ],
+      "description": "A monthly Ganesha vratam observed with fasting and prayers, traditionally concluded after moonrise and Chandra darshan."
+    },
+    {
+      "date": "2027-01-05",
+      "name": "Masik Shivaratri",
+      "telugu": "మాస శివరాత్రి",
+      "type": "Shivaratri vratam",
+      "sources": [
+        "Dhyayan Astro Hyderabad",
+        "Rutviju Hyderabad",
+        "Telugu Scope Panchangam"
+      ],
+      "description": "The monthly night sacred to Lord Shiva, observed with prayer, fasting and night worship."
+    }
+  ]
+}
