@@ -192,6 +192,9 @@ const PANCHANGA_ZONE = 'Asia/Kolkata';
 const PANCHANGA_LOCATION = {latitude:17.3850,longitude:78.4867};
 let panchangaEnginePromise = null;
 let panchangaRenderToken = 0;
+let homeDevotionalTimer = null;
+let homeDevotionalIndex = 0;
+let homeDevotionalTouchStartX = 0;
 
 function hyderabadDateKey(date) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -298,24 +301,107 @@ function renderHomePanchanga() {
   })();
 }
 
+
+function stopHomeDevotionalTimer() {
+  if (homeDevotionalTimer) clearTimeout(homeDevotionalTimer);
+  homeDevotionalTimer = null;
+}
+function homeDevotionalSlideHeight() {
+  const viewport = document.getElementById('devotionalCarouselViewport');
+  const slides = document.querySelectorAll('[data-devotional-slide]');
+  if (viewport && slides[homeDevotionalIndex]) viewport.style.height = slides[homeDevotionalIndex].scrollHeight + 'px';
+}
+function setHomeDevotionalSlide(index, userInitiated = false) {
+  const track = document.getElementById('devotionalCarouselTrack');
+  const slides = [...document.querySelectorAll('[data-devotional-slide]')];
+  const dots = [...document.querySelectorAll('[data-devotional-dot]')];
+  if (!track || !slides.length) return;
+  homeDevotionalIndex = (index + slides.length) % slides.length;
+  track.style.transform = 'translateX(-' + (homeDevotionalIndex * 100) + '%)';
+  slides.forEach((slide,i) => {
+    slide.setAttribute('aria-hidden',i === homeDevotionalIndex ? 'false' : 'true');
+    slide.inert = i !== homeDevotionalIndex;
+  });
+  dots.forEach((dot,i) => {
+    dot.classList.toggle('active',i === homeDevotionalIndex);
+    dot.setAttribute('aria-current',i === homeDevotionalIndex ? 'true' : 'false');
+  });
+  const label = document.getElementById('devotionalSlideLabel');
+  if (label) label.textContent = ['Ayyappa Darshan','Daily Wisdom',"Today's Practice"][homeDevotionalIndex];
+  requestAnimationFrame(homeDevotionalSlideHeight);
+  if (userInitiated) scheduleHomeDevotionalAdvance(9000);
+}
+function scheduleHomeDevotionalAdvance(delay) {
+  stopHomeDevotionalTimer();
+  if (document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  homeDevotionalTimer = setTimeout(() => {
+    setHomeDevotionalSlide(homeDevotionalIndex + 1);
+    scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
+  },delay);
+}
+function initHomeDevotionalCarousel() {
+  stopHomeDevotionalTimer();
+  homeDevotionalIndex = 0;
+  setHomeDevotionalSlide(0);
+  const viewport = document.getElementById('devotionalCarouselViewport');
+  if (!viewport) return;
+  viewport.addEventListener('keydown',event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); setHomeDevotionalSlide(homeDevotionalIndex + 1,true); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); setHomeDevotionalSlide(homeDevotionalIndex - 1,true); }
+  });
+  viewport.addEventListener('touchstart',event => {
+    homeDevotionalTouchStartX = event.changedTouches[0].clientX;
+    stopHomeDevotionalTimer();
+  },{passive:true});
+  viewport.addEventListener('touchend',event => {
+    const delta = event.changedTouches[0].clientX - homeDevotionalTouchStartX;
+    if (Math.abs(delta) > 45) setHomeDevotionalSlide(homeDevotionalIndex + (delta < 0 ? 1 : -1),true);
+    else scheduleHomeDevotionalAdvance(9000);
+  },{passive:true});
+  viewport.addEventListener('pointerdown',stopHomeDevotionalTimer,{passive:true});
+  viewport.addEventListener('pointerup',() => scheduleHomeDevotionalAdvance(9000),{passive:true});
+  viewport.addEventListener('focusin',stopHomeDevotionalTimer);
+  viewport.addEventListener('focusout',() => scheduleHomeDevotionalAdvance(10000));
+  window.addEventListener('resize',homeDevotionalSlideHeight,{passive:true});
+  scheduleHomeDevotionalAdvance(4000);
+}
+document.addEventListener('click',event => {
+  const dot = event.target.closest('[data-devotional-dot]');
+  if (dot) setHomeDevotionalSlide(Number(dot.dataset.devotionalDot),true);
+});
+document.addEventListener('toggle',event => {
+  if (!event.target.matches('.wisdom-bhavam')) return;
+  if (event.target.open) stopHomeDevotionalTimer();
+  else scheduleHomeDevotionalAdvance(10000);
+},true);
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) stopHomeDevotionalTimer();
+  else if (currentRoute.type === 'home') scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
+});
+
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
   const now = new Date();
-  const dateOptions = {day:'numeric',month:'long',year:'numeric'};
   const weekday = new Intl.DateTimeFormat('te-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
   const weekdayEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
-  const dateText = new Intl.DateTimeFormat('te-IN',{day:'numeric',month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const dayNumber = new Intl.DateTimeFormat('en-IN',{day:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const monthShort = new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:PANCHANGA_ZONE}).format(now).replace('.','').toUpperCase();
+  const monthYear = new Intl.DateTimeFormat('te-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const monthYearEnglish = new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
-  const weekdayNode = document.getElementById('todayWeekday');
-  const dateNode = document.getElementById('todayDate');
-  if (weekdayNode) weekdayNode.textContent = weekday;
-  if (dateNode) dateNode.textContent = dateText;
+  setText('todayWeekday',weekday);
   setText('todayWeekdayEnglish',weekdayEnglish);
+  setText('todayDateDay',dayNumber);
+  setText('todayDateMonthShort',monthShort);
+  setText('todayDateMonthYear',monthYear);
+  setText('todayDateMonthYearEnglish',monthYearEnglish);
   setNavigation('home');
+  renderDailyContent(now);
   renderHomePanchanga();
+  initHomeDevotionalCarousel();
 }
 
 function renderLibrary() {
