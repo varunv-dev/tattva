@@ -205,7 +205,7 @@ function dateForPanchanga(date) {
 async function getPanchangaResult(date) {
   if (!panchangaEnginePromise) {
     panchangaEnginePromise = import(PANCHANGA_ENGINE_URL).then(module => {
-      if (typeof module.getDailyPanchang !== 'function' || typeof module.computeFestivalsInRange !== 'function') throw new Error('Panchanga engine entry points are unavailable.');
+      if (typeof module.getDailyPanchang !== 'function') throw new Error('Panchanga engine entry point is unavailable.');
       return module;
     }).catch(error => {
       panchangaEnginePromise = null;
@@ -323,87 +323,97 @@ function pcDateFromKey(key){return new Date(key+'T12:00:00+05:30')}
 function pcShiftDate(key,days){const p=key.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+days,12)).toISOString().slice(0,10)}
 function pcTe(map,name){if(!name)return '—';const k=String(name).toLowerCase().replace(/[^a-z]/g,'_').replace(/^_+|_+$/g,'');return map[k]||map[k.split('_').pop()]||'—'}
 function pcBi(te,en){return '<span class="pc-te">'+(te||'—')+'</span><small class="pc-en">'+(en||'—')+'</small>'}
-async function pcFestivalRange(from,to){const mod=await panchangaEnginePromise;const rows=mod.computeFestivalsInRange(pcDateFromKey(from),pcDateFromKey(to),PANCHANGA_LOCATION,{timezone:PANCHANGA_ZONE,ayanamsa:'lahiri',language:'en',masaSystem:'amanta',region:'telangana'})||[];return rows.map(x=>({date:pcDateKey(x.date),festival:x.festival})).sort((a,b)=>a.date.localeCompare(b.date))}
 function pcDrawCalendar(rows){const y=pcCalendarMonth.getFullYear(),m=pcCalendarMonth.getMonth(),first=new Date(Date.UTC(y,m,1)).getUTCDay(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),selected=pcDateKey(panchangaSelectedDate),marks=new Set(rows.map(x=>x.date));const title=document.getElementById('pcMonthTitle'),grid=document.getElementById('pcMonthGrid');if(title)title.textContent=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric'}).format(new Date(y,m,15));if(!grid)return;let html=['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని'].map(x=>'<span class="pc-weekday">'+x+'</span>').join('');for(let i=0;i<first;i++)html+='<i class="pc-blank"></i>';for(let d=1;d<=days;d++){const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');html+='<button type="button" class="pc-day'+(k===selected?' selected':'')+(marks.has(k)?' marked':'')+'" data-pc-date="'+k+'">'+d+(marks.has(k)?'<i></i>':'')+'</button>'}grid.innerHTML=html}
 function pcFestivalList(id,rows,empty,clickable){const node=document.getElementById(id);if(!node)return;if(!rows.length){node.textContent=empty;return}node.innerHTML=rows.map(x=>{const f=x.festival;const date=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:PANCHANGA_ZONE}).format(pcDateFromKey(x.date));const type=({major:'ప్రధాన పర్వదినం · Major festival',minor:'ప్రత్యేక ఆచరణ · Observance',ekadashi:'ఏకాదశి వ్రతం · Ekadashi',smarta_ekadashi:'స్మార్త ఏకాదశి · Smarta',vaishnava_ekadashi:'వైష్ణవ ఏకాదశి · Vaishnava',pradosha:'ప్రదోష వ్రతం · Recurring',sankranti:'సంక్రాంతి · Solar transition'})[f.type]||'ఆచరణ · Observance';return '<button type="button" class="pc-festival" '+(clickable?'data-pc-date="'+x.date+'"':'')+'><span>'+date+'</span><strong>'+(PC_TE_FEST[f.key]||f.name)+'<small>'+f.name+'</small><em>'+type+'</em></strong>'+(clickable?'<b>›</b>':'')+'</button>'}).join('')}
 function pcMakeSankalpam(result,key){const t=result.angas.tithis[0],n=result.angas.nakshatras[0],y=result.angas.yogas[0],c=result.angas.karanas[0],day=PC_TE_WEEKDAYS[pcDateFromKey(key).getDay()],masa=result.calendar.chandramasa.amantaName||result.calendar.chandramasa.name||'—',masaTe=PC_TE_MASA[masa]||masa,paksha=String(t?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం';setText('pcSankalpam','శుభే శోభనే ముహూర్తే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, '+masaTe+' మాసే, '+paksha+', '+pcTe(PC_TE_TITHI,t?.name)+' తిథౌ, '+day+' వాసరే, '+pcTe(PC_TE_NAK,n?.name)+' నక్షత్రే, '+pcTe(PC_TE_YOGA,y?.name)+' యోగే, '+pcTe(PC_TE_KARANA,c?.name)+' కరణే, మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం నిత్యపూజాం కరిష్యే।');setText('pcSankalpamMeaning','For '+key+' ('+day+'), in '+masaTe+' ('+masa+'), '+paksha+', '+(t?.name||'—')+' tithi, '+(n?.name||'—')+' nakshatra, '+(y?.name||'—')+' yoga and '+(c?.name||'—')+' karana, I begin this daily worship with devotion to the Divine.')}
 function pcSelectDate(key){panchangaSelectedDate=pcDateFromKey(key);pcCalendarMonth=new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1);renderPanchangam()}
 let pcActiveSlide=0;
-function pcSetActiveSlide(index){pcActiveSlide=Math.max(0,Math.min(5,index));document.querySelectorAll('[data-pc-panel]').forEach((panel,i)=>{const active=i===pcActiveSlide;panel.hidden=!active;panel.classList.toggle('active',active)});document.querySelectorAll('[data-pc-slide]').forEach((tab,i)=>{const active=i===pcActiveSlide;tab.classList.toggle('active',active);if(active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current')});setText('pcSlideCount',(pcActiveSlide+1)+' / 6')}
+function pcSetActiveSlide(index){
+  pcActiveSlide=Math.max(0,Math.min(5,index));
+  const track=document.getElementById('pcSliderTrack');
+  if(track)track.style.transform='translateX(-'+(pcActiveSlide*100)+'%)';
+  document.querySelectorAll('[data-pc-slide]').forEach((dot,i)=>{
+    const active=i===pcActiveSlide;
+    dot.classList.toggle('active',active);
+    dot.setAttribute('aria-current',active?'true':'false');
+  });
+}
 
 function renderPanchangam() {
   currentRoute = {type:'panchangam'};
   main.innerHTML = `
     <section class="inner-page panchangam-page">
       <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
-      <div class="page-intro"><span class="page-symbol">☼</span><p class="eyebrow">DAILY CALENDAR · దిన పంచాంగం</p><h1>దిన పంచాంగం</h1><p>Detailed Panchangam · Hyderabad, India</p></div>
-      <div class="panchanga-controls">
-        <label for="panchangaSystem">Panchanga System</label>
-        <select id="panchangaSystem" class="tattva-select"><option value="drik">Drik Panchangam (Default)</option><option value="traditional">Traditional Panchangam</option></select>
-        <div id="siddhantaWrap" hidden><label for="siddhantaSelect">Siddhanta</label><select id="siddhantaSelect" class="tattva-select"><option value="surya">Surya Siddhanta</option><option value="other" disabled>Other Siddhanta · Coming soon</option></select><p class="select-note">Traditional calculations are not connected yet. Drik values are never substituted.</p></div>
+      <header class="pc-page-heading"><h1>పంచాంగం</h1><span>Hyderabad</span></header>
+      <div class="pc-system-control">
+        <label for="panchangaSystem">System</label>
+        <select id="panchangaSystem" class="tattva-select"><option value="drik">Drik Panchangam</option><option value="traditional">Traditional</option></select>
       </div>
       <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div></div>
       <section class="pc-calendar-card" aria-label="Monthly calendar">
         <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
         <div class="pc-calendar-grid" id="pcMonthGrid"></div>
-        <div class="pc-calendar-foot"><small>● Festival date</small><button type="button" id="pcToday">Today</button></div>
-        <p class="pc-hint">Select a date to view its Panchangam. Festival dates are marked.</p>
+        <div class="pc-calendar-foot"><small>Festival markers temporarily hidden while dates are verified</small><button type="button" id="pcToday">Today</button></div>
       </section>
       <section class="pc-slider-card" aria-label="Panchangam details">
-        <nav class="pc-slide-tabs" aria-label="Panchangam sections">
-          <button type="button" data-pc-slide="0" class="active" aria-current="page">Panchangam</button>
-          <button type="button" data-pc-slide="1">Sun & Moon</button>
-          <button type="button" data-pc-slide="2">Daily Timings</button>
-          <button type="button" data-pc-slide="3">Festivals</button>
-          <button type="button" data-pc-slide="4">Upcoming</button>
-          <button type="button" data-pc-slide="5">Sankalpam</button>
-        </nav>
         <div class="pc-slider-viewport" id="pcSliderViewport">
-          <section class="pc-slide active" data-pc-panel="0">
-            <h2>Panchangam</h2><div class="panchanga-grid">
-              <article><span>Vikram Samvat</span><strong id="pcVikram">—</strong></article>
-              <article><span>Shaka Samvat</span><strong id="pcShaka">—</strong></article>
-              <article><span>Lunar Masa</span><strong id="pcMasa">—</strong></article>
-              <article><span>Paksha</span><strong id="pcPaksha">—</strong></article>
-              <article><span>Tithi</span><strong id="pcTithi">—</strong></article>
-              <article><span>Vara</span><strong id="pcVara">—</strong></article>
-              <article><span>Nakshatra</span><strong id="pcNakshatra">—</strong></article>
-              <article><span>Yoga</span><strong id="pcYoga">—</strong></article>
-              <article><span>Karana</span><strong id="pcKarana">—</strong></article>
-            </div>
-          </section>
-          <section class="pc-slide" data-pc-panel="1" hidden>
-            <h2>Sun & Moon</h2><div class="panchanga-grid two-col">
-              <article><span>Sunrise</span><strong id="pcSunrise">—</strong></article><article><span>Sunset</span><strong id="pcSunset">—</strong></article>
-              <article><span>Moonrise</span><strong id="pcMoonrise">—</strong></article><article><span>Moonset</span><strong id="pcMoonset">—</strong></article>
-            </div>
-          </section>
-          <section class="pc-slide" data-pc-panel="2" hidden>
-            <h2>Daily Timings</h2><div class="panchanga-grid two-col">
-              <article><span>Rahu Kalam</span><strong id="pcRahu">—</strong></article><article><span>Yamagandam</span><strong id="pcYama">—</strong></article>
-              <article><span>Gulika Kalam</span><strong id="pcGulika">—</strong></article><article><span>Abhijit Muhurtham</span><strong id="pcAbhijit">—</strong></article>
-            </div>
-          </section>
-          <section class="pc-slide" data-pc-panel="3" hidden>
-            <h2>Today's Festivals</h2><div class="panchanga-empty" id="panchangaFestivals">Loading regional observances…</div>
-          </section>
-          <section class="pc-slide" data-pc-panel="4" hidden>
-            <h2>Upcoming Festivals</h2><p class="pc-hint">Next 90 days · Select a festival to jump to its date.</p><div id="pcUpcomingFestivals" class="pc-festival-list">Loading…</div>
-          </section>
-          <section class="pc-slide" data-pc-panel="5" hidden>
-            <h2>Sankalpam</h2><p class="pc-hint">Generated from the selected date · No personal details required.</p><p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p><p id="pcSankalpamMeaning" class="pc-hint"></p><button type="button" id="pcCopySankalpam" class="pc-copy">సంకల్పం కాపీ చేయండి · Copy Sankalpam</button>
-          </section>
+          <div class="pc-slider-track" id="pcSliderTrack">
+            <section class="pc-slide" data-pc-panel="0" aria-label="Panchangam">
+              <div class="pc-detail-list">
+                <div class="pc-detail-row"><span>Vikram Samvat</span><strong id="pcVikram">—</strong></div>
+                <div class="pc-detail-row"><span>Shaka Samvat</span><strong id="pcShaka">—</strong></div>
+                <div class="pc-detail-row"><span>Masa</span><strong id="pcMasa">—</strong></div>
+                <div class="pc-detail-row"><span>Paksha</span><strong id="pcPaksha">—</strong></div>
+                <div class="pc-detail-row"><span>Tithi</span><strong id="pcTithi">—</strong></div>
+                <div class="pc-detail-row"><span>Vara</span><strong id="pcVara">—</strong></div>
+                <div class="pc-detail-row"><span>Nakshatra</span><strong id="pcNakshatra">—</strong></div>
+                <div class="pc-detail-row"><span>Yoga</span><strong id="pcYoga">—</strong></div>
+                <div class="pc-detail-row"><span>Karana</span><strong id="pcKarana">—</strong></div>
+              </div>
+            </section>
+            <section class="pc-slide" data-pc-panel="1" aria-label="Sun and Moon">
+              <div class="pc-detail-list">
+                <div class="pc-detail-row"><span>Sunrise</span><strong id="pcSunrise">—</strong></div>
+                <div class="pc-detail-row"><span>Sunset</span><strong id="pcSunset">—</strong></div>
+                <div class="pc-detail-row"><span>Moonrise</span><strong id="pcMoonrise">—</strong></div>
+                <div class="pc-detail-row"><span>Moonset</span><strong id="pcMoonset">—</strong></div>
+              </div>
+            </section>
+            <section class="pc-slide" data-pc-panel="2" aria-label="Daily timings">
+              <div class="pc-detail-list">
+                <div class="pc-detail-row"><span>Rahu Kalam</span><strong id="pcRahu">—</strong></div>
+                <div class="pc-detail-row"><span>Yamagandam</span><strong id="pcYama">—</strong></div>
+                <div class="pc-detail-row"><span>Gulika Kalam</span><strong id="pcGulika">—</strong></div>
+                <div class="pc-detail-row"><span>Abhijit Muhurtham</span><strong id="pcAbhijit">—</strong></div>
+              </div>
+            </section>
+            <section class="pc-slide" data-pc-panel="3" aria-label="Today's festivals">
+              <div class="pc-festival-verification"><strong>Festival dates are being verified</strong><p>We are checking the Telangana festival calendar against a reliable local almanac. Unverified dates are intentionally not shown.</p></div>
+            </section>
+            <section class="pc-slide" data-pc-panel="4" aria-label="Upcoming festivals">
+              <div class="pc-festival-verification"><strong>Upcoming festivals · verification in progress</strong><p>The previous future-date feed was unreliable. We have temporarily withheld its dates rather than show incorrect festival information.</p></div>
+            </section>
+            <section class="pc-slide" data-pc-panel="5" aria-label="Sankalpam">
+              <p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p>
+              <p id="pcSankalpamMeaning" class="pc-hint"></p>
+              <button type="button" id="pcCopySankalpam" class="pc-copy">సంకల్పం కాపీ చేయండి · Copy Sankalpam</button>
+            </section>
+          </div>
         </div>
-        <div class="pc-slider-footer"><span id="pcSlideCount">1 / 6</span><span>Swipe or choose a section</span><div><button type="button" id="pcSlidePrev" aria-label="Previous section">‹</button><button type="button" id="pcSlideNext" aria-label="Next section">›</button></div></div>
+        <nav class="pc-slider-dots" aria-label="Choose Panchangam slide">
+          <button type="button" data-pc-slide="0" class="active" aria-label="Slide 1 of 6" aria-current="true"></button>
+          <button type="button" data-pc-slide="1" aria-label="Slide 2 of 6" aria-current="false"></button>
+          <button type="button" data-pc-slide="2" aria-label="Slide 3 of 6" aria-current="false"></button>
+          <button type="button" data-pc-slide="3" aria-label="Slide 4 of 6" aria-current="false"></button>
+          <button type="button" data-pc-slide="4" aria-label="Slide 5 of 6" aria-current="false"></button>
+          <button type="button" data-pc-slide="5" aria-label="Slide 6 of 6" aria-current="false"></button>
+        </nav>
       </section>
       <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Loading Drik calculations…</strong><p id="panchangaStatusText">Calculating Panchangam for Hyderabad.</p></div></div>
-      <p class="data-integrity-note panchanga-method-note">Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Telangana regional observances · Hyderabad. Panchanga values are displayed in Telugu.</p>
+      <p class="data-integrity-note panchanga-method-note">Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad.</p>
     </section>`;
   const savedSystem=localStorage.getItem('tattva-panchanga-system')||'drik';
-  const savedSiddhanta=localStorage.getItem('tattva-siddhanta')||'surya';
   document.getElementById('panchangaSystem').value=savedSystem;
-  document.getElementById('siddhantaSelect').value=savedSiddhanta;
-  document.getElementById('siddhantaWrap').hidden=savedSystem!=='traditional';
   const dateKey=hyderabadDateKey(panchangaSelectedDate);
   setText('panchangaDate',new Intl.DateTimeFormat('en-IN',{timeZone:PANCHANGA_ZONE,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateForPanchanga(panchangaSelectedDate)));
   setNavigation('home');
@@ -411,11 +421,11 @@ function renderPanchangam() {
   const token=++panchangaRenderToken;
   pcDrawCalendar([]);
   if(savedSystem==='traditional'){
-    setText('panchangaStatusTitle','Traditional Panchangam is planned');
-    setText('panchangaStatusText','Selected tradition: '+(savedSiddhanta==='surya'?'Surya Siddhanta':'Other Siddhanta')+'. Its verified calculation source is not connected; Drik values are not substituted.');
-    setText('panchangaFestivals','Verified traditional observances will appear when the selected Siddhanta source is implemented.');
-    setText('pcUpcomingFestivals','Traditional upcoming festivals are not available until that source is connected.');
+    setText('panchangaStatusTitle','Traditional Panchangam is not connected');
+    setText('panchangaStatusText','Traditional calculations are not yet available. Drik values are not substituted.');
     ['pcVikram','pcShaka','pcMasa','pcPaksha','pcTithi','pcVara','pcNakshatra','pcYoga','pcKarana','pcSunrise','pcSunset','pcMoonrise','pcMoonset','pcRahu','pcYama','pcGulika','pcAbhijit'].forEach(id=>setText(id,'—'));
+    setText('pcSankalpam','సాంప్రదాయ పంచాంగ గణన అందుబాటులో లేదు.');
+    setText('pcSankalpamMeaning','Traditional Panchangam calculations are not connected yet.');
     return;
   }
   (async()=>{
@@ -438,24 +448,14 @@ function renderPanchangam() {
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
       setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));
-      const festivals=Array.isArray(result.festivals)?result.festivals:[];
-      pcFestivalList('panchangaFestivals',festivals.map(festival=>({date:dateKey,festival})),'No listed observances for this day in the Telangana regional calendar.',false);
       pcMakeSankalpam(result,dateKey);
       setText('panchangaStatusTitle','Drik Panchangam calculated · దృక్ పంచాంగం');
-      setText('panchangaStatusText','Hyderabad · Lahiri ayanamsa · Telugu Amanta month. Angas are read at local sunrise; end times are shown where available.');
-      const monthStart=pcCalendarMonth.getFullYear()+'-'+String(pcCalendarMonth.getMonth()+1).padStart(2,'0')+'-01';
-      const monthEnd=pcShiftDate(monthStart,new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()+1,0).getDate());
-      const ranges=await Promise.all([pcFestivalRange(monthStart,monthEnd),pcFestivalRange(dateKey,pcShiftDate(dateKey,90))]);
-      if(token!==panchangaRenderToken||currentRoute.type!=='panchangam')return;
-      pcDrawCalendar(ranges[0]);
-      pcFestivalList('pcUpcomingFestivals',ranges[1],'No listed festivals in the next 90 days.',true);
+      setText('panchangaStatusText','Hyderabad · Lahiri ayanamsa · Telugu Amanta month. Angas are read at local sunrise.');
     }catch(error){
       if(token!==panchangaRenderToken||currentRoute.type!=='panchangam')return;
       console.error('Panchangam failed:',error);
       setText('panchangaStatusTitle','Panchangam could not be calculated');
-      setText('panchangaStatusText','Calculation or festival data is unavailable. Check your connection; no estimated values are shown.');
-      setText('panchangaFestivals','Festival data unavailable.');
-      setText('pcUpcomingFestivals','Upcoming festival data unavailable.');
+      setText('panchangaStatusText','Calculation data is unavailable. Check your connection; no estimated values are shown.');
     }
   })();
 }
@@ -701,8 +701,6 @@ document.addEventListener('click', event => {
   const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
-  if(event.target.closest('#pcSlidePrev')){pcSetActiveSlide(pcActiveSlide-1);return;}
-  if(event.target.closest('#pcSlideNext')){pcSetActiveSlide(pcActiveSlide+1);return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
   if(event.target.closest('#pcNextMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()+1,1);renderPanchangam();return;}
   if(event.target.closest('#pcToday')){pcSelectDate(hyderabadDateKey(new Date()));return;}
