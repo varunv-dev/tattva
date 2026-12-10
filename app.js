@@ -262,7 +262,6 @@ function renderHomePanchanga() {
   (async () => {
     try {
       const now = new Date();
-  renderDailyContent(now);
       let panchangaDate = now;
       let result = await getPanchangaResult(now);
       if (result?.sun?.rise && now < result.sun.rise) {
@@ -362,7 +361,6 @@ function initHomeDevotionalCarousel() {
   viewport.addEventListener('pointerup',() => scheduleHomeDevotionalAdvance(9000),{passive:true});
   viewport.addEventListener('focusin',stopHomeDevotionalTimer);
   viewport.addEventListener('focusout',() => scheduleHomeDevotionalAdvance(10000));
-  window.addEventListener('resize',homeDevotionalSlideHeight,{passive:true});
   scheduleHomeDevotionalAdvance(4000);
 }
 document.addEventListener('click',event => {
@@ -371,9 +369,11 @@ document.addEventListener('click',event => {
 });
 document.addEventListener('toggle',event => {
   if (!event.target.matches('.wisdom-bhavam')) return;
+  requestAnimationFrame(homeDevotionalSlideHeight);
   if (event.target.open) stopHomeDevotionalTimer();
   else scheduleHomeDevotionalAdvance(10000);
 },true);
+window.addEventListener('resize',homeDevotionalSlideHeight,{passive:true});
 document.addEventListener('visibilitychange',() => {
   if (document.hidden) stopHomeDevotionalTimer();
   else if (currentRoute.type === 'home') scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
