@@ -218,7 +218,8 @@ async function getPanchangaResult(date) {
     ayanamsa:'lahiri',
     language:'en',
     masaSystem:'amanta',
-    region:'telangana'
+    region:'telangana',
+    computeEndTimes:true
   });
 }
 function localClock(value) {
@@ -233,11 +234,14 @@ function angaLabel(item) {
   const end = localClock(item.endTimeLocal);
   return end === '—' ? item.name : `${item.name} · ${end}`;
 }
-function pcAngaValue(item,map) {
+function pcAngaValue(item,map,dateKey) {
   if (!item) return '—';
   const name=pcTe(map,item.name);
   const end=localClock(item.endTimeLocal);
-  return end==='—' ? name : name+' · '+end+' వరకు';
+  if(end==='—')return name;
+  const endDate=item.endTimeLocal.slice(0,10);
+  const nextDay=endDate&&dateKey&&endDate!==dateKey?' · '+new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',timeZone:PANCHANGA_ZONE}).format(new Date(item.endTimeLocal)):'';
+  return name+' · '+end+nextDay+' వరకు';
 }
 function setText(id,value) {
   const node = document.getElementById(id);
@@ -435,6 +439,15 @@ function renderPanchangam() {
   pcSetActiveSlide(0);
   const token=++panchangaRenderToken;
   pcDrawCalendar([]);
+  pcGetFestivalCalendar().then(calendar=>{
+    if(token===panchangaRenderToken&&currentRoute.type==='panchangam')pcRenderFestivalPanels(calendar,dateKey);
+  }).catch(festivalError=>{
+    console.error('Festival calendar failed:',festivalError);
+    if(token===panchangaRenderToken&&currentRoute.type==='panchangam'){
+      pcFestivalList('pcTodayFestivals',[],'Festival calendar could not be loaded. No estimated dates are shown.',false);
+      pcFestivalList('pcUpcomingFestivals',[],'Festival calendar could not be loaded. No estimated dates are shown.',false);
+    }
+  });
   if(savedSystem==='traditional'){
     setText('panchangaStatusTitle','Traditional Panchangam is not connected');
     setText('panchangaStatusText','Traditional calculations are not yet available. Drik values are not substituted.');
@@ -454,26 +467,16 @@ function renderPanchangam() {
       pcSetBi('pcShaka',String(result.calendar.samvat.shakaSamvat??'—'),'');
       pcSetBi('pcMasa',PC_TE_MASA[masa]||masa,'');
       pcSetBi('pcPaksha',String(tithi?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం','');
-      pcSetBi('pcTithi',pcAngaValue(tithi,PC_TE_TITHI),'');
+      pcSetBi('pcTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey),'');
       pcSetBi('pcVara',PC_TE_WEEKDAYS[dateForPanchanga(panchangaSelectedDate).getDay()],'');
-      pcSetBi('pcNakshatra',pcAngaValue(nakshatra,PC_TE_NAK),'');
-      pcSetBi('pcYoga',pcAngaValue(yoga,PC_TE_YOGA),'');
-      pcSetBi('pcKarana',pcAngaValue(karana,PC_TE_KARANA),'');
+      pcSetBi('pcNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey),'');
+      pcSetBi('pcYoga',pcAngaValue(yoga,PC_TE_YOGA,dateKey),'');
+      pcSetBi('pcKarana',pcAngaValue(karana,PC_TE_KARANA,dateKey),'');
       setText('pcSunrise',localClock(result.sun.riseLocal));setText('pcSunset',localClock(result.sun.setLocal));
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
       setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));
       pcMakeSankalpam(result,dateKey);
-      try {
-        const festivalCalendar=await pcGetFestivalCalendar();
-        if(token!==panchangaRenderToken||currentRoute.type!=='panchangam')return;
-        pcRenderFestivalPanels(festivalCalendar,dateKey);
-      } catch(festivalError) {
-        console.error('Festival calendar failed:',festivalError);
-        pcDrawCalendar([]);
-        pcFestivalList('pcTodayFestivals',[],'Festival calendar could not be loaded. No estimated dates are shown.',false);
-        pcFestivalList('pcUpcomingFestivals',[],'Festival calendar could not be loaded. No estimated dates are shown.',false);
-      }
       setText('panchangaStatusTitle','Drik Panchangam calculated · దృక్ పంచాంగం');
       setText('panchangaStatusText','Hyderabad · Lahiri ayanamsa · Telugu Amanta month. Angas are read at local sunrise.');
     }catch(error){
