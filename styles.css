@@ -930,3 +930,20 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 #home .wisdom-bhavam summary small{font-family:var(--font-body);font-size:9px;font-weight:500;color:var(--muted)}
 #home .wisdom-bhavam .wisdom-source{display:block;margin:7px 0 0;font-size:10px;line-height:1.6;color:var(--muted)}
 @media(min-width:700px){#home .panchanga-essential{grid-template-columns:150px 1fr}#home .wisdom-verse{font-size:22px}}
+
+
+/* Home date: Telugu headline with quiet English companion */
+#home .home-date-card>div strong{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:16px;line-height:1.55;font-weight:700}
+#home .home-date-card>div>small{font-size:9px;line-height:1.35;color:var(--muted)}
+#home .home-date-card time{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;line-height:1.5;color:var(--gold)}
+#home .home-date-card .eyebrow{font-size:8px}
+#home .panchanga-essentials{display:grid;grid-template-columns:1fr 1fr;gap:7px;border:0}
+#home .panchanga-essential{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:76px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+#home .panchanga-essential>span{display:flex;flex-direction:row;align-items:baseline;gap:5px}
+#home .panchanga-essential>span b{font-size:11px}
+#home .panchanga-essential>span small{font-size:8px}
+#home .panchanga-essential>strong{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:13px;line-height:1.45}
+#home .panchanga-essential>strong small{font-size:8px}
+#home .wisdom-transliteration{font-family:var(--font-body);font-size:11px;line-height:1.65;letter-spacing:.1px;color:var(--muted);margin:0}
+#home .wisdom-bhavam .wisdom-source{font-size:11px;line-height:1.75;color:var(--ink)}
+@media(min-width:700px){#home .panchanga-essentials{grid-template-columns:repeat(4,minmax(0,1fr))}#home .panchanga-essential{min-height:84px}}
