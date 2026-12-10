@@ -327,7 +327,7 @@ function pcSelectDate(key){panchangaSelectedDate=pcDateFromKey(key);pcCalendarMo
 
 function renderPanchangam() {
   currentRoute = {type:'panchangam'};
-  main.innerHTML = \`
+  main.innerHTML = `
     <section class="inner-page panchangam-page">
       <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
       <div class="page-intro"><span class="page-symbol">☼</span><p class="eyebrow">DAILY CALENDAR · దిన పంచాంగం</p><h1>దిన పంచాంగం</h1><p>Detailed Panchangam · Hyderabad, India</p></div>
@@ -383,7 +383,7 @@ function renderPanchangam() {
         <div class="pc-accordion-body"><p class="pc-hint">Generated from the selected date · No personal details required.</p><p id="pcSankalpam" class="pc-sankalpam">సంకల్పం లోడ్ అవుతోంది…</p><p id="pcSankalpamMeaning" class="pc-hint"></p><button type="button" id="pcCopySankalpam" class="pc-copy">సంకల్పం కాపీ చేయండి · Copy Sankalpam</button></div>
       </details>
       <p class="data-integrity-note panchanga-method-note">Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Telangana regional observances · Hyderabad. Telugu names are mapped from the engine's English identifiers.</p>
-    </section>\`;
+    </section>`;
   const savedSystem=localStorage.getItem('tattva-panchanga-system')||'drik';
   const savedSiddhanta=localStorage.getItem('tattva-siddhanta')||'surya';
   document.getElementById('panchangaSystem').value=savedSystem;
