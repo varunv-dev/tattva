@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v35';
+const CACHE='tattva-shell-v36';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 const FILES=['./','./index.html','./styles.css','./app.js','./data/ayyappa-pooja.html','./data/daily-mantras.html','./data/ayyappa-bhajans.html','./data/shiva-bhajans.html','./data/ganesh-bhajans.html','./data/subramanya-bhajans.html','./data/festivals-2026-27.json','./manifest.webmanifest','./assets/tattva-hero.jpeg','./assets/tattva-app-icon.png','./apple-touch-icon.png'];
 
