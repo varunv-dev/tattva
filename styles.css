@@ -699,3 +699,44 @@ body.dark .pooja-handbook .meaning-label,body.dark .pooja-handbook .meaning-cont
   .inner-page{padding-top:12px}
   .page-intro,.detail-heading{padding-top:10px;padding-bottom:16px}
 }
+
+
+/* Panchangam collapsible panels, Telugu-first bilingual values and calendar */
+.pc-accordion{margin:12px 0;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
+.pc-accordion>summary{min-height:64px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.pc-accordion>summary::-webkit-details-marker{display:none}
+.pc-accordion>summary>span{display:flex;align-items:center;gap:12px}
+.pc-accordion>summary>span>b{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--surface-2);font-size:18px;font-weight:500}
+.pc-accordion>summary>span>strong{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;line-height:1.5}
+.pc-accordion>summary small{display:block;font-family:inherit;font-size:10px;color:var(--muted);font-weight:500}
+.pc-accordion>summary>i{font-style:normal;color:var(--gold);font-size:20px;transition:transform .2s}
+.pc-accordion[open]>summary>i{transform:rotate(180deg)}
+.pc-accordion-body{padding:0 12px 14px;border-top:1px solid var(--line)}
+.pc-accordion-body>.panchanga-grid{margin-top:12px}
+.pc-accordion .panchanga-grid article span{display:flex;flex-direction:column;gap:2px;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:11px}
+.pc-accordion .panchanga-grid article span small{font-size:9px;color:var(--muted)}
+.pc-accordion .panchanga-grid article strong{display:flex;flex-direction:column;gap:2px}
+.pc-te{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:13px;line-height:1.5;font-weight:700}
+.pc-en{font-size:10px;line-height:1.4;color:var(--muted);font-weight:500}
+.pc-calendar-head{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.pc-calendar-head strong{font-family:var(--font-display);font-size:16px;font-weight:500}
+.pc-calendar-head button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:22px}
+.pc-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pc-weekday{text-align:center;padding:5px 0;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:9px;color:var(--muted);font-weight:700}
+.pc-day{height:42px;position:relative;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.pc-day.selected{background:var(--green);color:#fff;font-weight:700}
+.pc-day.marked:after,.pc-day>i{content:"";position:absolute;bottom:5px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.pc-day-blank{height:42px}
+.pc-calendar-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.pc-calendar-foot small,.pc-hint{font-size:10px;line-height:1.55;color:var(--muted)}
+.pc-calendar-foot button,.pc-copy{border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:10px}
+.pc-festival-list{display:grid;gap:7px;padding-top:10px}
+.pc-festival{width:100%;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink);text-align:left}
+.pc-festival>span{min-width:67px;font-size:9px;color:var(--gold);font-weight:700}
+.pc-festival strong{display:flex;flex:1;flex-direction:column;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:11px;line-height:1.5}
+.pc-festival strong small{font-size:9px;color:var(--muted);font-weight:500}
+.pc-festival em{font-style:normal;font-size:9px;color:var(--muted)}
+.pc-festival>b{font-size:19px;color:var(--gold)}
+.pc-sankalpam{padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:13px;line-height:2}
+.pc-copy{width:100%;border-radius:11px;padding:12px;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-weight:700;border-color:var(--gold-soft)}
+body.dark .pc-day.selected{background:var(--gold);color:#17231d}
