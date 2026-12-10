@@ -720,6 +720,86 @@ function makePoojaSectionsCollapsible(target) {
   });
 }
 
+
+let dailyMantraSourcePromise = null;
+function loadDailyMantraSource() {
+  if (!dailyMantraSourcePromise) {
+    dailyMantraSourcePromise = fetch('./data/daily-mantras.html')
+      .then(response => { if (!response.ok) throw new Error('Unable to load mantras'); return response.text(); })
+      .then(html => {
+        const container = document.createElement('div');
+        container.innerHTML = html;
+        return container;
+      })
+      .catch(error => { dailyMantraSourcePromise = null; throw error; });
+  }
+  return dailyMantraSourcePromise;
+}
+function mantraEntry(id) {
+  return loadDailyMantraSource().then(source => source.querySelector('[data-mantra-id="' + id + '"]'));
+}
+function mantraPageShell(content, extraClass = '') {
+  main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
+}
+async function renderMantraLibrary(categoryKey = 'mantra') {
+  currentRoute = {type:'mantra-library',categoryKey};
+  document.body.classList.remove('mantra-reading-mode');
+  setNavigation('library');
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>నిత్య ప్రార్థనలు &amp; మంత్రాలు</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  try {
+    const source = await loadDailyMantraSource();
+    if (currentRoute.type !== 'mantra-library') return;
+    const entries = Array.from(source.querySelectorAll('[data-mantra-id]'));
+    const daily = entries.filter(entry => entry.dataset.mantraGroup === 'daily');
+    const gayatriCount = entries.filter(entry => entry.dataset.mantraGroup === 'gayatri').length;
+    const rows = daily.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Daily prayer')).join('');
+    const gayatri = '<button class="mantra-menu-row" type="button" data-mantra-list="daily-gayatri"><span class="mantra-row-copy"><strong>దేవతా గాయత్రీ మంత్రాలు</strong><small>Daily Gayatri Mantras · ' + gayatriCount + ' mantras</small></span><span class="entry-arrow">›</span></button>';
+    const menu = document.getElementById('mantraMenu');
+    if (menu) menu.innerHTML = rows + gayatri;
+  } catch (_) {
+    const menu = document.getElementById('mantraMenu');
+    if (menu) menu.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+  }
+}
+function mantraMenuRow(id, title, purpose) {
+  return '<button class="mantra-menu-row" type="button" data-mantra-open="' + id + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>' + purpose + '</small></span><span class="entry-arrow">›</span></button>';
+}
+async function renderMantraList(listId) {
+  currentRoute = {type:'mantra-list',listId};
+  document.body.classList.remove('mantra-reading-mode');
+  setNavigation('library');
+  mantraPageShell('<button class="back-link" type="button" data-mantra-home><span>←</span> Daily Prarthanas</button><div class="mantra-page-heading compact"><span class="eyebrow">DAILY PRARTHANAS · GAYATRI</span><h1>దేవతా గాయత్రీ మంత్రాలు</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  try {
+    const source = await loadDailyMantraSource();
+    if (currentRoute.type !== 'mantra-list' || currentRoute.listId !== listId) return;
+    const entries = Array.from(source.querySelectorAll('[data-mantra-group="gayatri"]'));
+    const list = document.getElementById('mantraList');
+    if (list) list.innerHTML = entries.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Gayatri mantra')).join('');
+  } catch (_) {
+    const list = document.getElementById('mantraList');
+    if (list) list.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+  }
+}
+async function renderMantraReader(id) {
+  currentRoute = {type:'mantra-read',id};
+  document.body.classList.add('mantra-reading-mode');
+  setNavigation('library');
+  mantraPageShell('<div class="mantra-reader-top"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to mantra list">←</button><span>మంత్ర జపం · MANTRA</span></div><div id="mantraReaderContent" class="mantra-reader-content"><p class="page-note">మంత్రం లోడ్ అవుతోంది…</p></div>','mantra-reading-page');
+  try {
+    const entry = await mantraEntry(id);
+    if (!entry || currentRoute.type !== 'mantra-read' || currentRoute.id !== id) return;
+    const title = entry.dataset.title || entry.dataset.menuTitle || 'Mantra';
+    const purpose = entry.dataset.purpose || '';
+    const verse = entry.querySelector('.sanskrit')?.outerHTML || '';
+    const meaning = entry.querySelector('.mantra-meaning');
+    const instruction = entry.querySelector('.mantra-instruction');
+    const reader = document.getElementById('mantraReaderContent');
+    if (reader) reader.innerHTML = '<p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1><div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
+  } catch (_) {
+    const reader = document.getElementById('mantraReaderContent');
+    if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+  }
+}
 function renderItem(id, categoryKey) {
   const category = categories[categoryKey];
   const item = allItems.find(entry => entry.id === id);
@@ -728,27 +808,7 @@ function renderItem(id, categoryKey) {
   setNavigation('library');
 
   if (id === 'daily-mantras') {
-    main.innerHTML = `
-      <section class="inner-page detail-page">
-        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
-        <div class="detail-heading">
-          <span class="page-symbol">🙏</span>
-          <p class="eyebrow">TATTVA · MANTRAS &amp; STOTRAMS</p>
-          <h1>నిత్య ప్రార్థనలు &amp; మంత్రాలు</h1>
-          <p>దైనందిన ఆచరణ, పవిత్ర జలం, అన్నపూర్ణ ప్రార్థన మరియు దేవతా గాయత్రీ మంత్రాలు</p>
-        </div>
-        <div id="dailyMantrasContent" class="pooja-handbook"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>
-      </section>`;
-    fetch('./data/daily-mantras.html')
-      .then(response => { if (!response.ok) throw new Error('Unable to load mantras'); return response.text(); })
-      .then(html => {
-        const target = document.getElementById('dailyMantrasContent');
-        if (target && currentRoute.type === 'item' && currentRoute.id === id) target.innerHTML = html;
-      })
-      .catch(() => {
-        const target = document.getElementById('dailyMantrasContent');
-        if (target) target.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
-      });
+    renderMantraLibrary(categoryKey);
     return;
   }
 
@@ -868,8 +928,10 @@ function renderItem(id, categoryKey) {
 function navigate(hash, push = true) {
   if (push) history.pushState({}, '', hash);
   const route = hash.replace(/^#/, '');
-  if (!route || route === 'home') return renderHome();
+  if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
   const parts = route.split('/');
+  if (parts[0] === 'mantra-list') return renderMantraList(parts[1]);
+  if (parts[0] === 'mantra-read') return renderMantraReader(parts[1]);
   if (parts[0] === 'category') return renderCategory(parts[1]);
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
@@ -921,6 +983,27 @@ document.addEventListener('click', event => {
   const categoryButton = event.target.closest('.category-card');
   if (categoryButton) {
     navigate(`#category/${categoryButton.dataset.category}`);
+    return;
+  }
+
+  const mantraOpen = event.target.closest('[data-mantra-open]');
+  if (mantraOpen) { navigate('#mantra-read/' + mantraOpen.dataset.mantraOpen); return; }
+  const mantraList = event.target.closest('[data-mantra-list]');
+  if (mantraList) { navigate('#mantra-list/' + mantraList.dataset.mantraList); return; }
+  if (event.target.closest('[data-mantra-home]')) { navigate('#item/daily-mantras'); return; }
+  if (event.target.closest('[data-mantra-return]')) {
+    const id = currentRoute.id;
+    const sourcePromise = mantraEntry(id);
+    sourcePromise.then(entry => navigate(entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras'));
+    return;
+  }
+  const fontButton = event.target.closest('[data-mantra-font]');
+  if (fontButton) {
+    const verse = document.querySelector('.mantra-reader-verse .sanskrit');
+    if (verse) {
+      const current = parseFloat(getComputedStyle(verse).fontSize) || 22;
+      verse.style.fontSize = Math.max(18, Math.min(34, current + (fontButton.dataset.mantraFont === 'up' ? 2 : -2))) + 'px';
+    }
     return;
   }
 
