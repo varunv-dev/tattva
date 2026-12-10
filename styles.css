@@ -810,3 +810,13 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 .pc-sankalpam{margin:0 0 9px}
 .panchangam-page>.panchanga-status{margin-top:12px}
 @media(min-width:700px){.panchangam-page{max-width:700px}.pc-page-heading h1{font-size:25px}.pc-detail-row{min-height:43px}.pc-slide{padding:8px 18px 10px}}
+
+
+/* Panchangam slide labels: compact, clear section identity */
+.pc-slide-heading{font-family:var(--font-display);font-size:13px!important;line-height:1.35;font-weight:750!important;letter-spacing:.12px;margin:3px 2px 8px!important;color:var(--ink)}
+.pc-slide .pc-festival-list{display:grid;gap:7px;padding:0 0 4px}
+.pc-slide .pc-festival{padding:9px 8px;gap:8px}
+.pc-slide .pc-festival>span{min-width:62px;font-size:9px}
+.pc-slide .pc-festival strong{font-size:12px;line-height:1.45}
+.pc-slide .pc-festival strong small{display:block;font-size:9px}
+.pc-slide .pc-festival strong em{display:block;font-size:9px;font-style:normal;color:var(--muted);font-weight:500;margin-top:2px}
