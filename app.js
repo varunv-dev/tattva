@@ -311,6 +311,10 @@ function renderLibrary() {
 
 const PC_TE_WEEKDAYS=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
 const PC_TE_TITHI={pratipada:'పాడ్యమి',dwitiya:'విదియ',tritiya:'తదియ',chaturthi:'చవితి',panchami:'పంచమి',shashthi:'షష్ఠి',saptami:'సప్తమి',ashtami:'అష్టమి',navami:'నవమి',dashami:'దశమి',ekadashi:'ఏకాదశి',dwadashi:'ద్వాదశి',trayodashi:'త్రయోదశి',chaturdashi:'చతుర్దశి',purnima:'పౌర్ణమి',amavasya:'అమావాస్య'};
+const PC_TE_YOGA={vishkambha:'విష్కంభం',priti:'ప్రీతి',ayushman:'ఆయుష్మాన్',saubhagya:'సౌభాగ్యం',shobhana:'శోభనం',atiganda:'అతిగండం',sukarma:'సుకర్మ',dhriti:'ధృతి',shula:'శూలం',ganda:'గండం',vriddhi:'వృద్ధి',dhruva:'ధ్రువం',vyaghata:'వ్యాఘాతం',harshana:'హర్షణం',vajra:'వజ్రం',siddhi:'సిద్ధి',vyatipata:'వ్యతీపాతం',variyan:'వరీయాన్',parigha:'పరిఘం',shiva:'శివం',siddha:'సిద్ధం',sadhya:'సాధ్యం',shubha:'శుభం',shukla:'శుక్లం',brahma:'బ్రహ్మ',indra:'ఇంద్రం',vaidhriti:'వైధృతి'};
+const PC_TE_KARANA={bava:'బవ',balava:'బాలవ',kaulava:'కౌలవ',taitila:'తైతుల',gara:'గరజ',vanija:'వణిజ',vishti:'విష్టి',shakuni:'శకుని',chatushpada:'చతుష్పాద',naga:'నాగ',kimstughna:'కింస్తుఘ్న'};
+const PC_TE_MASA={Chaitra:'చైత్రం',Vaishakha:'వైశాఖం',Jyeshtha:'జ్యేష్ఠం',Ashadha:'ఆషాఢం',Shravana:'శ్రావణం',Bhadrapada:'భాద్రపదం',Ashwayuja:'ఆశ్వయుజం',Ashvina:'ఆశ్వయుజం',Kartika:'కార్తీకం',Margashirsha:'మార్గశిరం',Pausha:'పుష్యం',Magha:'మాఘం',Phalguna:'ఫాల్గుణం'};
+function pcSetBi(id,te,en){const node=document.getElementById(id);if(node)node.innerHTML=pcBi(te,en)}
 const PC_TE_NAK={ashwini:'అశ్విని',bharani:'భరణి',krittika:'కృత్తిక',rohini:'రోహిణి',mrigashira:'మృగశిర',ardra:'ఆరుద్ర',punarvasu:'పునర్వసు',pushya:'పుష్యమి',ashlesha:'ఆశ్లేష',magha:'మఖ',purva_phalguni:'పుబ్బ',uttara_phalguni:'ఉత్తర',hasta:'హస్త',chitra:'చిత్త',swati:'స్వాతి',vishakha:'విశాఖ',anuradha:'అనూరాధ',jyeshtha:'జ్యేష్ఠ',mula:'మూల',purva_ashadha:'పూర్వాషాఢ',uttara_ashadha:'ఉత్తరాషాఢ',shravana:'శ్రవణం',dhanishta:'ధనిష్ఠ',shatabhisha:'శతభిషం',purva_bhadrapada:'పూర్వాభాద్ర',uttara_bhadrapada:'ఉత్తరాభాద్ర',revati:'రేవతి'};
 const PC_TE_FEST={ugadi:'ఉగాది',rama_navami:'శ్రీరామ నవమి',akshaya_tritiya:'అక్షయ తృతీయ',guru_purnima:'గురు పౌర్ణమి',nag_panchami:'నాగ పంచమి',raksha_bandhan:'రక్షాబంధన్',krishna_janmashtami:'శ్రీకృష్ణ జన్మాష్టమి',ganesh_chaturthi:'వినాయక చవితి',ganesha_chaturthi:'వినాయక చవితి',mahalaya_amavasya:'మహాలయ అమావాస్య',navratri:'శరన్నవరాత్రులు',durga_ashtami:'దుర్గాష్టమి',vijaya_dashami:'విజయదశమి',dussehra:'దసరా',dhanteras:'ధనత్రయోదశి',narak_chaturdashi:'నరక చతుర్దశి',diwali:'దీపావళి',holika_dahan:'హోలికా దహనం',holi:'హోలీ',maha_shivaratri:'మహాశివరాత్రి',sankranti:'సంక్రాంతి',makara_sankranti:'మకర సంక్రాంతి',pongal:'పొంగల్',ratha_saptami:'రథసప్తమి',skanda_shashthi:'స్కంద షష్ఠి',ayyappa_makara_jyothi:'అయ్యప్ప మకరజ్యోతి',onam:'ఓణం',karthigai_deepam:'కార్తీక దీపం',ekadashi:'ఏకాదశి',pradosha:'ప్రదోష వ్రతం',masik_shivaratri:'మాస శివరాత్రి',sankashti_chaturthi:'సంకష్టహర చతుర్థి',vaikuntha_ekadashi:'వైకుంఠ ఏకాదశి'};
 let pcCalendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
@@ -408,15 +412,15 @@ function renderPanchangam() {
       if(!result)throw new Error('No sunrise result');
       const tithi=result.angas.tithis[0],nakshatra=result.angas.nakshatras[0],yoga=result.angas.yogas[0],karana=result.angas.karanas[0];
       const masa=result.calendar.chandramasa.amantaName||result.calendar.chandramasa.name||'—';
-      setText('pcVikram',pcBi('విక్రమ సంవత్సరం',result.calendar.samvat.vikramSamvat));
-      setText('pcShaka',pcBi('శక సంవత్సరం',result.calendar.samvat.shakaSamvat));
-      setText('pcMasa',pcBi(masa,masa));
-      setText('pcPaksha',pcBi(String(tithi?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం',tithi?.paksha||'—'));
-      setText('pcTithi',pcBi(pcTe(PC_TE_TITHI,tithi?.name),angaLabel(tithi)));
-      setText('pcVara',pcBi(PC_TE_WEEKDAYS[dateForPanchanga(panchangaSelectedDate).getDay()],result.angas.vara.englishName||result.angas.vara.name));
-      setText('pcNakshatra',pcBi(pcTe(PC_TE_NAK,nakshatra?.name),angaLabel(nakshatra)));
-      setText('pcYoga',pcBi('—',angaLabel(yoga)));
-      setText('pcKarana',pcBi('—',angaLabel(karana)));
+      pcSetBi('pcVikram','విక్రమ సంవత్సరం',result.calendar.samvat.vikramSamvat);
+      pcSetBi('pcShaka','శక సంవత్సరం',result.calendar.samvat.shakaSamvat);
+      pcSetBi('pcMasa',PC_TE_MASA[masa]||masa,masa);
+      pcSetBi('pcPaksha',String(tithi?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం',tithi?.paksha||'—');
+      pcSetBi('pcTithi',pcTe(PC_TE_TITHI,tithi?.name),angaLabel(tithi));
+      pcSetBi('pcVara',PC_TE_WEEKDAYS[dateForPanchanga(panchangaSelectedDate).getDay()],result.angas.vara.englishName||result.angas.vara.name);
+      pcSetBi('pcNakshatra',pcTe(PC_TE_NAK,nakshatra?.name),angaLabel(nakshatra));
+      pcSetBi('pcYoga',pcTe(PC_TE_YOGA,yoga?.name),angaLabel(yoga));
+      pcSetBi('pcKarana',pcTe(PC_TE_KARANA,karana?.name),angaLabel(karana));
       setText('pcSunrise',localClock(result.sun.riseLocal));setText('pcSunset',localClock(result.sun.setLocal));
       setText('pcMoonrise',localClock(result.moon.riseLocal));setText('pcMoonset',localClock(result.moon.setLocal));
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
