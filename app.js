@@ -260,14 +260,15 @@ function renderHomePanchanga() {
     try {
       const now = new Date();
   renderDailyContent(now);
+      let panchangaDate = now;
       let result = await getPanchangaResult(now);
       if (result?.sun?.rise && now < result.sun.rise) {
-        const previousDate = new Date(now.getTime() - 86400000);
-        result = await getPanchangaResult(previousDate);
+        panchangaDate = new Date(now.getTime() - 86400000);
+        result = await getPanchangaResult(panchangaDate);
       }
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
       if (!result) throw new Error('No sunrise is available for this date and location.');
-      const dateKey = hyderabadDateKey(now);
+      const dateKey = hyderabadDateKey(panchangaDate);
       const tithi = result.angas.tithis[0];
       const nakshatra = result.angas.nakshatras[0];
       const masa = result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—';
