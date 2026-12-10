@@ -426,7 +426,7 @@ function renderPanchangam() {
       setText('pcRahu',periodClock(result.inauspicious.rahuKalam));setText('pcYama',periodClock(result.inauspicious.yamaganda));
       setText('pcGulika',periodClock(result.inauspicious.gulikaKalam));setText('pcAbhijit',periodClock(result.muhurtas.abhijit));
       const festivals=Array.isArray(result.festivals)?result.festivals:[];
-      document.getElementById('panchangaFestivals').textContent=festivals.length?festivals.map(f=>f.name).join(' · '):'No listed observances for this day in the Telangana regional calendar.';
+      pcFestivalList('panchangaFestivals',festivals.map(festival=>({date:dateKey,festival})),'No listed observances for this day in the Telangana regional calendar.',false);
       pcMakeSankalpam(result,dateKey);
       setText('panchangaStatusTitle','Drik Panchangam calculated · దృక్ పంచాంగం');
       setText('panchangaStatusText','Hyderabad · Lahiri ayanamsa · Telugu Amanta month. Angas are read at local sunrise; end times are shown where available.');
