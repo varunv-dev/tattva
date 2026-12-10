@@ -14,7 +14,7 @@ const categories = {
     symbol: '🙏',
     intro: 'A growing collection of mantras and stotrams with transliteration, meaning and chanting guidance.',
     items: [
-      {id:'daily-mantras',title:'Daily Prarthana & Mantras',subtitle:'A collection for everyday prayer',symbol:'🙏',status:'Being prepared'}
+      {id:'daily-mantras',title:'Daily Prarthana & Mantras',subtitle:'Achamanam, food prayers, Vishnu names and deity Gayatri mantras',symbol:'🙏',status:'20 mantras'}
     ]
   },
   bhajan: {
@@ -726,6 +726,31 @@ function renderItem(id, categoryKey) {
   currentRoute = {type:'item',id,categoryKey};
   setNavigation('library');
 
+  if (id === 'daily-mantras') {
+    main.innerHTML = `
+      <section class="inner-page detail-page">
+        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
+        <div class="detail-heading">
+          <span class="page-symbol">🙏</span>
+          <p class="eyebrow">TATTVA · MANTRAS &amp; STOTRAMS</p>
+          <h1>నిత్య ప్రార్థనలు &amp; మంత్రాలు</h1>
+          <p>దైనందిన ఆచరణ, పవిత్ర జలం, అన్నపూర్ణ ప్రార్థన మరియు దేవతా గాయత్రీ మంత్రాలు</p>
+        </div>
+        <div id="dailyMantrasContent" class="pooja-handbook"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>
+      </section>`;
+    fetch('./data/daily-mantras.html')
+      .then(response => { if (!response.ok) throw new Error('Unable to load mantras'); return response.text(); })
+      .then(html => {
+        const target = document.getElementById('dailyMantrasContent');
+        if (target && currentRoute.type === 'item' && currentRoute.id === id) target.innerHTML = html;
+      })
+      .catch(() => {
+        const target = document.getElementById('dailyMantrasContent');
+        if (target) target.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+      });
+    return;
+  }
+
   if (id === 'ayyappa-bhajans') {
     main.innerHTML = `
       <section class="inner-page detail-page">
@@ -935,6 +960,11 @@ document.addEventListener('click', event => {
 
   if (event.target.closest('#navSaved')) {
     navigate('#saved');
+    return;
+  }
+
+  if (event.target.closest('#navPanchangam')) {
+    navigate('#panchangam');
     return;
   }
 
