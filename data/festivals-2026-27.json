@@ -5,14 +5,16 @@
     "start": "2026-12-10",
     "end": "2027-01-31"
   },
-  "calendarBasis": "Hyderabad-specific Drik Panchang dates, cross-checked against independent city-calendar sources. Observance conventions are retained where sources explicitly distinguish Smarta and Vaishnava dates.",
+  "calendarBasis": "Hyderabad-specific Drik Panchang dates, cross-checked against independent city-calendar sources where available. Observance conventions are retained where sources explicitly distinguish Smarta and Vaishnava dates; dates with differing local rules are not silently merged.",
   "sources": [
     "https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1269843",
     "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027",
     "https://www.mypanchang.com/en/panchang/2026/12/10/loc/1269843",
     "https://www.apnapanchang.in/en/panchang/hyderabad/2026/12",
     "https://www.realpanchang.in/en/panchang/hyderabad/2027/01",
-    "https://tg.tshc.gov.in/documents/splofficer_2026_12_02T17_40_49.pdf"
+    "https://tg.tshc.gov.in/documents/splofficer_2026_12_02T17_40_49.pdf",
+    "https://divyakaal.com/vrat-calendar/pradosh/hyderabad/2027?lang=en",
+    "https://astro.dhyayan.com/panchang/hyderabad/2027-01-05"
   ],
   "events": [
     {
@@ -134,7 +136,8 @@
       "type": "Pradosha vratam",
       "sources": [
         "Drik Panchang Telugu calendar",
-        "RealPanchang Hyderabad"
+        "Divyakaal Hyderabad",
+        "Dhyayan Astro Hyderabad"
       ]
     },
     {
@@ -223,6 +226,17 @@
         "Drik Panchang Telugu calendar",
         "Drishti Hyderabad",
         "Apna Panchang Hyderabad"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "name": "Masik Shivaratri",
+      "telugu": "మాస శివరాత్రి",
+      "type": "Shivaratri vratam",
+      "sources": [
+        "Dhyayan Astro Hyderabad",
+        "Rutviju Hyderabad",
+        "Telugu Scope Panchangam"
       ]
     }
   ]
