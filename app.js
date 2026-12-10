@@ -596,7 +596,9 @@ function renderPanchangam() {
       const ayana=ayanaMap[solarMasaKey]||'—';
       const rituMap={Chaitra:'వసంత ఋతువు',Vaishakha:'వసంత ఋతువు',Jyeshtha:'గ్రీష్మ ఋతువు',Ashadha:'గ్రీష్మ ఋతువు',Shravana:'వర్ష ఋతువు',Bhadrapada:'వర్ష ఋతువు',Ashwayuja:'శరదృతువు',Ashvina:'శరదృతువు',Kartika:'శరదృతువు',Margashirsha:'హేమంత ఋతువు',Pausha:'హేమంత ఋతువు',Magha:'శిశిర ఋతువు',Phalguna:'శిశిర ఋతువు'};
       const ritu=rituMap[masa]||'';
-      const samvatsaraTe=({parabhava:'పరాభవ',prabhava:'ప్రభవ',vibhava:'విభవ'}[String(shakaName).toLowerCase()]||shakaName);
+      const samvatsaraTe=({
+        prabhava:'ప్రభవ',vibhava:'విభవ',shukla:'శుక్ల',pramodoota:'ప్రమోదూత',prajothpatti:'ప్రజోత్పత్తి',angirasa:'ఆంగీరస',srimukha:'శ్రీముఖ',bhava:'భావ',yuva:'యువ',dhata:'ధాత',ishwara:'ఈశ్వర',bahudhanya:'బహుధాన్య',pramadi:'ప్రమాది',vikrama:'విక్రమ',vrisha:'వృష',chitrabhanu:'చిత్రభాను',svabhanu:'స్వభాను',tarana:'తారణ',parthiva:'పార్థివ',vyaya:'వ్యయ',sarvajit:'సర్వజిత్',sarvadhari:'సర్వధారి',virodhi:'విరోధి',vikriti:'వికృతి',khara:'ఖర',nandana:'నందన',vijaya:'విజయ',jaya:'జయ',manmatha:'మన్మథ',durmukhi:'దుర్ముఖి',hevilambi:'హేవిళంబి',vilambi:'విళంబి',vikari:'వికారి',sharvari:'శార్వరి',plava:'ప్లవ',shubhakrit:'శుభకృత్',shobhakrit:'శోభకృత్',krodhi:'క్రోధి',vishvavasu:'విశ్వావసు',parabhava:'పరాభవ',plavanga:'ప్లవంగ',keelaka:'కీలక',saumya:'సౌమ్య',sadharana:'సాధారణ',virodhikrit:'విరోధికృత్',paridhavi:'పరిధావి',pramadeecha:'ప్రమాదీచ',ananda:'ఆనంద',rakshasa:'రాక్షస',nala:'నల',pingala:'పింగళ',kalayukti:'కాలయుక్తి',siddharthi:'సిద్ధార్థి',raudra:'రౌద్రి',durmati:'దుర్మతి',dundubhi:'దుందుభి',rudhirodgari:'రుధిరోద్గారి',raktakshi:'రక్తాక్షి',krodhana:'క్రోధన',akshaya:'అక్షయ'
+      }[String(shakaName).toLowerCase()]||shakaName);
       pcSetBi('pcSamvatsara',(samvatsaraTe||'—')+' · '+ayana,'');
       pcSetBi('pcVikram',String(samvat.vikramSamvat??'—')+(vikramName?' · '+vikramName:''),'');
       pcSetBi('pcShaka',String(samvat.shakaSamvat??'—')+(shakaName?' · '+shakaName:''),'');
