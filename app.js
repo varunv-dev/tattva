@@ -72,7 +72,7 @@ const dailyWisdomEntries = [
   {
     reference:'BHAGAVAD GITA · 2.47',
     verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
-    meaning:'karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.',
+    meaning:"karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.",
     reflection:'This verse teaches disciplined action without attachment to outcomes. Our responsibility is to act sincerely and wisely; the results depend on many factors beyond our control. It cautions against making reward the sole motive for work, while also reminding us not to retreat into inaction. The practical ideal is wholehearted effort, humility about results, and steadiness in every circumstance.'
   },
   {
@@ -90,7 +90,7 @@ const dailyWisdomEntries = [
   {
     reference:'BHAGAVAD GITA · 2.14',
     verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
-    meaning:'mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.',
+    meaning:"mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.",
     reflection:'Pleasant and unpleasant experiences arise through contact between the senses and the world. They are changing by nature: comfort does not last forever, and neither does discomfort. Krishna teaches patient endurance—not suppression or denial—so that temporary experiences do not take away our judgment, courage, or commitment to what is right.'
   }
 ];
