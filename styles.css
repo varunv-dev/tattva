@@ -849,3 +849,20 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 .pc-slide .pc-festival{display:grid;grid-template-columns:62px minmax(0,1fr) 14px;text-align:left}
 .pc-slide .pc-festival strong{font-size:11px!important}
 .pc-slide .pc-festival>span{font-size:10px!important}
+
+/* Extended Panchanga: time-slot systems and special yogas */
+.pc-time-systems{display:grid;gap:7px;padding:2px 0 5px}
+.pc-time-group{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden}
+.pc-time-group>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;list-style:none;font-size:11px;font-weight:700;color:var(--ink);cursor:pointer}
+.pc-time-group>summary::-webkit-details-marker{display:none}
+.pc-time-group>summary b{font-size:10px;color:var(--muted);font-weight:600}
+.pc-time-rows{padding:0 10px 7px}
+.pc-time-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto;gap:7px;align-items:center;padding:7px 1px;border-top:1px solid var(--line);font-size:10px}
+.pc-time-row strong{font-size:10px;color:var(--ink)}
+.pc-time-row span{color:var(--muted)}
+.pc-time-row time{font-size:9px;color:var(--muted);white-space:nowrap}
+.pc-time-empty{font-size:10px;color:var(--muted);margin:7px 2px}
+.pc-special-yogas{display:grid;gap:7px;margin-top:8px}
+.pc-special-yoga{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2)}
+.pc-special-yoga strong{font-size:11px;color:var(--ink)}
+.pc-special-yoga small{font-size:9px;color:var(--muted);text-transform:capitalize}
