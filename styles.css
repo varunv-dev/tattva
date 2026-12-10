@@ -823,3 +823,29 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 
 .pc-slide[data-pc-panel="4"] .pc-festival-list{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .pc-festival-source{margin:7px 2px 0;font-size:9px;line-height:1.5;color:var(--muted)}
+
+
+/* Panchangam details: compact two-part rows without divider lines */
+.pc-detail-row{min-height:0!important;padding:5px 2px!important;border:0!important;gap:12px!important;align-items:flex-start!important}
+.pc-detail-row>span{flex:0 0 34%!important;font-size:10px!important;line-height:1.4!important}
+.pc-detail-row>strong{flex:1 1 auto!important;text-align:left!important;font-size:12px!important;line-height:1.45!important}
+.pc-festival-accordions{display:grid;gap:8px;margin:12px 0 4px}
+.pc-festival-group{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.pc-festival-group>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;padding:12px 14px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}
+.pc-festival-group>summary::-webkit-details-marker{display:none}
+.pc-festival-group>summary b{font-size:17px;font-weight:500;color:var(--muted);transition:transform .2s}
+.pc-festival-group[open]>summary b{transform:rotate(180deg)}
+.pc-festival-detail-list{padding:0 10px 8px}
+.pc-festival-detail-list>p{margin:5px 4px 8px;font-size:11px;color:var(--muted)}
+.pc-festival-detail{border-top:1px solid var(--line);padding:0 2px}
+.pc-festival-detail>summary{display:grid;grid-template-columns:76px minmax(0,1fr) 16px;align-items:center;gap:8px;list-style:none;padding:10px 2px;cursor:pointer}
+.pc-festival-detail>summary::-webkit-details-marker{display:none}
+.pc-festival-detail>summary span{font-size:10px;color:var(--muted)}
+.pc-festival-detail>summary strong{font-size:11px;line-height:1.4;color:var(--ink)}
+.pc-festival-detail>summary b{font-size:18px;font-weight:400;color:var(--muted);transition:transform .2s}
+.pc-festival-detail[open]>summary b{transform:rotate(90deg)}
+.pc-festival-detail>p{margin:0 24px 5px 86px;font-size:11px;line-height:1.6;color:var(--muted)}
+.pc-festival-detail>small{display:block;margin:0 24px 9px 86px;font-size:9px;color:var(--muted)}
+.pc-slide .pc-festival{display:grid;grid-template-columns:62px minmax(0,1fr) 14px;text-align:left}
+.pc-slide .pc-festival strong{font-size:11px!important}
+.pc-slide .pc-festival>span{font-size:10px!important}
