@@ -772,3 +772,41 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 .pc-slider-footer button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:18px;line-height:1}
 .panchangam-page>.panchanga-status{margin-top:18px}
 @media(min-width:700px){.panchangam-page{max-width:760px}.pc-calendar-card{padding:16px}.pc-calendar-card .pc-day{height:44px}.pc-slide{padding:18px}}
+
+/* Refined Panchangam layout: compact header, two-column rows, dot-only slider */
+.panchangam-page{padding-top:4px}
+.panchangam-page>.back-link{margin-bottom:4px}
+.pc-page-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 8px}
+.pc-page-heading h1{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:22px;line-height:1.25;font-weight:600;margin:0;color:var(--ink)}
+.pc-page-heading>span{font-size:10px;color:var(--muted)}
+.pc-system-control{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:0;border:0;background:transparent}
+.pc-system-control label{font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
+.pc-system-control .tattva-select{width:auto;min-width:0;flex:1;height:34px;padding:0 30px 0 10px;border-radius:9px;font-size:11px}
+.panchangam-page .panchanga-date-row{margin:9px 0 7px}
+.panchangam-page .panchanga-date-row>div:first-child{gap:2px}
+.panchangam-page .panchanga-date-row .eyebrow{font-size:8px;margin:0}
+.panchangam-page .panchanga-date-row strong{font-size:14px;line-height:1.3}
+.panchangam-page .pc-calendar-card{margin:7px 0 10px;padding:9px 10px}
+.panchangam-page .pc-calendar-card .pc-calendar-head{padding:0 0 7px}
+.panchangam-page .pc-calendar-card .pc-day{height:34px;font-size:11px}
+.panchangam-page .pc-calendar-card .pc-weekday{padding:3px 0;font-size:8px}
+.panchangam-page .pc-calendar-card .pc-calendar-foot{margin-top:5px}
+.panchangam-page .pc-calendar-card .pc-calendar-foot small{font-size:8px;max-width:75%;line-height:1.35}
+.pc-slider-card{margin:9px 0 12px;padding:0}
+.pc-slider-viewport{overflow:hidden;touch-action:pan-y}
+.pc-slider-track{display:flex;width:100%;transition:transform .28s ease;will-change:transform}
+.pc-slide{box-sizing:border-box;flex:0 0 100%;width:100%;min-width:100%;padding:5px 13px 7px}
+.pc-detail-list{display:flex;flex-direction:column;width:100%}
+.pc-detail-row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:39px;padding:7px 2px;border-bottom:1px solid var(--line)}
+.pc-detail-row:last-child{border-bottom:0}
+.pc-detail-row>span{flex:1;min-width:0;font-size:11px;color:var(--muted);line-height:1.35}
+.pc-detail-row>strong{flex:1;min-width:0;text-align:right;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:13px;font-weight:650;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.pc-slider-dots{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 0 10px}
+.pc-slider-dots button{display:block;width:6px;height:6px;min-width:6px;padding:0;border:0;border-radius:50%;background:var(--muted);opacity:.35;transition:width .2s,opacity .2s,background .2s}
+.pc-slider-dots button.active{width:18px;border-radius:8px;background:var(--gold);opacity:1}
+.pc-festival-verification{padding:15px 4px 17px}
+.pc-festival-verification strong{font-size:12px;color:var(--ink)}
+.pc-festival-verification p{font-size:10px;line-height:1.65;color:var(--muted);margin:6px 0 0}
+.pc-sankalpam{margin:0 0 9px}
+.panchangam-page>.panchanga-status{margin-top:12px}
+@media(min-width:700px){.panchangam-page{max-width:700px}.pc-page-heading h1{font-size:25px}.pc-detail-row{min-height:43px}.pc-slide{padding:8px 18px 10px}}
