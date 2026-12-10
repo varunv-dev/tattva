@@ -430,6 +430,7 @@ function pcSetActiveSlide(index){
 
 function renderPanchangam() {
   currentRoute = {type:'panchangam'};
+  setNavigation('panchangam');
   main.innerHTML = `
     <section class="inner-page panchangam-page">
       <button class="back-link" type="button" data-go-back><span>←</span> Back</button>
