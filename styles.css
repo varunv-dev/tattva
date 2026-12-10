@@ -866,3 +866,10 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 .pc-special-yoga{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2)}
 .pc-special-yoga strong{font-size:11px;color:var(--ink)}
 .pc-special-yoga small{font-size:9px;color:var(--muted);text-transform:capitalize}
+
+/* Daily mantras collection */
+.pooja-handbook .mantra-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 15px;margin:12px 0;box-shadow:0 4px 16px rgba(35,48,38,.035)}
+.pooja-handbook .mantra-card h3{font-size:13px;line-height:1.6;color:var(--green);margin:0 0 9px}
+.pooja-handbook .mantra-card .sanskrit{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:16px;line-height:2.15;text-align:center;color:var(--ink);white-space:normal;overflow-wrap:anywhere;margin:7px 0}
+.pooja-handbook .mantra-card .mantra-meaning{font-size:11px;line-height:1.9;color:var(--muted);margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line)}
+.pooja-handbook .section-note{font-size:11px!important;color:var(--muted)!important;line-height:1.8!important}
