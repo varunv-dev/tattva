@@ -1168,6 +1168,8 @@ function renderSaved() {
 document.addEventListener('click', event => {
   const poojaInfoButton = event.target.closest('[data-pooja-info]');
   if (poojaInfoButton) {
+    event.preventDefault();
+    event.stopPropagation();
     openPoojaInfo(document.getElementById('poojaHandbook'), poojaInfoButton.dataset.poojaInfo);
     return;
   }
