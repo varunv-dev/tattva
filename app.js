@@ -826,7 +826,7 @@ function renderCategory(key) {
 
 function makePoojaSectionsCollapsible(target) {
   const infoEntries = new Map();
-  const handbookNote = target.querySelector('.note');
+  const handbookNote = target.querySelector(':scope > .note');
   if (handbookNote) {
     infoEntries.set('general', {
       title:'ఈ పూజా విధానం గురించి',
@@ -837,8 +837,9 @@ function makePoojaSectionsCollapsible(target) {
     if (heading) {
       const row = document.createElement('div');
       row.className = 'pooja-heading-row';
-      heading.parentNode.insertBefore(row, heading);
-      row.append(heading, createPoojaInfoButton('general', 'పూజా విధానం గురించి సమాచారం'));
+      const infoButton = createPoojaInfoButton('general', 'పూజా విధానం గురించి సమాచారం');
+      row.append(heading, infoButton);
+      heading.replaceWith(row);
     }
   }
 
@@ -849,7 +850,7 @@ function makePoojaSectionsCollapsible(target) {
     if (meaning) {
       const meaningContent = meaning.querySelector('.meaning-content');
       infoEntries.set('section-' + index, {
-        title:meaning.querySelector('summary')?.textContent.trim() || 'ప్రాముఖ్యత & భావం',
+        title:meaning.querySelector('.meaning-label')?.textContent.trim() || 'ప్రాముఖ్యత & భావం',
         content:meaningContent?.innerHTML || meaning.innerHTML
       });
       meaning.remove();
@@ -858,6 +859,9 @@ function makePoojaSectionsCollapsible(target) {
     const details = document.createElement('details');
     details.className = 'pooja-accordion';
     details.id = section.id;
+
+    const header = document.createElement('div');
+    header.className = 'pooja-accordion-header';
     const summary = document.createElement('summary');
     const check = heading.querySelector('input.check');
     const title = document.createElement('span');
@@ -872,14 +876,15 @@ function makePoojaSectionsCollapsible(target) {
       check.addEventListener('click', event => event.stopPropagation());
       summary.append(check);
     }
-    summary.append(title);
+    summary.append(title, chevron);
+    header.append(summary);
     if (infoEntries.has('section-' + index)) {
-      summary.append(createPoojaInfoButton('section-' + index, 'ఈ విభాగం గురించి సమాచారం'));
+      header.append(createPoojaInfoButton('section-' + index, 'ఈ విభాగం గురించి సమాచారం'));
     }
-    summary.append(chevron);
+
     const content = document.createElement('div');
     content.className = 'accordion-content';
-    content.style.setProperty('--pooja-reading-size', '16px');
+    content.style.setProperty('--pooja-reading-size', '15px');
     const controls = document.createElement('div');
     controls.className = 'pooja-reading-controls';
     controls.innerHTML = '<span>అక్షర పరిమాణం</span><div><button type="button" data-pooja-font="down" aria-label="అక్షరాల పరిమాణం తగ్గించు">A−</button><button type="button" data-pooja-font="up" aria-label="అక్షరాల పరిమాణం పెంచు">A+</button></div>';
@@ -887,16 +892,17 @@ function makePoojaSectionsCollapsible(target) {
     Array.from(section.children).forEach(child => {
       if (child !== heading) content.append(child);
     });
-    details.append(summary, content);
+    details.append(header, content);
     section.replaceWith(details);
   });
 
   const dialog = document.createElement('div');
   dialog.className = 'pooja-info-backdrop';
   dialog.hidden = true;
-  dialog.innerHTML = '<section class="pooja-info-dialog" role="dialog" aria-modal="true" aria-labelledby="poojaInfoTitle"><button type="button" class="pooja-info-close" data-pooja-info-close aria-label="Close information">×</button><p class="eyebrow">TATTVA · INFORMATION</p><h2 id="poojaInfoTitle"></h2><div class="pooja-info-body"></div></section>';
-  target.append(dialog);
+  dialog.innerHTML = '<section class="pooja-info-dialog" role="dialog" aria-modal="true" aria-labelledby="poojaInfoTitle" tabindex="-1"><button type="button" class="pooja-info-close" data-pooja-info-close aria-label="Close information">×</button><p class="eyebrow">TATTVA · INFORMATION</p><h2 id="poojaInfoTitle"></h2><div class="pooja-info-body"></div></section>';
+  document.body.append(dialog);
   target._poojaInfoEntries = infoEntries;
+  target._poojaInfoDialog = dialog;
 }
 function createPoojaInfoButton(id, label) {
   const button = document.createElement('button');
@@ -910,7 +916,7 @@ function createPoojaInfoButton(id, label) {
 }
 function openPoojaInfo(target, id) {
   const entry = target?._poojaInfoEntries?.get(id);
-  const dialog = target?.querySelector('.pooja-info-backdrop');
+  const dialog = target?._poojaInfoDialog;
   if (!entry || !dialog) return;
   dialog.querySelector('#poojaInfoTitle').textContent = entry.title;
   dialog.querySelector('.pooja-info-body').innerHTML = entry.content;
