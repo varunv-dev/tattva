@@ -1136,6 +1136,8 @@ function renderItem(id, categoryKey) {
     });
 }
 function navigate(hash, push = true) {
+  closePoojaInfo();
+  document.querySelectorAll('.pooja-info-backdrop').forEach(dialog => dialog.remove());
   if (push) history.pushState({}, '', hash);
   const route = hash.replace(/^#/, '');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
@@ -1188,7 +1190,7 @@ document.addEventListener('click', event => {
     const content = poojaFontButton.closest('.accordion-content');
     if (content) {
       const current = parseFloat(content.style.getPropertyValue('--pooja-reading-size')) || 16;
-      const next = Math.max(14, Math.min(30, current + (poojaFontButton.dataset.poojaFont === 'up' ? 2 : -2)));
+      const next = Math.max(14, Math.min(24, current + (poojaFontButton.dataset.poojaFont === 'up' ? 2 : -2)));
       content.style.setProperty('--pooja-reading-size', next + 'px');
     }
     return;
