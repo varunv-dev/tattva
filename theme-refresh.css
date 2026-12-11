@@ -1,0 +1,100 @@
+/* TATTVA visual refresh — two calm, readable palettes */
+:root{
+  --font-body:"Noto Sans Telugu","DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body.theme-sandalwood{
+  --bg:#f5f0e6;--surface:#fffdf8;--surface-2:#eee5d5;--ink:#30291f;--muted:#756d60;
+  --green:#60452e;--green-2:#795b3c;--gold:#a77b3f;--gold-soft:#d8bd8d;--line:#e4d8c4;
+  --shadow:0 10px 28px rgba(73,53,29,.06);
+}
+body.theme-sage{
+  --bg:#eef1e9;--surface:#fbfcf8;--surface-2:#e3e9dd;--ink:#29362d;--muted:#69776b;
+  --green:#3d5948;--green-2:#526e5b;--gold:#9b8755;--gold-soft:#c9bd96;--line:#d8e0d3;
+  --shadow:0 10px 28px rgba(42,62,47,.055);
+}
+body.dark.theme-sandalwood{
+  --bg:#211b16;--surface:#2c241c;--surface-2:#382e23;--ink:#f1e7d5;--muted:#b9aa93;
+  --green:#e0c69b;--green-2:#8d704b;--gold:#d3ae72;--gold-soft:#e1c99e;--line:#4a3c2d;
+}
+body.dark.theme-sage{
+  --bg:#17211b;--surface:#202d24;--surface-2:#2a3a2e;--ink:#e8eee4;--muted:#aab8a8;
+  --green:#c4d4bd;--green-2:#617e68;--gold:#c4b17b;--gold-soft:#d8c99e;--line:#394b3d;
+}
+body{font-size:16px}
+button,input{font-size:inherit}
+.theme-switcher{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px 14px;background:var(--bg);
+}
+.theme-switcher-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:3px}
+.theme-choice{
+  border:1px solid var(--line);border-radius:22px;padding:8px 12px;
+  background:var(--surface);color:var(--ink);font-size:12px;font-weight:650;
+}
+.theme-choice[aria-pressed="true"]{border-color:var(--gold);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--gold)}
+.theme-choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* Raise small interface text while keeping the home layout compact. */
+.brand-name{font-size:19px}
+.brand-name small{font-size:10px}
+.icon-button{font-size:22px}
+.hero-pill{font-size:10px}
+.hero-copy>p:not(.eyebrow){font-size:15px;line-height:1.75}
+.hero-link{font-size:13px}
+.eyebrow{font-size:10px}
+.muted{font-size:13px}
+.search-box input{font-size:15px}
+.search-box kbd{font-size:11px}
+.category-card{min-height:120px;padding:15px 13px}
+.category-copy strong{font-size:14px;line-height:1.45}
+.category-copy small{font-size:12px;line-height:1.45}
+.collection-item{padding:14px}
+.item-copy strong{font-size:15px}
+.item-copy small{font-size:12px;line-height:1.5}
+.bottom-nav a,.bottom-nav button{font-size:11px}
+.inner-page{padding-top:20px}
+.back-link{font-size:14px}
+.page-intro>p:last-child,.detail-heading>p:last-of-type{font-size:15px;line-height:1.75}
+.page-description{font-size:14px;line-height:1.8}
+.page-list-heading h2{font-size:28px}
+.entry-copy strong{font-size:15px;line-height:1.5}
+.entry-copy small{font-size:13px;line-height:1.55}
+.entry-status{font-size:11px}
+.content-status strong{font-size:14px}
+.content-status p{font-size:13px;line-height:1.75}
+.outline-row strong{font-size:14px}
+.outline-row small{font-size:12px}
+.page-note{font-size:13px}
+.pooja-handbook .section h2,.pooja-handbook .source h2{font-size:19px;line-height:1.65}
+.pooja-handbook .section p,.pooja-handbook .note p,.pooja-handbook .source p{font-size:16px;line-height:2}
+.pooja-handbook .mantra{font-size:19px;line-height:2.15;padding:18px 16px}
+.pooja-handbook .small{font-size:13px!important;line-height:1.8!important}
+.pooja-handbook nav li{font-size:15px;line-height:1.75}
+.pooja-handbook .btn{font-size:13px}
+.mantra-meaning-details summary{font-size:14px}
+.mantra-meaning-details .mantra-meaning{font-size:14px;line-height:1.95}
+#home .panchanga-essential>span b{font-size:14px}
+#home .panchanga-essential>span small{font-size:11px}
+#home .panchanga-essential>strong{font-size:16px;line-height:1.6}
+#home .panchanga-essential>strong small{font-size:11px}
+#home .home-date-copy strong{font-size:17px}
+#home .home-date-copy small{font-size:11px}
+#home .home-significance small{font-size:11px}
+#home .home-significance strong{font-size:13px}
+#home .home-significance span{font-size:10px}
+#home .home-location{font-size:11px}
+#home .wisdom-meaning{font-size:13px;line-height:1.7}
+#home .wisdom-bhavam summary{font-size:14px}
+#home .wisdom-bhavam summary small{font-size:11px}
+#home .wisdom-bhavam .wisdom-source{font-size:13px;line-height:1.8}
+.devotional-panel-heading strong{font-size:15px}
+.devotional-panel-heading span{font-size:11px}
+@media(max-width:360px){
+  .theme-switcher{gap:6px;padding-left:10px;padding-right:10px}
+  .theme-choice{font-size:11px;padding:8px 10px}
+  .category-copy strong{font-size:13px}
+}
+@media(min-width:700px){
+  .theme-switcher{max-width:820px;margin:auto}
+  .pooja-handbook .section p,.pooja-handbook .note p,.pooja-handbook .source p{font-size:17px}
+  .pooja-handbook .mantra{font-size:20px}
+}
