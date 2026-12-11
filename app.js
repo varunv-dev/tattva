@@ -1318,7 +1318,7 @@ function applyTheme(theme) {
     toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#101c18' : '#f5f1e8');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#201a15' : '#f5f0e6');
 }
 
 const savedTheme = localStorage.getItem('tattva-theme');
