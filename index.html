@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101c18">
+  <meta name="theme-color" content="#f5f0e6">
   <meta name="description" content="TATTVA — a sacred space for devotion, prayer and spiritual wisdom.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="/apple-touch-icon.png" type="image/png">
@@ -20,7 +20,8 @@
     try {
       const saved = localStorage.getItem('tattva-theme');
       const legacy = localStorage.getItem('tattva-dark');
-      if (saved === 'dark' || (!saved && legacy !== 'false')) document.body.classList.add('dark');
+      document.body.classList.add('theme-sandalwood');
+      if (saved === 'dark' || (!saved && legacy === 'true')) document.body.classList.add('dark');
     } catch (_) {}
   </script>
   <header class="topbar">
@@ -48,11 +49,6 @@
     <p class="drawer-footer">Rooted in tradition. Open to every seeker.</p>
   </aside>
 
-  <div class="theme-switcher" role="group" aria-label="Choose TATTVA colour theme">
-    <span class="theme-switcher-label">Appearance</span>
-    <button class="theme-choice" type="button" data-palette="sandalwood" aria-pressed="false">Sandalwood</button>
-    <button class="theme-choice" type="button" data-palette="sage" aria-pressed="false">Calm Sage</button>
-  </div>
   <main id="home">
     <section class="section-wrap home-devotional devotional-carousel" aria-label="Daily devotion carousel">
       <div class="devotional-panel-heading">
@@ -149,21 +145,5 @@
     <button id="navSaved" data-nav="saved"><span>♡</span>Saved</button>
   </nav>
   <script src="app.js"></script>
-  <script>
-    (() => {
-      const choices = [...document.querySelectorAll("[data-palette]")];
-      const applyPalette = (palette) => {
-        const selected = palette === "sage" ? "sage" : "sandalwood";
-        document.body.classList.remove("theme-sandalwood", "theme-sage");
-        document.body.classList.add(`theme-${selected}`);
-        choices.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.palette === selected)));
-        try { localStorage.setItem("tattva-palette", selected); } catch (_) {}
-      };
-      choices.forEach(button => button.addEventListener("click", () => applyPalette(button.dataset.palette)));
-      let savedPalette = "sandalwood";
-      try { savedPalette = localStorage.getItem("tattva-palette") || "sandalwood"; } catch (_) {}
-      applyPalette(savedPalette);
-    })();
-  </script>
 </body>
 </html>
