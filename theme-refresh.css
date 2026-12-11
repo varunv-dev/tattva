@@ -310,11 +310,11 @@ body.theme-sandalwood .pooja-info-body{
 body.theme-sandalwood .pooja-info-body p{margin:0 0 12px}
 body.theme-sandalwood .pooja-info-body .small{font-size:12px!important;color:#786956!important}
 body.theme-sandalwood .pooja-info-close{
-  position:sticky;float:right;top:0;margin:-8px -5px 4px 8px;
+  position:absolute;top:14px;right:14px;margin:0;
   width:36px;height:36px;background:#f0e4d0;border:1px solid #dfcfb6;
   border-radius:50%;color:#65482b;font-size:23px;z-index:1
 }
-body.pooja-info-open{overflow:hidden;touch-action:none}
+body.pooja-info-open{overflow:hidden}
 body.dark.theme-sandalwood .pooja-detail{
   background:linear-gradient(180deg,#2b2119 0%,#241d17 48%,#201a15 100%)
 }
