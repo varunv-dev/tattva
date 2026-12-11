@@ -825,9 +825,36 @@ function renderCategory(key) {
 }
 
 function makePoojaSectionsCollapsible(target) {
-  target.querySelectorAll('section.section').forEach(section => {
+  const infoEntries = new Map();
+  const handbookNote = target.querySelector('.note');
+  if (handbookNote) {
+    infoEntries.set('general', {
+      title:'ఈ పూజా విధానం గురించి',
+      content:handbookNote.innerHTML
+    });
+    handbookNote.remove();
+    const heading = document.querySelector('.pooja-detail .detail-heading h1');
+    if (heading) {
+      const row = document.createElement('div');
+      row.className = 'pooja-heading-row';
+      heading.parentNode.insertBefore(row, heading);
+      row.append(heading, createPoojaInfoButton('general', 'పూజా విధానం గురించి సమాచారం'));
+    }
+  }
+
+  target.querySelectorAll('section.section').forEach((section, index) => {
     const heading = section.querySelector(':scope > h2');
     if (!heading) return;
+    const meaning = section.querySelector(':scope > .meaning-accordion');
+    if (meaning) {
+      const meaningContent = meaning.querySelector('.meaning-content');
+      infoEntries.set('section-' + index, {
+        title:meaning.querySelector('summary')?.textContent.trim() || 'ప్రాముఖ్యత & భావం',
+        content:meaningContent?.innerHTML || meaning.innerHTML
+      });
+      meaning.remove();
+    }
+
     const details = document.createElement('details');
     details.className = 'pooja-accordion';
     details.id = section.id;
@@ -845,17 +872,56 @@ function makePoojaSectionsCollapsible(target) {
       check.addEventListener('click', event => event.stopPropagation());
       summary.append(check);
     }
-    summary.append(title, chevron);
+    summary.append(title);
+    if (infoEntries.has('section-' + index)) {
+      summary.append(createPoojaInfoButton('section-' + index, 'ఈ విభాగం గురించి సమాచారం'));
+    }
+    summary.append(chevron);
     const content = document.createElement('div');
     content.className = 'accordion-content';
+    content.style.setProperty('--pooja-reading-size', '16px');
+    const controls = document.createElement('div');
+    controls.className = 'pooja-reading-controls';
+    controls.innerHTML = '<span>అక్షర పరిమాణం</span><div><button type="button" data-pooja-font="down" aria-label="అక్షరాల పరిమాణం తగ్గించు">A−</button><button type="button" data-pooja-font="up" aria-label="అక్షరాల పరిమాణం పెంచు">A+</button></div>';
+    content.append(controls);
     Array.from(section.children).forEach(child => {
       if (child !== heading) content.append(child);
     });
     details.append(summary, content);
     section.replaceWith(details);
   });
-}
 
+  const dialog = document.createElement('div');
+  dialog.className = 'pooja-info-backdrop';
+  dialog.hidden = true;
+  dialog.innerHTML = '<section class="pooja-info-dialog" role="dialog" aria-modal="true" aria-labelledby="poojaInfoTitle"><button type="button" class="pooja-info-close" data-pooja-info-close aria-label="Close information">×</button><p class="eyebrow">TATTVA · INFORMATION</p><h2 id="poojaInfoTitle"></h2><div class="pooja-info-body"></div></section>';
+  target.append(dialog);
+  target._poojaInfoEntries = infoEntries;
+}
+function createPoojaInfoButton(id, label) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'pooja-info-button';
+  button.dataset.poojaInfo = id;
+  button.setAttribute('aria-label', label);
+  button.setAttribute('title', label);
+  button.textContent = 'i';
+  return button;
+}
+function openPoojaInfo(target, id) {
+  const entry = target?._poojaInfoEntries?.get(id);
+  const dialog = target?.querySelector('.pooja-info-backdrop');
+  if (!entry || !dialog) return;
+  dialog.querySelector('#poojaInfoTitle').textContent = entry.title;
+  dialog.querySelector('.pooja-info-body').innerHTML = entry.content;
+  dialog.hidden = false;
+  document.body.classList.add('pooja-info-open');
+  dialog.querySelector('.pooja-info-close')?.focus();
+}
+function closePoojaInfo() {
+  document.querySelectorAll('.pooja-info-backdrop:not([hidden])').forEach(dialog => { dialog.hidden = true; });
+  document.body.classList.remove('pooja-info-open');
+}
 
 let dailyMantraSourcePromise = null;
 function loadDailyMantraSource() {
@@ -1100,6 +1166,25 @@ function renderSaved() {
 }
 
 document.addEventListener('click', event => {
+  const poojaInfoButton = event.target.closest('[data-pooja-info]');
+  if (poojaInfoButton) {
+    openPoojaInfo(document.getElementById('poojaHandbook'), poojaInfoButton.dataset.poojaInfo);
+    return;
+  }
+  if (event.target.closest('[data-pooja-info-close]') || event.target.classList.contains('pooja-info-backdrop')) {
+    closePoojaInfo();
+    return;
+  }
+  const poojaFontButton = event.target.closest('[data-pooja-font]');
+  if (poojaFontButton) {
+    const content = poojaFontButton.closest('.accordion-content');
+    if (content) {
+      const current = parseFloat(content.style.getPropertyValue('--pooja-reading-size')) || 16;
+      const next = Math.max(14, Math.min(30, current + (poojaFontButton.dataset.poojaFont === 'up' ? 2 : -2)));
+      content.style.setProperty('--pooja-reading-size', next + 'px');
+    }
+    return;
+  }
   if (event.target.closest('#menuToggle')) { openDrawer(); return; }
   if (event.target.closest('#drawerClose') || event.target.closest('#drawerBackdrop')) { closeDrawer(); return; }
   const drawerCategory = event.target.closest('[data-drawer-category]');
@@ -1193,7 +1278,7 @@ document.addEventListener('click', event => {
     navigate('#home');
   }
 });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeDrawer(); closePoojaInfo(); } });
 let pcTouchStartX=0;
 document.addEventListener('touchstart',event=>{if(event.target.closest('#pcSliderViewport'))pcTouchStartX=event.changedTouches[0].clientX},{passive:true});
 document.addEventListener('touchend',event=>{if(!event.target.closest('#pcSliderViewport'))return;const delta=event.changedTouches[0].clientX-pcTouchStartX;if(Math.abs(delta)>45)pcSetActiveSlide(pcActiveSlide+(delta<0?1:-1))},{passive:true});
@@ -1236,7 +1321,7 @@ function applyTheme(theme) {
 
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
-const initialTheme = savedTheme || (legacyTheme === 'false' ? 'light' : 'dark');
+const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
 applyTheme(initialTheme);
 
 document.getElementById('themeToggle').addEventListener('click', () => {
