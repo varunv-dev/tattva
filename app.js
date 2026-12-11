@@ -862,7 +862,7 @@ function makePoojaSectionsCollapsible(target) {
     const check = heading.querySelector('input.check');
     const title = document.createElement('span');
     title.className = 'accordion-title';
-    title.textContent = heading.textContent.replace(/^\\s*\\d+\\.\\s*/, '').trim();
+    title.textContent = heading.textContent.replace(/^\s*\d+\.\s*/, '').trim();
     const chevron = document.createElement('span');
     chevron.className = 'accordion-chevron';
     chevron.setAttribute('aria-hidden', 'true');
