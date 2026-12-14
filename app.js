@@ -1073,6 +1073,7 @@ function renderItem(id, categoryKey) {
 function navigate(hash, push = true) {
   if (push) history.pushState({tattva:true,parentHash:window.location.hash || '#home'}, '', hash);
   const route = hash.replace(/^#/, '');
+  if (!route.startsWith('bhajan-read/')) document.body.classList.remove('bhajan-reading-mode');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
   const parts = route.split('/');
   if (parts[0] === 'mantra-list') return renderMantraList(parts[1]);
