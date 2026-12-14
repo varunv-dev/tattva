@@ -1244,3 +1244,7 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
   #home .home-date-copy span{font-size:12px}
   #home .home-date-copy small{font-size:10px}
 }
+
+
+/* Keep the abbreviated month visible inside the home date tile */
+#home .home-date-tile small{display:block!important}
