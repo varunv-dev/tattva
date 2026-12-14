@@ -1071,3 +1071,23 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
   .panchangam-page .pc-detail-row>span{font-size:13px!important}
   .panchangam-page .pc-detail-row>strong{font-size:16px!important}
 }
+
+
+/* Compact previous-screen arrow beside every inner-page heading */
+.inner-page .with-back-arrow{display:flex;align-items:flex-start;gap:12px}
+.inner-page .with-back-arrow>.back-link{
+  width:34px;height:34px;min-width:34px;flex:none;
+  display:grid;place-items:center;margin:0;padding:0;
+  border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--green);
+  font-size:22px;font-weight:500;line-height:1;
+}
+.inner-page .screen-heading-content{flex:1;min-width:0}
+.inner-page .with-back-arrow .page-symbol{margin-top:0}
+.inner-page .pc-page-heading.with-back-arrow{align-items:center}
+.inner-page .pc-page-heading.with-back-arrow .screen-heading-content{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.inner-page .pc-page-heading.with-back-arrow h1{margin:0}
+.inner-page .mantra-page-heading.with-back-arrow{padding-top:4px}
+.inner-page .with-back-arrow .eyebrow{margin-top:0}
