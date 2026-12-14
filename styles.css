@@ -1155,3 +1155,29 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
   font-size:12px;
   line-height:1.65;
 }
+
+
+/* Home date card: align weekday and month/year horizontally to reduce height */
+#home .home-date-card{grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto;row-gap:2px;padding-top:8px;padding-bottom:8px}
+#home .home-date-tile{grid-row:1}
+#home .home-date-tile small{display:none}
+#home .home-date-copy{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"weekday monthyear" "weekday-en monthyear-en";
+  align-items:center;
+  column-gap:8px;
+  row-gap:1px;
+}
+#home #todayWeekday{grid-area:weekday}
+#home #todayWeekdayEnglish{grid-area:weekday-en}
+#home #todayDateMonthYear{grid-area:monthyear;text-align:right;white-space:nowrap}
+#home #todayDateMonthYearEnglish{grid-area:monthyear-en;text-align:right;white-space:nowrap}
+#home .home-location{margin-top:2px}
+@media(max-width:360px){
+  #home .home-date-card{grid-template-columns:52px minmax(0,1fr);column-gap:9px;padding-left:9px;padding-right:9px}
+  #home .home-date-tile{width:50px;height:50px}
+  #home .home-date-copy{column-gap:5px}
+  #home #todayWeekday{font-size:16px}
+  #home #todayDateMonthYear{font-size:12px}
+}
