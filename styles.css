@@ -1020,7 +1020,7 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 #home .devotional-practice #dailyPracticeDescription{font-size:14px;line-height:1.75}
 
 /* Explicit element targets: ensure the displayed home values inherit the larger type */
-#home #todayWeekday{font-size:19px}
+#home #todayWeekday{font-size:17px}
 #home #todayWeekdayEnglish{font-size:12px}
 #home #todayDateMonthYear{font-size:14px}
 #home #todayDateMonthYearEnglish{font-size:12px}
