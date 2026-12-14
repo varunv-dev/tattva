@@ -1049,7 +1049,7 @@ function renderItem(id, categoryKey) {
     });
 }
 function navigate(hash, push = true) {
-  if (push) history.pushState({tattva:true,previous:window.location.hash || '#home'}, '', hash);
+  if (push) history.pushState({tattva:true,parentHash:window.location.hash || '#home'}, '', hash);
   const route = hash.replace(/^#/, '');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
   const parts = route.split('/');
@@ -1152,9 +1152,18 @@ document.addEventListener('click', event => {
   if (screenBack) {
     const fallback = screenBack.dataset.goCategory
       ? '#category/' + screenBack.dataset.goCategory
-      : (currentRoute.type === 'category' ? '#library' : '#home');
-    if (history.state?.tattva && history.state.previous) history.back();
-    else navigate(fallback);
+      : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
+      : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
+      : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
+      : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
+      : currentRoute.type === 'search' ? '#library'
+      : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' ? '#home'
+      : '#home';
+    const parentHash = history.state?.tattva && history.state.parentHash
+      ? history.state.parentHash
+      : fallback;
+    history.replaceState({tattva:true}, '', parentHash);
+    navigate(parentHash, false);
     return;
   }
 
