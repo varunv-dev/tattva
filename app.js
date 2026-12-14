@@ -1116,7 +1116,11 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-mantra-return]')) {
     const id = currentRoute.id;
     const sourcePromise = mantraEntry(id);
-    sourcePromise.then(entry => navigate(entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras'));
+    sourcePromise.then(entry => {
+      const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras';
+      history.replaceState({tattva:true}, '', parentHash);
+      navigate(parentHash, false);
+    });
     return;
   }
   const fontButton = event.target.closest('[data-mantra-font]');
