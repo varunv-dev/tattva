@@ -439,7 +439,7 @@ function renderLibrary() {
         <div class="library-heading-row">
           <div><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1></div>
           <details class="library-info">
-            <summary aria-label="About the Library" title="About the Library">👁</summary>
+            <summary aria-label="About the Library" title="About the Library">ⓘ</summary>
             <div class="library-info-content">Explore prayers, songs and timeless teachings.</div>
           </details>
         </div>
@@ -805,16 +805,20 @@ function renderCategory(key) {
   main.innerHTML = `
     <section class="inner-page">
       <button class="back-link" type="button" data-go-back><span>←</span> Back to TATTVA</button>
-      <div class="page-intro">
-        <span class="page-symbol">${category.symbol}</span>
-        <p class="eyebrow">EXPLORE THE LIBRARY</p>
-        <h1>${category.title}</h1>
-        <p>${category.subtitle}</p>
+      <div class="page-intro category-intro">
+        <div class="category-heading-row">
+          <div class="category-heading-copy">
+            <span class="page-symbol">${category.symbol}</span>
+            <p class="eyebrow">EXPLORE THE LIBRARY</p>
+            <h1>${category.title}</h1>
+            <p>${category.subtitle}</p>
+          </div>
+          <details class="category-info">
+            <summary aria-label="About this collection" title="About this collection">ⓘ</summary>
+            <div class="category-info-content">${category.intro}</div>
+          </details>
+        </div>
       </div>
-      <details class="category-info">
-        <summary aria-label="About this collection" title="About this collection">ⓘ</summary>
-        <div class="category-info-content">${category.intro}</div>
-      </details>
       <div class="page-entry-list">${entries.map(item => itemCard(item, key)).join('')}</div>
       <p class="page-note">More collections will be added as the TATTVA library grows.</p>
     </section>`;
