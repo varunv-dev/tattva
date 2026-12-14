@@ -1098,3 +1098,13 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 }
 .inner-page .with-back-arrow .page-symbol{margin-bottom:0}
 .inner-page .detail-heading.with-back-arrow .screen-heading-content>.eyebrow{margin-bottom:10px}
+
+.mantra-reader-heading{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px}
+.mantra-reader-heading>div{flex:1;min-width:0}
+.mantra-reader-heading .eyebrow{margin:2px 0 5px}
+.mantra-reader-heading h1{margin:0;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(22px,6vw,28px);line-height:1.45}
+.mantra-reader-heading .mantra-reader-back{
+  width:34px;height:34px;min-width:34px;flex:none;margin:0;padding:0;
+  display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--green);font-size:22px;line-height:1;
+}
