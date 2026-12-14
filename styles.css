@@ -1282,3 +1282,20 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .category-info>summary{width:34px;height:34px;color:var(--gold);font-size:19px}
 .category-info[open]>summary{color:var(--gold);border-color:var(--gold)}
 .category-info-content{position:absolute;z-index:5;top:42px;right:0;width:min(270px,calc(100vw - 54px));margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--muted);font-size:12px;line-height:1.65}
+
+/* Bhajan list and dedicated lyrics reader */
+.bhajan-reading-mode .topbar,.bhajan-reading-mode .bottom-nav{display:none!important}
+.bhajan-reading-mode{padding-bottom:0}
+.bhajan-reading-page{min-height:100vh}
+.bhajan-reading-page .mantra-reader-content{padding:30px 0 34px;text-align:center}
+.bhajan-reader-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:start;gap:10px;margin:0 0 12px}
+.bhajan-reader-heading>div{min-width:0;text-align:center}
+.bhajan-reader-heading .eyebrow{margin:2px 0 5px}
+.bhajan-reader-heading h1{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(20px,5.5vw,26px);line-height:1.5;font-weight:650;color:var(--green);margin:0}
+.bhajan-reader-heading:after{content:"";width:36px;height:36px}
+.bhajan-reader-invocation{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;line-height:1.8;color:var(--muted);margin:8px auto 14px}
+.bhajan-reader-lyrics{max-width:620px;margin:0 auto;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:18px;line-height:2.05;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.bhajan-reader-lyrics p{margin:0 0 20px}
+.bhajan-reader-lyrics p:last-child{margin-bottom:0}
+body.dark .bhajan-reader-heading h1{color:#e5d4ad}
+@media(min-width:700px){.bhajan-reading-page .mantra-reader-content{padding-top:46px}.bhajan-reader-lyrics{font-size:19px}}
