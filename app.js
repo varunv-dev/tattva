@@ -435,7 +435,15 @@ function renderLibrary() {
     </button>`).join('');
   main.innerHTML = `
     <section class="inner-page library-page">
-      <div class="page-intro"><span class="page-symbol">▤</span><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1><p>Explore prayers, songs and timeless teachings.</p></div>
+      <div class="page-intro library-intro">
+        <div class="library-heading-row">
+          <div><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1></div>
+          <details class="library-info">
+            <summary aria-label="About the Library" title="About the Library">👁</summary>
+            <div class="library-info-content">Explore prayers, songs and timeless teachings.</div>
+          </details>
+        </div>
+      </div>
       <div class="library-category-list">${cards}</div>
     </section>`;
   setNavigation('library');
@@ -807,7 +815,6 @@ function renderCategory(key) {
         <summary aria-label="About this collection" title="About this collection">ⓘ</summary>
         <div class="category-info-content">${category.intro}</div>
       </details>
-      <div class="page-list-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>${entries.length} ${entries.length === 1 ? 'collection' : 'collections'}</h2></div></div>
       <div class="page-entry-list">${entries.map(item => itemCard(item, key)).join('')}</div>
       <p class="page-note">More collections will be added as the TATTVA library grows.</p>
     </section>`;
