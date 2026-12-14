@@ -1299,3 +1299,41 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .bhajan-reader-lyrics p:last-child{margin-bottom:0}
 body.dark .bhajan-reader-heading h1{color:#e5d4ad}
 @media(min-width:700px){.bhajan-reading-page .mantra-reader-content{padding-top:46px}.bhajan-reader-lyrics{font-size:19px}}
+
+
+/* Unified thin chevron back control across all inner screens */
+.inner-page .with-back-arrow{gap:8px}
+.inner-page .with-back-arrow>.back-link{
+  width:40px;
+  height:44px;
+  min-width:40px;
+  display:grid;
+  place-items:center;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+}
+.mantra-reader-heading .mantra-reader-back{
+  width:40px;
+  height:44px;
+  min-width:40px;
+  display:grid;
+  place-items:center;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+}
