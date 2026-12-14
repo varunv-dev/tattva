@@ -1018,3 +1018,17 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 #home .devotional-wisdom #dailyWisdomMeaning{font-size:12px;line-height:1.7}
 #home .devotional-practice #dailyPracticeTitle{font-size:16px}
 #home .devotional-practice #dailyPracticeDescription{font-size:14px;line-height:1.75}
+
+/* Explicit element targets: ensure the displayed home values inherit the larger type */
+#home #todayWeekday{font-size:19px}
+#home #todayWeekdayEnglish{font-size:12px}
+#home #todayDateMonthYear{font-size:14px}
+#home #todayDateMonthYearEnglish{font-size:12px}
+#home #homeTithi,
+#home #homeNakshatra,
+#home #homeMasa,
+#home #homeVara{font-size:16px;line-height:1.55}
+#home #homeTithiEnglish,
+#home #homeNakshatraEnglish,
+#home #homeMasaEnglish,
+#home #homeVaraEnglish{font-size:11px;line-height:1.5}
