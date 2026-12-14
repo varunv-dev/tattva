@@ -801,7 +801,10 @@ function renderCategory(key) {
         <h1>${category.title}</h1>
         <p>${category.subtitle}</p>
       </div>
-      <div class="page-description">${category.intro}</div>
+      <details class="category-info">
+        <summary aria-label="About this collection" title="About this collection">ⓘ</summary>
+        <div class="category-info-content">${category.intro}</div>
+      </details>
       <div class="page-list-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>${entries.length} ${entries.length === 1 ? 'collection' : 'collections'}</h2></div></div>
       <div class="page-entry-list">${entries.map(item => itemCard(item, key)).join('')}</div>
       <p class="page-note">More collections will be added as the TATTVA library grows.</p>
