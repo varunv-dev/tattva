@@ -67,12 +67,12 @@ const main = document.querySelector('main');
 
 function enhanceScreenBackButtons() {
   main.querySelectorAll('.back-link:not(.back-arrow-ready)').forEach(button => {
+    button.classList.add('back-arrow-ready');
+    button.textContent = '‹';
+    button.setAttribute('aria-label', 'Go back to previous screen');
+    button.removeAttribute('title');
     const heading = button.nextElementSibling;
     if (!heading || !/^(page-intro|detail-heading|pc-page-heading|mantra-page-heading)$/.test(heading.className.split(' ')[0])) return;
-    button.classList.add('back-arrow-ready');
-    button.textContent = '←';
-    button.setAttribute('aria-label', 'Go back to previous screen');
-    button.setAttribute('title', 'Back');
     const content = document.createElement('div');
     content.className = 'screen-heading-content';
     while (heading.firstChild) content.append(heading.firstChild);
@@ -936,7 +936,7 @@ async function renderBhajanReader(collectionId, index) {
     const title = song.querySelector('summary .accordion-title')?.textContent.trim() || song.querySelector('summary')?.textContent.trim() || 'భజన';
     const lyrics = song.querySelector('.accordion-content');
     const reader = document.getElementById('bhajanReaderContent');
-    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">←</button><div><p class="eyebrow">భజన సాహిత్యం</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics">' + (lyrics ? lyrics.innerHTML : '') + '</div>';
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics">' + (lyrics ? lyrics.innerHTML : '') + '</div>';
   } catch (_) {
     const reader = document.getElementById('bhajanReaderContent');
     if (reader) reader.innerHTML = '<p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -993,7 +993,7 @@ async function renderMantraReader(id) {
     const meaning = entry.querySelector('.mantra-meaning');
     const instruction = entry.querySelector('.mantra-instruction');
     const reader = document.getElementById('mantraReaderContent');
-    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">←</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div><div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div><div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
   } catch (_) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
