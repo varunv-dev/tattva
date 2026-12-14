@@ -1108,3 +1108,11 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
   display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;
   background:var(--surface);color:var(--green);font-size:22px;line-height:1;
 }
+
+
+/* Inner screens use a clean title row: arrow + heading, without decorative page icons */
+.inner-page .page-symbol{display:none!important}
+.inner-page .with-back-arrow{align-items:center}
+.inner-page .with-back-arrow .screen-heading-content{padding:0}
+.inner-page .page-intro.with-back-arrow{padding-top:8px}
+.inner-page .detail-heading.with-back-arrow{padding-top:8px}
