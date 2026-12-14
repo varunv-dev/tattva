@@ -1091,3 +1091,10 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .inner-page .pc-page-heading.with-back-arrow h1{margin:0}
 .inner-page .mantra-page-heading.with-back-arrow{padding-top:4px}
 .inner-page .with-back-arrow .eyebrow{margin-top:0}
+
+/* Preserve heading typography after grouping the arrow and heading content */
+.inner-page .with-back-arrow .screen-heading-content>p:last-child{
+  font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:340px;
+}
+.inner-page .with-back-arrow .page-symbol{margin-bottom:0}
+.inner-page .detail-heading.with-back-arrow .screen-heading-content>.eyebrow{margin-bottom:10px}
