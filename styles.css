@@ -1181,3 +1181,66 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
   #home #todayWeekday{font-size:16px}
   #home #todayDateMonthYear{font-size:12px}
 }
+
+
+/* Home date card: date tile with weekday and month/year side by side */
+#home .home-date-card{
+  grid-template-columns:60px minmax(0,1fr);
+  grid-template-rows:60px auto;
+  align-items:center;
+  column-gap:13px;
+  row-gap:2px;
+  padding:9px 12px;
+}
+#home .home-date-tile{
+  width:58px;
+  height:58px;
+  grid-row:1;
+}
+#home .home-date-copy{
+  grid-column:2;
+  grid-row:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  column-gap:10px;
+  min-width:0;
+}
+#home .home-date-weekday,
+#home .home-date-month{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  gap:1px;
+}
+#home .home-date-copy strong{
+  font-size:16px;
+  line-height:1.35;
+  white-space:nowrap;
+}
+#home .home-date-copy small{
+  font-size:11px;
+  line-height:1.35;
+}
+#home .home-date-copy span{
+  font-size:14px;
+  line-height:1.4;
+  white-space:nowrap;
+}
+#home .home-location{
+  grid-column:2;
+  grid-row:2;
+  justify-self:start;
+  margin:0;
+  font-size:10px;
+}
+@media(max-width:360px){
+  #home .home-date-card{grid-template-columns:56px minmax(0,1fr);column-gap:9px;padding-left:9px;padding-right:9px}
+  #home .home-date-tile{width:54px;height:54px}
+  #home .home-date-copy{column-gap:6px}
+  #home .home-date-copy strong{font-size:14px}
+  #home .home-date-copy span{font-size:12px}
+  #home .home-date-copy small{font-size:10px}
+}
