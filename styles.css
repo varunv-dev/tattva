@@ -1268,3 +1268,17 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .inner-page:not(.library-page) .page-intro h1,
 .inner-page:not(.library-page) .detail-heading h1{font-size:clamp(23px,5.8vw,30px)}
 .mantra-page-heading h1{font-size:clamp(20px,5.5vw,24px)}
+
+
+/* Information controls aligned with Library and category titles */
+.category-intro{display:block;min-height:0}
+.category-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
+.category-heading-copy{flex:1;min-width:0}
+.category-heading-copy .page-symbol{display:none!important}
+.category-heading-copy .eyebrow{margin:0 0 3px}
+.category-heading-copy h1{margin:0}
+.category-heading-copy>p:last-child{margin:5px 0 0}
+.category-info{position:relative;display:block;flex:none;margin:2px 0 0;align-self:flex-start}
+.category-info>summary{width:34px;height:34px;color:var(--gold);font-size:19px}
+.category-info[open]>summary{color:var(--gold);border-color:var(--gold)}
+.category-info-content{position:absolute;z-index:5;top:42px;right:0;width:min(270px,calc(100vw - 54px));margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--muted);font-size:12px;line-height:1.65}
