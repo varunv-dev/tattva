@@ -994,13 +994,13 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 }
 
 
-/* Home screen: slightly improve readability of displayed values */
-#home .home-date-tile strong{font-size:24px}
-#home .home-date-tile small{font-size:9px}
-#home .home-date-copy strong{font-size:16px}
-#home .home-date-copy small{font-size:10px}
-#home .home-date-copy span{font-size:12px}
-#home .panchanga-essential>strong{font-size:14px}
-#home .panchanga-essential>strong small{font-size:9px}
-#home .devotional-practice #dailyPracticeTitle{font-size:14px}
-#home .devotional-practice #dailyPracticeDescription{font-size:12px}
+/* Home screen: clearer, more readable value text */
+#home .home-date-tile strong{font-size:26px}
+#home .home-date-tile small{font-size:10px}
+#home .home-date-copy strong{font-size:17px}
+#home .home-date-copy small{font-size:11px}
+#home .home-date-copy span{font-size:13px}
+#home .panchanga-essential>strong{font-size:16px;line-height:1.5}
+#home .panchanga-essential>strong small{font-size:10px;line-height:1.45}
+#home .devotional-practice #dailyPracticeTitle{font-size:16px}
+#home .devotional-practice #dailyPracticeDescription{font-size:14px;line-height:1.65}
