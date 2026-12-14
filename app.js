@@ -297,8 +297,6 @@ function renderHomePanchanga() {
       const masa = result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—';
       const varaEnglish = result.angas.vara.englishName || result.angas.vara.name || '—';
       const varaIndex = new Date(dateKey + 'T12:00:00+05:30').getDay();
-      setText('homeDateTithi',pcTe(PC_TE_TITHI,tithi?.name));
-      setText('homeDateNakshatra',pcTe(PC_TE_NAK,nakshatra?.name));
       setText('homeTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey));
       setText('homeTithiEnglish',angaLabel(tithi));
       setText('homeNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey));
@@ -310,8 +308,6 @@ function renderHomePanchanga() {
       setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
-      setText('homeDateTithi','లభ్యం కాదు');
-      setText('homeDateNakshatra','లభ్యం కాదు');
       setText('homeTithi','లభ్యం కాదు');
       setText('homeTithiEnglish','Unavailable');
       setText('homeNakshatra','లభ్యం కాదు');
@@ -408,12 +404,20 @@ function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
   const now = new Date();
+  const weekday = new Intl.DateTimeFormat('te-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
+  const weekdayEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(now);
   const dayNumber = new Intl.DateTimeFormat('en-IN',{day:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
-  const monthYearEnglish = new Intl.DateTimeFormat('en-IN',{month:'short',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now).replace('.','').toUpperCase();
+  const monthShort = new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:PANCHANGA_ZONE}).format(now).replace('.','').toUpperCase();
+  const monthYear = new Intl.DateTimeFormat('te-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const monthYearEnglish = new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
+  setText('todayWeekday',weekday);
+  setText('todayWeekdayEnglish',weekdayEnglish);
   setText('todayDateDay',dayNumber);
+  setText('todayDateMonthShort',monthShort);
+  setText('todayDateMonthYear',monthYear);
   setText('todayDateMonthYearEnglish',monthYearEnglish);
   setNavigation('home');
   renderDailyContent(now);
