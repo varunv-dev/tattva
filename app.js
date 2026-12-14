@@ -64,6 +64,25 @@ function readSavedItems() {
 
 const saved = readSavedItems();
 const main = document.querySelector('main');
+
+function enhanceScreenBackButtons() {
+  main.querySelectorAll('.back-link:not(.back-arrow-ready)').forEach(button => {
+    const heading = button.nextElementSibling;
+    if (!heading || !/^(page-intro|detail-heading|pc-page-heading|mantra-page-heading)$/.test(heading.className.split(' ')[0])) return;
+    button.classList.add('back-arrow-ready');
+    button.textContent = '←';
+    button.setAttribute('aria-label', 'Go back to previous screen');
+    button.setAttribute('title', 'Back');
+    const content = document.createElement('div');
+    content.className = 'screen-heading-content';
+    while (heading.firstChild) content.append(heading.firstChild);
+    heading.append(button, content);
+    heading.classList.add('with-back-arrow');
+  });
+}
+const screenBackObserver = new MutationObserver(enhanceScreenBackButtons);
+screenBackObserver.observe(main, {childList:true,subtree:true});
+
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
 
@@ -1030,7 +1049,7 @@ function renderItem(id, categoryKey) {
     });
 }
 function navigate(hash, push = true) {
-  if (push) history.pushState({}, '', hash);
+  if (push) history.pushState({tattva:true,previous:window.location.hash || '#home'}, '', hash);
   const route = hash.replace(/^#/, '');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
   const parts = route.split('/');
@@ -1129,14 +1148,13 @@ document.addEventListener('click', event => {
     return;
   }
 
-  if (event.target.closest('[data-go-back]')) {
-    navigate(currentRoute.type === 'category' ? '#library' : '#home');
-    return;
-  }
-
-  const backCategory = event.target.closest('[data-go-category]');
-  if (backCategory) {
-    navigate(`#category/${backCategory.dataset.goCategory}`);
+  const screenBack = event.target.closest('.back-link');
+  if (screenBack) {
+    const fallback = screenBack.dataset.goCategory
+      ? '#category/' + screenBack.dataset.goCategory
+      : (currentRoute.type === 'category' ? '#library' : '#home');
+    if (history.state?.tattva && history.state.previous) history.back();
+    else navigate(fallback);
     return;
   }
 
