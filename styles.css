@@ -1032,3 +1032,42 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 #home #homeNakshatraEnglish,
 #home #homeMasaEnglish,
 #home #homeVaraEnglish{font-size:11px;line-height:1.5}
+
+/* Panchangam page: accessibility sizing for comfortable reading */
+.panchangam-page .pc-page-heading h1{font-size:25px;line-height:1.5}
+.panchangam-page .pc-page-heading>span{font-size:12px}
+.panchangam-page .pc-system-control label{font-size:12px}
+.panchangam-page .pc-system-control .tattva-select{font-size:13px;min-height:38px}
+.panchangam-page .panchanga-date-row .eyebrow{font-size:10px}
+.panchangam-page .panchanga-date-row strong{font-size:17px;line-height:1.5}
+.panchangam-page .pc-calendar-card .pc-calendar-head strong{font-size:18px}
+.panchangam-page .pc-calendar-card .pc-day{height:38px;font-size:13px}
+.panchangam-page .pc-calendar-card .pc-weekday{font-size:10px;line-height:1.5}
+.panchangam-page .pc-calendar-card .pc-calendar-foot small{font-size:10px;line-height:1.5}
+.panchangam-page .pc-calendar-card .pc-calendar-foot button{font-size:12px;padding:8px 13px}
+.panchangam-page .pc-slide-heading{font-size:15px!important;line-height:1.5}
+.panchangam-page .pc-detail-row{padding:8px 2px!important;gap:12px!important}
+.panchangam-page .pc-detail-row>span{font-size:12px!important;line-height:1.6!important}
+.panchangam-page .pc-detail-row>strong{font-size:15px!important;line-height:1.65!important}
+.panchangam-page .pc-slide-tabs button{font-size:12px;padding:9px 12px}
+.panchangam-page .pc-slider-footer{font-size:11px}
+.panchangam-page .pc-festival>span{font-size:11px!important}
+.panchangam-page .pc-festival strong{font-size:13px!important;line-height:1.6!important}
+.panchangam-page .pc-festival strong small,
+.panchangam-page .pc-festival strong em{font-size:11px!important;line-height:1.5}
+.panchangam-page .pc-festival-source{font-size:11px;line-height:1.7}
+.panchangam-page .pc-sankalpam{font-size:15px;line-height:2.1}
+.panchangam-page .pc-hint{font-size:12px;line-height:1.7}
+.panchangam-page .pc-copy{font-size:13px;padding:13px}
+.panchangam-page .pc-time-group>summary{font-size:13px;padding:12px}
+.panchangam-page .pc-time-group>summary b{font-size:11px}
+.panchangam-page .pc-time-row{font-size:12px;line-height:1.55;padding:9px 1px}
+.panchangam-page .pc-time-row strong{font-size:12px}
+.panchangam-page .pc-time-row time{font-size:11px}
+.panchangam-page .pc-time-empty{font-size:12px;line-height:1.6}
+.panchangam-page .pc-special-yoga strong{font-size:13px}
+.panchangam-page .pc-special-yoga small{font-size:11px}
+@media(min-width:700px){
+  .panchangam-page .pc-detail-row>span{font-size:13px!important}
+  .panchangam-page .pc-detail-row>strong{font-size:16px!important}
+}
