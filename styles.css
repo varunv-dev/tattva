@@ -1116,3 +1116,42 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .inner-page .with-back-arrow .screen-heading-content{padding:0}
 .inner-page .page-intro.with-back-arrow{padding-top:8px}
 .inner-page .detail-heading.with-back-arrow{padding-top:8px}
+
+
+/* Library category information: keep the introduction behind a compact info control */
+.category-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  margin:-5px 0 15px;
+}
+.category-info>summary{
+  list-style:none;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--muted);
+  background:var(--surface);
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+}
+.category-info>summary::-webkit-details-marker{display:none}
+.category-info[open]>summary{
+  color:var(--gold);
+  border-color:var(--gold);
+}
+.category-info-content{
+  align-self:stretch;
+  margin-top:8px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.65;
+}
