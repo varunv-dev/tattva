@@ -1798,3 +1798,6 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
   scrollbar-gutter:stable;
   padding-bottom:20px;
 }
+
+/* The dedicated Puja reader fills the space between the top bar and bottom navigation. */
+body:has(.pooja-section-page){padding-bottom:0}
