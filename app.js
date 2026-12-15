@@ -809,7 +809,6 @@ function renderCategory(key) {
         <div class="category-heading-row">
           <div class="category-heading-copy">
             <span class="page-symbol">${category.symbol}</span>
-            <p class="eyebrow">EXPLORE THE LIBRARY</p>
             <h1>${category.title}</h1>
             
           </div>
