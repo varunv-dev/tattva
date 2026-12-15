@@ -1270,12 +1270,12 @@ function applyTheme(theme) {
     toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#101c18' : '#f5f1e8');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#151F2C' : '#EDF1F4');
 }
 
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
-const initialTheme = savedTheme || (legacyTheme === 'false' ? 'light' : 'dark');
+const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
 applyTheme(initialTheme);
 
 document.getElementById('themeToggle').addEventListener('click', () => {
