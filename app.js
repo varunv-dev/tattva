@@ -911,7 +911,7 @@ async function renderBhajanList(collectionId) {
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = songs.map((song,index) => {
       const title = song.querySelector('summary .accordion-title')?.textContent.trim() || song.querySelector('summary')?.textContent.trim() || 'భజన';
-      return '<button class="mantra-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>తెలుగు భజన</small></span><span class="entry-arrow">›</span></button>';
+      return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>తెలుగు భజన</small></span><span class="entry-arrow">›</span></button>';
     }).join('');
   } catch (_) {
     const menu = document.getElementById('bhajanMenu');
