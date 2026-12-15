@@ -1458,3 +1458,78 @@ body.dark .pooja-handbook .mantra{
 .pooja-handbook .source{border-top-color:#A68D62}
 body.dark .bhajan-reader-heading h1{color:#D5C39A}
 
+
+
+/* Compact home date card with today's or next upcoming festival */
+.home-date-card{
+  grid-template-columns:46px minmax(0,1fr) minmax(112px,.9fr);
+  gap:6px 11px;
+  padding:11px 12px;
+}
+.home-date-tile{
+  grid-column:1;
+  grid-row:1;
+  align-items:center;
+  justify-content:center;
+  width:46px;
+  min-height:48px;
+  border-right:1px solid var(--line);
+  padding-right:8px;
+}
+.home-date-copy{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+}
+.home-date-weekday strong{font-size:17px!important;line-height:1.2}
+.home-date-weekday small,.home-date-month small{font-size:9px;color:var(--muted)}
+.home-date-month span{font-size:11px;line-height:1.3}
+.home-festival-summary{
+  grid-column:3;
+  grid-row:1;
+  min-width:0;
+  min-height:48px;
+  padding-left:10px;
+  border-left:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:3px;
+}
+.home-festival-kicker{
+  color:var(--gold);
+  font-size:7px;
+  line-height:1.2;
+  letter-spacing:.75px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.home-festival-telugu{
+  color:var(--ink);
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:11px;
+  line-height:1.45;
+  font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.home-festival-english{
+  color:var(--muted);
+  font-size:8px;
+  line-height:1.25;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media(max-width:360px){
+  .home-date-card{grid-template-columns:42px minmax(0,1fr) minmax(100px,.9fr);gap:5px 8px;padding:10px}
+  .home-date-tile{width:42px}
+  .home-date-weekday strong{font-size:15px!important}
+  .home-festival-summary{padding-left:8px}
+  .home-festival-telugu{font-size:10px}
+  .home-festival-kicker{font-size:6.5px;letter-spacing:.5px}
+}
+@media(min-width:700px){
+  .home-date-card{max-width:390px;grid-template-columns:48px minmax(0,1fr) minmax(122px,.9fr)}
+}
