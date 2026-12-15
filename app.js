@@ -85,6 +85,7 @@ screenBackObserver.observe(main, {childList:true,subtree:true});
 
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
+let currentRouteHash = window.location.hash || '#home';
 
 // Curated daily content. Selection is deterministic by the India calendar date.
 const dailyWisdomEntries = [
@@ -1131,8 +1132,59 @@ function renderItem(id, categoryKey) {
       if (target) target.innerHTML = '<p class="page-note">పూజా విధానం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
     });
 }
+function fallbackParentHash(hash) {
+  const parts = (hash || '#home').replace(/^#/, '').split('/');
+  if (parts[0] === 'library') return '#home';
+  if (parts[0] === 'category') return '#library';
+  if (parts[0] === 'item') {
+    const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
+    return categoryKey ? '#category/' + categoryKey : '#library';
+  }
+  if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
+  if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
+  if (parts[0] === 'mantra-read') return '#item/daily-mantras';
+  if (parts[0] === 'bhajan-list') {
+    const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
+    return categoryKey ? '#category/' + categoryKey : '#category/bhajan';
+  }
+  if (parts[0] === 'bhajan-read') return '#bhajan-list/' + parts[1];
+  if (parts[0] === 'search') return '#library';
+  if (parts[0] === 'saved' || parts[0] === 'panchangam') return '#home';
+  return '#home';
+}
+
+function navigateToParent(parentOverride) {
+  const state = history.state || {};
+  const parentHash = parentOverride || (state.tattva && state.parentHash) || fallbackParentHash(currentRouteHash);
+  const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack.slice() : [];
+  const parentIndex = routeStack.lastIndexOf(parentHash);
+  const parentAncestors = parentIndex >= 0 ? routeStack.slice(0, parentIndex) : [];
+  const nextParent = parentAncestors[parentAncestors.length - 1] || fallbackParentHash(parentHash);
+  history.replaceState({
+    tattva:true,
+    parentHash:nextParent,
+    tattvaRouteStack:parentAncestors
+  }, '', parentHash);
+  navigate(parentHash, false);
+}
+
 function navigate(hash, push = true) {
-  if (push) history.pushState({tattva:true,parentHash:window.location.hash || '#home'}, '', hash);
+  if (push) {
+    const state = history.state || {};
+    const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack : [];
+    history.pushState({
+      tattva:true,
+      parentHash:currentRouteHash || '#home',
+      tattvaRouteStack:[...routeStack, currentRouteHash || '#home']
+    }, '', hash);
+  } else if (!history.state?.tattva) {
+    history.replaceState({
+      tattva:true,
+      parentHash:fallbackParentHash(hash),
+      tattvaRouteStack:[]
+    }, '', hash);
+  }
+  currentRouteHash = hash;
   const route = hash.replace(/^#/, '');
   if (!route.startsWith('bhajan-read/')) document.body.classList.remove('bhajan-reading-mode');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
@@ -1147,7 +1199,6 @@ function navigate(hash, push = true) {
   if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
   if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
   if (parts[0] === 'item') {
-    const item = allItems.find(entry => entry.id === parts[1]);
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return renderItem(parts[1], categoryKey);
   }
@@ -1187,7 +1238,7 @@ document.addEventListener('click', event => {
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
   const poojaOpen=event.target.closest('[data-pooja-section]');
   if(poojaOpen){navigate('#pooja-section/'+poojaOpen.dataset.poojaSection);return;}
-  if(event.target.closest('[data-pooja-list]')){navigate('#item/ayyappa-pooja');return;}
+  if(event.target.closest('[data-pooja-list]')){navigateToParent('#item/ayyappa-pooja');return;}
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
   if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML='<span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';toggle.setAttribute('aria-label',pcCalendarExpanded?'Collapse calendar':'Expand calendar');}return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
@@ -1207,9 +1258,7 @@ document.addEventListener('click', event => {
   if (bhajanOpen) { navigate('#bhajan-read/' + bhajanOpen.dataset.bhajanOpen + '/' + bhajanOpen.dataset.bhajanIndex); return; }
   const bhajanReturn = event.target.closest('[data-bhajan-return]');
   if (bhajanReturn) {
-    const parentHash = '#bhajan-list/' + bhajanReturn.dataset.bhajanReturn;
-    history.replaceState({tattva:true}, '', parentHash);
-    navigate(parentHash, false);
+    navigateToParent('#bhajan-list/' + bhajanReturn.dataset.bhajanReturn);
     return;
   }
   const bhajanFont = event.target.closest('[data-bhajan-font]');
@@ -1231,8 +1280,7 @@ document.addEventListener('click', event => {
     const sourcePromise = mantraEntry(id);
     sourcePromise.then(entry => {
       const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras';
-      history.replaceState({tattva:true}, '', parentHash);
-      navigate(parentHash, false);
+      navigateToParent(parentHash);
     });
     return;
   }
@@ -1277,11 +1325,7 @@ document.addEventListener('click', event => {
       : currentRoute.type === 'search' ? '#library'
       : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' ? '#home'
       : '#home';
-    const parentHash = history.state?.tattva && history.state.parentHash
-      ? history.state.parentHash
-      : fallback;
-    history.replaceState({tattva:true}, '', parentHash);
-    navigate(parentHash, false);
+    navigateToParent(history.state?.tattva && history.state.parentHash ? history.state.parentHash : fallback);
     return;
   }
 
