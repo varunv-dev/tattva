@@ -889,6 +889,75 @@ function renderCategory(key) {
   setNavigation('library');
 }
 
+
+const sadhanaGroups = [
+ {id:'pratah',title:'Pratah Sadhana',telugu:'ప్రాతః సాధన',subtitle:'Gentle practices to begin the day',symbol:'🌅',intro:'Begin the morning with awareness, gratitude and a calm intention.',practices:[
+  {id:'morning-gratitude',title:'Morning Gratitude',subtitle:'Pause and set a positive intention',duration:'1–2 min',steps:'After waking, sit comfortably for a moment. Notice your breath and silently acknowledge three things you are grateful for. Set one simple, kind intention for the day.'},
+  {id:'karagre',title:'Karagre Vasate Lakshmi',subtitle:'Traditional morning remembrance',duration:'1 min',steps:'On waking, look at your palms and recite the traditional Karagre Vasate Lakshmi prayer. Reflect on knowledge, effort and auspicious action.'},
+  {id:'bhoomi-prarthana',title:'Bhoomi Prarthana',subtitle:'Prayer before stepping on the earth',duration:'1 min',steps:'Before placing your feet on the ground, offer a moment of respect to Mother Earth and recite the Bhoomi Prarthana if it is part of your tradition.'}
+ ]},
+ {id:'yoga',title:'Nitya Yoga',telugu:'నిత్య యోగం',subtitle:'Simple, gentle movement for the body',symbol:'🧘',intro:'A beginner-friendly collection of accessible yoga postures. Move slowly and never force a stretch.',practices:[
+  {id:'tadasana',title:'Tadasana',subtitle:'Mountain Pose · తాడాసనం',duration:'30 sec',steps:'Stand with feet comfortably grounded. Lengthen the spine, relax the shoulders and keep the gaze forward. Breathe naturally.'},
+  {id:'cat-cow',title:'Marjaryasana–Bitilasana',subtitle:'Cat–Cow · మార్జరాసన–బితిలాసనం',duration:'5 gentle rounds',steps:'On hands and knees, gently round the back while exhaling, then return to a comfortable neutral spine while inhaling. Keep the neck relaxed and follow a pain-free range.'},
+  {id:'balasana',title:'Balasana',subtitle:'Child’s Pose · బాలాసనం',duration:'20–30 sec',steps:'Kneel on a comfortable surface and fold forward only as far as comfortable. Support the head or torso with a cushion if needed. Breathe gently.'},
+  {id:'vrikshasana',title:'Vrikshasana',subtitle:'Tree Pose · వృక్షాసనం',duration:'15–20 sec each side',steps:'Stand near a wall for support. Place one foot on the opposite ankle or lower leg, never directly on the knee. Keep the gaze steady and change sides.'},
+  {id:'setu-bandha',title:'Setu Bandhasana',subtitle:'Bridge Pose · సేతుబంధాసనం',duration:'2 gentle rounds',steps:'Lie on your back with knees bent and feet grounded. Gently lift the hips without straining, pause briefly, then lower slowly. Keep the neck neutral and do not turn the head while lifted.'},
+  {id:'shavasana',title:'Shavasana',subtitle:'Relaxation Pose · శవాసనం',duration:'2 min',steps:'Lie comfortably on your back with arms relaxed. Allow the breath to return to its natural rhythm and release unnecessary muscle tension.'}
+ ]},
+ {id:'pranayama',title:'Pranayama',telugu:'ప్రాణాయామం',subtitle:'Calm, comfortable breathing practices',symbol:'🌬️',intro:'Practise gently in a comfortable seated position. Do not strain, hold your breath or continue if dizzy.',practices:[
+  {id:'deep-breathing',title:'Diaphragmatic Breathing',subtitle:'దీర్ఘ శ్వాస',duration:'2–3 min',steps:'Place one hand over the abdomen. Breathe in gently through the nose, allowing the abdomen to expand naturally, then exhale comfortably. Do not force or exaggerate the breath.'},
+  {id:'anulom-vilom',title:'Anulom Vilom',subtitle:'Alternate-Nostril Breathing · అనులోమ విలోమం',duration:'2–3 min',steps:'Using a comfortable hand position, gently alternate the nostrils for inhalation and exhalation. Keep the breath easy and continuous; beginners should not add breath retention.'},
+  {id:'bhramari',title:'Bhramari',subtitle:'Humming Bee Breath · భ్రమరి',duration:'3–5 rounds',steps:'Take a comfortable gentle inhalation, then exhale with a soft humming sound. Keep the volume low and stop if uncomfortable.'}
+ ]},
+ {id:'dhyana',title:'Dhyana',telugu:'ధ్యానం',subtitle:'Train attention and cultivate stillness',symbol:'🪷',intro:'Start with short sessions. There is no need to force the mind to become blank; gently return attention when it wanders.',practices:[
+  {id:'breath-awareness',title:'Breath Awareness',subtitle:'శ్వాసపై ధ్యాస',duration:'5 min',steps:'Sit comfortably and notice the natural flow of breathing. When thoughts arise, acknowledge them without judgement and gently return attention to the breath.'},
+  {id:'mantra-meditation',title:'Mantra Meditation',subtitle:'మంత్ర ధ్యానం',duration:'5 min',steps:'Choose a mantra familiar to your tradition. Repeat it silently or softly at a relaxed pace, keeping attention on its sound and meaning.'},
+  {id:'loving-kindness',title:'Maitri Bhavana',subtitle:'Cultivating goodwill',duration:'3 min',steps:'Sit quietly and offer simple wishes of wellbeing first to yourself, then to family, friends and all beings.'}
+ ]},
+ {id:'nitya-karma',title:'Nitya Karma',telugu:'నిత్య కర్మ',subtitle:'Daily prayer and devotional observances',symbol:'🪔',intro:'Choose practices that belong to your family and spiritual tradition. Some Vedic observances have specific customary requirements.',practices:[
+  {id:'deepa-aradhana',title:'Deepa Aradhana',subtitle:'దీపారాధన',duration:'3–5 min',steps:'Light a lamp safely in a clean, stable place. Offer a short prayer or nama japa. Never leave a burning lamp unattended.'},
+  {id:'nama-japa',title:'Nama Japa',subtitle:'నామ జపం',duration:'5–10 min',steps:'Choose a divine name or mantra meaningful to you. Repeat it with steady attention, using a mala if that is part of your practice.'},
+  {id:'surya-prarthana',title:'Surya Prarthana',subtitle:'సూర్య ప్రార్థన',duration:'2–3 min',steps:'Offer a simple prayer to the rising Sun from a comfortable place. Never look directly at the Sun.'},
+  {id:'sandhyavandanam',title:'Sandhyavandanam',subtitle:'సంధ్యావందనం',duration:'As prescribed',steps:'A traditional Vedic daily observance. Follow the procedure taught by your family tradition or qualified teacher.'}
+ ]},
+ {id:'ahara',title:'Ahara & Jeevana Shaili',telugu:'ఆహార & జీవనశైలి',subtitle:'Mindful food and healthy daily habits',symbol:'🌿',intro:'Small, sustainable habits that support a balanced and mindful lifestyle.',practices:[
+  {id:'morning-hydration',title:'Mindful Hydration',subtitle:'ఉదయపు నీటి అలవాటు',duration:'Daily habit',steps:'Drink water according to thirst and your individual needs. There is no need to force excessive amounts.'},
+  {id:'balanced-meals',title:'Balanced Meals',subtitle:'సమతుల ఆహారం',duration:'Every meal',steps:'Aim for varied meals with vegetables or fruit, protein-rich foods, whole grains and healthy fats. Adapt choices to your health needs and food preferences.'},
+  {id:'mindful-eating',title:'Mindful Eating',subtitle:'ఆహారంపై అవగాహన',duration:'At meals',steps:'Eat at a comfortable pace, notice hunger and fullness cues, and reduce distractions when possible.'},
+  {id:'sleep-discipline',title:'Regular Sleep Routine',subtitle:'నిద్ర క్రమశిక్షణ',duration:'Daily habit',steps:'Keep a consistent sleep and wake schedule where possible. Create a calm wind-down routine and allow enough time for rest.'}
+ ]}
+];
+const SADHANA_SELECTION_KEY='tattva-sadhana-selected';
+const SADHANA_PROGRESS_KEY='tattva-sadhana-progress';
+function getSadhanaSelected(){try{return new Set(JSON.parse(localStorage.getItem(SADHANA_SELECTION_KEY)||'[]'))}catch(_){return new Set()}}
+function getSadhanaProgress(){try{return JSON.parse(localStorage.getItem(SADHANA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
+function sadhanaTodayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date())}
+function renderSadhanaHome(){
+ currentRoute={type:'sadhana'};setNavigation('library');
+ const count=getSadhanaSelected().size;
+ main.innerHTML='<section class="inner-page sadhana-page"><button class="back-link" type="button" data-go-back>‹</button><header class="sadhana-heading"><span class="page-symbol">🧘</span><p class="eyebrow">TATTVA · DAILY PRACTICE</p><h1>Daily Sadhana</h1><p>Build a daily rhythm for body, mind and spirit.</p></header><button type="button" class="my-sadhana-card" data-open-my-sadhana><span class="my-sadhana-icon">✓</span><span><strong>My Daily Sadhana</strong><small>'+count+' practices in your personal routine</small></span><span class="entry-arrow">›</span></button><div class="sadhana-section-title"><span class="eyebrow">EXPLORE PRACTICES</span><h2>Choose your path</h2></div><div class="sadhana-category-list">'+sadhanaGroups.map(group=>'<button type="button" class="sadhana-category-card" data-sadhana-category="'+group.id+'"><span class="sadhana-category-symbol">'+group.symbol+'</span><span class="sadhana-category-copy"><strong>'+group.title+'</strong><small>'+group.telugu+' · '+group.subtitle+'</small><em>'+group.practices.length+' practices</em></span><span class="entry-arrow">›</span></button>').join('')+'</div></section>';
+}
+function renderSadhanaCategory(id){
+ const group=sadhanaGroups.find(item=>item.id===id);if(!group)return renderSadhanaHome();
+ currentRoute={type:'sadhana-category',id};setNavigation('library');
+ const selected=getSadhanaSelected();
+ main.innerHTML='<section class="inner-page sadhana-page"><button class="back-link" type="button" data-go-back>‹</button><header class="sadhana-heading compact"><span class="page-symbol">'+group.symbol+'</span><p class="eyebrow">DAILY SADHANA</p><h1>'+group.title+'</h1><p>'+group.telugu+' · '+group.subtitle+'</p></header><p class="sadhana-intro">'+group.intro+'</p><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+p.subtitle+'</small><em>'+p.duration+'</em></span><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?'Remove from':'Add to')+' My Daily Sadhana">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">Practise gently and within your comfort. Stop if you feel pain, dizziness or breathlessness. Seek qualified guidance when needed.</p></section>';
+}
+function renderMySadhana(){
+ currentRoute={type:'my-sadhana'};setNavigation('library');
+ const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(progress.date===today?progress.done||[]:[]);
+ const entries=sadhanaGroups.flatMap(g=>g.practices.filter(p=>selected.has(p.id)).map(p=>({...p,group:g.title})));
+ const completed=entries.filter(p=>done.has(p.id)).length,percent=entries.length?Math.round(completed/entries.length*100):0;
+ main.innerHTML='<section class="inner-page sadhana-page my-sadhana-page"><button class="back-link" type="button" data-go-back>‹</button><header class="sadhana-heading compact"><span class="page-symbol">✓</span><p class="eyebrow">YOUR PERSONAL ROUTINE</p><h1>My Daily Sadhana</h1><p>Keep the practices that matter to you.</p></header><div class="sadhana-progress-card"><div><strong>'+completed+' of '+entries.length+' completed</strong><span>'+percent+'%</span></div><div class="sadhana-progress-track"><i style="width:'+percent+'%"></i></div></div>'+(entries.length?'<div class="sadhana-my-list">'+entries.map(p=>'<label class="sadhana-my-row"><input type="checkbox" data-sadhana-done="'+p.id+'" '+(done.has(p.id)?'checked':'')+'><span><strong>'+p.title+'</strong><small>'+p.group+' · '+p.duration+'</small></span><button type="button" data-sadhana-remove="'+p.id+'" aria-label="Remove '+p.title+'">×</button></label>').join('')+'</div>':'<div class="sadhana-empty"><span>🪷</span><strong>Your routine is ready to be created</strong><p>Explore the six categories and add the practices you would like to follow.</p><button type="button" data-back-to-sadhana>Explore practices</button></div>')+'<p class="sadhana-safety-note">Your selections are saved on this device. Daily completion starts fresh each day.</p></section>';
+}
+function toggleSadhanaPractice(id){
+ const selected=getSadhanaSelected();if(selected.has(id))selected.delete(id);else selected.add(id);
+ localStorage.setItem(SADHANA_SELECTION_KEY,JSON.stringify([...selected]));
+ if(currentRoute.type==='sadhana-category')renderSadhanaCategory(currentRoute.id);
+ else if(currentRoute.type==='my-sadhana')renderMySadhana();
+ else renderSadhanaHome();
+}
+
 const POOJA_PROGRESS_KEY='tattva-ayyappa-pooja-progress';
 function getPoojaProgress(){try{return JSON.parse(localStorage.getItem(POOJA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
 function savePoojaProgress(id,checked){const progress=getPoojaProgress();progress[id]=!!checked;localStorage.setItem(POOJA_PROGRESS_KEY,JSON.stringify(progress))}
@@ -1083,7 +1152,7 @@ function renderItem(id, categoryKey) {
     return;
   }
 
-  if (id !== 'ayyappa-pooja') {
+  if (id === 'daily-sadhana') { renderSadhanaHome(); return; }\n\n  if (id !== 'ayyappa-pooja') {
     main.innerHTML = `
       <section class="inner-page detail-page">
         <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
@@ -1140,7 +1209,7 @@ function fallbackParentHash(hash) {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return categoryKey ? '#category/' + categoryKey : '#library';
   }
-  if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
+  if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';\n  if (parts[0] === 'sadhana-category' || parts[0] === 'my-sadhana') return '#sadhana';
   if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
   if (parts[0] === 'mantra-read') return '#item/daily-mantras';
   if (parts[0] === 'bhajan-list') {
@@ -1197,7 +1266,7 @@ function navigate(hash, push = true) {
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
   if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
-  if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
+  if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);\n  if (parts[0] === 'sadhana') return renderSadhanaHome();\n  if (parts[0] === 'sadhana-category') return renderSadhanaCategory(parts[1]);\n  if (parts[0] === 'my-sadhana') return renderMySadhana();
   if (parts[0] === 'item') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return renderItem(parts[1], categoryKey);
@@ -1231,7 +1300,7 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
-  const libraryCategory = event.target.closest('[data-library-category]');
+  if(event.target.closest('[data-open-my-sadhana]')){navigate('#my-sadhana');return;}\n  if(event.target.closest('[data-back-to-sadhana]')){navigate('#sadhana');return;}\n  const sadhanaCategory=event.target.closest('[data-sadhana-category]');if(sadhanaCategory){navigate('#sadhana-category/'+sadhanaCategory.dataset.sadhanaCategory);return;}\n  const sadhanaToggle=event.target.closest('[data-sadhana-toggle]');if(sadhanaToggle){toggleSadhanaPractice(sadhanaToggle.dataset.sadhanaToggle);return;}\n  const sadhanaRemove=event.target.closest('[data-sadhana-remove]');if(sadhanaRemove){toggleSadhanaPractice(sadhanaRemove.dataset.sadhanaRemove);return;}\n  const sadhanaDone=event.target.closest('[data-sadhana-done]');if(sadhanaDone){const state=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(state.date===today?state.done||[]:[]);if(sadhanaDone.checked)done.add(sadhanaDone.dataset.sadhanaDone);else done.delete(sadhanaDone.dataset.sadhanaDone);localStorage.setItem(SADHANA_PROGRESS_KEY,JSON.stringify({date:today,done:[...done]}));renderMySadhana();return;}\n  const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
   const poojaCheck=event.target.closest('[data-pooja-check]');
@@ -1319,7 +1388,7 @@ document.addEventListener('click', event => {
       ? '#category/' + screenBack.dataset.goCategory
       : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
-      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
+       : currentRoute.type === 'sadhana' ? '#category/practice'\n      : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'\n      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
       : currentRoute.type === 'search' ? '#library'
