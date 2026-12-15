@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101c18">
+  <meta name="theme-color" content="#EDF1F4">
   <meta name="description" content="TATTVA — a sacred space for devotion, prayer and spiritual wisdom.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="/apple-touch-icon.png" type="image/png">
@@ -19,7 +19,7 @@
     try {
       const saved = localStorage.getItem('tattva-theme');
       const legacy = localStorage.getItem('tattva-dark');
-      if (saved === 'dark' || (!saved && legacy !== 'false')) document.body.classList.add('dark');
+      if (saved ? saved === 'dark' : legacy === 'true') document.body.classList.add('dark');
     } catch (_) {}
   </script>
   <header class="topbar">
