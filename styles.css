@@ -1458,3 +1458,346 @@ body.dark .pooja-handbook .mantra{
 .pooja-handbook .source{border-top-color:#A68D62}
 body.dark .bhajan-reader-heading h1{color:#D5C39A}
 
+
+
+/* Compact home date card with today's or next upcoming festival */
+.home-date-card{
+  grid-template-columns:46px minmax(0,1fr) minmax(112px,.9fr);
+  gap:6px 11px;
+  padding:11px 12px;
+}
+.home-date-tile{
+  grid-column:1;
+  grid-row:1;
+  align-items:center;
+  justify-content:center;
+  width:46px;
+  min-height:48px;
+  border-right:1px solid var(--line);
+  padding-right:8px;
+}
+.home-date-copy{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+}
+.home-date-weekday strong{font-size:17px!important;line-height:1.2}
+.home-date-weekday small,.home-date-month small{font-size:9px;color:var(--muted)}
+.home-date-month span{font-size:11px;line-height:1.3}
+.home-festival-summary{
+  grid-column:3;
+  grid-row:1;
+  min-width:0;
+  min-height:48px;
+  padding-left:10px;
+  border-left:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:3px;
+}
+.home-festival-kicker{
+  color:var(--gold);
+  font-size:7px;
+  line-height:1.2;
+  letter-spacing:.75px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.home-festival-telugu{
+  color:var(--ink);
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:11px;
+  line-height:1.45;
+  font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.home-festival-english{
+  color:var(--muted);
+  font-size:8px;
+  line-height:1.25;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media(max-width:360px){
+  .home-date-card{grid-template-columns:42px minmax(0,1fr) minmax(100px,.9fr);gap:5px 8px;padding:10px}
+  .home-date-tile{width:42px}
+  .home-date-weekday strong{font-size:15px!important}
+  .home-festival-summary{padding-left:8px}
+  .home-festival-telugu{font-size:10px}
+  .home-festival-kicker{font-size:6.5px;letter-spacing:.5px}
+}
+@media(min-width:700px){
+  .home-date-card{max-width:390px;grid-template-columns:48px minmax(0,1fr) minmax(122px,.9fr)}
+}
+
+.home-festival-summary{border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home-festival-summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:7px}
+
+
+/* Final responsive home date + festival layout: prevent Telugu text collisions */
+#home .home-date-card{
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) minmax(112px, .9fr);
+  grid-template-rows:minmax(58px,auto);
+  align-items:center;
+  column-gap:9px;
+  row-gap:0;
+  padding:9px 10px;
+  min-width:0;
+}
+#home .home-date-tile{
+  grid-column:1;
+  grid-row:1;
+  width:50px;
+  height:54px;
+  min-width:0;
+  padding:0;
+  border-right:0;
+}
+#home .home-date-copy{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:2px;
+  min-width:0;
+  width:100%;
+}
+#home .home-date-weekday,
+#home .home-date-month{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:0;
+  width:100%;
+  min-width:0;
+}
+#home .home-date-copy strong{
+  display:block;
+  max-width:100%;
+  font-size:13px;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#home .home-date-copy small{
+  display:block;
+  max-width:100%;
+  font-size:9px;
+  line-height:1.25;
+  white-space:normal;
+}
+#home .home-date-copy span{
+  display:block;
+  max-width:100%;
+  font-size:10px;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#home .home-festival-summary{
+  grid-column:3;
+  grid-row:1;
+  display:flex;
+  align-self:stretch;
+  justify-content:center;
+  align-items:flex-start;
+  min-width:0;
+  width:100%;
+  padding:3px 0 3px 9px;
+  border-left:1px solid var(--line);
+  gap:3px;
+}
+#home .home-festival-kicker{
+  max-width:100%;
+  font-size:7px;
+  line-height:1.25;
+  letter-spacing:.45px;
+  white-space:normal;
+}
+#home .home-festival-telugu{
+  display:block;
+  max-width:100%;
+  font-size:11px;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+}
+#home .home-festival-english{
+  display:block;
+  max-width:100%;
+  font-size:8px;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+}
+@media(max-width:380px){
+  #home .home-date-card{
+    grid-template-columns:46px minmax(0,1fr) minmax(102px,.9fr);
+    column-gap:7px;
+    padding-left:8px;
+    padding-right:8px;
+  }
+  #home .home-date-tile{width:44px;height:50px}
+  #home .home-date-copy strong{font-size:12px}
+  #home .home-date-copy span{font-size:9px}
+  #home .home-festival-summary{padding-left:7px}
+  #home .home-festival-telugu{font-size:10px}
+}
+@media(min-width:700px){
+  #home .home-date-card{
+    grid-template-columns:58px minmax(0,1fr) minmax(140px,.9fr);
+    max-width:460px;
+  }
+  #home .home-date-tile{width:54px;height:58px}
+  #home .home-date-copy strong{font-size:15px}
+  #home .home-date-copy span{font-size:12px}
+  #home .home-festival-telugu{font-size:18px}
+}
+
+
+/* Daily Wisdom and festival card typography refinement */
+#home .home-festival-telugu{font-size:13px;line-height:1.5}
+#home .home-festival-english{font-size:10px;line-height:1.35}
+#home .devotional-wisdom #dailyWisdomMeaning{font-size:14px;line-height:1.8}
+#home .wisdom-bhavam .wisdom-source{
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:14px;
+  line-height:1.9;
+  color:var(--ink);
+}
+
+
+/* Collapsible monthly calendar controls */
+.pc-calendar-titlebar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:1px 0 7px;
+  border-bottom:1px solid var(--line);
+}
+.pc-calendar-titlebar>strong{
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+}
+.pc-calendar-titlebar>button{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:6px 10px;
+  background:var(--surface-2);
+  color:var(--gold);
+  font:inherit;
+  font-size:10px;
+  font-weight:700;
+}
+.pc-calendar-titlebar>button span{font-size:13px;line-height:1}
+#pcCalendarContent[hidden]{display:none!important}
+
+/* Individual Ayyappa Puja Vidhanam section pages */
+.pooja-section-list{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.pooja-section-row{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.pooja-list-check{display:flex;align-items:center;justify-content:center}
+.pooja-list-check input,.pooja-reader-complete input{width:18px;height:18px;accent-color:var(--gold)}
+.pooja-section-open{display:flex;align-items:center;gap:11px;width:100%;min-width:0;border:0;background:transparent;color:var(--ink);text-align:left;padding:3px 0;font:inherit}
+.pooja-section-number{font-size:10px;color:var(--gold);font-variant-numeric:tabular-nums}
+.pooja-section-open strong{flex:1;min-width:0;font-size:15px;font-weight:600}
+.pooja-section-open .entry-arrow{font-size:22px;color:var(--muted)}
+.pooja-reader-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.pooja-reader-heading h1{font-family:var(--font-display);font-size:23px;font-weight:500;color:var(--ink);margin:0}
+.pooja-reader-complete{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;white-space:nowrap}
+.pooja-reader-content{margin-top:0}
+.pooja-reader-content>h2{display:none}
+.pooja-reader-content .meaning-accordion{margin-top:18px}
+#pcCalendarToggle{width:34px;height:34px;justify-content:center;padding:0;border-radius:50%;font-size:19px;line-height:1}
+#pcCalendarToggle span{font-size:22px;line-height:1;font-weight:400}
+
+
+/* Refined monthly calendar toggle and compact puja reader header */
+.pc-calendar-titlebar{padding:0 0 4px}
+#pcCalendarToggle{
+  width:auto;min-width:24px;height:24px;border:0;border-radius:0;
+  padding:0 2px;background:transparent;color:var(--muted);
+  box-shadow:none;font-size:18px;font-weight:300;
+}
+#pcCalendarToggle span{font-size:21px;font-weight:300;line-height:1}
+.pooja-reader-heading{justify-content:flex-start;gap:10px;min-height:38px}
+.pooja-reader-back{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:30px;height:34px;border:0;padding:0;background:transparent;
+  color:var(--gold);font:inherit;
+}
+.pooja-reader-back span{font-family:var(--font-body);font-size:32px;font-weight:300;line-height:1}
+.pooja-reader-heading h1{flex:1;min-width:0}
+.pooja-reader-complete{margin-left:auto}
+
+
+/* Compact checklist toolbar and reduced vertical space */
+.pooja-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 7px;color:var(--muted);font-size:11px;font-weight:600}
+.pooja-reset-button{border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:transparent;color:var(--muted);font:inherit;font-size:11px;line-height:1.2}
+.pooja-section-list{gap:6px;margin-top:0}
+.pooja-section-row{grid-template-columns:30px minmax(0,1fr);gap:6px;padding:8px 10px;border-radius:11px}
+.pooja-section-open{gap:8px;padding:1px 0}
+.pooja-section-open strong{font-size:14px}
+.pooja-reader-heading{gap:7px;margin:5px 0 12px;min-height:34px}
+.pooja-reader-back{width:28px;height:32px}
+.pooja-reader-back span{font-size:30px}
+.pooja-reader-content .meaning-accordion{margin-top:12px}
+
+
+/* Ayyappa Pooja page heading and expandable usage guidance */
+.pooja-detail .detail-heading h1{font-size:clamp(22px,5.8vw,30px)}
+.pooja-use-note{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2)}
+.pooja-use-note>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:var(--green);font-weight:650;font-size:14px;line-height:1.5}
+.pooja-use-note>summary::-webkit-details-marker{display:none}
+.pooja-use-note>summary::after{content:'+';flex:none;color:var(--gold);font-size:20px;font-weight:300;line-height:1}
+.pooja-use-note[open]>summary::after{content:'−'}
+.pooja-use-note-content{padding-top:8px}
+.pooja-use-note-content p{margin:0 0 8px;font-size:13px;line-height:1.75;color:var(--muted)}
+.pooja-use-note-content p:last-child{margin-bottom:0}
+
+
+/* Puja reader: keep the section header in place and scroll only the section content. */
+.pooja-section-page{
+  height:calc(100vh - 72px - 75px - env(safe-area-inset-bottom));
+  height:calc(100dvh - 72px - 75px - env(safe-area-inset-bottom));
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding-bottom:12px;
+}
+.pooja-section-page #poojaSectionReader{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  min-height:0;
+}
+.pooja-section-page .pooja-reader-heading{
+  flex:none;
+}
+.pooja-section-page .pooja-reader-content{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+  padding-bottom:20px;
+}
+
+/* The dedicated Puja reader fills the space between the top bar and bottom navigation. */
+body:has(.pooja-section-page){padding-bottom:0}

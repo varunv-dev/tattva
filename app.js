@@ -1,6 +1,6 @@
 const categories = {
   pooja: {
-    title: 'Pooja Vidhanams',
+    title: 'Pooja Vidhanam',
     subtitle: 'Traditional worship, explained step by step.',
     symbol: '🪔',
     intro: 'Explore the preparations, procedures, mantras and offerings used in traditional poojas.',
@@ -85,6 +85,7 @@ screenBackObserver.observe(main, {childList:true,subtree:true});
 
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
+let currentRouteHash = window.location.hash || '#home';
 
 // Curated daily content. Selection is deterministic by the India calendar date.
 const dailyWisdomEntries = [
@@ -92,25 +93,25 @@ const dailyWisdomEntries = [
     reference:'BHAGAVAD GITA · 2.47',
     verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
     meaning:"karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.",
-    reflection:'This verse teaches disciplined action without attachment to outcomes. Our responsibility is to act sincerely and wisely; the results depend on many factors beyond our control. It cautions against making reward the sole motive for work, while also reminding us not to retreat into inaction. The practical ideal is wholehearted effort, humility about results, and steadiness in every circumstance.'
+    reflection:"ఈ శ్లోకం ఫలితాలపై అతిగా ఆసక్తి పెట్టకుండా, మన కర్తవ్యాన్ని శ్రద్ధతో మరియు వివేకంతో చేయమని బోధిస్తుంది. మన చేతిలో ఉన్నది నిజాయితీగా ప్రయత్నించడం; ఫలితం అనేక కారణాలపై ఆధారపడి ఉంటుంది. ప్రతిఫలమే లక్ష్యంగా పని చేయకూడదని, అలాగే ఫలితం గురించి ఆలోచిస్తూ కర్తవ్యాన్ని వదిలేయకూడదని ఈ బోధ గుర్తుచేస్తుంది. కాబట్టి ఫలితంపై మమకారం లేకుండా, మన వంతు కృషిని సంపూర్ణంగా చేయాలి."
   },
   {
     reference:'BHAGAVAD GITA · 2.48',
     verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
     meaning:'yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate.',
-    reflection:'Krishna asks Arjuna to act from inner balance rather than from anxiety, pride, or fear. Success and failure are both part of action, and neither should disturb our clarity or sense of duty. Equanimity does not mean indifference; it means giving our best while remaining composed, fair, and grounded regardless of the outcome.'
+    reflection:"ఆందోళన, గర్వం లేదా భయానికి లోనుకాకుండా అంతరంగ సమతతో కర్తవ్యాన్ని నిర్వహించమని శ్రీకృష్ణుడు అర్జునునికి ఉపదేశిస్తున్నాడు. విజయం, అపజయం రెండూ జీవితంలో సహజమే; వాటి వల్ల మన ధర్మబుద్ధి, స్పష్టత దెబ్బతినకూడదు. సమత్వం అంటే నిర్లక్ష్యం కాదు. ఫలితం ఏదైనా మన శక్తిమేరకు న్యాయంగా, నిబద్ధతతో పని చేస్తూ మనశ్శాంతిని నిలుపుకోవడం."
   },
   {
     reference:'BHAGAVAD GITA · 6.5',
     verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
     meaning:'uddhared ātmanātmānaṃ nātmānam avasādayet, ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ.',
-    reflection:'This verse encourages self-elevation through awareness, discipline, and constructive effort. The mind can support our growth when guided with patience, or become an obstacle when ruled by restless habits and discouraging thoughts. Spiritual practice begins with taking responsibility for our own direction, treating ourselves with honesty and compassion, and steadily choosing what strengthens clarity.'
+    reflection:"మనసును సరిగ్గా మార్గనిర్దేశం చేసుకుంటే అది మన ఎదుగుదలకు తోడ్పడుతుంది; అదుపు లేకుండా అల్లకల్లోలంగా ఉంటే మనకే అడ్డంకిగా మారుతుంది. ఆత్మోన్నతి కోసం మన ఆలోచనలు, అలవాట్లు, చర్యలపై అవగాహనతో బాధ్యత తీసుకోవాలి. మనల్ని మనం నిరుత్సాహపరచకుండా, నిజాయితీతో మరియు కరుణతో చూసుకుంటూ, మనలో స్పష్టతను పెంచే మార్గాన్ని ఎంచుకోవాలని ఈ శ్లోకం ప్రోత్సహిస్తుంది."
   },
   {
     reference:'BHAGAVAD GITA · 2.14',
     verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
     meaning:"mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.",
-    reflection:'Pleasant and unpleasant experiences arise through contact between the senses and the world. They are changing by nature: comfort does not last forever, and neither does discomfort. Krishna teaches patient endurance—not suppression or denial—so that temporary experiences do not take away our judgment, courage, or commitment to what is right.'
+    reflection:"ఇంద్రియాలు, బాహ్య ప్రపంచం కలిసినప్పుడు సుఖదుఃఖాలు, చలి వేడి వంటి అనుభవాలు కలుగుతాయి. అవి శాశ్వతం కావు; సుఖం ఎప్పటికీ ఉండదు, కష్టమూ అలాగే నిలవదు. తాత్కాలిక అనుభవాల వల్ల మన వివేకం, ధైర్యం, ధర్మబద్ధమైన నిర్ణయం దెబ్బతినకుండా సహనంతో వాటిని ఎదుర్కోవాలని శ్రీకృష్ణుడు బోధిస్తున్నాడు. ఇది బాధను అణచివేయడం కాదు; మార్పును అర్థం చేసుకుని స్థిరంగా నిలవడం."
   }
 ];
 
@@ -400,6 +401,65 @@ document.addEventListener('visibilitychange',() => {
   else if (currentRoute.type === 'home') scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
 });
 
+let homeFestivalCalendarPromise = null;
+
+function renderHomeFestival(date = new Date()) {
+  const dateKey = getIndiaDateKey(date);
+  const summary = document.getElementById('homeFestivalSummary');
+  if (!summary) return;
+  setText('homeFestivalKicker','FESTIVAL');
+  setText('homeFestivalTelugu','—');
+  setText('homeFestivalEnglish','Loading calendar…');
+
+  if (!homeFestivalCalendarPromise) {
+    homeFestivalCalendarPromise = fetch('./data/festivals-2026-27.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Festival calendar could not be loaded.');
+        return response.json();
+      })
+      .catch(error => {
+        homeFestivalCalendarPromise = null;
+        throw error;
+      });
+  }
+
+  homeFestivalCalendarPromise.then(calendar => {
+    if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    const events = Array.isArray(calendar.events) ? calendar.events : [];
+    const todayEvents = events.filter(event => event.date === dateKey);
+    const nextEvent = todayEvents[0] || events
+      .filter(event => event.date > dateKey)
+      .sort((a,b) => a.date.localeCompare(b.date))[0];
+
+    if (!nextEvent) {
+      setText('homeFestivalKicker','FESTIVAL');
+      setText('homeFestivalTelugu','పంచాంగం');
+      setText('homeFestivalEnglish','No listing available');
+      summary.title = 'No festival listing is available for this date in the current calendar.';
+      return;
+    }
+
+    const isToday = todayEvents.length > 0;
+    const teluguName = String(nextEvent.telugu || nextEvent.name || '').split('·')[0].trim();
+    const englishName = String(nextEvent.name || '').split('·')[0].trim();
+    const eventDate = new Date(nextEvent.date + 'T12:00:00+05:30');
+    const shortDate = new Intl.DateTimeFormat('en-IN',{
+      day:'numeric',month:'short',timeZone:PANCHANGA_ZONE
+    }).format(eventDate).toUpperCase();
+
+    setText('homeFestivalKicker',isToday ? "TODAY'S FESTIVAL" : 'UP NEXT · ' + shortDate);
+    setText('homeFestivalTelugu',teluguName);
+    setText('homeFestivalEnglish',englishName);
+    summary.title = nextEvent.telugu + ' · ' + nextEvent.name + ' · ' + nextEvent.date;
+  }).catch(() => {
+    if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    setText('homeFestivalKicker','FESTIVAL');
+    setText('homeFestivalTelugu','పంచాంగం');
+    setText('homeFestivalEnglish','Calendar unavailable');
+    summary.title = 'Festival calendar could not be loaded.';
+  });
+}
+
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
@@ -421,6 +481,7 @@ function renderHome() {
   setText('todayDateMonthYearEnglish',monthYearEnglish);
   setNavigation('home');
   renderDailyContent(now);
+  renderHomeFestival(now);
   renderHomePanchanga();
   initHomeDevotionalCarousel();
 }
@@ -454,15 +515,16 @@ const PC_TE_WEEKDAYS=['ఆదివారం','సోమవారం','మంగ
 const PC_TE_TITHI={pratipada:'పాడ్యమి',dwitiya:'విదియ',tritiya:'తదియ',chaturthi:'చవితి',panchami:'పంచమి',shashthi:'షష్ఠి',saptami:'సప్తమి',ashtami:'అష్టమి',navami:'నవమి',dashami:'దశమి',ekadashi:'ఏకాదశి',dwadashi:'ద్వాదశి',trayodashi:'త్రయోదశి',chaturdashi:'చతుర్దశి',purnima:'పౌర్ణమి',amavasya:'అమావాస్య'};
 const PC_TE_YOGA={vishkambha:'విష్కంభం',priti:'ప్రీతి',ayushman:'ఆయుష్మాన్',saubhagya:'సౌభాగ్యం',shobhana:'శోభనం',atiganda:'అతిగండం',sukarma:'సుకర్మ',dhriti:'ధృతి',shula:'శూలం',ganda:'గండం',vriddhi:'వృద్ధి',dhruva:'ధ్రువం',vyaghata:'వ్యాఘాతం',harshana:'హర్షణం',vajra:'వజ్రం',siddhi:'సిద్ధి',vyatipata:'వ్యతీపాతం',variyan:'వరీయాన్',parigha:'పరిఘం',shiva:'శివం',siddha:'సిద్ధం',sadhya:'సాధ్యం',shubha:'శుభం',shukla:'శుక్లం',brahma:'బ్రహ్మ',indra:'ఇంద్రం',vaidhriti:'వైధృతి'};
 const PC_TE_KARANA={bava:'బవ',balava:'బాలవ',kaulava:'కౌలవ',taitila:'తైతుల',gara:'గరజ',vanija:'వణిజ',vishti:'విష్టి',shakuni:'శకుని',chatushpada:'చతుష్పాద',naga:'నాగ',kimstughna:'కింస్తుఘ్న'};
-const PC_TE_MASA={Chaitra:'చైత్రం',Vaishakha:'వైశాఖం',Jyeshtha:'జ్యేష్ఠం',Ashadha:'ఆషాఢం',Shravana:'శ్రావణం',Bhadrapada:'భాద్రపదం',Ashwayuja:'ఆశ్వయుజం',Ashvina:'ఆశ్వయుజం',Kartika:'కార్తీకం',Margashirsha:'మార్గశిరం',Pausha:'పుష్యం',Magha:'మాఘం',Phalguna:'ఫాల్గుణం'};
+const PC_TE_MASA={chaitra:'చైత్రం',vaishakha:'వైశాఖం',jyestha:'జ్యేష్ఠం',jyeshtha:'జ్యేష్ఠం',ashadha:'ఆషాఢం',shravana:'శ్రావణం',bhadrapada:'భాద్రపదం',ashwayuja:'ఆశ్వయుజం',ashvina:'ఆశ్వయుజం',kartika:'కార్తీకం',margashirsha:'మార్గశిరం',margashīrṣa:'మార్గశిరం',pausha:'పుష్యం',magha:'మాఘం',phalguna:'ఫాల్గుణం'};
 function pcSetBi(id,te,en){const node=document.getElementById(id);if(node)node.textContent=te||'—'}
-const PC_TE_NAK={ashwini:'అశ్విని',bharani:'భరణి',krittika:'కృత్తిక',rohini:'రోహిణి',mrigashira:'మృగశిర',ardra:'ఆరుద్ర',punarvasu:'పునర్వసు',pushya:'పుష్యమి',ashlesha:'ఆశ్లేష',magha:'మఖ',purva_phalguni:'పుబ్బ',uttara_phalguni:'ఉత్తర',hasta:'హస్త',chitra:'చిత్త',swati:'స్వాతి',vishakha:'విశాఖ',anuradha:'అనూరాధ',jyeshtha:'జ్యేష్ఠ',mula:'మూల',purva_ashadha:'పూర్వాషాఢ',uttara_ashadha:'ఉత్తరాషాఢ',shravana:'శ్రవణం',dhanishta:'ధనిష్ఠ',shatabhisha:'శతభిషం',purva_bhadrapada:'పూర్వాభాద్ర',uttara_bhadrapada:'ఉత్తరాభాద్ర',revati:'రేవతి'};
+const PC_TE_NAK={ashwini:'అశ్విని',bharani:'భరణి',krittika:'కృత్తిక',rohini:'రోహిణి',mrigashira:'మృగశిర',ardra:'ఆరుద్ర',punarvasu:'పునర్వసు',pushya:'పుష్యమి',ashlesha:'ఆశ్లేష',magha:'మఖ',purva_phalguni:'పుబ్బ',uttara_phalguni:'ఉత్తర',hasta:'హస్త',chitra:'చిత్త',swati:'స్వాతి',vishakha:'విశాఖ',anuradha:'అనూరాధ',jyeshtha:'జ్యేష్ఠ',mula:'మూల',purva_ashadha:'పూర్వాషాఢ',uttara_ashadha:'ఉత్తరాషాఢ',shravana:'శ్రవణం',dhanishta:'ధనిష్ఠ',dhanishtha:'ధనిష్ఠ',dhanista:'ధనిష్ఠ',shatabhisha:'శతభిషం',purva_bhadrapada:'పూర్వాభాద్ర',uttara_bhadrapada:'ఉత్తరాభాద్ర',revati:'రేవతి'};
 const PC_TE_FEST={ugadi:'ఉగాది',rama_navami:'శ్రీరామ నవమి',akshaya_tritiya:'అక్షయ తృతీయ',guru_purnima:'గురు పౌర్ణమి',nag_panchami:'నాగ పంచమి',raksha_bandhan:'రక్షాబంధన్',krishna_janmashtami:'శ్రీకృష్ణ జన్మాష్టమి',ganesh_chaturthi:'వినాయక చవితి',ganesha_chaturthi:'వినాయక చవితి',mahalaya_amavasya:'మహాలయ అమావాస్య',navratri:'శరన్నవరాత్రులు',durga_ashtami:'దుర్గాష్టమి',vijaya_dashami:'విజయదశమి',dussehra:'దసరా',dhanteras:'ధనత్రయోదశి',narak_chaturdashi:'నరక చతుర్దశి',diwali:'దీపావళి',holika_dahan:'హోలికా దహనం',holi:'హోలీ',maha_shivaratri:'మహాశివరాత్రి',sankranti:'సంక్రాంతి',makara_sankranti:'మకర సంక్రాంతి',pongal:'పొంగల్',ratha_saptami:'రథసప్తమి',skanda_shashthi:'స్కంద షష్ఠి',ayyappa_makara_jyothi:'అయ్యప్ప మకరజ్యోతి',onam:'ఓణం',karthigai_deepam:'కార్తీక దీపం',ekadashi:'ఏకాదశి',pradosha:'ప్రదోష వ్రతం',masik_shivaratri:'మాస శివరాత్రి',sankashti_chaturthi:'సంకష్టహర చతుర్థి',vaikuntha_ekadashi:'వైకుంఠ ఏకాదశి'};
 let pcCalendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let pcCalendarExpanded=true;
 function pcDateKey(date){return hyderabadDateKey(date)}
 function pcDateFromKey(key){return new Date(key+'T12:00:00+05:30')}
 function pcShiftDate(key,days){const p=key.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+days,12)).toISOString().slice(0,10)}
-function pcTe(map,name){if(!name)return '—';const k=String(name).toLowerCase().replace(/[^a-z]/g,'_').replace(/^_+|_+$/g,'');return map[k]||map[k.split('_').pop()]||'—'}
+function pcTe(map,name){if(!name)return '—';const k=String(name).toLowerCase().replace(/[^a-z]/g,'_').replace(/^_+|_+$/g,'');if(map[k])return map[k];const parts=k.split('_').filter(Boolean);for(const part of parts){if(map[part])return map[part]}return '—'}
 function pcBi(te,en){return '<span class="pc-te">'+(te||'—')+'</span><small class="pc-en">'+(en||'—')+'</small>'}
 function pcDrawCalendar(rows){const y=pcCalendarMonth.getFullYear(),m=pcCalendarMonth.getMonth(),first=new Date(Date.UTC(y,m,1)).getUTCDay(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),selected=pcDateKey(panchangaSelectedDate),marks=new Set(rows.map(x=>x.date));const title=document.getElementById('pcMonthTitle'),grid=document.getElementById('pcMonthGrid');if(title)title.textContent=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric'}).format(new Date(y,m,15));if(!grid)return;let html=['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని'].map(x=>'<span class="pc-weekday">'+x+'</span>').join('');for(let i=0;i<first;i++)html+='<i class="pc-blank"></i>';for(let d=1;d<=days;d++){const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');html+='<button type="button" class="pc-day'+(k===selected?' selected':'')+(marks.has(k)?' marked':'')+'" data-pc-date="'+k+'">'+d+(marks.has(k)?'<i></i>':'')+'</button>'}grid.innerHTML=html}
 function pcFestivalList(id,rows,empty,clickable){const node=document.getElementById(id);if(!node)return;if(!rows.length){node.textContent=empty;return}node.innerHTML=rows.map(x=>{const date=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',timeZone:PANCHANGA_ZONE}).format(pcDateFromKey(x.date));return '<button type="button" class="pc-festival" '+(clickable?'data-pc-date="'+x.date+'"':'')+'><span>'+date+'</span><strong>'+(x.telugu||x.name)+'</strong>'+(clickable?'<b>›</b>':'')+'</button>'}).join('')}
@@ -572,9 +634,12 @@ function renderPanchangam() {
       </div>
       <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div></div>
       <section class="pc-calendar-card" aria-label="Monthly calendar">
-        <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
-        <div class="pc-calendar-grid" id="pcMonthGrid"></div>
-        <div class="pc-calendar-foot"><small>Gold dots mark listed Hyderabad observances</small><button type="button" id="pcToday">Today</button></div>
+        <div class="pc-calendar-titlebar"><strong>Monthly Calendar</strong><button type="button" id="pcCalendarToggle" aria-expanded="${pcCalendarExpanded}" aria-controls="pcCalendarContent" aria-label="${pcCalendarExpanded?'Collapse calendar':'Expand calendar'}"><span aria-hidden="true">${pcCalendarExpanded?'−':'+'}</span></button></div>
+        <div id="pcCalendarContent" ${pcCalendarExpanded?'':'hidden'}>
+          <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
+          <div class="pc-calendar-grid" id="pcMonthGrid"></div>
+          <div class="pc-calendar-foot"><small>Gold dots mark listed Hyderabad observances</small><button type="button" id="pcToday">Today</button></div>
+        </div>
       </section>
       <section class="pc-slider-card" aria-label="Panchangam details">
         <div class="pc-slider-viewport" id="pcSliderViewport">
@@ -824,38 +889,37 @@ function renderCategory(key) {
   setNavigation('library');
 }
 
-function makePoojaSectionsCollapsible(target) {
-  target.querySelectorAll('section.section').forEach(section => {
-    const heading = section.querySelector(':scope > h2');
-    if (!heading) return;
-    const details = document.createElement('details');
-    details.className = 'pooja-accordion';
-    details.id = section.id;
-    const summary = document.createElement('summary');
-    const check = heading.querySelector('input.check');
-    const title = document.createElement('span');
-    title.className = 'accordion-title';
-    title.textContent = heading.textContent.replace(/^\\s*\\d+\\.\\s*/, '').trim();
-    const chevron = document.createElement('span');
-    chevron.className = 'accordion-chevron';
-    chevron.setAttribute('aria-hidden', 'true');
-    chevron.textContent = '⌄';
-    if (check) {
-      check.setAttribute('aria-label', 'Mark section complete');
-      check.addEventListener('click', event => event.stopPropagation());
-      summary.append(check);
-    }
-    summary.append(title, chevron);
-    const content = document.createElement('div');
-    content.className = 'accordion-content';
-    Array.from(section.children).forEach(child => {
-      if (child !== heading) content.append(child);
-    });
-    details.append(summary, content);
-    section.replaceWith(details);
-  });
+const POOJA_PROGRESS_KEY='tattva-ayyappa-pooja-progress';
+function getPoojaProgress(){try{return JSON.parse(localStorage.getItem(POOJA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
+function savePoojaProgress(id,checked){const progress=getPoojaProgress();progress[id]=!!checked;localStorage.setItem(POOJA_PROGRESS_KEY,JSON.stringify(progress))}
+function poojaSectionTitle(section){const heading=section.querySelector(':scope > h2');return heading?heading.textContent.replace(/^\s*\d+\.\s*/,'').trim():'పూజా విభాగం'}
+function renderPoojaSectionList(target){
+ const note=target.querySelector(':scope > .note');
+ const sections=Array.from(target.querySelectorAll(':scope > section.section')).filter(section=>section.id!=='sequence');
+ const progress=getPoojaProgress();
+ target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>పూజా క్రమం</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="Reset all completed sections">Reset</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
+  const id=section.id,title=poojaSectionTitle(section);
+  return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
+ }).join('')+'</div>';
 }
-
+async function renderPoojaSection(id){
+ currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
+ main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
+ try{
+  const response=await fetch('./data/ayyappa-pooja.html');if(!response.ok)throw new Error('Unable to load pooja section');
+  const html=await response.text();if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
+  const template=document.createElement('template');template.innerHTML=html;
+  const section=template.content.querySelector('section.section#'+CSS.escape(id));
+  const reader=document.getElementById('poojaSectionReader');if(!section||!reader)throw new Error('Pooja section not found');
+  const clone=section.cloneNode(true),progress=getPoojaProgress();
+  const title=poojaSectionTitle(section);
+  // The reader header owns the section title and completion control.
+  // Remove the source heading from this display-only clone to avoid duplicates.
+  clone.querySelector(':scope > h2')?.remove();
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> పూర్తయింది</label></div>';
+  reader.append(clone);clone.classList.add('pooja-reader-content');
+ }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
+}
 
 let dailyMantraSourcePromise = null;
 function loadDailyMantraSource() {
@@ -1050,7 +1114,7 @@ function renderItem(id, categoryKey) {
       const target = document.getElementById('poojaHandbook');
       if (target && currentRoute.type === 'item' && currentRoute.id === id) {
         target.innerHTML = html;
-        makePoojaSectionsCollapsible(target);
+        renderPoojaSectionList(target);
         target.querySelectorAll('a[href^="#"]').forEach(link => {
           link.addEventListener('click', event => {
             const targetSection = target.querySelector(link.getAttribute('href'));
@@ -1068,8 +1132,59 @@ function renderItem(id, categoryKey) {
       if (target) target.innerHTML = '<p class="page-note">పూజా విధానం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
     });
 }
+function fallbackParentHash(hash) {
+  const parts = (hash || '#home').replace(/^#/, '').split('/');
+  if (parts[0] === 'library') return '#home';
+  if (parts[0] === 'category') return '#library';
+  if (parts[0] === 'item') {
+    const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
+    return categoryKey ? '#category/' + categoryKey : '#library';
+  }
+  if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
+  if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
+  if (parts[0] === 'mantra-read') return '#item/daily-mantras';
+  if (parts[0] === 'bhajan-list') {
+    const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
+    return categoryKey ? '#category/' + categoryKey : '#category/bhajan';
+  }
+  if (parts[0] === 'bhajan-read') return '#bhajan-list/' + parts[1];
+  if (parts[0] === 'search') return '#library';
+  if (parts[0] === 'saved' || parts[0] === 'panchangam') return '#home';
+  return '#home';
+}
+
+function navigateToParent(parentOverride) {
+  const state = history.state || {};
+  const parentHash = parentOverride || (state.tattva && state.parentHash) || fallbackParentHash(currentRouteHash);
+  const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack.slice() : [];
+  const parentIndex = routeStack.lastIndexOf(parentHash);
+  const parentAncestors = parentIndex >= 0 ? routeStack.slice(0, parentIndex) : [];
+  const nextParent = parentAncestors[parentAncestors.length - 1] || fallbackParentHash(parentHash);
+  history.replaceState({
+    tattva:true,
+    parentHash:nextParent,
+    tattvaRouteStack:parentAncestors
+  }, '', parentHash);
+  navigate(parentHash, false);
+}
+
 function navigate(hash, push = true) {
-  if (push) history.pushState({tattva:true,parentHash:window.location.hash || '#home'}, '', hash);
+  if (push) {
+    const state = history.state || {};
+    const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack : [];
+    history.pushState({
+      tattva:true,
+      parentHash:currentRouteHash || '#home',
+      tattvaRouteStack:[...routeStack, currentRouteHash || '#home']
+    }, '', hash);
+  } else if (!history.state?.tattva) {
+    history.replaceState({
+      tattva:true,
+      parentHash:fallbackParentHash(hash),
+      tattvaRouteStack:[]
+    }, '', hash);
+  }
+  currentRouteHash = hash;
   const route = hash.replace(/^#/, '');
   if (!route.startsWith('bhajan-read/')) document.body.classList.remove('bhajan-reading-mode');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
@@ -1082,8 +1197,8 @@ function navigate(hash, push = true) {
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
   if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
+  if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
   if (parts[0] === 'item') {
-    const item = allItems.find(entry => entry.id === parts[1]);
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return renderItem(parts[1], categoryKey);
   }
@@ -1118,7 +1233,14 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
   const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
+  const poojaCheck=event.target.closest('[data-pooja-check]');
+  if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
+  const poojaOpen=event.target.closest('[data-pooja-section]');
+  if(poojaOpen){navigate('#pooja-section/'+poojaOpen.dataset.poojaSection);return;}
+  if(event.target.closest('[data-pooja-list]')){navigateToParent('#item/ayyappa-pooja');return;}
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
+  if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML='<span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';toggle.setAttribute('aria-label',pcCalendarExpanded?'Collapse calendar':'Expand calendar');}return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
   if(event.target.closest('#pcNextMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()+1,1);renderPanchangam();return;}
   if(event.target.closest('#pcToday')){pcSelectDate(hyderabadDateKey(new Date()));return;}
@@ -1136,9 +1258,7 @@ document.addEventListener('click', event => {
   if (bhajanOpen) { navigate('#bhajan-read/' + bhajanOpen.dataset.bhajanOpen + '/' + bhajanOpen.dataset.bhajanIndex); return; }
   const bhajanReturn = event.target.closest('[data-bhajan-return]');
   if (bhajanReturn) {
-    const parentHash = '#bhajan-list/' + bhajanReturn.dataset.bhajanReturn;
-    history.replaceState({tattva:true}, '', parentHash);
-    navigate(parentHash, false);
+    navigateToParent('#bhajan-list/' + bhajanReturn.dataset.bhajanReturn);
     return;
   }
   const bhajanFont = event.target.closest('[data-bhajan-font]');
@@ -1160,8 +1280,7 @@ document.addEventListener('click', event => {
     const sourcePromise = mantraEntry(id);
     sourcePromise.then(entry => {
       const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras';
-      history.replaceState({tattva:true}, '', parentHash);
-      navigate(parentHash, false);
+      navigateToParent(parentHash);
     });
     return;
   }
@@ -1200,16 +1319,13 @@ document.addEventListener('click', event => {
       ? '#category/' + screenBack.dataset.goCategory
       : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
+      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
       : currentRoute.type === 'search' ? '#library'
       : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' ? '#home'
       : '#home';
-    const parentHash = history.state?.tattva && history.state.parentHash
-      ? history.state.parentHash
-      : fallback;
-    history.replaceState({tattva:true}, '', parentHash);
-    navigate(parentHash, false);
+    navigateToParent(history.state?.tattva && history.state.parentHash ? history.state.parentHash : fallback);
     return;
   }
 

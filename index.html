@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261215-5">
+  <link rel="stylesheet" href="styles.css?v=20261215-14">
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -36,7 +36,7 @@
   <aside class="side-drawer" id="sideDrawer" aria-label="Explore TATTVA" aria-hidden="true">
     <div class="drawer-heading"><span class="drawer-om">ॐ</span><div><strong>Explore TATTVA</strong><small>DEVOTION · WISDOM · TRADITION</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
     <nav class="drawer-links" aria-label="Library sections">
-      <button type="button" data-drawer-category="pooja"><span>🪔</span>Pooja Vidhanams<small>›</small></button>
+      <button type="button" data-drawer-category="pooja"><span>🪔</span>Pooja Vidhanam<small>›</small></button>
       <button type="button" data-drawer-category="mantra"><span>🙏</span>Mantras &amp; Stotrams<small>›</small></button>
       <button type="button" data-drawer-category="bhajan"><span>🎶</span>Bhajana Lyrics<small>›</small></button>
       <button type="button" data-drawer-category="scripture"><span>📖</span>Scriptures<small>›</small></button>
@@ -69,7 +69,7 @@
               <p class="wisdom-verse" id="dailyWisdomVerse"></p>
               <p class="wisdom-meaning wisdom-transliteration" id="dailyWisdomMeaning"></p>
               <details class="wisdom-bhavam">
-                <summary>భావం <small>Bhavam · Explanation</small></summary>
+                <summary>భావం</summary>
                 <p class="wisdom-source" id="dailyWisdomReflection"></p>
               </details>
             </article>
@@ -106,7 +106,11 @@
             <small id="todayDateMonthYearEnglish">—</small>
           </div>
         </div>
-        <span class="home-location">⌖ Hyderabad, India</span>
+        <button class="home-festival-summary" id="homeFestivalSummary" type="button" data-open-panchangam aria-live="polite" aria-label="Open detailed Panchangam">
+          <span class="home-festival-kicker" id="homeFestivalKicker">FESTIVAL</span>
+          <strong class="home-festival-telugu" id="homeFestivalTelugu">—</strong>
+          <small class="home-festival-english" id="homeFestivalEnglish">Loading calendar…</small>
+        </button>
       </div>
     </section>
 
@@ -130,7 +134,7 @@
 
     <section class="section-wrap library-teaser">
       <div class="section-heading"><div><p class="eyebrow">EXPLORE THE COLLECTION</p><h2>Explore TATTVA</h2></div><button class="text-button" id="showAll" type="button">Open Library <span>→</span></button></div>
-      <p class="muted">Pooja vidhanams, mantras, bhajans and timeless scriptures in one place.</p>
+      <p class="muted">Pooja Vidhanam, mantras, bhajans and timeless scriptures in one place.</p>
     </section>
     <footer class="site-footer"><span class="footer-om">ॐ</span><p>Rooted in tradition. Open to every seeker.</p><small>© TATTVA · EXPLORE THE ESSENCE OF DHARMA</small></footer>
   </main>
