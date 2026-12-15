@@ -863,6 +863,7 @@ function renderSearch(query='') {
 }
 
 function renderCategory(key) {
+  if (key === 'practice') { renderSadhanaHome(); return; }
   const category = categories[key];
   if (!category) return renderHome();
   currentRoute = {type:'category',key};
@@ -1399,7 +1400,7 @@ document.addEventListener('click', event => {
   if (screenBack) {
     const fallback = screenBack.dataset.goCategory
       ? '#category/' + screenBack.dataset.goCategory
-      : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
+      : currentRoute.type === 'category' || currentRoute.type === 'library' || currentRoute.type === 'sadhana' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
        : currentRoute.type === 'sadhana' ? '#category/practice'
       : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
