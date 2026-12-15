@@ -1536,3 +1536,130 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
 
 .home-festival-summary{border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .home-festival-summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:7px}
+
+
+/* Final responsive home date + festival layout: prevent Telugu text collisions */
+#home .home-date-card{
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) minmax(112px, .9fr);
+  grid-template-rows:minmax(58px,auto);
+  align-items:center;
+  column-gap:9px;
+  row-gap:0;
+  padding:9px 10px;
+  min-width:0;
+}
+#home .home-date-tile{
+  grid-column:1;
+  grid-row:1;
+  width:50px;
+  height:54px;
+  min-width:0;
+  padding:0;
+  border-right:0;
+}
+#home .home-date-copy{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:2px;
+  min-width:0;
+  width:100%;
+}
+#home .home-date-weekday,
+#home .home-date-month{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:0;
+  width:100%;
+  min-width:0;
+}
+#home .home-date-copy strong{
+  display:block;
+  max-width:100%;
+  font-size:13px;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#home .home-date-copy small{
+  display:block;
+  max-width:100%;
+  font-size:9px;
+  line-height:1.25;
+  white-space:normal;
+}
+#home .home-date-copy span{
+  display:block;
+  max-width:100%;
+  font-size:10px;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#home .home-festival-summary{
+  grid-column:3;
+  grid-row:1;
+  display:flex;
+  align-self:stretch;
+  justify-content:center;
+  align-items:flex-start;
+  min-width:0;
+  width:100%;
+  padding:3px 0 3px 9px;
+  border-left:1px solid var(--line);
+  gap:3px;
+}
+#home .home-festival-kicker{
+  max-width:100%;
+  font-size:7px;
+  line-height:1.25;
+  letter-spacing:.45px;
+  white-space:normal;
+}
+#home .home-festival-telugu{
+  display:block;
+  max-width:100%;
+  font-size:11px;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+}
+#home .home-festival-english{
+  display:block;
+  max-width:100%;
+  font-size:8px;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+}
+@media(max-width:380px){
+  #home .home-date-card{
+    grid-template-columns:46px minmax(0,1fr) minmax(102px,.9fr);
+    column-gap:7px;
+    padding-left:8px;
+    padding-right:8px;
+  }
+  #home .home-date-tile{width:44px;height:50px}
+  #home .home-date-copy strong{font-size:12px}
+  #home .home-date-copy span{font-size:9px}
+  #home .home-festival-summary{padding-left:7px}
+  #home .home-festival-telugu{font-size:10px}
+}
+@media(min-width:700px){
+  #home .home-date-card{
+    grid-template-columns:58px minmax(0,1fr) minmax(140px,.9fr);
+    max-width:460px;
+  }
+  #home .home-date-tile{width:54px;height:58px}
+  #home .home-date-copy strong{font-size:15px}
+  #home .home-date-copy span{font-size:12px}
+  #home .home-festival-telugu{font-size:12px}
+}
