@@ -903,7 +903,7 @@ function renderPoojaSectionList(target){
 }
 async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
- main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><button class="back-link" type="button" data-pooja-list><span>‹</span> పూజా విధానము</button><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
+ main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
  try{
   const response=await fetch('./data/ayyappa-pooja.html');if(!response.ok)throw new Error('Unable to load pooja section');
   const html=await response.text();if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
@@ -913,7 +913,7 @@ async function renderPoojaSection(id){
   const clone=section.cloneNode(true),progress=getPoojaProgress();
   const check=clone.querySelector(':scope > h2 input.check');
   if(check){check.checked=!!progress[id];check.dataset.poojaCheck=id;check.setAttribute('aria-label','Mark section complete')}
-  reader.innerHTML='<div class="pooja-reader-heading"><h1>'+poojaSectionTitle(section)+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> పూర్తయింది</label></div>';
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+poojaSectionTitle(section)+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> పూర్తయింది</label></div>';
   reader.append(clone);clone.classList.add('pooja-reader-content');
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
