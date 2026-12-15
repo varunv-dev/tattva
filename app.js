@@ -633,7 +633,7 @@ function renderPanchangam() {
       </div>
       <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div></div>
       <section class="pc-calendar-card" aria-label="Monthly calendar">
-        <div class="pc-calendar-titlebar"><strong>Monthly Calendar</strong><button type="button" id="pcCalendarToggle" aria-expanded="${pcCalendarExpanded}" aria-controls="pcCalendarContent">${pcCalendarExpanded?'Collapse':'Expand'} <span aria-hidden="true">${pcCalendarExpanded?'−':'+'}</span></button></div>
+        <div class="pc-calendar-titlebar"><strong>Monthly Calendar</strong><button type="button" id="pcCalendarToggle" aria-expanded="${pcCalendarExpanded}" aria-controls="pcCalendarContent" aria-label="${pcCalendarExpanded?'Collapse calendar':'Expand calendar'}"><span aria-hidden="true">${pcCalendarExpanded?'−':'+'}</span></button></div>
         <div id="pcCalendarContent" ${pcCalendarExpanded?'':'hidden'}>
           <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
           <div class="pc-calendar-grid" id="pcMonthGrid"></div>
@@ -888,38 +888,35 @@ function renderCategory(key) {
   setNavigation('library');
 }
 
-function makePoojaSectionsCollapsible(target) {
-  target.querySelectorAll('section.section').forEach(section => {
-    const heading = section.querySelector(':scope > h2');
-    if (!heading) return;
-    const details = document.createElement('details');
-    details.className = 'pooja-accordion';
-    details.id = section.id;
-    const summary = document.createElement('summary');
-    const check = heading.querySelector('input.check');
-    const title = document.createElement('span');
-    title.className = 'accordion-title';
-    title.textContent = heading.textContent.replace(/^\\s*\\d+\\.\\s*/, '').trim();
-    const chevron = document.createElement('span');
-    chevron.className = 'accordion-chevron';
-    chevron.setAttribute('aria-hidden', 'true');
-    chevron.textContent = '⌄';
-    if (check) {
-      check.setAttribute('aria-label', 'Mark section complete');
-      check.addEventListener('click', event => event.stopPropagation());
-      summary.append(check);
-    }
-    summary.append(title, chevron);
-    const content = document.createElement('div');
-    content.className = 'accordion-content';
-    Array.from(section.children).forEach(child => {
-      if (child !== heading) content.append(child);
-    });
-    details.append(summary, content);
-    section.replaceWith(details);
-  });
+const POOJA_PROGRESS_KEY='tattva-ayyappa-pooja-progress';
+function getPoojaProgress(){try{return JSON.parse(localStorage.getItem(POOJA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
+function savePoojaProgress(id,checked){const progress=getPoojaProgress();progress[id]=!!checked;localStorage.setItem(POOJA_PROGRESS_KEY,JSON.stringify(progress))}
+function poojaSectionTitle(section){const heading=section.querySelector(':scope > h2');return heading?heading.textContent.replace(/^\s*\d+\.\s*/,'').trim():'పూజా విభాగం'}
+function renderPoojaSectionList(target){
+ const note=target.querySelector(':scope > .note');
+ const sections=Array.from(target.querySelectorAll(':scope > section.section')).filter(section=>section.id!=='sequence');
+ const progress=getPoojaProgress();
+ target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-section-list">'+sections.map((section,index)=>{
+  const id=section.id,title=poojaSectionTitle(section);
+  return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
+ }).join('')+'</div>';
 }
-
+async function renderPoojaSection(id){
+ currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
+ main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><button class="back-link" type="button" data-pooja-list><span>‹</span> పూజా విధానము</button><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
+ try{
+  const response=await fetch('./data/ayyappa-pooja.html');if(!response.ok)throw new Error('Unable to load pooja section');
+  const html=await response.text();if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
+  const template=document.createElement('template');template.innerHTML=html;
+  const section=template.content.querySelector('section.section#'+CSS.escape(id));
+  const reader=document.getElementById('poojaSectionReader');if(!section||!reader)throw new Error('Pooja section not found');
+  const clone=section.cloneNode(true),progress=getPoojaProgress();
+  const check=clone.querySelector(':scope > h2 input.check');
+  if(check){check.checked=!!progress[id];check.dataset.poojaCheck=id;check.setAttribute('aria-label','Mark section complete')}
+  reader.innerHTML='<div class="pooja-reader-heading"><h1>'+poojaSectionTitle(section)+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> పూర్తయింది</label></div>';
+  reader.append(clone);clone.classList.add('pooja-reader-content');
+ }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
+}
 
 let dailyMantraSourcePromise = null;
 function loadDailyMantraSource() {
@@ -1114,7 +1111,7 @@ function renderItem(id, categoryKey) {
       const target = document.getElementById('poojaHandbook');
       if (target && currentRoute.type === 'item' && currentRoute.id === id) {
         target.innerHTML = html;
-        makePoojaSectionsCollapsible(target);
+        renderPoojaSectionList(target);
         target.querySelectorAll('a[href^="#"]').forEach(link => {
           link.addEventListener('click', event => {
             const targetSection = target.querySelector(link.getAttribute('href'));
@@ -1146,6 +1143,7 @@ function navigate(hash, push = true) {
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
   if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
+  if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
   if (parts[0] === 'item') {
     const item = allItems.find(entry => entry.id === parts[1]);
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
@@ -1182,8 +1180,13 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
   const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  const poojaCheck=event.target.closest('[data-pooja-check]');
+  if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
+  const poojaOpen=event.target.closest('[data-pooja-section]');
+  if(poojaOpen){navigate('#pooja-section/'+poojaOpen.dataset.poojaSection);return;}
+  if(event.target.closest('[data-pooja-list]')){navigate('#item/ayyappa-pooja');return;}
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
-  if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML=(pcCalendarExpanded?'Collapse':'Expand')+' <span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';}return;}
+  if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML='<span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';toggle.setAttribute('aria-label',pcCalendarExpanded?'Collapse calendar':'Expand calendar');}return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
   if(event.target.closest('#pcNextMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()+1,1);renderPanchangam();return;}
   if(event.target.closest('#pcToday')){pcSelectDate(hyderabadDateKey(new Date()));return;}
@@ -1265,6 +1268,7 @@ document.addEventListener('click', event => {
       ? '#category/' + screenBack.dataset.goCategory
       : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
+      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
       : currentRoute.type === 'search' ? '#library'
