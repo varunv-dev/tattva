@@ -1152,7 +1152,9 @@ function renderItem(id, categoryKey) {
     return;
   }
 
-  if (id === 'daily-sadhana') { renderSadhanaHome(); return; }\n\n  if (id !== 'ayyappa-pooja') {
+  if (id === 'daily-sadhana') { renderSadhanaHome(); return; }
+
+  if (id !== 'ayyappa-pooja') {
     main.innerHTML = `
       <section class="inner-page detail-page">
         <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
@@ -1209,7 +1211,9 @@ function fallbackParentHash(hash) {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return categoryKey ? '#category/' + categoryKey : '#library';
   }
-  if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';\n  if (parts[0] === 'sadhana-category' || parts[0] === 'my-sadhana') return '#sadhana';
+  if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
+  if (parts[0] === 'sadhana') return '#item/daily-sadhana';
+  if (parts[0] === 'sadhana-category' || parts[0] === 'my-sadhana') return '#sadhana';
   if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
   if (parts[0] === 'mantra-read') return '#item/daily-mantras';
   if (parts[0] === 'bhajan-list') {
@@ -1266,7 +1270,10 @@ function navigate(hash, push = true) {
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
   if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
-  if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);\n  if (parts[0] === 'sadhana') return renderSadhanaHome();\n  if (parts[0] === 'sadhana-category') return renderSadhanaCategory(parts[1]);\n  if (parts[0] === 'my-sadhana') return renderMySadhana();
+  if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
+  if (parts[0] === 'sadhana') return renderSadhanaHome();
+  if (parts[0] === 'sadhana-category') return renderSadhanaCategory(parts[1]);
+  if (parts[0] === 'my-sadhana') return renderMySadhana();
   if (parts[0] === 'item') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return renderItem(parts[1], categoryKey);
@@ -1300,7 +1307,13 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
-  if(event.target.closest('[data-open-my-sadhana]')){navigate('#my-sadhana');return;}\n  if(event.target.closest('[data-back-to-sadhana]')){navigate('#sadhana');return;}\n  const sadhanaCategory=event.target.closest('[data-sadhana-category]');if(sadhanaCategory){navigate('#sadhana-category/'+sadhanaCategory.dataset.sadhanaCategory);return;}\n  const sadhanaToggle=event.target.closest('[data-sadhana-toggle]');if(sadhanaToggle){toggleSadhanaPractice(sadhanaToggle.dataset.sadhanaToggle);return;}\n  const sadhanaRemove=event.target.closest('[data-sadhana-remove]');if(sadhanaRemove){toggleSadhanaPractice(sadhanaRemove.dataset.sadhanaRemove);return;}\n  const sadhanaDone=event.target.closest('[data-sadhana-done]');if(sadhanaDone){const state=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(state.date===today?state.done||[]:[]);if(sadhanaDone.checked)done.add(sadhanaDone.dataset.sadhanaDone);else done.delete(sadhanaDone.dataset.sadhanaDone);localStorage.setItem(SADHANA_PROGRESS_KEY,JSON.stringify({date:today,done:[...done]}));renderMySadhana();return;}\n  const libraryCategory = event.target.closest('[data-library-category]');
+  if(event.target.closest('[data-open-my-sadhana]')){navigate('#my-sadhana');return;}
+  if(event.target.closest('[data-back-to-sadhana]')){navigate('#sadhana');return;}
+  const sadhanaCategory=event.target.closest('[data-sadhana-category]');if(sadhanaCategory){navigate('#sadhana-category/'+sadhanaCategory.dataset.sadhanaCategory);return;}
+  const sadhanaToggle=event.target.closest('[data-sadhana-toggle]');if(sadhanaToggle){toggleSadhanaPractice(sadhanaToggle.dataset.sadhanaToggle);return;}
+  const sadhanaRemove=event.target.closest('[data-sadhana-remove]');if(sadhanaRemove){toggleSadhanaPractice(sadhanaRemove.dataset.sadhanaRemove);return;}
+  const sadhanaDone=event.target.closest('[data-sadhana-done]');if(sadhanaDone){const state=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(state.date===today?state.done||[]:[]);if(sadhanaDone.checked)done.add(sadhanaDone.dataset.sadhanaDone);else done.delete(sadhanaDone.dataset.sadhanaDone);localStorage.setItem(SADHANA_PROGRESS_KEY,JSON.stringify({date:today,done:[...done]}));renderMySadhana();return;}
+  const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
   const poojaCheck=event.target.closest('[data-pooja-check]');
@@ -1388,7 +1401,9 @@ document.addEventListener('click', event => {
       ? '#category/' + screenBack.dataset.goCategory
       : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
-       : currentRoute.type === 'sadhana' ? '#category/practice'\n      : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'\n      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
+       : currentRoute.type === 'sadhana' ? '#category/practice'
+      : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
+      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
       : currentRoute.type === 'search' ? '#library'
