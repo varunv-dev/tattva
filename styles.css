@@ -1768,3 +1768,33 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
 .pooja-use-note-content{padding-top:8px}
 .pooja-use-note-content p{margin:0 0 8px;font-size:13px;line-height:1.75;color:var(--muted)}
 .pooja-use-note-content p:last-child{margin-bottom:0}
+
+
+/* Puja reader: keep the section header in place and scroll only the section content. */
+.pooja-section-page{
+  height:calc(100vh - 72px - 75px - env(safe-area-inset-bottom));
+  height:calc(100dvh - 72px - 75px - env(safe-area-inset-bottom));
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding-bottom:12px;
+}
+.pooja-section-page #poojaSectionReader{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  min-height:0;
+}
+.pooja-section-page .pooja-reader-heading{
+  flex:none;
+}
+.pooja-section-page .pooja-reader-content{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+  padding-bottom:20px;
+}
