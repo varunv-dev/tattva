@@ -811,7 +811,7 @@ function renderCategory(key) {
             <span class="page-symbol">${category.symbol}</span>
             <p class="eyebrow">EXPLORE THE LIBRARY</p>
             <h1>${category.title}</h1>
-            <p>${category.subtitle}</p>
+            
           </div>
           <details class="category-info">
             <summary aria-label="About this collection" title="About this collection">ⓘ</summary>
@@ -1024,7 +1024,7 @@ function renderItem(id, categoryKey) {
     main.innerHTML = `
       <section class="inner-page detail-page">
         <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
-        <div class="detail-heading">${itemIcon(item, 'page-symbol')}<p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1><p>${item.subtitle}</p></div>
+        <div class="detail-heading">${itemIcon(item, 'page-symbol')}<p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1></div>
         <div class="content-status"><span>✳</span><div><strong>Content is being prepared</strong><p>We are building this guide carefully, with clear steps, authentic text, meanings and references wherever applicable.</p></div></div>
       </section>`;
     return;
@@ -1037,7 +1037,6 @@ function renderItem(id, categoryKey) {
         ${itemIcon(item, 'page-symbol')}
         <p class="eyebrow">TATTVA · AYYAPPA SWAMY</p>
         <h1>శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము</h1>
-        <p>సాంప్రదాయ తెలుగు గృహ పూజా విధానం</p>
         <p class="pooja-invocation">స్వామియే శరణం అయ్యప్ప</p>
       </div>
       <div id="poojaHandbook" class="pooja-handbook"><p class="page-note">పూజా విధానం లోడ్ అవుతోంది…</p></div>
