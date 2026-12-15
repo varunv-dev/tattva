@@ -1675,3 +1675,34 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
   line-height:1.9;
   color:var(--ink);
 }
+
+
+/* Collapsible monthly calendar controls */
+.pc-calendar-titlebar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:1px 0 7px;
+  border-bottom:1px solid var(--line);
+}
+.pc-calendar-titlebar>strong{
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+}
+.pc-calendar-titlebar>button{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:6px 10px;
+  background:var(--surface-2);
+  color:var(--gold);
+  font:inherit;
+  font-size:10px;
+  font-weight:700;
+}
+.pc-calendar-titlebar>button span{font-size:13px;line-height:1}
+#pcCalendarContent[hidden]{display:none!important}
