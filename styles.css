@@ -1533,3 +1533,6 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
 @media(min-width:700px){
   .home-date-card{max-width:390px;grid-template-columns:48px minmax(0,1fr) minmax(122px,.9fr)}
 }
+
+.home-festival-summary{border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home-festival-summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:7px}
