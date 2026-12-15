@@ -1663,3 +1663,15 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
   #home .home-date-copy span{font-size:12px}
   #home .home-festival-telugu{font-size:12px}
 }
+
+
+/* Daily Wisdom and festival card typography refinement */
+#home .home-festival-telugu{font-size:13px;line-height:1.5}
+#home .home-festival-english{font-size:10px;line-height:1.35}
+#home .devotional-wisdom #dailyWisdomMeaning{font-size:14px;line-height:1.8}
+#home .wisdom-bhavam .wisdom-source{
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:14px;
+  line-height:1.9;
+  color:var(--ink);
+}
