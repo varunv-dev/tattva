@@ -1258,8 +1258,8 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .library-heading-row>div:first-child{min-width:0}
 .library-heading-row .eyebrow{margin:0 0 3px}
 .library-heading-row h1{font-size:clamp(27px,7vw,39px);line-height:1.14;margin:0}
-.library-info{position:relative;flex:none;margin-top:2px}
-.library-info>summary{list-style:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--gold);font-size:19px;line-height:1;cursor:pointer}
+.library-info{position:relative;flex:none;margin-top:1px}
+.library-info>summary{list-style:none;width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--gold);font-size:14px;line-height:1;cursor:pointer}
 .library-info>summary::-webkit-details-marker{display:none}
 .library-info[open]>summary{border-color:var(--gold)}
 .library-info-content{position:absolute;z-index:4;top:42px;right:0;width:min(270px,calc(100vw - 54px));padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--muted);font-size:12px;line-height:1.65}
@@ -1278,8 +1278,8 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .category-heading-copy .eyebrow{margin:0 0 3px}
 .category-heading-copy h1{margin:0}
 .category-heading-copy>p:last-child{margin:5px 0 0}
-.category-info{position:relative;display:block;flex:none;margin:2px 0 0;align-self:flex-start}
-.category-info>summary{width:34px;height:34px;color:var(--gold);font-size:19px}
+.category-info{position:relative;display:block;flex:none;margin:1px 0 0;align-self:flex-start}
+.category-info>summary{width:25px;height:25px;color:var(--gold);font-size:14px}
 .category-info[open]>summary{color:var(--gold);border-color:var(--gold)}
 .category-info-content{position:absolute;z-index:5;top:42px;right:0;width:min(270px,calc(100vw - 54px));margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--muted);font-size:12px;line-height:1.65}
 
