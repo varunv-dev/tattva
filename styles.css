@@ -1706,3 +1706,21 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
 }
 .pc-calendar-titlebar>button span{font-size:13px;line-height:1}
 #pcCalendarContent[hidden]{display:none!important}
+
+/* Individual Ayyappa Puja Vidhanam section pages */
+.pooja-section-list{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.pooja-section-row{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.pooja-list-check{display:flex;align-items:center;justify-content:center}
+.pooja-list-check input,.pooja-reader-complete input{width:18px;height:18px;accent-color:var(--gold)}
+.pooja-section-open{display:flex;align-items:center;gap:11px;width:100%;min-width:0;border:0;background:transparent;color:var(--ink);text-align:left;padding:3px 0;font:inherit}
+.pooja-section-number{font-size:10px;color:var(--gold);font-variant-numeric:tabular-nums}
+.pooja-section-open strong{flex:1;min-width:0;font-size:15px;font-weight:600}
+.pooja-section-open .entry-arrow{font-size:22px;color:var(--muted)}
+.pooja-reader-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.pooja-reader-heading h1{font-family:var(--font-display);font-size:23px;font-weight:500;color:var(--ink);margin:0}
+.pooja-reader-complete{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;white-space:nowrap}
+.pooja-reader-content{margin-top:0}
+.pooja-reader-content>h2{display:none}
+.pooja-reader-content .meaning-accordion{margin-top:18px}
+#pcCalendarToggle{width:34px;height:34px;justify-content:center;padding:0;border-radius:50%;font-size:19px;line-height:1}
+#pcCalendarToggle span{font-size:22px;line-height:1;font-weight:400}
