@@ -689,7 +689,7 @@ function renderPanchangam() {
   document.getElementById('panchangaSystem').value=savedSystem;
   const dateKey=hyderabadDateKey(panchangaSelectedDate);
   setText('panchangaDate',new Intl.DateTimeFormat('en-IN',{timeZone:PANCHANGA_ZONE,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateForPanchanga(panchangaSelectedDate)));
-  setNavigation('home');
+  setNavigation('panchangam');
   pcSetActiveSlide(0);
   const token=++panchangaRenderToken;
   pcDrawCalendar([]);
