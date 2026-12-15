@@ -1349,3 +1349,8 @@ body.dark .bhajan-reader-heading h1{color:#e5d4ad}
 .pooja-handbook .section h2,
 .pooja-handbook .source h2{font-size:18px}
 .bhajan-menu-row .mantra-row-copy strong{font-size:14px}
+
+
+/* Panchangam navigation label and selected-state consistency */
+.bottom-nav #navPanchangam{font-size:11px}
+.bottom-nav #navPanchangam.active{color:var(--green);font-weight:700}
