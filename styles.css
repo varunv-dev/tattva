@@ -1801,3 +1801,49 @@ body.dark .bhajan-reader-heading h1{color:#D5C39A}
 
 /* The dedicated Puja reader fills the space between the top bar and bottom navigation. */
 body:has(.pooja-section-page){padding-bottom:0}
+
+/* Daily Sadhana collection */
+.sadhana-page{padding-bottom:30px}
+.sadhana-heading{text-align:center;padding:10px 8px 18px}
+.sadhana-heading .page-symbol{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:var(--surface-2);font-size:28px}
+.sadhana-heading h1{margin:4px 0 7px;font-family:var(--font-display);font-size:clamp(25px,6vw,32px);font-weight:500;color:var(--ink)}
+.sadhana-heading p:last-child{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.sadhana-heading.compact{text-align:left;padding:4px 0 12px}
+.sadhana-heading.compact .page-symbol{margin:0 0 10px;width:46px;height:46px;border-radius:14px;font-size:23px}
+.sadhana-heading.compact h1{font-size:25px}
+.my-sadhana-card,.sadhana-category-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:13px;margin:0 0 10px;font:inherit;cursor:pointer}
+.my-sadhana-card{background:linear-gradient(120deg,var(--surface-2),var(--surface));border-color:var(--gold)}
+.my-sadhana-icon,.sadhana-category-symbol{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--surface-2);font-size:21px;color:var(--gold)}
+.my-sadhana-card>span:nth-child(2),.sadhana-category-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.my-sadhana-card strong,.sadhana-category-copy strong{font-size:14px;font-weight:700}
+.my-sadhana-card small,.sadhana-category-copy small{font-size:11px;color:var(--muted);line-height:1.5}
+.sadhana-category-copy em{font-size:10px;color:var(--gold);font-style:normal;font-weight:650}
+.sadhana-section-title{margin:23px 0 12px}
+.sadhana-section-title h2{margin:3px 0 0;font-size:19px;color:var(--ink)}
+.sadhana-intro{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--surface-2);color:var(--muted);font-size:13px;line-height:1.75}
+.sadhana-practice-list{display:flex;flex-direction:column;gap:8px}
+.sadhana-practice-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sadhana-practice-symbol{color:var(--gold);font-size:23px}
+.sadhana-practice-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.sadhana-practice-copy strong{font-size:14px;color:var(--ink)}
+.sadhana-practice-copy small,.sadhana-practice-copy em{font-size:11px;color:var(--muted);font-style:normal}
+.sadhana-add-button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold);font-size:21px;cursor:pointer}
+.sadhana-add-button.is-added{background:var(--surface-2);border-color:var(--gold);font-size:17px}
+.sadhana-safety-note{margin:16px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+.sadhana-progress-card{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);margin:5px 0 14px}
+.sadhana-progress-card>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink)}
+.sadhana-progress-card>div:first-child span{color:var(--gold);font-weight:700}
+.sadhana-progress-track{height:7px;margin-top:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.sadhana-progress-track i{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.sadhana-my-list{display:flex;flex-direction:column;gap:7px}
+.sadhana-my-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sadhana-my-row input{width:18px;height:18px;accent-color:var(--gold)}
+.sadhana-my-row>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.sadhana-my-row strong{font-size:13px;color:var(--ink)}
+.sadhana-my-row small{font-size:10px;color:var(--muted)}
+.sadhana-my-row button{border:0;background:transparent;color:var(--muted);font-size:21px;padding:4px 8px}
+.sadhana-empty{text-align:center;padding:26px 16px;border:1px dashed var(--line);border-radius:14px}
+.sadhana-empty>span{font-size:30px}
+.sadhana-empty strong{display:block;margin:8px 0;color:var(--ink)}
+.sadhana-empty p{font-size:12px;line-height:1.7;color:var(--muted)}
+.sadhana-empty button{border:1px solid var(--gold);border-radius:9px;padding:9px 14px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:12px}
