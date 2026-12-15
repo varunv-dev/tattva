@@ -896,7 +896,7 @@ function renderPoojaSectionList(target){
  const note=target.querySelector(':scope > .note');
  const sections=Array.from(target.querySelectorAll(':scope > section.section')).filter(section=>section.id!=='sequence');
  const progress=getPoojaProgress();
- target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-section-list">'+sections.map((section,index)=>{
+ target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>పూజా క్రమం</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="Reset all completed sections">Reset</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
   const id=section.id,title=poojaSectionTitle(section);
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
@@ -1180,6 +1180,7 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
   const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
   const poojaCheck=event.target.closest('[data-pooja-check]');
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
   const poojaOpen=event.target.closest('[data-pooja-section]');
