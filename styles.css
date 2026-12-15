@@ -992,3 +992,469 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
   #home .home-ayyappa-frame{height:235px}
   .devotional-carousel{max-width:760px}
 }
+
+
+/* Home screen: accessibility pass for comfortable reading */
+#home .home-date-tile strong{font-size:26px}
+#home .home-date-tile small{font-size:11px}
+#home .home-date-copy strong{font-size:19px;line-height:1.5}
+#home .home-date-copy small{font-size:12px}
+#home .home-date-copy span{font-size:13px;line-height:1.6}
+#home .home-location{font-size:11px}
+#home .home-greeting>p:last-child{font-size:13px;line-height:1.65}
+#home .panchanga-essential>span b{font-size:13px;line-height:1.5}
+#home .panchanga-essential>span small{font-size:10px}
+#home .panchanga-essential>strong{font-size:15px;line-height:1.55}
+#home .panchanga-essential>strong small{font-size:11px;line-height:1.5}
+#home .wisdom-transliteration{font-size:12px;line-height:1.75}
+#home .wisdom-meaning{font-size:12px;line-height:1.75}
+#home .wisdom-bhavam summary{font-size:12px}
+#home .wisdom-bhavam summary small{font-size:10px}
+#home .wisdom-bhavam .wisdom-source{font-size:12px;line-height:1.75}
+.devotional-panel-heading strong{font-size:15px}
+.devotional-panel-heading span{font-size:11px}
+#home .home-ayyappa-caption span{font-size:15px}
+#home .home-ayyappa-caption small{font-size:11px}
+#home .devotional-wisdom #dailyWisdomMeaning{font-size:12px;line-height:1.7}
+#home .devotional-practice #dailyPracticeTitle{font-size:16px}
+#home .devotional-practice #dailyPracticeDescription{font-size:14px;line-height:1.75}
+
+/* Explicit element targets: ensure the displayed home values inherit the larger type */
+#home #todayWeekday{font-size:17px}
+#home #todayWeekdayEnglish{font-size:12px}
+#home #todayDateMonthYear{font-size:14px}
+#home #todayDateMonthYearEnglish{font-size:12px}
+#home #homeTithi,
+#home #homeNakshatra,
+#home #homeMasa,
+#home #homeVara{font-size:16px;line-height:1.55}
+#home #homeTithiEnglish,
+#home #homeNakshatraEnglish,
+#home #homeMasaEnglish,
+#home #homeVaraEnglish{font-size:11px;line-height:1.5}
+
+/* Panchangam page: accessibility sizing for comfortable reading */
+.panchangam-page .pc-page-heading h1{font-size:25px;line-height:1.5}
+.panchangam-page .pc-page-heading>span{font-size:12px}
+.panchangam-page .pc-system-control label{font-size:12px}
+.panchangam-page .pc-system-control .tattva-select{font-size:13px;min-height:38px}
+.panchangam-page .panchanga-date-row .eyebrow{font-size:10px}
+.panchangam-page .panchanga-date-row strong{font-size:17px;line-height:1.5}
+.panchangam-page .pc-calendar-card .pc-calendar-head strong{font-size:18px}
+.panchangam-page .pc-calendar-card .pc-day{height:38px;font-size:13px}
+.panchangam-page .pc-calendar-card .pc-weekday{font-size:10px;line-height:1.5}
+.panchangam-page .pc-calendar-card .pc-calendar-foot small{font-size:10px;line-height:1.5}
+.panchangam-page .pc-calendar-card .pc-calendar-foot button{font-size:12px;padding:8px 13px}
+.panchangam-page .pc-slide-heading{font-size:15px!important;line-height:1.5}
+.panchangam-page .pc-detail-row{padding:8px 2px!important;gap:12px!important}
+.panchangam-page .pc-detail-row>span{font-size:12px!important;line-height:1.6!important}
+.panchangam-page .pc-detail-row>strong{font-size:15px!important;line-height:1.65!important}
+.panchangam-page .pc-slide-tabs button{font-size:12px;padding:9px 12px}
+.panchangam-page .pc-slider-footer{font-size:11px}
+.panchangam-page .pc-festival>span{font-size:11px!important}
+.panchangam-page .pc-festival strong{font-size:13px!important;line-height:1.6!important}
+.panchangam-page .pc-festival strong small,
+.panchangam-page .pc-festival strong em{font-size:11px!important;line-height:1.5}
+.panchangam-page .pc-festival-source{font-size:11px;line-height:1.7}
+.panchangam-page .pc-sankalpam{font-size:15px;line-height:2.1}
+.panchangam-page .pc-hint{font-size:12px;line-height:1.7}
+.panchangam-page .pc-copy{font-size:13px;padding:13px}
+.panchangam-page .pc-time-group>summary{font-size:13px;padding:12px}
+.panchangam-page .pc-time-group>summary b{font-size:11px}
+.panchangam-page .pc-time-row{font-size:12px;line-height:1.55;padding:9px 1px}
+.panchangam-page .pc-time-row strong{font-size:12px}
+.panchangam-page .pc-time-row time{font-size:11px}
+.panchangam-page .pc-time-empty{font-size:12px;line-height:1.6}
+.panchangam-page .pc-special-yoga strong{font-size:13px}
+.panchangam-page .pc-special-yoga small{font-size:11px}
+@media(min-width:700px){
+  .panchangam-page .pc-detail-row>span{font-size:13px!important}
+  .panchangam-page .pc-detail-row>strong{font-size:16px!important}
+}
+
+
+/* Compact previous-screen arrow beside every inner-page heading */
+.inner-page .with-back-arrow{display:flex;align-items:flex-start;gap:12px}
+.inner-page .with-back-arrow>.back-link{
+  width:34px;height:34px;min-width:34px;flex:none;
+  display:grid;place-items:center;margin:0;padding:0;
+  border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--green);
+  font-size:22px;font-weight:500;line-height:1;
+}
+.inner-page .screen-heading-content{flex:1;min-width:0}
+.inner-page .with-back-arrow .page-symbol{margin-top:0}
+.inner-page .pc-page-heading.with-back-arrow{align-items:center}
+.inner-page .pc-page-heading.with-back-arrow .screen-heading-content{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.inner-page .pc-page-heading.with-back-arrow h1{margin:0}
+.inner-page .mantra-page-heading.with-back-arrow{padding-top:4px}
+.inner-page .with-back-arrow .eyebrow{margin-top:0}
+
+/* Preserve heading typography after grouping the arrow and heading content */
+.inner-page .with-back-arrow .screen-heading-content>p:last-child{
+  font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:340px;
+}
+.inner-page .with-back-arrow .page-symbol{margin-bottom:0}
+.inner-page .detail-heading.with-back-arrow .screen-heading-content>.eyebrow{margin-bottom:10px}
+
+.mantra-reader-heading{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px}
+.mantra-reader-heading>div{flex:1;min-width:0}
+.mantra-reader-heading .eyebrow{margin:2px 0 5px}
+.mantra-reader-heading h1{margin:0;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(22px,6vw,28px);line-height:1.45}
+.mantra-reader-heading .mantra-reader-back{
+  width:34px;height:34px;min-width:34px;flex:none;margin:0;padding:0;
+  display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--green);font-size:22px;line-height:1;
+}
+
+
+/* Inner screens use a clean title row: arrow + heading, without decorative page icons */
+.inner-page .page-symbol{display:none!important}
+.inner-page .with-back-arrow{align-items:center}
+.inner-page .with-back-arrow .screen-heading-content{padding:0}
+.inner-page .page-intro.with-back-arrow{padding-top:8px}
+.inner-page .detail-heading.with-back-arrow{padding-top:8px}
+
+
+/* Library category information: keep the introduction behind a compact info control */
+.category-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  margin:-5px 0 15px;
+}
+.category-info>summary{
+  list-style:none;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--muted);
+  background:var(--surface);
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+}
+.category-info>summary::-webkit-details-marker{display:none}
+.category-info[open]>summary{
+  color:var(--gold);
+  border-color:var(--gold);
+}
+.category-info-content{
+  align-self:stretch;
+  margin-top:8px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.65;
+}
+
+
+/* Home date card: align weekday and month/year horizontally to reduce height */
+#home .home-date-card{grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto;row-gap:2px;padding-top:8px;padding-bottom:8px}
+#home .home-date-tile{grid-row:1}
+#home .home-date-tile small{display:none}
+#home .home-date-copy{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"weekday monthyear" "weekday-en monthyear-en";
+  align-items:center;
+  column-gap:8px;
+  row-gap:1px;
+}
+#home #todayWeekday{grid-area:weekday}
+#home #todayWeekdayEnglish{grid-area:weekday-en}
+#home #todayDateMonthYear{grid-area:monthyear;text-align:right;white-space:nowrap}
+#home #todayDateMonthYearEnglish{grid-area:monthyear-en;text-align:right;white-space:nowrap}
+#home .home-location{margin-top:2px}
+@media(max-width:360px){
+  #home .home-date-card{grid-template-columns:52px minmax(0,1fr);column-gap:9px;padding-left:9px;padding-right:9px}
+  #home .home-date-tile{width:50px;height:50px}
+  #home .home-date-copy{column-gap:5px}
+  #home #todayWeekday{font-size:16px}
+  #home #todayDateMonthYear{font-size:12px}
+}
+
+
+/* Home date card: date tile with weekday and month/year side by side */
+#home .home-date-card{
+  grid-template-columns:60px minmax(0,1fr);
+  grid-template-rows:60px auto;
+  align-items:center;
+  column-gap:13px;
+  row-gap:2px;
+  padding:9px 12px;
+}
+#home .home-date-tile{
+  width:58px;
+  height:58px;
+  grid-row:1;
+}
+#home .home-date-copy{
+  grid-column:2;
+  grid-row:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  column-gap:10px;
+  min-width:0;
+}
+#home .home-date-weekday,
+#home .home-date-month{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  gap:1px;
+}
+#home .home-date-copy strong{
+  font-size:16px;
+  line-height:1.35;
+  white-space:nowrap;
+}
+#home .home-date-copy small{
+  font-size:11px;
+  line-height:1.35;
+}
+#home .home-date-copy span{
+  font-size:14px;
+  line-height:1.4;
+  white-space:nowrap;
+}
+#home .home-location{
+  grid-column:2;
+  grid-row:2;
+  justify-self:start;
+  margin:0;
+  font-size:10px;
+}
+@media(max-width:360px){
+  #home .home-date-card{grid-template-columns:56px minmax(0,1fr);column-gap:9px;padding-left:9px;padding-right:9px}
+  #home .home-date-tile{width:54px;height:54px}
+  #home .home-date-copy{column-gap:6px}
+  #home .home-date-copy strong{font-size:14px}
+  #home .home-date-copy span{font-size:12px}
+  #home .home-date-copy small{font-size:10px}
+}
+
+
+/* Keep the abbreviated month visible inside the home date tile */
+#home .home-date-tile small{display:block!important}
+
+
+
+/* Library header: remove the hidden icon's reserved column and place its info control beside the title */
+.library-page{padding-top:0}
+.library-page .library-intro{display:block;min-height:0;padding:0 0 12px}
+.library-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
+.library-heading-row>div:first-child{min-width:0}
+.library-heading-row .eyebrow{margin:0 0 3px}
+.library-heading-row h1{font-size:clamp(27px,7vw,39px);line-height:1.14;margin:0}
+.library-info{position:relative;flex:none;margin-top:1px}
+.library-info>summary{list-style:none;width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--gold);font-size:14px;line-height:1;cursor:pointer}
+.library-info>summary::-webkit-details-marker{display:none}
+.library-info[open]>summary{border-color:var(--gold)}
+.library-info-content{position:absolute;z-index:4;top:42px;right:0;width:min(270px,calc(100vw - 54px));padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--muted);font-size:12px;line-height:1.65}
+
+/* Slightly smaller titles on Library subsection screens */
+.inner-page:not(.library-page) .page-intro h1,
+.inner-page:not(.library-page) .detail-heading h1{font-size:clamp(23px,5.8vw,30px)}
+.mantra-page-heading h1{font-size:clamp(20px,5.5vw,24px)}
+
+
+/* Information controls aligned with Library and category titles */
+.category-intro{display:block;min-height:0}
+.category-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
+.category-heading-copy{flex:1;min-width:0}
+.category-heading-copy .page-symbol{display:none!important}
+.category-heading-copy .eyebrow{margin:0 0 3px}
+.category-heading-copy h1{margin:0}
+.category-heading-copy>p:last-child{margin:5px 0 0}
+.category-info{position:relative;display:block;flex:none;margin:1px 0 0;align-self:flex-start}
+.category-info>summary{width:25px;height:25px;color:var(--gold);font-size:14px}
+.category-info[open]>summary{color:var(--gold);border-color:var(--gold)}
+.category-info-content{position:absolute;z-index:5;top:42px;right:0;width:min(270px,calc(100vw - 54px));margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--muted);font-size:12px;line-height:1.65}
+
+/* Bhajan list and dedicated lyrics reader */
+.bhajan-reading-mode .topbar,.bhajan-reading-mode .bottom-nav{display:none!important}
+.bhajan-reading-mode{padding-bottom:0}
+.bhajan-reading-page{min-height:100vh}
+.bhajan-reading-page .mantra-reader-content{padding:30px 0 34px;text-align:center}
+.bhajan-reader-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:start;gap:10px;margin:0 0 12px}
+.bhajan-reader-heading>div{min-width:0;text-align:center}
+.bhajan-reader-heading .eyebrow{margin:2px 0 5px}
+.bhajan-reader-heading h1{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(20px,5.5vw,26px);line-height:1.5;font-weight:650;color:var(--green);margin:0}
+.bhajan-reader-heading:after{content:"";width:36px;height:36px}
+.bhajan-reader-invocation{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;line-height:1.8;color:var(--muted);margin:8px auto 14px}
+.bhajan-reader-lyrics{max-width:620px;margin:0 auto;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:18px;line-height:2.05;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.bhajan-reader-lyrics p{margin:0 0 20px}
+.bhajan-reader-lyrics p:last-child{margin-bottom:0}
+body.dark .bhajan-reader-heading h1{color:#e5d4ad}
+@media(min-width:700px){.bhajan-reading-page .mantra-reader-content{padding-top:46px}.bhajan-reader-lyrics{font-size:19px}}
+
+
+/* Thin chevron sits directly beside each screen heading.
+   Keep a tall touch target, but remove the reserved icon-width gap. */
+.inner-page .with-back-arrow{gap:3px}
+.inner-page .with-back-arrow>.back-link{
+  width:18px;
+  height:44px;
+  min-width:18px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+}
+.mantra-reader-heading{gap:3px}
+.mantra-reader-heading .mantra-reader-back{
+  width:18px;
+  height:44px;
+  min-width:18px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+}
+
+
+/* Slightly larger labels only within opened Library content. */
+.pooja-handbook .section h2,
+.pooja-handbook .source h2{font-size:18px}
+.bhajan-menu-row .mantra-row-copy strong{font-size:14px}
+
+
+/* Panchangam navigation label and selected-state consistency */
+.bottom-nav #navPanchangam{font-size:11px}
+.bottom-nav #navPanchangam.active{color:var(--green);font-weight:700}
+
+/* TATTVA palette preview: Midnight Blue & Champagne
+   Colour-only pass. Layout, typography, spacing and component structure remain unchanged. */
+:root{
+  color-scheme:light;
+  --bg:#EDF1F4;
+  --surface:#FAFCFD;
+  --surface-2:#E1E8EE;
+  --ink:#263548;
+  --muted:#68798B;
+  --green:#263B52;
+  --green-2:#35485B;
+  --gold:#A68D62;
+  --gold-soft:#D5C39A;
+  --line:#D2DCE5;
+  --shadow:0 14px 38px rgba(30,48,68,.08);
+}
+body.dark{
+  color-scheme:dark;
+  --bg:#151F2C;
+  --surface:#202E3E;
+  --surface-2:#35485B;
+  --ink:#EDF1F4;
+  --muted:#B2BECA;
+  --green:#D5C39A;
+  --green-2:#35485B;
+  --gold:#D5C39A;
+  --gold-soft:#E6D9BD;
+  --line:#405166;
+  --shadow:0 14px 38px rgba(0,0,0,.24);
+}
+/* Recolour the fixed decorative surfaces while retaining their original treatment. */
+.hero{background:#18283A}
+.hero-shade{
+  background:linear-gradient(90deg,rgba(12,24,39,.76),rgba(12,24,39,.16) 95%),linear-gradient(0deg,rgba(12,24,39,.82),transparent 75%);
+}
+.hero-pill{border-color:rgba(213,195,154,.55);color:#F0E8D8;background:rgba(21,31,44,.34)}
+.hero-pill i{background:var(--gold-soft)}
+.hero h1 em{color:#D5C39A}
+.hero-link{color:#E6D9BD;border-color:rgba(213,195,154,.7)}
+.hero-corner{color:rgba(213,195,154,.72)}
+.text-button{color:var(--gold)}
+.quote-card{background:linear-gradient(135deg,#35485B,#151F2C);color:#F0F3F6}
+.quote-top,.quote-bottom{color:var(--gold-soft)}
+.quote-card:after{color:rgba(213,195,154,.08)}
+.bottom-nav{background:rgba(250,252,253,.94)}
+body.dark .bottom-nav{background:rgba(32,46,62,.96)}
+body.dark .brand{color:var(--gold-soft)}
+body.dark .sanskrit,body.dark .site-footer p{color:var(--gold-soft)}
+body.dark .category-card.selected{background:#35485B}
+
+/* Pooja reading surfaces use the same blue/champagne palette in both themes. */
+.pooja-detail{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(166,141,98,.14),transparent 42%),
+    linear-gradient(180deg,#EDF1F4 0%,#E8EEF3 48%,#F4F7F9 100%);
+}
+body.dark .pooja-detail{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(213,195,154,.12),transparent 42%),
+    linear-gradient(180deg,#1B2939 0%,#151F2C 52%,#1B2939 100%);
+}
+.pooja-detail .detail-heading{border-bottom-color:rgba(166,141,98,.32)}
+.pooja-detail .detail-heading .page-symbol{
+  background:linear-gradient(145deg,#F3EBDD,#E5D8BE);
+  border-color:rgba(166,141,98,.48);
+  box-shadow:0 6px 22px rgba(48,61,77,.10);
+}
+body.dark .pooja-detail .detail-heading .page-symbol{
+  background:linear-gradient(145deg,#35485B,#26384B);
+  border-color:rgba(213,195,154,.4);
+}
+.pooja-detail .pooja-invocation{
+  border-color:rgba(166,141,98,.38);
+  background:rgba(250,252,253,.72);
+}
+body.dark .pooja-detail .pooja-invocation{background:rgba(255,255,255,.04)}
+.pooja-handbook .note,.pooja-handbook .section,.pooja-handbook .source{
+  background:rgba(250,252,253,.92);
+  border-color:rgba(166,141,98,.30);
+  box-shadow:0 7px 24px rgba(38,53,72,.045);
+}
+body.dark .pooja-handbook .note,body.dark .pooja-handbook .section,body.dark .pooja-handbook .source{
+  background:rgba(32,46,62,.96);
+  border-color:rgba(213,195,154,.24);
+}
+.pooja-handbook .section h2,.pooja-handbook .source h2{color:#35485B;border-bottom-color:rgba(166,141,98,.28)}
+body.dark .pooja-handbook .section h2,body.dark .pooja-handbook .source h2{color:#D5C39A}
+.pooja-handbook .mantra{
+  border-color:rgba(166,141,98,.28);
+  border-left-color:#A68D62;
+  background:linear-gradient(135deg,#E1E8EE 0%,#FAFCFD 100%);
+  color:#263548;
+}
+body.dark .pooja-handbook .mantra{
+  color:#EDF1F4;
+  background:linear-gradient(135deg,#35485B 0%,#202E3E 100%);
+  border-color:rgba(213,195,154,.25);
+  border-left-color:#D5C39A;
+}
+.pooja-handbook .check{accent-color:#A68D62}
+.pooja-handbook .source{border-top-color:#A68D62}
+body.dark .bhajan-reader-heading h1{color:#D5C39A}
+

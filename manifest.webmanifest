@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101c18",
-  "theme_color": "#101c18",
+  "background_color": "#EDF1F4",
+  "theme_color": "#EDF1F4",
   "icons": [
     {"src":"assets/tattva-app-icon.png","sizes":"180x180","type":"image/png","purpose":"any"}
   ]

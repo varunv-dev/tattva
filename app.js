@@ -64,6 +64,25 @@ function readSavedItems() {
 
 const saved = readSavedItems();
 const main = document.querySelector('main');
+
+function enhanceScreenBackButtons() {
+  main.querySelectorAll('.back-link:not(.back-arrow-ready)').forEach(button => {
+    button.classList.add('back-arrow-ready');
+    button.textContent = '‹';
+    button.setAttribute('aria-label', 'Go back to previous screen');
+    button.removeAttribute('title');
+    const heading = button.nextElementSibling;
+    if (!heading || !/^(page-intro|detail-heading|pc-page-heading|mantra-page-heading)$/.test(heading.className.split(' ')[0])) return;
+    const content = document.createElement('div');
+    content.className = 'screen-heading-content';
+    while (heading.firstChild) content.append(heading.firstChild);
+    heading.append(button, content);
+    heading.classList.add('with-back-arrow');
+  });
+}
+const screenBackObserver = new MutationObserver(enhanceScreenBackButtons);
+screenBackObserver.observe(main, {childList:true,subtree:true});
+
 const homeMarkup = main.innerHTML;
 let currentRoute = {type:'home'};
 
@@ -255,6 +274,8 @@ function renderHomePanchanga() {
   const token = ++panchangaRenderToken;
   const system = localStorage.getItem('tattva-panchanga-system') || 'drik';
   if (system !== 'drik') {
+    setText('homeDateTithi','సిద్ధమవుతోంది');
+    setText('homeDateNakshatra','సిద్ధమవుతోంది');
     setText('homePanchangaNote','Traditional calculations are being prepared. Drik values are not mixed into this view.');
     return;
   }
@@ -414,7 +435,15 @@ function renderLibrary() {
     </button>`).join('');
   main.innerHTML = `
     <section class="inner-page library-page">
-      <div class="page-intro"><span class="page-symbol">▤</span><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1><p>Explore prayers, songs and timeless teachings.</p></div>
+      <div class="page-intro library-intro">
+        <div class="library-heading-row">
+          <div><p class="eyebrow">DEVOTION · WISDOM · TRADITION</p><h1>Library</h1></div>
+          <details class="library-info">
+            <summary aria-label="About the Library" title="About the Library">ⓘ</summary>
+            <div class="library-info-content">Explore prayers, songs and timeless teachings.</div>
+          </details>
+        </div>
+      </div>
       <div class="library-category-list">${cards}</div>
     </section>`;
   setNavigation('library');
@@ -660,7 +689,7 @@ function renderPanchangam() {
   document.getElementById('panchangaSystem').value=savedSystem;
   const dateKey=hyderabadDateKey(panchangaSelectedDate);
   setText('panchangaDate',new Intl.DateTimeFormat('en-IN',{timeZone:PANCHANGA_ZONE,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateForPanchanga(panchangaSelectedDate)));
-  setNavigation('home');
+  setNavigation('panchangam');
   pcSetActiveSlide(0);
   const token=++panchangaRenderToken;
   pcDrawCalendar([]);
@@ -776,14 +805,19 @@ function renderCategory(key) {
   main.innerHTML = `
     <section class="inner-page">
       <button class="back-link" type="button" data-go-back><span>←</span> Back to TATTVA</button>
-      <div class="page-intro">
-        <span class="page-symbol">${category.symbol}</span>
-        <p class="eyebrow">EXPLORE THE LIBRARY</p>
-        <h1>${category.title}</h1>
-        <p>${category.subtitle}</p>
+      <div class="page-intro category-intro">
+        <div class="category-heading-row">
+          <div class="category-heading-copy">
+            <span class="page-symbol">${category.symbol}</span>
+            <h1>${category.title}</h1>
+            
+          </div>
+          <details class="category-info">
+            <summary aria-label="About this collection" title="About this collection">ⓘ</summary>
+            <div class="category-info-content">${category.intro}</div>
+          </details>
+        </div>
       </div>
-      <div class="page-description">${category.intro}</div>
-      <div class="page-list-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>${entries.length} ${entries.length === 1 ? 'collection' : 'collections'}</h2></div></div>
       <div class="page-entry-list">${entries.map(item => itemCard(item, key)).join('')}</div>
       <p class="page-note">More collections will be added as the TATTVA library grows.</p>
     </section>`;
@@ -843,6 +877,70 @@ function mantraEntry(id) {
 function mantraPageShell(content, extraClass = '') {
   main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
 }
+
+const bhajanCollections = {
+  'ayyappa-bhajans': {file:'ayyappa-bhajans.html',heading:'అయ్యప్ప భజనలు',symbol:'🙏',invocation:'స్వామియే శరణం అయ్యప్ప'},
+  'shiva-bhajans': {file:'shiva-bhajans.html',heading:'శివ భజనలు',symbol:'🔱',invocation:'ఓం నమః శివాయ'},
+  'ganesh-bhajans': {file:'ganesh-bhajans.html',heading:'గణేశ భజనలు',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః'},
+  'subramanya-bhajans': {file:'subramanya-bhajans.html',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'}
+};
+function loadBhajanSource(collectionId) {
+  const collection = bhajanCollections[collectionId];
+  if (!collection) return Promise.reject(new Error('Unknown bhajan collection'));
+  return fetch('./data/' + collection.file).then(response => {
+    if (!response.ok) throw new Error('Unable to load bhajans');
+    return response.text();
+  }).then(html => {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content;
+  });
+}
+async function renderBhajanList(collectionId) {
+  const collection = bhajanCollections[collectionId];
+  if (!collection) return renderHome();
+  currentRoute = {type:'bhajan-list',collectionId};
+  document.body.classList.remove('mantra-reading-mode','bhajan-reading-mode');
+  setNavigation('library');
+  const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === collectionId));
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Bhajana Lyrics</button><div class="mantra-page-heading compact"><span class="eyebrow">TATTVA · BHAJANS</span><h1>' + collection.heading + '</h1></div><div id="bhajanMenu" class="mantra-menu"><p class="page-note">భజనలు లోడ్ అవుతున్నాయి…</p></div>');
+  try {
+    const source = await loadBhajanSource(collectionId);
+    if (currentRoute.type !== 'bhajan-list' || currentRoute.collectionId !== collectionId) return;
+    const songs = Array.from(source.querySelectorAll('article.bhajan-lyrics > details, details.pooja-accordion'));
+    const menu = document.getElementById('bhajanMenu');
+    if (menu) menu.innerHTML = songs.map((song,index) => {
+      const title = song.querySelector('summary .accordion-title')?.textContent.trim() || song.querySelector('summary')?.textContent.trim() || 'భజన';
+      return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
+    }).join('');
+  } catch (_) {
+    const menu = document.getElementById('bhajanMenu');
+    if (menu) menu.innerHTML = '<p class="page-note">భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+  }
+}
+async function renderBhajanReader(collectionId, index) {
+  const collection = bhajanCollections[collectionId];
+  if (!collection) return renderHome();
+  currentRoute = {type:'bhajan-read',collectionId,index};
+  document.body.classList.add('bhajan-reading-mode');
+  document.body.classList.remove('mantra-reading-mode');
+  setNavigation('library');
+  mantraPageShell('<div id="bhajanReaderContent" class="mantra-reader-content"><p class="page-note">భజన లోడ్ అవుతోంది…</p></div>','mantra-reading-page bhajan-reading-page');
+  try {
+    const source = await loadBhajanSource(collectionId);
+    if (currentRoute.type !== 'bhajan-read' || currentRoute.collectionId !== collectionId || currentRoute.index !== index) return;
+    const songs = Array.from(source.querySelectorAll('article.bhajan-lyrics > details, details.pooja-accordion'));
+    const song = songs[index];
+    if (!song) throw new Error('Bhajan not found');
+    const title = song.querySelector('summary .accordion-title')?.textContent.trim() || song.querySelector('summary')?.textContent.trim() || 'భజన';
+    const lyrics = song.querySelector('.accordion-content');
+    const reader = document.getElementById('bhajanReaderContent');
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics">' + (lyrics ? lyrics.innerHTML : '') + '</div>';
+  } catch (_) {
+    const reader = document.getElementById('bhajanReaderContent');
+    if (reader) reader.innerHTML = '<p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+  }
+}
 async function renderMantraLibrary(categoryKey = 'mantra') {
   currentRoute = {type:'mantra-library',categoryKey};
   document.body.classList.remove('mantra-reading-mode');
@@ -884,7 +982,7 @@ async function renderMantraReader(id) {
   currentRoute = {type:'mantra-read',id};
   document.body.classList.add('mantra-reading-mode');
   setNavigation('library');
-  mantraPageShell('<div class="mantra-reader-top"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to mantra list">←</button><span>మంత్ర జపం · MANTRA</span></div><div id="mantraReaderContent" class="mantra-reader-content"><p class="page-note">మంత్రం లోడ్ అవుతోంది…</p></div>','mantra-reading-page');
+  mantraPageShell('<div id="mantraReaderContent" class="mantra-reader-content"><p class="page-note">మంత్రం లోడ్ అవుతోంది…</p></div>','mantra-reading-page');
   try {
     const entry = await mantraEntry(id);
     if (!entry || currentRoute.type !== 'mantra-read' || currentRoute.id !== id) return;
@@ -894,7 +992,7 @@ async function renderMantraReader(id) {
     const meaning = entry.querySelector('.mantra-meaning');
     const instruction = entry.querySelector('.mantra-instruction');
     const reader = document.getElementById('mantraReaderContent');
-    if (reader) reader.innerHTML = '<p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1><div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div><div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
   } catch (_) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -916,66 +1014,8 @@ function renderItem(id, categoryKey) {
     return;
   }
 
-  if (id === 'ayyappa-bhajans') {
-    main.innerHTML = `
-      <section class="inner-page detail-page">
-        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
-        <div class="detail-heading">
-          <span class="page-symbol">🙏</span>
-          <p class="eyebrow">TATTVA · BHAJANS · AYYAPPA</p>
-          <h1>అయ్యప్ప భజనలు</h1>
-          <p>భక్తితో పాడండి · స్వామియే శరణం అయ్యప్ప</p>
-        </div>
-        <div id="ayyappaBhajans" class="pooja-handbook"><p class="page-note">భజన లోడ్ అవుతోంది…</p></div>
-      </section>`;
-    fetch('./data/ayyappa-bhajans.html')
-      .then(response => {
-        if (!response.ok) throw new Error('Unable to load bhajan');
-        return response.text();
-      })
-      .then(html => {
-        const target = document.getElementById('ayyappaBhajans');
-        if (target && currentRoute.type === 'item' && currentRoute.id === id) target.innerHTML = html;
-      })
-      .catch(() => {
-        const target = document.getElementById('ayyappaBhajans');
-        if (target) target.innerHTML = '<p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
-      });
-    return;
-  }
-
-  const bhajanCollections = {
-    'shiva-bhajans': {file:'shiva-bhajans.html',heading:'శివ భజనలు',symbol:'🔱',invocation:'ఓం నమః శివాయ'},
-    'ganesh-bhajans': {file:'ganesh-bhajans.html',heading:'గణేశ భజనలు',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః'},
-    'subramanya-bhajans': {file:'subramanya-bhajans.html',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'}
-  };
   if (bhajanCollections[id]) {
-    const collection = bhajanCollections[id];
-    const targetId = 'bhajanCollectionContent';
-    main.innerHTML = `
-      <section class="inner-page detail-page">
-        <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
-        <div class="detail-heading">
-          <span class="page-symbol">${collection.symbol}</span>
-          <p class="eyebrow">TATTVA · BHAJANS · ${item.title.toUpperCase()}</p>
-          <h1>${collection.heading}</h1>
-          <p>భక్తితో పాడండి · ${collection.invocation}</p>
-        </div>
-        <div id="${targetId}" class="pooja-handbook"><p class="page-note">భజనలు లోడ్ అవుతున్నాయి…</p></div>
-      </section>`;
-    fetch('./data/' + collection.file)
-      .then(response => {
-        if (!response.ok) throw new Error('Unable to load bhajan collection');
-        return response.text();
-      })
-      .then(html => {
-        const target = document.getElementById(targetId);
-        if (target && currentRoute.type === 'item' && currentRoute.id === id) target.innerHTML = html;
-      })
-      .catch(() => {
-        const target = document.getElementById(targetId);
-        if (target) target.innerHTML = '<p class="page-note">భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
-      });
+    renderBhajanList(id);
     return;
   }
 
@@ -983,7 +1023,7 @@ function renderItem(id, categoryKey) {
     main.innerHTML = `
       <section class="inner-page detail-page">
         <button class="back-link" type="button" data-go-category="${categoryKey}"><span>←</span> ${category.title}</button>
-        <div class="detail-heading">${itemIcon(item, 'page-symbol')}<p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1><p>${item.subtitle}</p></div>
+        <div class="detail-heading">${itemIcon(item, 'page-symbol')}<p class="eyebrow">TATTVA · ${category.title.toUpperCase()}</p><h1>${item.title}</h1></div>
         <div class="content-status"><span>✳</span><div><strong>Content is being prepared</strong><p>We are building this guide carefully, with clear steps, authentic text, meanings and references wherever applicable.</p></div></div>
       </section>`;
     return;
@@ -996,7 +1036,6 @@ function renderItem(id, categoryKey) {
         ${itemIcon(item, 'page-symbol')}
         <p class="eyebrow">TATTVA · AYYAPPA SWAMY</p>
         <h1>శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము</h1>
-        <p>సాంప్రదాయ తెలుగు గృహ పూజా విధానం</p>
         <p class="pooja-invocation">స్వామియే శరణం అయ్యప్ప</p>
       </div>
       <div id="poojaHandbook" class="pooja-handbook"><p class="page-note">పూజా విధానం లోడ్ అవుతోంది…</p></div>
@@ -1030,12 +1069,15 @@ function renderItem(id, categoryKey) {
     });
 }
 function navigate(hash, push = true) {
-  if (push) history.pushState({}, '', hash);
+  if (push) history.pushState({tattva:true,parentHash:window.location.hash || '#home'}, '', hash);
   const route = hash.replace(/^#/, '');
+  if (!route.startsWith('bhajan-read/')) document.body.classList.remove('bhajan-reading-mode');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
   const parts = route.split('/');
   if (parts[0] === 'mantra-list') return renderMantraList(parts[1]);
   if (parts[0] === 'mantra-read') return renderMantraReader(parts[1]);
+  if (parts[0] === 'bhajan-list') return renderBhajanList(parts[1]);
+  if (parts[0] === 'bhajan-read') return renderBhajanReader(parts[1], Number(parts[2]));
   if (parts[0] === 'category') return renderCategory(parts[1]);
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
@@ -1090,6 +1132,25 @@ document.addEventListener('click', event => {
     return;
   }
 
+  const bhajanOpen = event.target.closest('[data-bhajan-open]');
+  if (bhajanOpen) { navigate('#bhajan-read/' + bhajanOpen.dataset.bhajanOpen + '/' + bhajanOpen.dataset.bhajanIndex); return; }
+  const bhajanReturn = event.target.closest('[data-bhajan-return]');
+  if (bhajanReturn) {
+    const parentHash = '#bhajan-list/' + bhajanReturn.dataset.bhajanReturn;
+    history.replaceState({tattva:true}, '', parentHash);
+    navigate(parentHash, false);
+    return;
+  }
+  const bhajanFont = event.target.closest('[data-bhajan-font]');
+  if (bhajanFont) {
+    const lyrics = document.querySelector('.bhajan-reader-lyrics');
+    if (lyrics) {
+      const current = parseFloat(getComputedStyle(lyrics).fontSize) || 17;
+      lyrics.style.fontSize = Math.max(14, Math.min(30, current + (bhajanFont.dataset.bhajanFont === 'up' ? 2 : -2))) + 'px';
+    }
+    return;
+  }
+
   const mantraOpen = event.target.closest('[data-mantra-open]');
   if (mantraOpen) { navigate('#mantra-read/' + mantraOpen.dataset.mantraOpen); return; }
   const mantraList = event.target.closest('[data-mantra-list]');
@@ -1097,7 +1158,11 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-mantra-return]')) {
     const id = currentRoute.id;
     const sourcePromise = mantraEntry(id);
-    sourcePromise.then(entry => navigate(entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras'));
+    sourcePromise.then(entry => {
+      const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras';
+      history.replaceState({tattva:true}, '', parentHash);
+      navigate(parentHash, false);
+    });
     return;
   }
   const fontButton = event.target.closest('[data-mantra-font]');
@@ -1129,14 +1194,22 @@ document.addEventListener('click', event => {
     return;
   }
 
-  if (event.target.closest('[data-go-back]')) {
-    navigate(currentRoute.type === 'category' ? '#library' : '#home');
-    return;
-  }
-
-  const backCategory = event.target.closest('[data-go-category]');
-  if (backCategory) {
-    navigate(`#category/${backCategory.dataset.goCategory}`);
+  const screenBack = event.target.closest('.back-link');
+  if (screenBack) {
+    const fallback = screenBack.dataset.goCategory
+      ? '#category/' + screenBack.dataset.goCategory
+      : currentRoute.type === 'category' || currentRoute.type === 'library' ? '#library'
+      : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
+      : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
+      : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
+      : currentRoute.type === 'search' ? '#library'
+      : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' ? '#home'
+      : '#home';
+    const parentHash = history.state?.tattva && history.state.parentHash
+      ? history.state.parentHash
+      : fallback;
+    history.replaceState({tattva:true}, '', parentHash);
+    navigate(parentHash, false);
     return;
   }
 
@@ -1197,12 +1270,12 @@ function applyTheme(theme) {
     toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#101c18' : '#f5f1e8');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#151F2C' : '#EDF1F4');
 }
 
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
-const initialTheme = savedTheme || (legacyTheme === 'false' ? 'light' : 'dark');
+const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
 applyTheme(initialTheme);
 
 document.getElementById('themeToggle').addEventListener('click', () => {
