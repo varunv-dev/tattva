@@ -400,6 +400,65 @@ document.addEventListener('visibilitychange',() => {
   else if (currentRoute.type === 'home') scheduleHomeDevotionalAdvance(homeDevotionalIndex === 0 ? 4000 : 8500);
 });
 
+let homeFestivalCalendarPromise = null;
+
+function renderHomeFestival(date = new Date()) {
+  const dateKey = getIndiaDateKey(date);
+  const summary = document.getElementById('homeFestivalSummary');
+  if (!summary) return;
+  setText('homeFestivalKicker','FESTIVAL');
+  setText('homeFestivalTelugu','—');
+  setText('homeFestivalEnglish','Loading calendar…');
+
+  if (!homeFestivalCalendarPromise) {
+    homeFestivalCalendarPromise = fetch('./data/festivals-2026-27.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Festival calendar could not be loaded.');
+        return response.json();
+      })
+      .catch(error => {
+        homeFestivalCalendarPromise = null;
+        throw error;
+      });
+  }
+
+  homeFestivalCalendarPromise.then(calendar => {
+    if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    const events = Array.isArray(calendar.events) ? calendar.events : [];
+    const todayEvents = events.filter(event => event.date === dateKey);
+    const nextEvent = todayEvents[0] || events
+      .filter(event => event.date > dateKey)
+      .sort((a,b) => a.date.localeCompare(b.date))[0];
+
+    if (!nextEvent) {
+      setText('homeFestivalKicker','FESTIVAL');
+      setText('homeFestivalTelugu','పంచాంగం');
+      setText('homeFestivalEnglish','No listing available');
+      summary.title = 'No festival listing is available for this date in the current calendar.';
+      return;
+    }
+
+    const isToday = todayEvents.length > 0;
+    const teluguName = String(nextEvent.telugu || nextEvent.name || '').split('·')[0].trim();
+    const englishName = String(nextEvent.name || '').split('·')[0].trim();
+    const eventDate = new Date(nextEvent.date + 'T12:00:00+05:30');
+    const shortDate = new Intl.DateTimeFormat('en-IN',{
+      day:'numeric',month:'short',timeZone:PANCHANGA_ZONE
+    }).format(eventDate).toUpperCase();
+
+    setText('homeFestivalKicker',isToday ? "TODAY'S FESTIVAL" : 'UP NEXT · ' + shortDate);
+    setText('homeFestivalTelugu',teluguName);
+    setText('homeFestivalEnglish',englishName);
+    summary.title = nextEvent.telugu + ' · ' + nextEvent.name + ' · ' + nextEvent.date;
+  }).catch(() => {
+    if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    setText('homeFestivalKicker','FESTIVAL');
+    setText('homeFestivalTelugu','పంచాంగం');
+    setText('homeFestivalEnglish','Calendar unavailable');
+    summary.title = 'Festival calendar could not be loaded.';
+  });
+}
+
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
@@ -421,6 +480,7 @@ function renderHome() {
   setText('todayDateMonthYearEnglish',monthYearEnglish);
   setNavigation('home');
   renderDailyContent(now);
+  renderHomeFestival(now);
   renderHomePanchanga();
   initHomeDevotionalCarousel();
 }
