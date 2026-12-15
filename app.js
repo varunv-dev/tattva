@@ -519,6 +519,7 @@ function pcSetBi(id,te,en){const node=document.getElementById(id);if(node)node.t
 const PC_TE_NAK={ashwini:'అశ్విని',bharani:'భరణి',krittika:'కృత్తిక',rohini:'రోహిణి',mrigashira:'మృగశిర',ardra:'ఆరుద్ర',punarvasu:'పునర్వసు',pushya:'పుష్యమి',ashlesha:'ఆశ్లేష',magha:'మఖ',purva_phalguni:'పుబ్బ',uttara_phalguni:'ఉత్తర',hasta:'హస్త',chitra:'చిత్త',swati:'స్వాతి',vishakha:'విశాఖ',anuradha:'అనూరాధ',jyeshtha:'జ్యేష్ఠ',mula:'మూల',purva_ashadha:'పూర్వాషాఢ',uttara_ashadha:'ఉత్తరాషాఢ',shravana:'శ్రవణం',dhanishta:'ధనిష్ఠ',dhanishtha:'ధనిష్ఠ',dhanista:'ధనిష్ఠ',shatabhisha:'శతభిషం',purva_bhadrapada:'పూర్వాభాద్ర',uttara_bhadrapada:'ఉత్తరాభాద్ర',revati:'రేవతి'};
 const PC_TE_FEST={ugadi:'ఉగాది',rama_navami:'శ్రీరామ నవమి',akshaya_tritiya:'అక్షయ తృతీయ',guru_purnima:'గురు పౌర్ణమి',nag_panchami:'నాగ పంచమి',raksha_bandhan:'రక్షాబంధన్',krishna_janmashtami:'శ్రీకృష్ణ జన్మాష్టమి',ganesh_chaturthi:'వినాయక చవితి',ganesha_chaturthi:'వినాయక చవితి',mahalaya_amavasya:'మహాలయ అమావాస్య',navratri:'శరన్నవరాత్రులు',durga_ashtami:'దుర్గాష్టమి',vijaya_dashami:'విజయదశమి',dussehra:'దసరా',dhanteras:'ధనత్రయోదశి',narak_chaturdashi:'నరక చతుర్దశి',diwali:'దీపావళి',holika_dahan:'హోలికా దహనం',holi:'హోలీ',maha_shivaratri:'మహాశివరాత్రి',sankranti:'సంక్రాంతి',makara_sankranti:'మకర సంక్రాంతి',pongal:'పొంగల్',ratha_saptami:'రథసప్తమి',skanda_shashthi:'స్కంద షష్ఠి',ayyappa_makara_jyothi:'అయ్యప్ప మకరజ్యోతి',onam:'ఓణం',karthigai_deepam:'కార్తీక దీపం',ekadashi:'ఏకాదశి',pradosha:'ప్రదోష వ్రతం',masik_shivaratri:'మాస శివరాత్రి',sankashti_chaturthi:'సంకష్టహర చతుర్థి',vaikuntha_ekadashi:'వైకుంఠ ఏకాదశి'};
 let pcCalendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let pcCalendarExpanded=true;
 function pcDateKey(date){return hyderabadDateKey(date)}
 function pcDateFromKey(key){return new Date(key+'T12:00:00+05:30')}
 function pcShiftDate(key,days){const p=key.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+days,12)).toISOString().slice(0,10)}
@@ -632,9 +633,12 @@ function renderPanchangam() {
       </div>
       <div class="panchanga-date-row"><div><span class="eyebrow">SELECTED DATE</span><strong id="panchangaDate"></strong></div></div>
       <section class="pc-calendar-card" aria-label="Monthly calendar">
-        <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
-        <div class="pc-calendar-grid" id="pcMonthGrid"></div>
-        <div class="pc-calendar-foot"><small>Gold dots mark listed Hyderabad observances</small><button type="button" id="pcToday">Today</button></div>
+        <div class="pc-calendar-titlebar"><strong>Monthly Calendar</strong><button type="button" id="pcCalendarToggle" aria-expanded="${pcCalendarExpanded}" aria-controls="pcCalendarContent">${pcCalendarExpanded?'Collapse':'Expand'} <span aria-hidden="true">${pcCalendarExpanded?'−':'+'}</span></button></div>
+        <div id="pcCalendarContent" ${pcCalendarExpanded?'':'hidden'}>
+          <div class="pc-calendar-head"><button type="button" id="pcPrevMonth" aria-label="Previous month">‹</button><strong id="pcMonthTitle">Month</strong><button type="button" id="pcNextMonth" aria-label="Next month">›</button></div>
+          <div class="pc-calendar-grid" id="pcMonthGrid"></div>
+          <div class="pc-calendar-foot"><small>Gold dots mark listed Hyderabad observances</small><button type="button" id="pcToday">Today</button></div>
+        </div>
       </section>
       <section class="pc-slider-card" aria-label="Panchangam details">
         <div class="pc-slider-viewport" id="pcSliderViewport">
@@ -1179,6 +1183,7 @@ document.addEventListener('click', event => {
   const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
+  if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML=(pcCalendarExpanded?'Collapse':'Expand')+' <span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';}return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
   if(event.target.closest('#pcNextMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()+1,1);renderPanchangam();return;}
   if(event.target.closest('#pcToday')){pcSelectDate(hyderabadDateKey(new Date()));return;}
