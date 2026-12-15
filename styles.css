@@ -1354,3 +1354,107 @@ body.dark .bhajan-reader-heading h1{color:#e5d4ad}
 /* Panchangam navigation label and selected-state consistency */
 .bottom-nav #navPanchangam{font-size:11px}
 .bottom-nav #navPanchangam.active{color:var(--green);font-weight:700}
+
+/* TATTVA palette preview: Midnight Blue & Champagne
+   Colour-only pass. Layout, typography, spacing and component structure remain unchanged. */
+:root{
+  color-scheme:light;
+  --bg:#EDF1F4;
+  --surface:#FAFCFD;
+  --surface-2:#E1E8EE;
+  --ink:#263548;
+  --muted:#68798B;
+  --green:#263B52;
+  --green-2:#35485B;
+  --gold:#A68D62;
+  --gold-soft:#D5C39A;
+  --line:#D2DCE5;
+  --shadow:0 14px 38px rgba(30,48,68,.08);
+}
+body.dark{
+  color-scheme:dark;
+  --bg:#151F2C;
+  --surface:#202E3E;
+  --surface-2:#35485B;
+  --ink:#EDF1F4;
+  --muted:#B2BECA;
+  --green:#D5C39A;
+  --green-2:#35485B;
+  --gold:#D5C39A;
+  --gold-soft:#E6D9BD;
+  --line:#405166;
+  --shadow:0 14px 38px rgba(0,0,0,.24);
+}
+/* Recolour the fixed decorative surfaces while retaining their original treatment. */
+.hero{background:#18283A}
+.hero-shade{
+  background:linear-gradient(90deg,rgba(12,24,39,.76),rgba(12,24,39,.16) 95%),linear-gradient(0deg,rgba(12,24,39,.82),transparent 75%);
+}
+.hero-pill{border-color:rgba(213,195,154,.55);color:#F0E8D8;background:rgba(21,31,44,.34)}
+.hero-pill i{background:var(--gold-soft)}
+.hero h1 em{color:#D5C39A}
+.hero-link{color:#E6D9BD;border-color:rgba(213,195,154,.7)}
+.hero-corner{color:rgba(213,195,154,.72)}
+.text-button{color:var(--gold)}
+.quote-card{background:linear-gradient(135deg,#35485B,#151F2C);color:#F0F3F6}
+.quote-top,.quote-bottom{color:var(--gold-soft)}
+.quote-card:after{color:rgba(213,195,154,.08)}
+.bottom-nav{background:rgba(250,252,253,.94)}
+body.dark .bottom-nav{background:rgba(32,46,62,.96)}
+body.dark .brand{color:var(--gold-soft)}
+body.dark .sanskrit,body.dark .site-footer p{color:var(--gold-soft)}
+body.dark .category-card.selected{background:#35485B}
+
+/* Pooja reading surfaces use the same blue/champagne palette in both themes. */
+.pooja-detail{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(166,141,98,.14),transparent 42%),
+    linear-gradient(180deg,#EDF1F4 0%,#E8EEF3 48%,#F4F7F9 100%);
+}
+body.dark .pooja-detail{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(213,195,154,.12),transparent 42%),
+    linear-gradient(180deg,#1B2939 0%,#151F2C 52%,#1B2939 100%);
+}
+.pooja-detail .detail-heading{border-bottom-color:rgba(166,141,98,.32)}
+.pooja-detail .detail-heading .page-symbol{
+  background:linear-gradient(145deg,#F3EBDD,#E5D8BE);
+  border-color:rgba(166,141,98,.48);
+  box-shadow:0 6px 22px rgba(48,61,77,.10);
+}
+body.dark .pooja-detail .detail-heading .page-symbol{
+  background:linear-gradient(145deg,#35485B,#26384B);
+  border-color:rgba(213,195,154,.4);
+}
+.pooja-detail .pooja-invocation{
+  border-color:rgba(166,141,98,.38);
+  background:rgba(250,252,253,.72);
+}
+body.dark .pooja-detail .pooja-invocation{background:rgba(255,255,255,.04)}
+.pooja-handbook .note,.pooja-handbook .section,.pooja-handbook .source{
+  background:rgba(250,252,253,.92);
+  border-color:rgba(166,141,98,.30);
+  box-shadow:0 7px 24px rgba(38,53,72,.045);
+}
+body.dark .pooja-handbook .note,body.dark .pooja-handbook .section,body.dark .pooja-handbook .source{
+  background:rgba(32,46,62,.96);
+  border-color:rgba(213,195,154,.24);
+}
+.pooja-handbook .section h2,.pooja-handbook .source h2{color:#35485B;border-bottom-color:rgba(166,141,98,.28)}
+body.dark .pooja-handbook .section h2,body.dark .pooja-handbook .source h2{color:#D5C39A}
+.pooja-handbook .mantra{
+  border-color:rgba(166,141,98,.28);
+  border-left-color:#A68D62;
+  background:linear-gradient(135deg,#E1E8EE 0%,#FAFCFD 100%);
+  color:#263548;
+}
+body.dark .pooja-handbook .mantra{
+  color:#EDF1F4;
+  background:linear-gradient(135deg,#35485B 0%,#202E3E 100%);
+  border-color:rgba(213,195,154,.25);
+  border-left-color:#D5C39A;
+}
+.pooja-handbook .check{accent-color:#A68D62}
+.pooja-handbook .source{border-top-color:#A68D62}
+body.dark .bhajan-reader-heading h1{color:#D5C39A}
+
