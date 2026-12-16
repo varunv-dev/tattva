@@ -1847,3 +1847,22 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-empty strong{display:block;margin:8px 0;color:var(--ink)}
 .sadhana-empty p{font-size:12px;line-height:1.7;color:var(--muted)}
 .sadhana-empty button{border:1px solid var(--gold);border-radius:9px;padding:9px 14px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:12px}
+
+/* Pratah Sadhana reading guides */
+.sadhana-practice-row{padding:0;overflow:hidden}
+.sadhana-practice-open{display:flex;flex:1;min-width:0;align-items:center;gap:11px;padding:12px 2px 12px 12px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.sadhana-practice-open .sadhana-practice-copy{flex:1}
+.sadhana-practice-arrow{color:var(--muted);font-size:23px;padding:0 3px}
+.sadhana-practice-row>.sadhana-add-button{flex:none;margin-right:10px}
+.sadhana-reading-meta{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.sadhana-reading-meta span{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--muted);font-size:11px}
+.sadhana-reading-block{margin:0 0 12px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.sadhana-reading-block h2{margin:0 0 9px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em}
+.sadhana-reading-block p{margin:0;color:var(--ink);font-size:14px;line-height:1.85;white-space:normal}
+.sadhana-reading-block.sadhana-mantra{background:var(--surface-2);border-color:var(--gold)}
+.sadhana-reading-block.sadhana-mantra p{font-family:var(--font-telugu);font-size:20px;line-height:2.05;text-align:center;color:var(--ink)}
+.sadhana-reading-block.sadhana-transliteration p{font-style:italic;color:var(--muted);font-size:13px}
+.sadhana-reading-block.sadhana-meaning p{font-size:13px}
+.sadhana-reading-block.sadhana-reflection p{font-family:var(--font-telugu);font-size:16px;text-align:center;color:var(--gold)}
+.sadhana-reader-add{width:100%;margin-top:12px;padding:13px;border:1px solid var(--gold);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.sadhana-reader-add.is-added{background:var(--surface);color:var(--gold)}
