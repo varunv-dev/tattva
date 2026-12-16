@@ -1911,3 +1911,22 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-page .pooja-reader-heading>.pooja-reader-back span{
   font-family:Georgia,serif;font-size:34px;font-weight:400;line-height:1;color:inherit;
 }
+
+
+/* Tattva standard information control: consistent across Library, categories and Sadhana. */
+.library-info>summary,
+.category-info>summary,
+.sadhana-info>summary{
+  display:grid;place-items:center;
+  width:25px;height:25px;min-width:25px;
+  padding:0;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--gold);
+  font-family:inherit;font-size:14px;font-weight:400;line-height:1;
+  list-style:none;cursor:pointer;
+}
+.library-info>summary::-webkit-details-marker,
+.category-info>summary::-webkit-details-marker,
+.sadhana-info>summary::-webkit-details-marker{display:none}
+.library-info[open]>summary,
+.category-info[open]>summary,
+.sadhana-info[open]>summary{color:var(--gold);border-color:var(--gold)}
