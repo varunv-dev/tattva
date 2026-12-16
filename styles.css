@@ -1892,3 +1892,9 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-page .pooja-reader-heading .sadhana-heading.compact h1{flex:1;min-width:0;margin:0;font-size:23px;line-height:1.25}
 .sadhana-page .pooja-reader-heading .sadhana-heading.compact p:last-child{margin:4px 0 0;font-size:12px;line-height:1.5}
 .sadhana-page .pooja-reader-heading .sadhana-info{margin-left:auto;align-self:center}
+
+
+/* Daily Sadhana: bring the title closer to the shared Puja-style back control. */
+.sadhana-page .pooja-reader-heading{gap:2px}
+.sadhana-page .pooja-reader-heading>.pooja-reader-back{width:24px;min-width:24px;margin:0;padding:0}
+.sadhana-page .pooja-reader-heading>.sadhana-heading{margin-left:0}
