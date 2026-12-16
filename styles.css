@@ -1806,7 +1806,7 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-page{padding-bottom:30px}
 .sadhana-header-layout{display:flex;align-items:flex-start;gap:12px;position:relative;margin:0 0 10px}
 .sadhana-header-layout>.sadhana-heading{flex:1;min-width:0}
-.sadhana-back-button{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-top:2px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--green);font-size:27px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(35,48,38,.05)}
+.sadhana-back-button{margin-top:2px;cursor:pointer}
 .sadhana-header-layout .sadhana-heading.compact .page-symbol{width:42px;height:42px;margin-bottom:8px;font-size:21px}
 .sadhana-info{position:relative;flex:none;margin-top:4px}
 .sadhana-info summary{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--gold);font-size:19px;list-style:none;cursor:pointer}
