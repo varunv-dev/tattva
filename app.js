@@ -64,6 +64,20 @@ function readSavedItems() {
 
 const saved = readSavedItems();
 const main = document.querySelector('main');
+const CONTENT_LANGUAGE_KEY = 'tattva-content-language';
+function getContentLanguage(){return localStorage.getItem(CONTENT_LANGUAGE_KEY)==='en'?'en':'te';}
+function setContentLanguage(language){localStorage.setItem(CONTENT_LANGUAGE_KEY,language==='en'?'en':'te');}
+function localizedText(telugu,english){return getContentLanguage()==='en'?(english||telugu):(telugu||english);}
+function applyContentLanguage(root=document){
+  root.querySelectorAll('[data-content-te][data-content-en]').forEach(node=>{
+    node.textContent=localizedText(node.dataset.contentTe,node.dataset.contentEn);
+  });
+  root.querySelectorAll('[data-content-html-te][data-content-html-en]').forEach(node=>{
+    node.innerHTML=localizedText(node.dataset.contentHtmlTe,node.dataset.contentHtmlEn);
+  });
+  document.documentElement.lang=getContentLanguage()==='te'?'te':'en';
+}
+
 
 function enhanceScreenBackButtons() {
   main.querySelectorAll('.back-link:not(.back-arrow-ready)').forEach(button => {
@@ -1237,6 +1251,7 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'bhajan-read') return '#bhajan-list/' + parts[1];
   if (parts[0] === 'search') return '#library';
   if (parts[0] === 'saved' || parts[0] === 'panchangam') return '#home';
+  if (parts[0] === 'settings') return '#home';
   return '#home';
 }
 
@@ -1283,6 +1298,7 @@ function navigate(hash, push = true) {
   if (parts[0] === 'category') return renderCategory(parts[1]);
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
+  if (parts[0] === 'settings') return renderSettings();
   if (parts[0] === 'search') return renderSearch(parts.slice(1).join('/'));
   if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
   if (parts[0] === 'sadhana') return renderSadhanaHome();
@@ -1295,6 +1311,21 @@ function navigate(hash, push = true) {
   }
   if (parts[0] === 'saved') return renderSaved();
   renderHome();
+}
+
+function renderSettings(){
+  currentRoute={type:'settings'};setNavigation('');
+  const language=getContentLanguage();
+  main.innerHTML=`<section class="inner-page settings-page">
+    <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Choose the language for explanatory content.</p></header></div>
+    <section class="settings-card"><div class="settings-copy"><strong>Content language</strong><p>Changes meanings, explanations, puja guidance, Sadhana instructions and Panchangam notes. Navigation, labels, titles, original mantras and bhajana lyrics remain as they are.</p></div>
+      <div class="language-options" role="group" aria-label="Content language">
+        <button type="button" data-content-language="te" aria-pressed="${language==='te'}" class="${language==='te'?'active':''}"><span>తెలుగు</span><small>Telugu</small></button>
+        <button type="button" data-content-language="en" aria-pressed="${language==='en'}" class="${language==='en'?'active':''}"><span>English</span><small>English</small></button>
+      </div>
+      <p class="settings-language-note">Your choice is saved on this device.</p>
+    </section>
+  </section>`;
 }
 
 function renderSaved() {
@@ -1319,6 +1350,9 @@ document.addEventListener('click', event => {
   const drawerCategory = event.target.closest('[data-drawer-category]');
   if (drawerCategory) { const key = drawerCategory.dataset.drawerCategory; closeDrawer(); navigate('#category/' + key); return; }
   if (event.target.closest('[data-drawer-saved]')) { closeDrawer(); navigate('#saved'); return; }
+  if (event.target.closest('[data-drawer-settings]')) { closeDrawer(); navigate('#settings'); return; }
+  const languageChoice=event.target.closest('[data-content-language]');
+  if(languageChoice){setContentLanguage(languageChoice.dataset.contentLanguage);renderSettings();return;}
   if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
@@ -1425,7 +1459,7 @@ document.addEventListener('click', event => {
       : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
-      : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' ? '#home'
+      : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' || currentRoute.type === 'settings' ? '#home'
       : '#home';
     navigateToParent(fallback);
     return;
@@ -1491,6 +1525,7 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#151F2C' : '#EDF1F4');
 }
 
+applyContentLanguage();
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
 const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
