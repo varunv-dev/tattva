@@ -1411,7 +1411,7 @@ document.addEventListener('click', event => {
     return;
   }
 
-  const screenBack = event.target.closest('.back-link');
+  const screenBack = event.target.closest('[data-go-back], .back-link');
   if (screenBack) {
     // Back buttons follow the screen's logical parent, never whichever screen
     // happened to be visited immediately before it.
