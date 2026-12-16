@@ -966,6 +966,7 @@ function toggleSadhanaPractice(id){
  const selected=getSadhanaSelected();if(selected.has(id))selected.delete(id);else selected.add(id);
  localStorage.setItem(SADHANA_SELECTION_KEY,JSON.stringify([...selected]));
  if(currentRoute.type==='sadhana-category')renderSadhanaCategory(currentRoute.id);
+ else if(currentRoute.type==='sadhana-read')renderSadhanaReader(currentRoute.id);
  else if(currentRoute.type==='my-sadhana')renderMySadhana();
  else renderSadhanaHome();
 }
