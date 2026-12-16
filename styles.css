@@ -1967,3 +1967,12 @@ body:has(.pooja-section-page){padding-bottom:0}
 .language-options button span{font-family:var(--font-telugu);font-size:16px;font-weight:650}
 .language-options button small{font-size:11px;color:var(--muted)}
 .settings-language-note{margin:12px 0 0;color:var(--muted);font-size:11px}
+
+/* My Daily Sadhana uses the same Pooja Vidhanam back-button header. */
+.my-sadhana-heading{display:flex;align-items:center;justify-content:flex-start;gap:2px;min-height:44px;margin:5px 0 18px}
+.my-sadhana-heading>.pooja-reader-back{width:18px;min-width:18px;height:44px;display:flex;align-items:center;justify-content:flex-start;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-family:Georgia,serif;font-size:34px;font-weight:400;line-height:1}
+.my-sadhana-heading>.pooja-reader-back span{font-family:Georgia,serif;font-size:34px;font-weight:400;line-height:1;color:inherit}
+.my-sadhana-heading>.sadhana-heading{flex:1;min-width:0;margin:0;padding:0;text-align:left}
+.my-sadhana-heading>.sadhana-heading .eyebrow{margin:0 0 3px;font-size:10px}
+.my-sadhana-heading>.sadhana-heading h1{margin:0;font-size:23px;line-height:1.25}
+.my-sadhana-heading>.sadhana-heading p:last-child{margin:4px 0 0;font-size:12px;line-height:1.5}
