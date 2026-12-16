@@ -1860,7 +1860,7 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-reading-block h2{margin:0 0 9px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em}
 .sadhana-reading-block p{margin:0;color:var(--ink);font-size:14px;line-height:1.85;white-space:normal}
 .sadhana-reading-block.sadhana-mantra{background:var(--surface-2);border-color:var(--gold)}
-.sadhana-reading-block.sadhana-mantra p{font-family:var(--font-telugu);font-size:20px;line-height:2.05;text-align:center;color:var(--ink)}
+.sadhana-reading-block.sadhana-mantra p{font-family:"Noto Sans Telugu",sans-serif;font-size:20px;line-height:2.05;text-align:center;color:var(--ink)}
 .sadhana-reading-block.sadhana-transliteration p{font-style:italic;color:var(--muted);font-size:13px}
 .sadhana-reading-block.sadhana-meaning p{font-size:13px}
 .sadhana-reading-block.sadhana-reflection p{font-family:var(--font-telugu);font-size:16px;text-align:center;color:var(--gold)}
