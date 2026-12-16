@@ -1804,8 +1804,10 @@ body:has(.pooja-section-page){padding-bottom:0}
 
 /* Daily Sadhana collection */
 .sadhana-page{padding-bottom:30px}
-/* Sadhana headers deliberately reuse the Puja Vidhanam reader header template. */
-.sadhana-header-layout{align-items:center;gap:10px;position:relative;margin:8px 0 18px;min-height:38px}
+/* Sadhana uses the exact Puja Vidhanam back control and reader header geometry. */
+.sadhana-home-back-row{height:34px;display:flex;align-items:center;justify-content:flex-start;margin:0 0 2px}
+.sadhana-home-back-row .pooja-reader-back{width:30px;height:34px}
+.sadhana-header-layout{align-items:center;gap:10px;position:relative;margin:8px 0 18px;min-height:38px;justify-content:flex-start}
 .sadhana-header-layout>.sadhana-heading{flex:1;min-width:0}
 .sadhana-header-layout .sadhana-heading.compact{padding:0;text-align:left}
 .sadhana-header-layout .sadhana-heading.compact .eyebrow{margin:0 0 3px;font-size:10px}
@@ -1817,6 +1819,7 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-info-content{position:absolute;z-index:20;right:0;top:38px;width:min(280px,76vw);padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 24px rgba(20,30,20,.12);color:var(--muted);font-size:12px;line-height:1.7}
 .sadhana-info-content strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}
 .sadhana-info-content p{margin:0}
+
 .sadhana-heading{text-align:center;padding:10px 8px 18px}
 .sadhana-heading .page-symbol{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:var(--surface-2);font-size:28px}
 .sadhana-heading h1{margin:4px 0 7px;font-family:var(--font-display);font-size:clamp(25px,6vw,32px);font-weight:500;color:var(--ink)}
