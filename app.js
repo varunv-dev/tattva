@@ -955,10 +955,27 @@ function renderSadhanaHome(){
  main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading sadhana-home-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · DAILY PRACTICE</p><h1>Daily Sadhana</h1><p>Build a daily rhythm for body, mind and spirit.</p></header><details class="sadhana-info"><summary aria-label="About Daily Sadhana" title="About Daily Sadhana">ⓘ</summary><div class="sadhana-info-content"><strong>About Daily Sadhana</strong><p>Build a steady personal rhythm through simple practices for body, mind and spirit. Choose the practices that suit your day and add them to your own routine.</p></div></details></div><button type="button" class="my-sadhana-card" data-open-my-sadhana><span class="my-sadhana-icon">✓</span><span><strong>My Daily Sadhana</strong><small>'+count+' practices in your personal routine</small></span><span class="entry-arrow">›</span></button><div class="sadhana-section-title"><span class="eyebrow">EXPLORE PRACTICES</span><h2>Choose your path</h2></div><div class="sadhana-category-list">'+sadhanaGroups.map(group=>'<button type="button" class="sadhana-category-card" data-sadhana-category="'+group.id+'"><span class="sadhana-category-symbol">'+group.symbol+'</span><span class="sadhana-category-copy"><strong>'+group.title+'</strong><small>'+group.telugu+' · '+group.subtitle+'</small><em>'+group.practices.length+' practices</em></span><span class="entry-arrow">›</span></button>').join('')+'</div></section>';
 }
 function renderSadhanaCategory(id){
- const group=sadhanaGroups.find(item=>item.id===id);if(!group)return renderSadhanaHome();
- currentRoute={type:'sadhana-category',id};setNavigation('library');
- const selected=getSadhanaSelected();
- main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA</p><h1>'+group.title+'</h1><p>'+group.telugu+' · '+group.subtitle+'</p></header><details class="sadhana-info"><summary aria-label="About this section" title="About this section">i</summary><div class="sadhana-info-content"><strong>About this section</strong><p>'+group.intro+'</p></div></details></div><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row" data-sadhana-open="'+p.id+'"><button type="button" class="sadhana-practice-open"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+p.subtitle+'</small><em>'+p.duration+' · Read guide</em></span><span class="sadhana-practice-arrow">›</span></button><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?'Remove from':'Add to')+' My Daily Sadhana">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">మీ శారీరక సౌకర్యానికి అనుగుణంగా సాధన చేయండి. నొప్పి, తల తిరగడం లేదా శ్వాస తీసుకోవడంలో ఇబ్బంది కలిగితే వెంటనే ఆపండి. అవసరమైతే అర్హత కలిగిన నిపుణుల మార్గదర్శకత్వం తీసుకోండి.</p></section>';
+  const group=sadhanaGroups.find(item=>item.id===id);if(!group)return renderSadhanaHome();
+  currentRoute={type:'sadhana-category',id};setNavigation('library');
+  const selected=getSadhanaSelected();
+  const infoControl=id==='pratah'
+    ? '<button type="button" class="sadhana-info-open" data-sadhana-info="pratah" aria-label="Read about Pratah Sadhana" title="Read about Pratah Sadhana">ⓘ</button>'
+    : '<details class="sadhana-info"><summary aria-label="About this section" title="About this section">ⓘ</summary><div class="sadhana-info-content"><strong>About this section</strong><p>'+group.intro+'</p></div></details>';
+  main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA</p><h1>'+group.title+'</h1><p>'+group.telugu+' · '+group.subtitle+'</p></header>'+infoControl+'</div><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row" data-sadhana-open="'+p.id+'"><button type="button" class="sadhana-practice-open"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+p.subtitle+'</small><em>'+p.duration+' · Read guide</em></span><span class="sadhana-practice-arrow">›</span></button><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?'Remove from':'Add to')+' My Daily Sadhana">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">మీ శారీరక సౌకర్యానికి అనుగుణంగా సాధన చేయండి. నొప్పి, తల తిరగడం లేదా శ్వాస తీసుకోవడంలో ఇబ్బంది కలిగితే వెంటనే ఆపండి. అవసరమైతే అర్హత కలిగిన నిపుణుల మార్గదర్శకత్వం తీసుకోండి.</p></section>';
+}
+function renderSadhanaInfoPage(id){
+  if(id!=='pratah')return renderSadhanaHome();
+  currentRoute={type:'sadhana-info',id};setNavigation('library');
+  const points=[
+    ['ప్రాతః అంటే ఉదయం; సాధన అంటే ఆధ్యాత్మిక అభ్యాసం.','మనసును ప్రశాంతంగా, ఆలోచనలను స్వచ్ఛంగా ఉంచుకునే మార్గం.'],
+    ['రోజును దైవస్మరణతో ప్రారంభించండి.','నిద్రలేవగానే ఫోన్ లేదా రోజువారీ పనుల గురించి ఆలోచించకుండా, కొన్ని క్షణాలు ప్రశాంతంగా ఉండండి.'],
+    ['కృతజ్ఞతతో రోజును ఆహ్వానించండి.','మనకు లభించిన జీవితం, ఆరోగ్యం, కుటుంబం, అవకాశాలను గుర్తుచేసుకుని కృతజ్ఞతతో ఉండండి.'],
+    ['కరాగ్రే శ్లోకాన్ని స్మరించండి.','సంపదను సద్వినియోగం చేసుకోవాలని, జ్ఞానాన్ని పెంపొందించుకోవాలని, ప్రతి పనిని నిజాయితీతో చేయాలని సంకల్పించండి.'],
+    ['భూమాతకు నమస్కరించండి.','మనకు ఆహారం, నీరు, గాలి, ఆశ్రయం అందించే ప్రకృతిని గౌరవించండి. వనరులను బాధ్యతతో వినియోగించండి.'],
+    ['బ్రహ్మ ముహూర్తం సాధనకు అనుకూలమైన సమయంగా సంప్రదాయంలో భావిస్తారు.','అయితే ఆ సమయానికే పరిమితం కావాల్సిన అవసరం లేదు. మీ ఆరోగ్యం, నిద్ర, దైనందిన జీవితానికి అనుగుణంగా సాధన చేయండి.'],
+    ['చిన్న సాధనైనా శ్రద్ధతో చేయండి.','ప్రతిరోజూ కొద్దిసేపు కేటాయించడం ద్వారా ప్రశాంతత, క్రమశిక్షణ, భక్తి క్రమంగా జీవితంలో భాగమవుతాయి.']
+  ];
+  main.innerHTML='<section class="inner-page sadhana-page sadhana-info-page"><div class="pooja-reader-heading sadhana-info-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA · INFORMATION</p><h1>Pratah Sadhana</h1><p>ప్రాతః సాధన · ఒక మంచి రోజుకు శుభారంభం</p></header></div><div class="sadhana-info-points">'+points.map((point,index)=>'<section class="sadhana-info-point"><span class="sadhana-info-number">'+String(index+1).padStart(2,'0')+'</span><div><h2>'+point[0]+'</h2><p>'+point[1]+'</p></div></section>').join('')+'</div><section class="sadhana-info-sankalpam"><span class="eyebrow">TODAY’S SANKALPAM</span><h2>ఈ రోజు మీ సంకల్పం</h2><p>నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి.</p><small>ప్రతి ఉదయం ఒక కొత్త అవకాశం. దానిని మంచి ఆలోచనతో, మంచి సంకల్పంతో ప్రారంభించండి.</small></section></section>';
 }
 function renderSadhanaReader(id){
  const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===id));
@@ -1241,6 +1258,7 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
   if (parts[0] === 'sadhana') return '#library';
   if (parts[0] === 'sadhana-category' || parts[0] === 'my-sadhana') return '#sadhana';
+  if (parts[0] === 'sadhana-info') return '#sadhana-category/' + (parts[1] || 'pratah');
   if (parts[0] === 'sadhana-read') { const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===parts[1])); return group ? '#sadhana-category/'+group.id : '#sadhana'; }
   if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
   if (parts[0] === 'mantra-read') return '#item/daily-mantras';
@@ -1303,6 +1321,7 @@ function navigate(hash, push = true) {
   if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
   if (parts[0] === 'sadhana') return renderSadhanaHome();
   if (parts[0] === 'sadhana-category') return renderSadhanaCategory(parts[1]);
+   if (parts[0] === 'sadhana-info') return renderSadhanaInfoPage(parts[1]);
   if (parts[0] === 'sadhana-read') return renderSadhanaReader(parts[1]);
   if (parts[0] === 'my-sadhana') return renderMySadhana();
   if (parts[0] === 'item') {
@@ -1357,6 +1376,7 @@ document.addEventListener('click', event => {
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
   if(event.target.closest('[data-open-my-sadhana]')){navigate('#my-sadhana');return;}
+   const sadhanaInfo=event.target.closest('[data-sadhana-info]');if(sadhanaInfo){navigate('#sadhana-info/'+sadhanaInfo.dataset.sadhanaInfo);return;}
   if(event.target.closest('[data-back-to-sadhana]')){navigate('#sadhana');return;}
   const sadhanaCategory=event.target.closest('[data-sadhana-category]');if(sadhanaCategory){navigate('#sadhana-category/'+sadhanaCategory.dataset.sadhanaCategory);return;}
   const sadhanaOpen=event.target.closest('[data-sadhana-open]');if(sadhanaOpen&&!event.target.closest('[data-sadhana-toggle]')){navigate('#sadhana-read/'+sadhanaOpen.dataset.sadhanaOpen);return;}
@@ -1455,6 +1475,7 @@ document.addEventListener('click', event => {
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
       : currentRoute.type === 'sadhana' ? '#library'
       : currentRoute.type === 'sadhana-read' ? '#sadhana-category/' + currentRoute.groupId
+       : currentRoute.type === 'sadhana-info' ? '#sadhana-category/' + currentRoute.id
       : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
       : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
