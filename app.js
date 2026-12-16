@@ -296,8 +296,10 @@ function renderHomePanchanga() {
       const tithi = result.angas.tithis[0];
       const nakshatra = result.angas.nakshatras[0];
       const masa = result.calendar.chandramasa.amantaName || result.calendar.chandramasa.name || '—';
-      const varaEnglish = result.angas.vara.englishName || result.angas.vara.name || '—';
-      const varaIndex = new Date(dateKey + 'T12:00:00+05:30').getDay();
+      // The home card is explicitly labelled "Today's Panchangam", so keep
+      // Vara aligned with the current Hyderabad calendar date even before sunrise.
+      const varaEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(new Date());
+      const varaIndex = new Date(hyderabadDateKey(new Date()) + 'T12:00:00+05:30').getDay();
       setText('homeTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey));
       setText('homeTithiEnglish',angaLabel(tithi));
       setText('homeNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey));
@@ -1213,7 +1215,7 @@ function fallbackParentHash(hash) {
     return categoryKey ? '#category/' + categoryKey : '#library';
   }
   if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
-  if (parts[0] === 'sadhana') return '#item/daily-sadhana';
+  if (parts[0] === 'sadhana') return '#library';
   if (parts[0] === 'sadhana-category' || parts[0] === 'my-sadhana') return '#sadhana';
   if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
   if (parts[0] === 'mantra-read') return '#item/daily-mantras';
@@ -1398,19 +1400,20 @@ document.addEventListener('click', event => {
 
   const screenBack = event.target.closest('.back-link');
   if (screenBack) {
+    // Back buttons follow the screen's logical parent, never whichever screen
+    // happened to be visited immediately before it.
     const fallback = screenBack.dataset.goCategory
       ? '#category/' + screenBack.dataset.goCategory
-      : currentRoute.type === 'category' || currentRoute.type === 'library' || currentRoute.type === 'sadhana' ? '#library'
+      : currentRoute.type === 'category' || currentRoute.type === 'search' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
-       : currentRoute.type === 'sadhana' ? '#category/practice'
+      : currentRoute.type === 'sadhana' ? '#library'
       : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
       : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
-      : currentRoute.type === 'search' ? '#library'
       : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' ? '#home'
       : '#home';
-    navigateToParent(history.state?.tattva && history.state.parentHash ? history.state.parentHash : fallback);
+    navigateToParent(fallback);
     return;
   }
 
