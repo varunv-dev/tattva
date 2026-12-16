@@ -895,9 +895,9 @@ function renderCategory(key) {
 
 const sadhanaGroups = [
  {id:'pratah',title:'Pratah Sadhana',telugu:'ప్రాతః సాధన',subtitle:'Gentle practices to begin the day',symbol:'🌅',intro:'Begin the morning with awareness, gratitude and a calm intention.',practices:[
-  {id:'morning-gratitude',title:'Morning Gratitude',subtitle:'Pause and set a positive intention',duration:'1–2 min',steps:'After waking, sit comfortably for a moment. Notice your breath and silently acknowledge three things you are grateful for. Set one simple, kind intention for the day.'},
-  {id:'karagre',title:'Karagre Vasate Lakshmi',subtitle:'Traditional morning remembrance',duration:'1 min',steps:'On waking, look at your palms and recite the traditional Karagre Vasate Lakshmi prayer. Reflect on knowledge, effort and auspicious action.'},
-  {id:'bhoomi-prarthana',title:'Bhoomi Prarthana',subtitle:'Prayer before stepping on the earth',duration:'1 min',steps:'Before placing your feet on the ground, offer a moment of respect to Mother Earth and recite the Bhoomi Prarthana if it is part of your tradition.'}
+  {id:'morning-gratitude',title:'Morning Gratitude',subtitle:'Pause and set a positive intention',duration:'2–3 min',steps:'Before beginning the day, sit comfortably and allow yourself a few quiet moments. Notice that you have been given a new day. Bring to mind three things you are grateful for — people, opportunities, health, shelter, or simply the chance to begin again. Then choose one intention for the day, such as patience, kindness, honesty or focus. Carry that intention into your actions.',when:'After waking and before starting the day',practice:'Sit comfortably, relax your shoulders and take a few natural breaths. Silently name three things you are grateful for. Choose one simple intention and repeat it gently to yourself. There is no need to force a particular feeling; sincerity is enough.',reflection:'May my thoughts be clear, my words be kind, and my actions be beneficial today.'},
+  {id:'karagre',title:'Karagre Vasate Lakshmi',subtitle:'Traditional morning remembrance',duration:'1 min',when:'On waking, while looking at the palms, before getting out of bed',mantra:'కరాగ్రే వసతే లక్ష్మీః కరమధ్యే సరస్వతీ ।\nకరమూలే తు గోవిందః ప్రభాతే కరదర్శనమ్ ॥',transliteration:'Karāgre vasate Lakṣmīḥ, karamadhye Sarasvatī ।\nKaramūle tu Govindaḥ, prabhāte karadarśanam ॥',meaning:'At the fingertips dwells Lakṣmī, in the middle of the palm Sarasvatī, and at the base of the hand Govinda. Therefore, at dawn, one looks upon the hands.',steps:'On waking, gently bring your palms together or hold them open before you. Look at your palms and recite the verse slowly. Reflect on the hands as instruments of learning, honest work, service and good actions. Begin the day with the intention that what you do with your hands may be useful and kind.',note:'A familiar traditional version says “కరమూలే తు గోవిందః”. Some families recite a variant with “స్థితా గౌరీ”. Follow the version taught in your family tradition.'},
+  {id:'bhoomi-prarthana',title:'Bhoomi Prarthana',subtitle:'Prayer before stepping on the earth',duration:'1 min',when:'Before placing your feet on the ground',mantra:'సముద్రవసనే దేవి పర్వతస్తనమండలే ।\nవిష్ణుపత్ని నమస్తుభ్యం పాదస్పర్శం క్షమస్వ మే ॥',transliteration:'Samudra-vasane Devi, parvata-stana-maṇḍale ।\nViṣṇu-patni namas-tubhyaṃ, pāda-sparśaṃ kṣamasva me ॥',meaning:'O Divine Mother Earth, whose garment is the ocean and whose form is adorned by mountains, consort of Lord Viṣṇu, I bow to you. Please forgive me for touching you with my feet.',steps:'After the morning remembrance, sit up and pause before placing your feet on the floor. Recite the prayer with respect. Remember the Earth that supports all life and provides food, water and shelter. Then place your feet gently on the ground.',note:'The verse is traditionally recited as a gesture of reverence to Bhūmi Devī. Pronunciation and minor wording may vary across family traditions.'}
  ]},
  {id:'yoga',title:'Nitya Yoga',telugu:'నిత్య యోగం',subtitle:'Simple, gentle movement for the body',symbol:'🧘',intro:'A beginner-friendly collection of accessible yoga postures. Move slowly and never force a stretch.',practices:[
   {id:'tadasana',title:'Tadasana',subtitle:'Mountain Pose · తాడాసనం',duration:'30 sec',steps:'Stand with feet comfortably grounded. Lengthen the spine, relax the shoulders and keep the gaze forward. Breathe naturally.'},
@@ -944,7 +944,16 @@ function renderSadhanaCategory(id){
  const group=sadhanaGroups.find(item=>item.id===id);if(!group)return renderSadhanaHome();
  currentRoute={type:'sadhana-category',id};setNavigation('library');
  const selected=getSadhanaSelected();
- main.innerHTML='<section class="inner-page sadhana-page"><button class="back-link" type="button" data-go-back>‹</button><header class="sadhana-heading compact"><span class="page-symbol">'+group.symbol+'</span><p class="eyebrow">DAILY SADHANA</p><h1>'+group.title+'</h1><p>'+group.telugu+' · '+group.subtitle+'</p></header><p class="sadhana-intro">'+group.intro+'</p><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+p.subtitle+'</small><em>'+p.duration+'</em></span><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?'Remove from':'Add to')+' My Daily Sadhana">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">Practise gently and within your comfort. Stop if you feel pain, dizziness or breathlessness. Seek qualified guidance when needed.</p></section>';
+ main.innerHTML='<section class="inner-page sadhana-page"><button class="back-link" type="button" data-go-back>‹</button><header class="sadhana-heading compact"><span class="page-symbol">'+group.symbol+'</span><p class="eyebrow">DAILY SADHANA</p><h1>'+group.title+'</h1><p>'+group.telugu+' · '+group.subtitle+'</p></header><p class="sadhana-intro">'+group.intro+'</p><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row" data-sadhana-open="'+p.id+'"><button type="button" class="sadhana-practice-open"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+p.subtitle+'</small><em>'+p.duration+' · Read guide</em></span><span class="sadhana-practice-arrow">›</span></button><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?'Remove from':'Add to')+' My Daily Sadhana">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">Practise gently and within your comfort. Stop if you feel pain, dizziness or breathlessness. Seek qualified guidance when needed.</p></section>';
+}
+function renderSadhanaReader(id){
+ const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===id));
+ const practice=group?.practices.find(p=>p.id===id);
+ if(!group||!practice)return renderSadhanaHome();
+ currentRoute={type:'sadhana-read',id,groupId:group.id};setNavigation('library');
+ const selected=getSadhanaSelected().has(id);
+ const block=(label,value,cls='')=>value?'<section class="sadhana-reading-block '+cls+'"><h2>'+label+'</h2><p>'+value.replace(/\n/g,'<br>')+'</p></section>':'';
+ main.innerHTML='<section class="inner-page sadhana-page sadhana-reader"><button class="back-link" type="button" data-go-back><span>←</span> '+group.title+'</button><header class="sadhana-heading compact"><span class="page-symbol">'+group.symbol+'</span><p class="eyebrow">PRATAH SADHANA · ప్రాతః సాధన</p><h1>'+practice.title+'</h1><p>'+practice.subtitle+'</p></header><div class="sadhana-reading-meta"><span>◷ '+practice.duration+'</span><span>☼ '+(practice.when||'Morning practice')+'</span></div>'+block('మంత్రం · Prayer',practice.mantra,'sadhana-mantra')+block('Transliteration',practice.transliteration,'sadhana-transliteration')+block('Meaning',practice.meaning,'sadhana-meaning')+block('How to practise',practice.practice||practice.steps,'sadhana-instructions')+block('Reflection',practice.reflection,'sadhana-reflection')+(practice.note?'<p class="sadhana-safety-note">'+practice.note+'</p>':'')+'<button type="button" class="sadhana-reader-add '+(selected?'is-added':'')+'" data-sadhana-toggle="'+id+'">'+(selected?'✓ Added to My Daily Sadhana':'＋ Add to My Daily Sadhana')+'</button></section>';
 }
 function renderMySadhana(){
  currentRoute={type:'my-sadhana'};setNavigation('library');
@@ -1217,6 +1226,7 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'pooja-section') return '#item/ayyappa-pooja';
   if (parts[0] === 'sadhana') return '#library';
   if (parts[0] === 'sadhana-category' || parts[0] === 'my-sadhana') return '#sadhana';
+  if (parts[0] === 'sadhana-read') { const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===parts[1])); return group ? '#sadhana-category/'+group.id : '#sadhana'; }
   if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
   if (parts[0] === 'mantra-read') return '#item/daily-mantras';
   if (parts[0] === 'bhajan-list') {
@@ -1276,6 +1286,7 @@ function navigate(hash, push = true) {
   if (parts[0] === 'pooja-section') return renderPoojaSection(parts[1]);
   if (parts[0] === 'sadhana') return renderSadhanaHome();
   if (parts[0] === 'sadhana-category') return renderSadhanaCategory(parts[1]);
+  if (parts[0] === 'sadhana-read') return renderSadhanaReader(parts[1]);
   if (parts[0] === 'my-sadhana') return renderMySadhana();
   if (parts[0] === 'item') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
@@ -1313,6 +1324,7 @@ document.addEventListener('click', event => {
   if(event.target.closest('[data-open-my-sadhana]')){navigate('#my-sadhana');return;}
   if(event.target.closest('[data-back-to-sadhana]')){navigate('#sadhana');return;}
   const sadhanaCategory=event.target.closest('[data-sadhana-category]');if(sadhanaCategory){navigate('#sadhana-category/'+sadhanaCategory.dataset.sadhanaCategory);return;}
+  const sadhanaOpen=event.target.closest('[data-sadhana-open]');if(sadhanaOpen&&!event.target.closest('[data-sadhana-toggle]')){navigate('#sadhana-read/'+sadhanaOpen.dataset.sadhanaOpen);return;}
   const sadhanaToggle=event.target.closest('[data-sadhana-toggle]');if(sadhanaToggle){toggleSadhanaPractice(sadhanaToggle.dataset.sadhanaToggle);return;}
   const sadhanaRemove=event.target.closest('[data-sadhana-remove]');if(sadhanaRemove){toggleSadhanaPractice(sadhanaRemove.dataset.sadhanaRemove);return;}
   const sadhanaDone=event.target.closest('[data-sadhana-done]');if(sadhanaDone){const state=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(state.date===today?state.done||[]:[]);if(sadhanaDone.checked)done.add(sadhanaDone.dataset.sadhanaDone);else done.delete(sadhanaDone.dataset.sadhanaDone);localStorage.setItem(SADHANA_PROGRESS_KEY,JSON.stringify({date:today,done:[...done]}));renderMySadhana();return;}
@@ -1407,6 +1419,7 @@ document.addEventListener('click', event => {
       : currentRoute.type === 'category' || currentRoute.type === 'search' ? '#library'
       : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
       : currentRoute.type === 'sadhana' ? '#library'
+      : currentRoute.type === 'sadhana-read' ? '#sadhana-category/' + currentRoute.groupId
       : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
       : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
