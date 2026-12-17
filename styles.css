@@ -1995,3 +1995,15 @@ body:has(.pooja-section-page){padding-bottom:0}
 .bhojana-reminder ul{padding-left:18px;margin:8px 0 0}
 .bhojana-reminder li{font-size:11px;line-height:1.8;color:var(--muted);margin:3px 0}
 body.dark .bhojana-vidhi h2,body.dark .bhojana-reminder strong{color:#e5d4ad}
+
+
+/* Expandable Bhojana Vidhi: keep the Annapurna mantra first and the procedure optional. */
+.bhojana-vidhi-details{max-width:560px;margin:18px auto 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;text-align:left}
+.bhojana-vidhi-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;list-style:none;cursor:pointer;color:var(--green);font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:13px;font-weight:700;line-height:1.7}
+.bhojana-vidhi-details>summary::-webkit-details-marker{display:none}
+.bhojana-vidhi-details>summary::after{content:"＋";flex:0 0 auto;color:var(--gold);font-size:18px;font-weight:400}
+.bhojana-vidhi-details[open]>summary::after{content:"−"}
+.bhojana-vidhi-details .bhojana-details-hint{margin-left:auto;color:var(--muted);font-size:10px;font-weight:400}
+.bhojana-vidhi-details[open] .bhojana-details-hint{display:none}
+.bhojana-vidhi-details .bhojana-vidhi{padding:0 15px 14px;margin:0 auto}
+body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
