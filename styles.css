@@ -2113,3 +2113,54 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .sadhana-pose-illustration{margin:16px 0 22px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
 .sadhana-pose-illustration img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px}
 @media(max-width:480px){.sadhana-pose-illustration{margin:12px 0 18px;padding:7px}.sadhana-pose-illustration img{max-height:250px}}
+
+
+/* Scripture library — readable, compact study cards and navigation. */
+.scripture-page{padding-bottom:48px}
+.scripture-page .scripture-back{display:grid;place-items:center;width:18px;min-width:18px;height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--muted);font-family:Georgia,serif;font-size:34px;font-weight:400;line-height:1;cursor:pointer}
+.scripture-feature{margin:8px 0 24px;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface-2)}
+.scripture-feature h2{margin:5px 0 7px;font-family:var(--font-display);font-size:23px;font-weight:500;color:var(--ink)}
+.scripture-feature p,.scripture-intro-copy{margin:0;color:var(--muted);font-size:15px;line-height:2}
+.scripture-section{margin:24px 0}
+.scripture-section>h2{margin:0 0 12px;font-size:18px;font-weight:600;color:var(--ink)}
+.scripture-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.scripture-section-heading h2{margin:0;font-size:19px;font-weight:600;color:var(--ink)}
+.scripture-section-heading>span{color:var(--muted);font-size:11px}
+.scripture-collection-list,.scripture-story-list,.scripture-chapter-list{display:grid;gap:9px}
+.scripture-collection,.scripture-story-row,.scripture-chapter-row{width:100%;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.scripture-collection-symbol{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--surface-2);font-size:22px}
+.scripture-collection>span:nth-child(2),.scripture-story-row>span:first-child,.scripture-chapter-row>span:nth-child(2){flex:1;min-width:0;display:grid;gap:4px}
+.scripture-collection strong,.scripture-story-row strong,.scripture-chapter-row strong{font-size:14px;font-weight:600;line-height:1.45}
+.scripture-collection small,.scripture-story-row small,.scripture-chapter-row small{color:var(--muted);font-size:12px;line-height:1.5}
+.scripture-collection>.entry-arrow{font-size:22px;color:var(--muted)}
+.scripture-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.scripture-topic-chip{display:grid;gap:5px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.scripture-topic-chip strong{font-size:14px}
+.scripture-topic-chip small{font-family:"Noto Sans Telugu",sans-serif;color:var(--muted);font-size:12px}
+.scripture-story-row{justify-content:space-between}
+.scripture-tools>button{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left}
+.scripture-tools>button>span{font-size:22px;color:var(--gold)}
+.scripture-tools>button>strong{flex:1;font-size:14px}
+.scripture-tools>button>small{font-size:11px;color:var(--muted)}
+.scripture-tools>button>b{font-size:20px;font-weight:400;color:var(--muted)}
+.scripture-passage-card{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.scripture-passage-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scripture-passage-top .eyebrow{margin:0;color:var(--gold);font-size:10px;letter-spacing:.6px}
+.scripture-bookmark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:19px}
+.scripture-bookmark.is-saved{color:var(--gold);border-color:var(--gold)}
+.scripture-sanskrit{margin:12px 0 8px;color:var(--ink);font-family:"Noto Serif Devanagari",serif;font-size:21px;line-height:2;text-align:center}
+.scripture-transliteration{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
+.scripture-meaning{margin:0;color:var(--ink);font-family:"Noto Sans Telugu",sans-serif;font-size:15px;line-height:2}
+.scripture-reflection{margin-top:12px;border-top:1px solid var(--line)}
+.scripture-reflection summary{padding:12px 0 5px;color:var(--gold);font-size:13px;font-weight:600;cursor:pointer}
+.scripture-reflection p{margin:6px 0;color:var(--muted);font-family:"Noto Sans Telugu",sans-serif;font-size:14px;line-height:1.95}
+.scripture-reflection .scripture-source,.scripture-editorial-note{font-family:inherit;color:var(--muted);font-size:11px;line-height:1.8}
+.scripture-passage-card>.text-button{margin-top:12px}
+.scripture-chapter-row{gap:10px}
+.scripture-chapter-number{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:12px}
+.scripture-chapter-row>span:last-child{color:var(--gold);font-size:18px}
+.scripture-coming-soon{margin:14px 0;padding:16px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2)}
+.scripture-coming-soon strong{font-size:14px}
+.scripture-coming-soon p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+.scripture-editorial-note{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+@media(min-width:700px){.scripture-collection-list{grid-template-columns:repeat(2,minmax(0,1fr))}.scripture-page{max-width:820px;margin:auto}}
