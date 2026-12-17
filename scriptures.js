@@ -20,6 +20,14 @@ const passages=[
 {id:'isha-1-1',text:'upanishads',ref:'Isha Upanishad · Mantra 1',chapter:1,verse:'ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत्। तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम्॥',iast:'īśā vāsyam idaṃ sarvaṃ yat kiñca jagatyāṃ jagat, tena tyaktena bhuñjīthā mā gṛdhaḥ kasya svid dhanam.',te:'ఈ జగత్తులో కదిలే ప్రతి దానిలో దైవసాన్నిధ్యాన్ని దర్శించు. త్యాగభావంతో జీవించు; ఇతరుల సంపదపై ఆశపడకు.',en:'All this changing world is pervaded by the Divine. Live with a spirit of renunciation; do not covet what belongs to another.',reflection:'ప్రపంచాన్ని స్వార్థపూరిత స్వాధీన భావంతో కాకుండా గౌరవం, బాధ్యత, తృప్తితో చూడమని ఈ మంత్రం ఆహ్వానిస్తుంది. “तेन त्यक्तेन” భావంలో వ్యాఖ్యాన సంప్రదాయాల మధ్య సూక్ష్మమైన భేదాలు ఉన్నాయి.',source:'Isha Upanishad, mantra 1; commonly printed 18-mantra recension.'},
 {id:'katha-1-3-14',text:'upanishads',ref:'Katha Upanishad · 1.3.14',chapter:1,verse:'उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत। क्षुरस्य धारा निशिता दुरत्यया दुर्गं पथस्तत्कवयो वदन्ति॥',iast:'uttiṣṭhata jāgrata prāpya varān nibodhata, kṣurasya dhārā niśitā duratyayā durgaṃ pathas tat kavayo vadanti.',te:'లేవండి! మేల్కొనండి! ఉత్తమ గురువులను చేరి జ్ఞానాన్ని తెలుసుకోండి. జ్ఞానమార్గం పదునైన కత్తి అంచువలె సూక్ష్మమైనది, కష్టసాధ్యమైనది అని జ్ఞానులు చెబుతారు.',en:'Arise, awake, approach the wise and learn. The path is subtle and difficult, like the sharp edge of a razor.',reflection:'ఆధ్యాత్మిక ఎదుగుదలకు మేల్కొలుపు, నిరంతర ప్రయత్నం, జ్ఞానుల మార్గదర్శకత్వం అవసరమని ఈ మంత్రం ప్రేరేపిస్తుంది.',source:'Katha Upanishad, 1.3.14.'}
 ];
+const teluguVerses={
+'gita-2-47':'కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన। మా కర్మఫలహేతుర్భూర్ మా తే సంగోఽస్త్వకర్మణి॥',
+'gita-2-48':'యోగస్థః కురు కర్మాణి సంగం త్యక్త్వా ధనంజయ। సిద్ధ్యసిద్ధ్యోః సమో భూత్వా సమత్వం యోగ ఉచ్యతే॥',
+'gita-6-5':'ఉద్ధరేదాత్మనాత్మానం నాత్మానమవసాదయేత్। ఆత్మైవ హ్యాత్మనో బంధురాత్మైవ రిపురాత్మనః॥',
+'gita-2-14':'మాత్రాస్పర్శాస్తు కౌంతేయ శీతోష్ణసుఖదుఃఖదాః। ఆగమాపాయినోఽనిత్యాస్తాంస్తితిక్షస్వ భారత॥',
+'isha-1-1':'ఈశా వాస్యమిదం సర్వం యత్కించ జగత్యాం జగత్। తేన త్యక్తేన భుంజీథా మా గృధః కస్యస్విద్ధనం॥',
+'katha-1-3-14':'ఉత్తిష్ఠత జాగ్రత ప్రాప్య వరాన్నిబోధత। క్షురస్య ధారా నిశితా దురత్యయా దుర్గం పథస్తత్కవయో వదంతి॥'
+};
 const topics=[
 {id:'dharma',title:'Dharma',te:'ధర్మం',desc:'Right conduct, responsibility and discernment.',links:['gita-2-47','gita-2-48']},
 {id:'karma',title:'Karma',te:'కర్మ',desc:'Action, intention and responsibility.',links:['gita-2-47','gita-2-48']},
