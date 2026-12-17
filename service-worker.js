@@ -1,6 +1,6 @@
-const CACHE='tattva-shell-v90';
+const CACHE='tattva-shell-v91';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
-const FILES=['./','./index.html','./styles.css','./app.js','./data/ayyappa-pooja.html','./data/daily-mantras.html','./data/ayyappa-bhajans.html','./data/shiva-bhajans.html','./data/ganesh-bhajans.html','./data/subramanya-bhajans.html','./data/festivals-2026-27.json','./manifest.webmanifest','./assets/tattva-hero.jpeg','./assets/tattva-app-icon.png','./apple-touch-icon.png'];
+const FILES=['./','./index.html','./styles.css','./app.js','./data/ayyappa-pooja.html','./data/daily-mantras.html','./data/ayyappa-bhajans.html','./data/shiva-bhajans.html','./data/ganesh-bhajans.html','./data/subramanya-bhajans.html','./data/festivals-2026-27.json','./manifest.webmanifest','./assets/tattva-hero.jpeg','./assets/tattva-app-icon.png','./assets/yoga/tadasana.svg','./assets/yoga/vrikshasana.svg','./assets/yoga/cat-cow.svg','./assets/yoga/balasana.svg','./assets/yoga/setu-bandhasana.svg','./assets/yoga/shavasana.svg','./assets/yoga/surya-namaskara-sequence.svg','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
