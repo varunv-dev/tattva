@@ -2007,3 +2007,16 @@ body.dark .bhojana-vidhi h2,body.dark .bhojana-reminder strong{color:#e5d4ad}
 .bhojana-vidhi-details[open] .bhojana-details-hint{display:none}
 .bhojana-vidhi-details .bhojana-vidhi{padding:0 15px 14px;margin:0 auto}
 body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
+
+
+/* Improve readability of the expandable Bhojana Vidhi on mobile. */
+.bhojana-vidhi .bhojana-intro{font-size:14px;line-height:2}
+.bhojana-step h3{font-size:15px;line-height:1.8}
+.bhojana-step>p{font-size:14px;line-height:2}
+.bhojana-step .bhojana-subheading{font-size:12px}
+.bhojana-step .bhojana-mantra{font-size:16px;line-height:2.1}
+.bhojana-step .bhojana-note{font-size:13px;line-height:1.95}
+.bhojana-reminder strong{font-size:14px}
+.bhojana-reminder li{font-size:13px;line-height:1.95}
+.bhojana-vidhi-details>summary{font-size:15px}
+.bhojana-vidhi-details .bhojana-details-hint{font-size:11px}
