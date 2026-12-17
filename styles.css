@@ -2183,3 +2183,40 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .scripture-english{margin-top:10px;border-top:1px solid var(--line)}
 .scripture-english summary{padding:10px 0 3px;color:var(--gold);font-size:12px;font-weight:600;cursor:pointer}
 .scripture-english p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.8}
+
+
+/* Scripture pages use the shared Pooja Vidhanam reader header. */
+.scripture-reader-heading{align-items:center;justify-content:flex-start;gap:2px;margin:5px 0 12px;min-height:34px}
+.scripture-reader-heading>.sadhana-heading{flex:1;min-width:0;text-align:left;padding:0}
+.scripture-reader-heading .sadhana-heading.compact .eyebrow{margin:0 0 3px;font-size:10px}
+.scripture-reader-heading .sadhana-heading.compact h1{margin:0;font-size:23px;line-height:1.25;font-weight:500}
+.scripture-reader-heading .sadhana-heading.compact p:last-child{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.scripture-reader-heading .pooja-reader-back{width:30px;min-width:30px;height:34px;margin:0;padding:0}
+.scripture-reader-heading .pooja-reader-back span{font-size:32px;font-weight:300;line-height:1}
+.scripture-reader-heading .scripture-info{align-self:center;margin:0 0 0 6px}
+.scripture-info>summary{width:25px;height:25px;font-size:14px}
+.scripture-info .library-info-content{top:34px}
+.scripture-continue{margin:8px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.scripture-continue>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;list-style:none;cursor:pointer}
+.scripture-continue>summary::-webkit-details-marker{display:none}
+.scripture-continue>summary strong{font-size:14px;font-weight:600;color:var(--ink)}
+.scripture-continue>summary span{font-size:11px;color:var(--muted)}
+.scripture-continue>summary:after{content:'＋';color:var(--gold);font-size:17px}
+.scripture-continue[open]>summary:after{content:'−'}
+.scripture-continue .scripture-passage-card{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.scripture-open-section{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.scripture-open-section>span{display:grid;gap:4px}
+.scripture-open-section strong{font-size:14px;font-weight:600}
+.scripture-open-section small{font-size:12px;color:var(--muted)}
+.scripture-open-section>b{font-size:22px;font-weight:400;color:var(--muted)}
+.scripture-verse-accordion{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.scripture-verse-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;list-style:none;cursor:pointer}
+.scripture-verse-accordion>summary::-webkit-details-marker{display:none}
+.scripture-verse-accordion>summary>span{display:grid;gap:5px}
+.scripture-verse-accordion>summary strong{font-size:13px;color:var(--ink)}
+.scripture-verse-accordion>summary small{font-size:11px;color:var(--muted)}
+.scripture-verse-accordion>summary>b{font-size:18px;font-weight:400;color:var(--gold)}
+.scripture-verse-accordion[open]>summary>b{font-size:0}
+.scripture-verse-accordion[open]>summary>b:after{content:'−';font-size:18px}
+.scripture-verse-accordion-body{padding:0 10px 10px}
+.scripture-verse-accordion-body .scripture-passage-card{margin:0}
