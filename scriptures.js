@@ -112,7 +112,6 @@ function renderRoute(hash){
  if(r[0]==='scripture-story')return renderStory(r[1]);
  if(r[0]==='scripture-bookmarks')return renderBookmarks();
  if(r[0]==='scripture-glossary')return renderGlossary();
- if(r[0]==='scripture-glossary')return renderGlossary();
 }
 const originalNavigate=navigate;
 navigate=function(hash,push=true){originalNavigate(hash,push);if(hash==='#category/scripture'||hash.startsWith('#scripture-')||(hash.startsWith('#item/')&&collections.some(c=>c.id===hash.split('/')[1])))renderRoute(hash);};
@@ -130,7 +129,7 @@ renderDailyContent=function(date){originalDaily(date);const all=dailyWisdomEntri
 renderDailyContent(new Date());
 document.addEventListener('click',function(e){
  const route=e.target.closest('[data-scripture-route]');
- if(route){const v=route.dataset.scriptureRoute.split('/');go(v[0]==='bookmarks'?'#scripture-bookmarks':'#scripture-'+v[0]+'/'+v.slice(1).join('/'));return;}
+ if(route){const v=route.dataset.scriptureRoute.split('/');go(v[0]==='bookmarks'?'#scripture-bookmarks':v[0]==='glossary'?'#scripture-glossary':'#scripture-'+v[0]+'/'+v.slice(1).join('/'));return;}
  const back=e.target.closest('[data-scripture-back]');if(back){go(back.dataset.scriptureBack);return;}
  const daily=e.target.closest('[data-daily-scripture]');if(daily){go('#scripture-passage/'+daily.dataset.dailyScripture);return;}
  const mark=e.target.closest('[data-scripture-bookmark]');if(mark){const ids=bookmarks(),id=mark.dataset.scriptureBookmark;ids.has(id)?ids.delete(id):ids.add(id);localStorage.setItem(keyBookmarks,JSON.stringify([...ids]));renderRoute(location.hash);return;}
