@@ -86,11 +86,18 @@ function renderChapter(n){
  const items=passages.filter(p=>p.text==='bhagavad-gita'&&p.chapter===n);
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('BHAGAVAD GITA · CHAPTER '+n,ch[0],ch[1],'#scripture-text/bhagavad-gita','<strong>About this chapter</strong><p>This is one of the 18 chapters of the Bhagavad Gita. Complete chapter text and verse-by-verse explanations will be added in reviewed installments.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Selected verses</h2><span>'+items.length+' featured</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/'+n+'"><span><strong>Open selected verses</strong><small>View featured shlokas from this chapter</small></span><b>›</b></button></section></section>';
 }
+function renderSelectedVerses(n){
+ n=Number(n);const ch=chapters[n-1];if(!ch)return renderText('bhagavad-gita');
+ currentRoute={type:'scripture-selected-verses',chapter:n};setNavigation('library');
+ const items=passages.filter(p=>p.text==='bhagavad-gita'&&p.chapter===n);
+ const accordions=items.length?items.map(p=>'<details class="scripture-verse-accordion"><summary><span><strong>'+esc(p.ref)+'</strong><small>Tap to read the shloka and meaning</small></span><b>＋</b></summary><div class="scripture-verse-accordion-body">'+card(p)+'</div></details>').join(''):'<div class="scripture-coming-soon"><strong>Selected verses are being prepared</strong><p>Source-checked Sanskrit, Telugu script, meaning and explanation will be added in a future content installment.</p></div>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('BHAGAVAD GITA · CHAPTER '+n,'Selected verses',ch[0]+' · '+ch[1],'#scripture-chapter/'+n,'<strong>About selected verses</strong><p>Each shloka opens independently so you can read, reflect and return to the list without a long page.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Featured shlokas</h2><span>'+items.length+' verses</span></div>'+accordions+'</section></section>';
+}
 function renderPassage(id){
  const p=passages.find(x=>x.id===id);if(!p)return renderHome();
  currentRoute={type:'scripture-passage',id};setNavigation('library');
  const s=progress();s.lastPassage=id;localStorage.setItem(keyProgress,JSON.stringify(s));
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · '+p.ref,'Verse & meaning','Read slowly. Reflect thoughtfully.','#scripture-selected-verses/'+p.chapter,'<strong>Study note</strong><p>Interpretations may vary across Vedanta and other traditions. This simple study aid does not replace a full bhashya or guidance from a qualified teacher.</p>')+card(p)+'<section class="scripture-section"><h2>Apply the teaching</h2><p class="scripture-intro-copy">'+p.reflection+'</p></section><p class="scripture-editorial-note">Source: '+p.source+'</p></section>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · '+p.ref,'Verse & meaning','Read slowly. Reflect thoughtfully.','#scripture-text/'+p.text,'<strong>Study note</strong><p>Interpretations may vary across Vedanta and other traditions. This simple study aid does not replace a full bhashya or guidance from a qualified teacher.</p>')+card(p)+'<section class="scripture-section"><h2>Apply the teaching</h2><p class="scripture-intro-copy">'+p.reflection+'</p></section><p class="scripture-editorial-note">Source: '+p.source+'</p></section>';
 }
 function renderTopic(id){
  const t=topics.find(x=>x.id===id);if(!t)return renderHome();
@@ -105,12 +112,12 @@ function renderStory(id){
 }
 function renderGlossary(){
  window.currentRoute={type:'scripture-glossary'};window.setNavigation('library');
- window.main.innerHTML='<section class="inner-page scripture-page"><button class="scripture-back" data-scripture-back="#category/scripture" aria-label="Back to Scriptures">‹</button><div class="page-intro"><span class="page-symbol">अ</span><p class="eyebrow">SCRIPTURE STUDY · GLOSSARY</p><h1>Sanskrit word meanings</h1><p>Understand key ideas used across the scriptures.</p></div><div class="scripture-glossary-list">'+glossary.map(x=>'<article><div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div><p>'+x[2]+'</p></article>').join('')+'</div><p class="scripture-editorial-note">These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.</p></section>';
+ window.main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · GLOSSARY','Sanskrit word meanings','Understand key ideas used across the scriptures.','#category/scripture','<strong>About this glossary</strong><p>These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.</p>')+'<div class="scripture-glossary-list">'+glossary.map(x=>'<article><div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div><p>'+x[2]+'</p></article>').join('')+'</div></section>';
 }
 function renderBookmarks(){
  currentRoute={type:'scripture-bookmarks'};setNavigation('library');
  const ids=bookmarks(),items=passages.filter(p=>ids.has(p.id));
- main.innerHTML='<section class="inner-page scripture-page"><button class="scripture-back" data-scripture-back="#category/scripture" aria-label="Back to Scriptures">‹</button><div class="page-intro"><span class="page-symbol">♡</span><p class="eyebrow">YOUR STUDY LIST</p><h1>Saved passages</h1><p>Return to teachings you want to revisit.</p></div>'+(items.length?items.map(p=>card(p)).join(''):'<div class="scripture-coming-soon"><strong>No saved passages yet</strong><p>Use the bookmark icon on any passage to save it here.</p></div>')+'</section>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('YOUR STUDY LIST','Saved passages','Return to teachings you want to revisit.','#category/scripture','<strong>Saved passages</strong><p>Bookmark a passage while reading to keep it here for later study.</p>')+(items.length?items.map(p=>card(p)).join(''):'<div class="scripture-coming-soon"><strong>No saved passages yet</strong><p>Use the bookmark icon on any passage to save it here.</p></div>')+'</section>';
 }
 function renderRoute(hash){
  const r=hash.replace(/^#/,'').split('/');
@@ -118,6 +125,7 @@ function renderRoute(hash){
  if(r[0]==='item'&&collections.some(c=>c.id===r[1]))return renderText(r[1]);
  if(r[0]==='scripture-text')return renderText(r[1]);
  if(r[0]==='scripture-chapter')return renderChapter(r[1]);
+ if(r[0]==='scripture-selected-verses')return renderSelectedVerses(r[1]);
  if(r[0]==='scripture-passage')return renderPassage(r[1]);
  if(r[0]==='scripture-topic')return renderTopic(r[1]);
  if(r[0]==='scripture-story')return renderStory(r[1]);
