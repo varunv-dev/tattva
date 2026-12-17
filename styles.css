@@ -2038,3 +2038,72 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
   font-size:16px;
 }
 .sadhana-info-point h2{font-size:16px}
+
+
+/* Nitya Yoga reading guides and Surya Namaskara sequence. */
+.sadhana-sequence ol{
+  list-style:none;
+  counter-reset:surya-step;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:0;
+  padding:0;
+}
+.sadhana-sequence li{
+  counter-increment:surya-step;
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr);
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.sadhana-sequence li:last-child{border-bottom:0;padding-bottom:2px}
+.sadhana-sequence li::before{
+  content:counter(surya-step,decimal-leading-zero);
+  display:grid;
+  place-items:center;
+  width:28px;height:28px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  color:var(--gold);
+  font-family:var(--font-display);
+  font-size:12px;
+}
+.sadhana-sequence li strong{
+  display:block;
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.65;
+}
+.sadhana-sequence li small{
+  display:inline-block;
+  margin:3px 0 5px;
+  color:var(--gold);
+  font-size:12px;
+  line-height:1.6;
+}
+.sadhana-sequence li p{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:2;
+}
+.sadhana-sequence .sadhana-sequence-note{
+  margin:12px 0 0;
+  padding:10px 12px;
+  border-radius:9px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+.sadhana-reading-block.sadhana-benefits{border-color:var(--line)}
+.sadhana-reader .sadhana-safety-note{
+  padding:12px 14px;
+  border-left:3px solid var(--gold);
+  border-radius:0 9px 9px 0;
+  background:var(--surface-2);
+  font-size:14px;
+  line-height:1.9;
+}
