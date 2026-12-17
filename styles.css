@@ -2020,3 +2020,21 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .bhojana-reminder li{font-size:14px;line-height:1.95}
 .bhojana-vidhi-details>summary{font-size:16px}
 .bhojana-vidhi-details .bhojana-details-hint{font-size:12px}
+
+
+/* Shared reading typography: explanatory content uses the approved Bhojana Vidhi size. */
+.pooja-handbook .section p,
+.pooja-handbook .note p,
+.pooja-handbook .source p,
+.pooja-handbook .mantra-card .mantra-meaning,
+.sadhana-reading-block p,
+.sadhana-reading-block.sadhana-meaning p,
+.sadhana-info-point p{
+  font-size:15px;
+  line-height:2;
+}
+.pooja-handbook .section h2,
+.pooja-handbook .source h2{
+  font-size:16px;
+}
+.sadhana-info-point h2{font-size:16px}
