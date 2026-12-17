@@ -83,13 +83,13 @@ function renderChapter(n){
  n=Number(n);const ch=chapters[n-1];if(!ch)return renderText('bhagavad-gita');
  const s=progress(),done=new Set(s.chapters||[]);done.add(n);s.chapters=[...done];s.lastChapter=n;localStorage.setItem(keyProgress,JSON.stringify(s));
  currentRoute={type:'scripture-chapter',chapter:n};setNavigation('library');
- const items=passages.filter(p=>p.text==='bhagavad-gita'&&(all||p.chapter===n));
+ const items=passages.filter(p=>p.text==='bhagavad-gita'&&p.chapter===n);
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('BHAGAVAD GITA · CHAPTER '+n,ch[0],ch[1],'#scripture-text/bhagavad-gita','<strong>About this chapter</strong><p>This is one of the 18 chapters of the Bhagavad Gita. Complete chapter text and verse-by-verse explanations will be added in reviewed installments.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Selected verses</h2><span>'+items.length+' featured</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/'+n+'"><span><strong>Open selected verses</strong><small>View featured shlokas from this chapter</small></span><b>›</b></button></section></section>';
 }
 function renderSelectedVerses(n){
  const all=String(n)==='all';n=all?0:Number(n);const ch=chapters[n-1];if(!all&&!ch)return renderText('bhagavad-gita');
  currentRoute={type:'scripture-selected-verses',chapter:n};setNavigation('library');
- const items=passages.filter(p=>p.text==='bhagavad-gita'&&p.chapter===n);
+ const items=passages.filter(p=>p.text==='bhagavad-gita'&&(all||p.chapter===n));
  const accordions=items.length?items.map(p=>'<details class="scripture-verse-accordion"><summary><span><strong>'+esc(p.ref)+'</strong><small>Tap to read the shloka and meaning</small></span><b>＋</b></summary><div class="scripture-verse-accordion-body">'+card(p)+'</div></details>').join(''):'<div class="scripture-coming-soon"><strong>Selected verses are being prepared</strong><p>Source-checked Sanskrit, Telugu script, meaning and explanation will be added in a future content installment.</p></div>';
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(all?'BHAGAVAD GITA · STUDY LIBRARY':'BHAGAVAD GITA · CHAPTER '+n,'Selected verses',all?'Selected shlokas from the Bhagavad Gita':ch[0]+' · '+ch[1],all?'#scripture-text/bhagavad-gita':'#scripture-chapter/'+n,'<strong>About selected verses</strong><p>Each shloka opens independently so you can read, reflect and return to the list without a long page.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Featured shlokas</h2><span>'+items.length+' verses</span></div>'+accordions+'</section></section>';
 }
