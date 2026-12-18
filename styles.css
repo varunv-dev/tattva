@@ -2220,3 +2220,27 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .scripture-verse-accordion[open]>summary>b:after{content:'−';font-size:18px}
 .scripture-verse-accordion-body{padding:0 10px 10px}
 .scripture-verse-accordion-body .scripture-passage-card{margin:0}
+
+
+/* Home page daily companion additions */
+.home-sankalpam,.home-sadhana-progress,.home-intentions{padding-top:12px;padding-bottom:18px}
+.home-sankalpam{padding:17px 16px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.home-sankalpam .section-heading,.home-sadhana-progress .section-heading,.home-intentions .section-heading{margin-bottom:10px}
+.home-sankalpam-symbol{font-size:23px;color:var(--gold)}
+.home-sankalpam-telugu{margin:8px 0 5px;color:var(--ink);font-size:16px;line-height:1.9;font-weight:500}
+.home-sankalpam-english{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.home-sadhana-card{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.home-sadhana-copy{display:grid;gap:5px}
+.home-sadhana-copy strong{font-size:15px;color:var(--ink);font-weight:600}
+.home-sadhana-copy span{font-size:13px;line-height:1.7;color:var(--muted)}
+.home-sadhana-progress-track{height:7px;margin:14px 0 9px;border-radius:20px;background:var(--surface-2);overflow:hidden}
+.home-sadhana-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:var(--gold);transition:width .25s ease}
+.home-sadhana-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-sadhana-foot small{font-size:11px;color:var(--muted)}
+.home-sadhana-icon{font-size:21px}
+.home-intention-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-intention-card{display:flex;align-items:center;gap:10px;min-height:64px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.home-intention-card>span{font-size:21px;flex:0 0 auto}
+.home-intention-card strong{font-size:12px;line-height:1.45;font-weight:600}
+.home-intention-card:active{background:var(--surface-2)}
+@media(min-width:700px){.home-intention-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-sankalpam,.home-sadhana-card{max-width:760px}}
