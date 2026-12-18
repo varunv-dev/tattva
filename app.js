@@ -501,7 +501,11 @@ function renderHomeSadhanaProgress(){
   const bar=document.getElementById('homeSadhanaProgressBar');if(bar)bar.style.width=percent+'%';
   const track=document.querySelector('.home-sadhana-progress-track');if(track)track.setAttribute('aria-valuenow',String(percent));
   const action=document.getElementById('homeSadhanaAction');
-  if(action)action.innerHTML=(entries.length?'Continue Sadhana':'Explore Sadhana')+' <span>→</span>';
+  if(action){
+    action.innerHTML=(entries.length?'Continue Sadhana':'Explore Sadhana')+' <span>→</span>';
+    if(entries.length){action.removeAttribute('data-open-sadhana');action.setAttribute('data-open-my-sadhana','');}
+    else{action.removeAttribute('data-open-my-sadhana');action.setAttribute('data-open-sadhana','');}
+  }
 }
 function renderHome() {
   currentRoute = {type:'home'};
