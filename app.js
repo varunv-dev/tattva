@@ -129,6 +129,16 @@ const dailyWisdomEntries = [
   }
 ];
 
+const dailySankalpamEntries = [
+  {te:'ఈ రోజు నా ఆలోచనలు ప్రశాంతంగా, నా మాటలు మధురంగా, నా చేతలు ధర్మబద్ధంగా ఉండుగాక.',en:'May my thoughts be peaceful, my words kind and my actions guided by dharma.'},
+  {te:'ప్రతి కార్యాన్ని శ్రద్ధతో, ప్రతి మనిషిని గౌరవంతో, ప్రతి పరిస్థితిని వివేకంతో ఎదుర్కొందును.',en:'May I act with care, treat everyone with respect and meet each situation with wisdom.'},
+  {te:'కృతజ్ఞతతో నా రోజును ప్రారంభించి, సేవాభావంతో నా బాధ్యతలను నిర్వహించెదను.',en:'May I begin with gratitude and fulfil my responsibilities with a spirit of service.'},
+  {te:'కోపానికి బదులుగా సహనాన్ని, తొందరపాటుకు బదులుగా వివేకాన్ని ఎంచుకొందును.',en:'May I choose patience over anger and discernment over haste.'},
+  {te:'నా మాటలు సత్యంగా, నా నిర్ణయాలు న్యాయంగా, నా ప్రయత్నాలు నిరంతరంగా ఉండుగాక.',en:'May my words be truthful, my decisions fair and my efforts steady.'},
+  {te:'నాలోని మంచితనాన్ని పెంపొందిస్తూ, ఇతరులకు మేలు చేసే మార్గంలో నడచెదను.',en:'May I nurture the goodness within and walk a path that benefits others.'},
+  {te:'విజయంలో వినయాన్ని, కష్టంలో ధైర్యాన్ని, ప్రతి రోజులో ఒక పాఠాన్ని గుర్తించెదను.',en:'May I remain humble in success, courageous in difficulty and open to each day’s lesson.'}
+];
+
 const dailyPracticeEntries = [
   {
     symbol:'ॐ',
@@ -176,6 +186,9 @@ function renderDailyContent(date = new Date()) {
   set('dailyPracticeSymbol',practice.symbol);
   set('dailyPracticeTitle',practice.title);
   set('dailyPracticeDescription',practice.description);
+  const sankalpam = dailySankalpamEntries[getDailyIndex(dateKey,dailySankalpamEntries.length,2)];
+  set('homeSankalpamTelugu',sankalpam.te);
+  set('homeSankalpamEnglish',sankalpam.en);
 }
 
 
@@ -476,6 +489,20 @@ function renderHomeFestival(date = new Date()) {
   });
 }
 
+function renderHomeSadhanaProgress(){
+  const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey();
+  const entries=sadhanaGroups.flatMap(group=>group.practices.filter(practice=>selected.has(practice.id)));
+  const done=new Set(progress.date===today?progress.done||[]:[]);
+  const completed=entries.filter(practice=>done.has(practice.id)).length;
+  const percent=entries.length?Math.round(completed/entries.length*100):0;
+  setText('homeSadhanaCount',entries.length?completed+' of '+entries.length+' practices completed':'Build your daily routine');
+  setText('homeSadhanaMessage',entries.length?(completed===entries.length?'Wonderful work. Your selected practices are complete for today.':'A little time for yourself can make the day more mindful.'):'Choose practices that suit your day and make them your own.');
+  setText('homeSadhanaPercent',percent+'% completed');
+  const bar=document.getElementById('homeSadhanaProgressBar');if(bar)bar.style.width=percent+'%';
+  const track=document.querySelector('.home-sadhana-progress-track');if(track)track.setAttribute('aria-valuenow',String(percent));
+  const action=document.getElementById('homeSadhanaAction');
+  if(action)action.innerHTML=(entries.length?'Continue Sadhana':'Explore Sadhana')+' <span>→</span>';
+}
 function renderHome() {
   currentRoute = {type:'home'};
   main.innerHTML = homeMarkup;
@@ -497,6 +524,7 @@ function renderHome() {
   setText('todayDateMonthYearEnglish',monthYearEnglish);
   setNavigation('home');
   renderDailyContent(now);
+  renderHomeSadhanaProgress();
   renderHomeFestival(now);
   renderHomePanchanga();
   initHomeDevotionalCarousel();
@@ -1394,6 +1422,7 @@ document.addEventListener('click', event => {
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
   if(event.target.closest('[data-open-my-sadhana]')){navigate('#my-sadhana');return;}
+  if(event.target.closest('[data-open-sadhana]')){navigate('#sadhana');return;}
    const sadhanaInfo=event.target.closest('[data-sadhana-info]');if(sadhanaInfo){navigate('#sadhana-info/'+sadhanaInfo.dataset.sadhanaInfo);return;}
   if(event.target.closest('[data-back-to-sadhana]')){navigate('#sadhana');return;}
   const sadhanaCategory=event.target.closest('[data-sadhana-category]');if(sadhanaCategory){navigate('#sadhana-category/'+sadhanaCategory.dataset.sadhanaCategory);return;}
