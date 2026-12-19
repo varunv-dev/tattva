@@ -2244,3 +2244,8 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .home-intention-card strong{font-size:12px;line-height:1.45;font-weight:600}
 .home-intention-card:active{background:var(--surface-2)}
 @media(min-width:700px){.home-intention-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-sankalpam,.home-sadhana-card{max-width:760px}}
+
+
+/* Extracted pose photographs used in the matching yoga guides */
+.sadhana-pose-illustration img{width:100%;max-height:360px;object-fit:contain}
+.sadhana-sequence-photo{display:block;width:100%;max-width:300px;max-height:230px;object-fit:contain;margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
