@@ -27,7 +27,9 @@ const categories = {
       {id:'ayyappa-bhajans',title:'Ayyappa Bhajans',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'8 bhajans'},
       {id:'shiva-bhajans',title:'Shiva Bhajans',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'2 bhajans'},
       {id:'ganesh-bhajans',title:'Ganesh Bhajans',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'1 bhajan'},
-      {id:'subramanya-bhajans',title:'Subramanya Bhajans',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'1 bhajan'}
+      {id:'subramanya-bhajans',title:'Subramanya Bhajans',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'1 bhajan'},
+      {id:'ammavari-bhajans',title:'Ammavari Bhajana',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'1 bhajan'},
+      {id:'rama-bhajans',title:'Rama Bhajans',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'1 bhajan'}
     ]
   },
   scripture: {
@@ -1108,7 +1110,9 @@ const bhajanCollections = {
   'ayyappa-bhajans': {file:'ayyappa-bhajans.html',heading:'అయ్యప్ప భజనలు',symbol:'🙏',invocation:'స్వామియే శరణం అయ్యప్ప'},
   'shiva-bhajans': {file:'shiva-bhajans.html',heading:'శివ భజనలు',symbol:'🔱',invocation:'ఓం నమః శివాయ'},
   'ganesh-bhajans': {file:'ganesh-bhajans.html',heading:'గణేశ భజనలు',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః'},
-  'subramanya-bhajans': {file:'subramanya-bhajans.html',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'}
+  'subramanya-bhajans': {file:'subramanya-bhajans.html',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'},
+  'ammavari-bhajans': {file:'ammavari-bhajans.html',heading:'అమ్మవారి భజనలు',symbol:'🌺',invocation:'జై ఎల్లమ్మ తల్లి'},
+  'rama-bhajans': {file:'rama-bhajans.html',heading:'రామ భజనలు',symbol:'🏹',invocation:'శ్రీరామ జయరామ జయ జయ రామ'}
 };
 function loadBhajanSource(collectionId) {
   const collection = bhajanCollections[collectionId];
@@ -1394,6 +1398,9 @@ function renderSettings(){
       </div>
       <p class="settings-language-note">Your choice is saved on this device.</p>
     </section>
+    <section class="settings-card settings-appearance-card"><div class="settings-copy"><strong>Appearance</strong><p>Choose the theme that feels comfortable to read.</p></div>
+      <button class="settings-theme-toggle" id="themeToggle" type="button" aria-label="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}" title="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}"><span class="theme-glyph">${document.body.classList.contains('dark') ? '☼' : '☾'}</span><span class="settings-theme-label">${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}</span></button>
+    </section>
   </section>`;
 }
 
@@ -1603,10 +1610,15 @@ const legacyTheme = localStorage.getItem('tattva-dark');
 const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
 applyTheme(initialTheme);
 
-document.getElementById('themeToggle').addEventListener('click', () => {
+document.addEventListener('click', event => {
+  if (!event.target.closest('#themeToggle')) return;
   const nextTheme = document.body.classList.contains('dark') ? 'light' : 'dark';
   localStorage.setItem('tattva-theme', nextTheme);
   applyTheme(nextTheme);
+  const button = document.getElementById('themeToggle');
+  const label = nextTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const text = button?.querySelector('.settings-theme-label');
+  if (text) text.textContent = label;
 });
 window.addEventListener('popstate', () => navigate(window.location.hash || '#home', false));
 navigate(window.location.hash || '#home', false);
