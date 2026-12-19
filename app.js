@@ -1394,6 +1394,9 @@ function renderSettings(){
       </div>
       <p class="settings-language-note">Your choice is saved on this device.</p>
     </section>
+    <section class="settings-card settings-appearance-card"><div class="settings-copy"><strong>Appearance</strong><p>Choose the theme that feels comfortable to read.</p></div>
+      <button class="settings-theme-toggle" id="themeToggle" type="button" aria-label="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}" title="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}"><span class="theme-glyph">${document.body.classList.contains('dark') ? '☼' : '☾'}</span><span class="settings-theme-label">${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}</span></button>
+    </section>
   </section>`;
 }
 
@@ -1603,10 +1606,15 @@ const legacyTheme = localStorage.getItem('tattva-dark');
 const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
 applyTheme(initialTheme);
 
-document.getElementById('themeToggle').addEventListener('click', () => {
+document.addEventListener('click', event => {
+  if (!event.target.closest('#themeToggle')) return;
   const nextTheme = document.body.classList.contains('dark') ? 'light' : 'dark';
   localStorage.setItem('tattva-theme', nextTheme);
   applyTheme(nextTheme);
+  const button = document.getElementById('themeToggle');
+  const label = nextTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const text = button?.querySelector('.settings-theme-label');
+  if (text) text.textContent = label;
 });
 window.addEventListener('popstate', () => navigate(window.location.hash || '#home', false));
 navigate(window.location.hash || '#home', false);
