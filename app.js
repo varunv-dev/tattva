@@ -1536,6 +1536,8 @@ document.addEventListener('click', event => {
        : currentRoute.type === 'sadhana-info' ? '#sadhana-category/' + currentRoute.id
       : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
       : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
+      : currentRoute.type === 'bhajan-list' ? '#category/' + (Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === currentRoute.collectionId)) || 'bhajan')
+      : currentRoute.type === 'bhajan-read' ? '#bhajan-list/' + currentRoute.collectionId
       : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
       : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
       : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' || currentRoute.type === 'settings' ? '#home'
