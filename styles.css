@@ -1294,7 +1294,7 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .bhajan-reader-heading h1{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(20px,5.5vw,26px);line-height:1.5;font-weight:650;color:var(--green);margin:0}
 .bhajan-reader-heading:after{content:"";width:36px;height:36px}
 .bhajan-reader-invocation{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;line-height:1.8;color:var(--muted);margin:8px auto 14px}
-.bhajan-reader-lyrics{max-width:620px;margin:0 auto;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:18px;line-height:2.05;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.bhajan-reader-lyrics{max-width:620px;margin:0 auto;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:18px;line-height:2.05;text-align:center;white-space:pre-wrap;color:var(--ink);overflow-wrap:anywhere}
 .bhajan-reader-lyrics p{margin:0 0 20px}
 .bhajan-reader-lyrics p:last-child{margin-bottom:0}
 body.dark .bhajan-reader-heading h1{color:#e5d4ad}
