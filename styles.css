@@ -2252,3 +2252,9 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 
 
 /* Accessible content font size preference is selected from the shared settings dropdown. */
+
+/* Respect the iPhone status-bar safe area without shrinking the header's 72px content area. */
+.topbar{
+  height:calc(72px + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);
+}
