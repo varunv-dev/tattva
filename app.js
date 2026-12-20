@@ -79,9 +79,9 @@ function getContentFontSize(){
 function setContentFontSize(value){
   const safeValue=Object.prototype.hasOwnProperty.call(CONTENT_FONT_SCALES,value)?value:'default';
   localStorage.setItem(CONTENT_FONT_SIZE_KEY,safeValue);
-  applyContentFontSize(main);
+  applyContentFontSize(document.body);
 }
-function applyContentFontSize(root=main){
+function applyContentFontSize(root=document.body){
   if(!root)return;
   const scale=CONTENT_FONT_SCALES[getContentFontSize()];
   root.querySelectorAll('*').forEach(node=>{
@@ -96,7 +96,7 @@ function applyContentFontSize(root=main){
   });
 }
 const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(main));
-contentFontSizeObserver.observe(main,{childList:true,subtree:true});
+contentFontSizeObserver.observe(document.body,{childList:true,subtree:true});
 function localizedText(telugu,english){return getContentLanguage()==='en'?(english||telugu):(telugu||english);}
 function applyContentLanguage(root=document){
   root.querySelectorAll('[data-content-te][data-content-en]').forEach(node=>{
