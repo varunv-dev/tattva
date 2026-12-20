@@ -95,8 +95,9 @@ function applyContentFontSize(root=document.body){
     if(Number.isFinite(original))node.style.fontSize=(original*scale)+'px';
   });
 }
-const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(main));
+const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(document.body));
 contentFontSizeObserver.observe(document.body,{childList:true,subtree:true});
+applyContentFontSize(document.body);
 function localizedText(telugu,english){return getContentLanguage()==='en'?(english||telugu):(telugu||english);}
 function applyContentLanguage(root=document){
   root.querySelectorAll('[data-content-te][data-content-en]').forEach(node=>{
