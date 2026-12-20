@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // Prevent iOS Safari/PWA from restoring an old document scroll offset on launch.
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
+  </script>
   <meta name="theme-color" content="#EDF1F4">
   <meta name="description" content="TATTVA — a sacred space for devotion, prayer and spiritual wisdom.">
   <link rel="manifest" href="manifest.webmanifest">
@@ -170,7 +174,7 @@
     <button id="navPanchangam" data-nav="panchangam"><span>☼</span>Panchangam</button>
     <button id="navSaved" data-nav="saved"><span>♡</span>Saved</button>
   </nav>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261220-2"></script>
   <script src="scriptures.js"></script>
 </body>
 </html>
