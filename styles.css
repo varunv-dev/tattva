@@ -1958,12 +1958,13 @@ body:has(.pooja-section-page){padding-bottom:0}
 .settings-heading>.sadhana-heading{flex:1;min-width:0;margin:0;padding:0;text-align:left}
 .settings-heading>.sadhana-heading h1{margin:0;font-size:23px;line-height:1.25}
 .settings-heading>.sadhana-heading p:last-child{margin:4px 0 0;font-size:12px;line-height:1.5}
-.settings-card{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.settings-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.settings-card-heading>.sadhana-info{margin:0;align-self:center}
-.settings-select-label{display:block;margin:0 0 7px;color:var(--muted);font-size:12px;font-weight:600}
-.settings-select{display:block;width:100%;min-height:44px;padding:10px 38px 10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.settings-table{margin-top:4px;padding:0 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:11px 0;border-bottom:1px solid var(--line)}
+.settings-row:last-child{border-bottom:0}
+.settings-row-label{flex:1;min-width:0;color:var(--ink);font-size:13px;font-weight:600}
+.settings-select{display:block;flex:0 1 52%;width:52%;min-width:0;min-height:42px;padding:9px 32px 9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .settings-select:focus{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){.settings-table{padding:0 11px}.settings-row{gap:10px}.settings-select{flex-basis:54%;width:54%}}
 
 
 
