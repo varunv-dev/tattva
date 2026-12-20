@@ -1378,6 +1378,35 @@ function navigateToParent(parentOverride) {
   navigate(parentHash, false);
 }
 
+// Keep every newly rendered screen aligned to the top. This also counters
+// delayed scroll restoration on iOS standalone PWAs.
+function resetAppScrollPosition() {
+  const root = document.documentElement;
+  const body = document.body;
+  const rootBehavior = root.style.scrollBehavior;
+  const bodyBehavior = body.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  body.style.scrollBehavior = 'auto';
+
+  const reset = () => {
+    window.scrollTo(0, 0);
+    root.scrollTop = 0;
+    body.scrollTop = 0;
+  };
+
+  reset();
+  requestAnimationFrame(() => {
+    reset();
+    root.style.scrollBehavior = rootBehavior;
+    body.style.scrollBehavior = bodyBehavior;
+  });
+}
+
+window.addEventListener('pageshow', () => {
+  // pageshow runs after the browser has restored the page, including PWA relaunches.
+  requestAnimationFrame(() => requestAnimationFrame(resetAppScrollPosition));
+});
+
 function navigate(hash, push = true) {
   if (push) {
     const state = history.state || {};
@@ -1395,6 +1424,7 @@ function navigate(hash, push = true) {
     }, '', hash);
   }
   currentRouteHash = hash;
+  resetAppScrollPosition();
   const route = hash.replace(/^#/, '');
   if (!route.startsWith('bhajan-read/')) document.body.classList.remove('bhajan-reading-mode');
   if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
