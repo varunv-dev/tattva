@@ -84,13 +84,19 @@ function setContentFontSize(value){
 function applyContentFontSize(root=document.body){
   if(!root)return;
   const scale=CONTENT_FONT_SCALES[getContentFontSize()];
-  root.querySelectorAll('*').forEach(node=>{
-    if(node.closest('h1') || node.matches('h1') || node.classList.contains('theme-glyph'))return;
-    if(!Array.from(node.childNodes).some(child=>child.nodeType===Node.TEXT_NODE && child.nodeValue.trim()))return;
+  const textNodes=Array.from(root.querySelectorAll('*')).filter(node=>
+    !node.closest('h1') &&
+    !node.classList.contains('theme-glyph') &&
+    Array.from(node.childNodes).some(child=>child.nodeType===Node.TEXT_NODE && child.nodeValue.trim())
+  );
+  // Capture every baseline before changing any font size, preventing nested text from compounding.
+  textNodes.forEach(node=>{
     if(!node.dataset.tattvaOriginalFontSize){
       const original=getComputedStyle(node).fontSize;
       if(original)node.dataset.tattvaOriginalFontSize=original;
     }
+  });
+  textNodes.forEach(node=>{
     const original=parseFloat(node.dataset.tattvaOriginalFontSize);
     if(Number.isFinite(original))node.style.fontSize=(original*scale)+'px';
   });
