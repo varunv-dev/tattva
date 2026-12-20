@@ -69,6 +69,34 @@ const main = document.querySelector('main');
 const CONTENT_LANGUAGE_KEY = 'tattva-content-language';
 function getContentLanguage(){return localStorage.getItem(CONTENT_LANGUAGE_KEY)==='en'?'en':'te';}
 function setContentLanguage(language){localStorage.setItem(CONTENT_LANGUAGE_KEY,language==='en'?'en':'te');}
+
+const CONTENT_FONT_SIZE_KEY = 'tattva-content-font-size';
+const CONTENT_FONT_SCALES = {default:1, medium:1.08, large:1.16};
+function getContentFontSize(){
+  const value=localStorage.getItem(CONTENT_FONT_SIZE_KEY);
+  return Object.prototype.hasOwnProperty.call(CONTENT_FONT_SCALES,value)?value:'default';
+}
+function setContentFontSize(value){
+  const safeValue=Object.prototype.hasOwnProperty.call(CONTENT_FONT_SCALES,value)?value:'default';
+  localStorage.setItem(CONTENT_FONT_SIZE_KEY,safeValue);
+  applyContentFontSize(main);
+}
+function applyContentFontSize(root=main){
+  if(!root)return;
+  const scale=CONTENT_FONT_SCALES[getContentFontSize()];
+  root.querySelectorAll('*').forEach(node=>{
+    if(node.closest('h1') || node.matches('h1') || node.classList.contains('theme-glyph'))return;
+    if(!Array.from(node.childNodes).some(child=>child.nodeType===Node.TEXT_NODE && child.nodeValue.trim()))return;
+    if(!node.dataset.tattvaOriginalFontSize){
+      const original=getComputedStyle(node).fontSize;
+      if(original)node.dataset.tattvaOriginalFontSize=original;
+    }
+    const original=parseFloat(node.dataset.tattvaOriginalFontSize);
+    if(Number.isFinite(original))node.style.fontSize=(original*scale)+'px';
+  });
+}
+const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(main));
+contentFontSizeObserver.observe(main,{childList:true,subtree:true});
 function localizedText(telugu,english){return getContentLanguage()==='en'?(english||telugu):(telugu||english);}
 function applyContentLanguage(root=document){
   root.querySelectorAll('[data-content-te][data-content-en]').forEach(node=>{
@@ -1390,6 +1418,7 @@ function navigate(hash, push = true) {
 function renderSettings(){
   currentRoute={type:'settings'};setNavigation('');
   const language=getContentLanguage();
+  const fontSize=getContentFontSize();
   main.innerHTML=`<section class="inner-page settings-page">
     <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Choose the language for explanatory content.</p></header></div>
     <section class="settings-card"><div class="settings-copy"><strong>Content language</strong><p>Changes meanings, explanations, puja guidance, Sadhana instructions and Panchangam notes. Navigation, labels, titles, original mantras and bhajana lyrics remain as they are.</p></div>
@@ -1398,6 +1427,14 @@ function renderSettings(){
         <button type="button" data-content-language="en" aria-pressed="${language==='en'}" class="${language==='en'?'active':''}"><span>English</span><small>English</small></button>
       </div>
       <p class="settings-language-note">Your choice is saved on this device.</p>
+    </section>
+    <section class="settings-card settings-font-size-card"><div class="settings-copy"><strong>Content font size</strong><p>Adjust reading text throughout the app. Page headings remain unchanged.</p></div>
+      <div class="font-size-options" role="group" aria-label="Content font size">
+        <button type="button" data-content-font-size="default" aria-pressed="${fontSize==='default'}" class="${fontSize==='default'?'active':''}">Default</button>
+        <button type="button" data-content-font-size="medium" aria-pressed="${fontSize==='medium'}" class="${fontSize==='medium'?'active':''}">Medium</button>
+        <button type="button" data-content-font-size="large" aria-pressed="${fontSize==='large'}" class="${fontSize==='large'?'active':''}">Large</button>
+      </div>
+      <p class="settings-language-note">Saved on this device and applied across app screens.</p>
     </section>
     <section class="settings-card settings-appearance-card"><div class="settings-copy"><strong>Appearance</strong><p>Choose the theme that feels comfortable to read.</p></div>
       <button class="settings-theme-toggle" id="themeToggle" type="button" aria-label="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}" title="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}"><span class="theme-glyph">${document.body.classList.contains('dark') ? '☼' : '☾'}</span><span class="settings-theme-label">${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}</span></button>
@@ -1430,6 +1467,8 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-drawer-settings]')) { closeDrawer(); navigate('#settings'); return; }
   const languageChoice=event.target.closest('[data-content-language]');
   if(languageChoice){setContentLanguage(languageChoice.dataset.contentLanguage);renderSettings();return;}
+  const fontSizeChoice=event.target.closest('[data-content-font-size]');
+  if(fontSizeChoice){setContentFontSize(fontSizeChoice.dataset.contentFontSize);renderSettings();return;}
   if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
