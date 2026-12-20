@@ -1426,25 +1426,17 @@ function renderSettings(){
   currentRoute={type:'settings'};setNavigation('');
   const language=getContentLanguage();
   const fontSize=getContentFontSize();
+  const theme=document.body.classList.contains('dark')?'dark':'light';
   main.innerHTML=`<section class="inner-page settings-page">
-    <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Choose the language for explanatory content.</p></header></div>
-    <section class="settings-card"><div class="settings-copy"><strong>Content language</strong><p>Changes meanings, explanations, puja guidance, Sadhana instructions and Panchangam notes. Navigation, labels, titles, original mantras and bhajana lyrics remain as they are.</p></div>
-      <div class="language-options" role="group" aria-label="Content language">
-        <button type="button" data-content-language="te" aria-pressed="${language==='te'}" class="${language==='te'?'active':''}"><span>తెలుగు</span><small>Telugu</small></button>
-        <button type="button" data-content-language="en" aria-pressed="${language==='en'}" class="${language==='en'?'active':''}"><span>English</span><small>English</small></button>
-      </div>
-      <p class="settings-language-note">Your choice is saved on this device.</p>
+    <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Personalise your reading experience.</p></header></div>
+    <section class="settings-card"><div class="settings-card-heading"><strong>Content language</strong><details class="sadhana-info"><summary aria-label="About content language" title="About content language">ⓘ</summary><div class="sadhana-info-content"><strong>Content language</strong><p>Changes meanings, explanations, puja guidance, Sadhana instructions and Panchangam notes. Navigation, labels, titles, original mantras and bhajana lyrics remain as they are.</p></div></details></div>
+      <label class="settings-select-label" for="contentLanguageSelect">Language</label><select class="settings-select" id="contentLanguageSelect"><option value="te" ${language==='te'?'selected':''}>తెలుగు</option><option value="en" ${language==='en'?'selected':''}>English</option></select>
     </section>
-    <section class="settings-card settings-font-size-card"><div class="settings-copy"><strong>Content font size</strong><p>Adjust reading text throughout the app. Page headings remain unchanged.</p></div>
-      <div class="font-size-options" role="group" aria-label="Content font size">
-        <button type="button" data-content-font-size="default" aria-pressed="${fontSize==='default'}" class="${fontSize==='default'?'active':''}">Default</button>
-        <button type="button" data-content-font-size="medium" aria-pressed="${fontSize==='medium'}" class="${fontSize==='medium'?'active':''}">Medium</button>
-        <button type="button" data-content-font-size="large" aria-pressed="${fontSize==='large'}" class="${fontSize==='large'?'active':''}">Large</button>
-      </div>
-      <p class="settings-language-note">Saved on this device and applied across app screens.</p>
+    <section class="settings-card settings-font-size-card"><div class="settings-card-heading"><strong>Content font size</strong><details class="sadhana-info"><summary aria-label="About content font size" title="About content font size">ⓘ</summary><div class="sadhana-info-content"><strong>Content font size</strong><p>Adjusts reading text throughout the app. Page headings remain unchanged. Your selection is saved on this device and applied across app screens.</p></div></details></div>
+      <label class="settings-select-label" for="contentFontSizeSelect">Text size</label><select class="settings-select" id="contentFontSizeSelect"><option value="default" ${fontSize==='default'?'selected':''}>Default</option><option value="medium" ${fontSize==='medium'?'selected':''}>Medium</option><option value="large" ${fontSize==='large'?'selected':''}>Large</option></select>
     </section>
-    <section class="settings-card settings-appearance-card"><div class="settings-copy"><strong>Appearance</strong><p>Choose the theme that feels comfortable to read.</p></div>
-      <button class="settings-theme-toggle" id="themeToggle" type="button" aria-label="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}" title="${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}"><span class="theme-glyph">${document.body.classList.contains('dark') ? '☼' : '☾'}</span><span class="settings-theme-label">${document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'}</span></button>
+    <section class="settings-card settings-appearance-card"><div class="settings-card-heading"><strong>Appearance</strong><details class="sadhana-info"><summary aria-label="About appearance" title="About appearance">ⓘ</summary><div class="sadhana-info-content"><strong>Appearance</strong><p>Choose the light or dark theme that feels comfortable to read. Your choice is saved on this device.</p></div></details></div>
+      <label class="settings-select-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="light" ${theme==='light'?'selected':''}>Light</option><option value="dark" ${theme==='dark'?'selected':''}>Dark</option></select>
     </section>
   </section>`;
 }
@@ -1472,10 +1464,6 @@ document.addEventListener('click', event => {
   if (drawerCategory) { const key = drawerCategory.dataset.drawerCategory; closeDrawer(); navigate('#category/' + key); return; }
   if (event.target.closest('[data-drawer-saved]')) { closeDrawer(); navigate('#saved'); return; }
   if (event.target.closest('[data-drawer-settings]')) { closeDrawer(); navigate('#settings'); return; }
-  const languageChoice=event.target.closest('[data-content-language]');
-  if(languageChoice){setContentLanguage(languageChoice.dataset.contentLanguage);renderSettings();return;}
-  const fontSizeChoice=event.target.closest('[data-content-font-size]');
-  if(fontSizeChoice){setContentFontSize(fontSizeChoice.dataset.contentFontSize);renderSettings();return;}
   if (event.target.closest('[data-drawer-panchangam]')) { closeDrawer(); navigate('#panchangam'); return; }
   if (event.target.closest('#searchToggle')) { navigate('#search'); return; }
   if (event.target.closest('[data-open-panchangam]')) { navigate('#panchangam'); return; }
@@ -1629,6 +1617,9 @@ document.addEventListener('input', event => {
   }).join('') || '<p class="page-note">No matching collections yet. Try another word.</p>';
 });
 document.addEventListener('change', event => {
+  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);renderSettings();return;}
+  if(event.target.id==='contentFontSizeSelect'){setContentFontSize(event.target.value);renderSettings();return;}
+  if(event.target.id==='themeSelect'){localStorage.setItem('tattva-theme',event.target.value);applyTheme(event.target.value);renderSettings();return;}
   if (event.target.id === 'panchangaSystem') {
     localStorage.setItem('tattva-panchanga-system', event.target.value);
     renderPanchangam();
