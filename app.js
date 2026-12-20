@@ -1691,16 +1691,27 @@ navigate(window.location.hash || '#home', false);
 
 if ('serviceWorker' in navigator) {
   let refreshingForWorker = false;
+  let appServiceWorkerRegistration = null;
+
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (refreshingForWorker) return;
     refreshingForWorker = true;
     window.location.reload();
   });
 
+  function checkForAppUpdate() {
+    if (!appServiceWorkerRegistration || document.visibilityState !== 'visible') return;
+    appServiceWorkerRegistration.update().catch(() => {});
+  }
+
+  // Check on launch, and again whenever an installed app returns to the foreground.
+  document.addEventListener('visibilitychange', checkForAppUpdate);
+  window.addEventListener('pageshow', checkForAppUpdate);
+
   window.addEventListener('load', async () => {
     try {
-      const registration = await navigator.serviceWorker.register('./service-worker.js', {updateViaCache:'none'});
-      await registration.update();
+      appServiceWorkerRegistration = await navigator.serviceWorker.register('./service-worker.js', {updateViaCache:'none'});
+      await appServiceWorkerRegistration.update();
     } catch (_) {}
   });
 }
