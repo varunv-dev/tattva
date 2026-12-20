@@ -1294,7 +1294,7 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .bhajan-reader-heading h1{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(20px,5.5vw,26px);line-height:1.5;font-weight:650;color:var(--green);margin:0}
 .bhajan-reader-heading:after{content:"";width:36px;height:36px}
 .bhajan-reader-invocation{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:12px;line-height:1.8;color:var(--muted);margin:8px auto 14px}
-.bhajan-reader-lyrics{max-width:620px;margin:0 auto;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:18px;line-height:2.05;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.bhajan-reader-lyrics{max-width:620px;margin:0 auto;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:18px;line-height:2.05;text-align:center;white-space:pre-wrap;color:var(--ink);overflow-wrap:anywhere}
 .bhajan-reader-lyrics p{margin:0 0 20px}
 .bhajan-reader-lyrics p:last-child{margin-bottom:0}
 body.dark .bhajan-reader-heading h1{color:#e5d4ad}
@@ -1958,15 +1958,15 @@ body:has(.pooja-section-page){padding-bottom:0}
 .settings-heading>.sadhana-heading{flex:1;min-width:0;margin:0;padding:0;text-align:left}
 .settings-heading>.sadhana-heading h1{margin:0;font-size:23px;line-height:1.25}
 .settings-heading>.sadhana-heading p:last-child{margin:4px 0 0;font-size:12px;line-height:1.5}
-.settings-card{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.settings-copy strong{font-size:15px;color:var(--ink)}
-.settings-copy p{margin:7px 0 15px;color:var(--muted);font-size:13px;line-height:1.75}
-.language-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.language-options button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:13px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink);font:inherit;cursor:pointer}
-.language-options button.active{border-color:var(--gold);background:var(--surface);box-shadow:inset 0 0 0 1px var(--gold)}
-.language-options button span{font-family:var(--font-telugu);font-size:16px;font-weight:650}
-.language-options button small{font-size:11px;color:var(--muted)}
-.settings-language-note{margin:12px 0 0;color:var(--muted);font-size:11px}
+.settings-table{margin-top:4px;padding:0 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:11px 0;border-bottom:1px solid var(--line)}
+.settings-row:last-child{border-bottom:0}
+.settings-row-label{flex:1;min-width:0;color:var(--ink);font-size:13px;font-weight:600}
+.settings-select{display:block;flex:0 1 52%;width:52%;min-width:0;min-height:42px;padding:9px 32px 9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.settings-select:focus{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){.settings-table{padding:0 11px}.settings-row{gap:10px}.settings-select{flex-basis:54%;width:54%}}
+
+
 
 /* My Daily Sadhana uses the same Pooja Vidhanam back-button header. */
 .my-sadhana-heading{display:flex;align-items:center;justify-content:flex-start;gap:2px;min-height:44px;margin:5px 0 18px}
@@ -2249,3 +2249,6 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 /* Extracted pose photographs used in the matching yoga guides */
 .sadhana-pose-illustration img{width:100%;max-height:360px;object-fit:contain}
 .sadhana-sequence-photo{display:block;width:100%;max-width:300px;max-height:230px;object-fit:contain;margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+
+/* Accessible content font size preference is selected from the shared settings dropdown. */
