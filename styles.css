@@ -2186,8 +2186,6 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .scripture-glossary-list strong{font-size:15px}
 .scripture-glossary-list small{font-family:"Noto Sans Telugu",sans-serif;color:var(--gold);font-size:12px}
 .scripture-glossary-list p{margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.85}
-.scripture-progress-track{height:5px;margin:-2px 0 12px;overflow:hidden;border-radius:9px;background:var(--surface-2)}
-.scripture-progress-track span{display:block;height:100%;border-radius:9px;background:var(--gold);transition:width .2s ease}
 
 .scripture-telugu-verse{margin:0 0 8px;color:var(--ink);font-family:"Noto Sans Telugu",sans-serif;font-size:19px;line-height:2;text-align:center}
 .scripture-english{margin-top:10px;border-top:1px solid var(--line)}
