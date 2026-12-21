@@ -70,9 +70,9 @@ function renderHome(){
 function renderText(id){
  const c=collections.find(x=>x.id===id);if(!c)return renderHome();
  currentRoute={type:'scripture-text',id};setNavigation('library');
- const state=progress(),items=passages.filter(p=>p.text===id);let body='';
+ const items=passages.filter(p=>p.text===id);let body='';
  if(id==='bhagavad-gita'){
-  body='<section class="scripture-section"><div class="scripture-section-heading"><h2>18 chapters</h2><span>'+(state.chapters?.length||0)+' visited</span></div><div class="scripture-progress-track"><span style="width:'+Math.min(100,((state.chapters?.length||0)/18)*100)+'%"></span></div><div class="scripture-chapter-list">'+chapters.map((ch,i)=>'<button class="scripture-chapter-row" data-scripture-route="chapter/'+(i+1)+'"><span class="scripture-chapter-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>Chapter '+(i+1)+': '+ch[0]+'</strong><small>'+ch[1]+'</small></span><span>'+(state.chapters?.includes(i+1)?'✓':'›')+'</span></button>').join('')+'</div></section>';
+  body='<section class="scripture-section"><div class="scripture-section-heading"><h2>18 chapters</h2></div><div class="scripture-chapter-list">'+chapters.map((ch,i)=>'<button class="scripture-chapter-row" data-scripture-route="chapter/'+(i+1)+'"><span class="scripture-chapter-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>Chapter '+(i+1)+': '+ch[0]+'</strong><small>'+ch[1]+'</small></span><span class="entry-arrow">›</span></button>').join('')+'</div></section>';
  }else body='<section class="scripture-section"><div class="scripture-section-heading"><h2>About this text</h2><span>Introduction</span></div><p class="scripture-intro-copy">'+c.desc+'</p></section>';
  if(id==='bhagavad-gita')body+='<section class="scripture-section"><div class="scripture-section-heading"><h2>Selected verses</h2><span>Study by chapter</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/all"><span><strong>Open selected verses</strong><small>Read and reflect on featured shlokas</small></span><b>›</b></button></section>';else body+='<section class="scripture-section"><div class="scripture-section-heading"><h2>Featured passages</h2><span>'+items.length+' passages</span></div>'+(items.length?items.map(p=>card(p)).join(''):'<div class="scripture-coming-soon"><strong>Selected passages are being prepared</strong><p>We will add source-checked text, Telugu meaning and explanations progressively.</p></div>')+'</section>';
  if(id==='upanishads')body+='<section class="scripture-section"><h2>Begin with</h2><p class="scripture-intro-copy">Isha, Kena, Katha, Mundaka and Taittiriya Upanishads. Passages will identify their recension and source where relevant.</p></section>';
@@ -81,7 +81,6 @@ function renderText(id){
 }
 function renderChapter(n){
  n=Number(n);const ch=chapters[n-1];if(!ch)return renderText('bhagavad-gita');
- const s=progress(),done=new Set(s.chapters||[]);done.add(n);s.chapters=[...done];s.lastChapter=n;localStorage.setItem(keyProgress,JSON.stringify(s));
  currentRoute={type:'scripture-chapter',chapter:n};setNavigation('library');
  const items=passages.filter(p=>p.text==='bhagavad-gita'&&p.chapter===n);
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('BHAGAVAD GITA · CHAPTER '+n,ch[0],ch[1],'#scripture-text/bhagavad-gita','<strong>About this chapter</strong><p>This is one of the 18 chapters of the Bhagavad Gita. Complete chapter text and verse-by-verse explanations will be added in reviewed installments.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Selected verses</h2><span>'+items.length+' featured</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/'+n+'"><span><strong>Open selected verses</strong><small>View featured shlokas from this chapter</small></span><b>›</b></button></section></section>';
