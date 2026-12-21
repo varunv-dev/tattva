@@ -141,7 +141,8 @@ function renderRoute(hash){
  if(r[0]==='category'&&r[1]==='scripture')return renderHome();
  if(r[0]==='item'&&collections.some(c=>c.id===r[1]))return renderText(r[1]);
  if(r[0]==='scripture-text')return renderText(r[1]);
- if(r[0]==='scripture-chapter')return renderChapter(r[1]);\n if(r[0]==='scripture-gita1')return renderChapterOneVerse(r[1]);
+ if(r[0]==='scripture-chapter')return renderChapter(r[1]);
+ if(r[0]==='scripture-gita1')return renderChapterOneVerse(r[1]);
  if(r[0]==='scripture-selected-verses')return renderSelectedVerses(r[1]);
  if(r[0]==='scripture-passage')return renderPassage(r[1]);
  if(r[0]==='scripture-topic')return renderTopic(r[1]);
