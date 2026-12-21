@@ -79,8 +79,25 @@ function renderText(id){
  if(['ramayana','mahabharata','puranas','vedas'].includes(id))body+='<section class="scripture-section"><h2>Reading plan</h2><p class="scripture-intro-copy">This collection begins with selected episodes and introductory material. We will add source-specific chapters and passages progressively rather than presenting summaries as the complete original text.</p></section>';
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURES · READING LIBRARY',c.title,c.sub,'#category/scripture','<strong>About '+esc(c.title)+'</strong><p>'+esc(c.desc)+'</p>')+body+'</section>';
 }
+
+const gitaChapterOneLabels=["ధృతరాష్ట్రుని ప్రశ్న","దుర్యోధనుడు పాండవ సైన్యాన్ని చూడటం","పాండవ పక్షంలోని మహారథులు","పాండవ పక్షంలోని వీరులు","పాండవ పక్షంలోని వీరుల పేర్లు","మహారథుల పరిచయం","దుర్యోధనుడు ద్రోణునితో మాట్లాడటం","కౌరవ పక్షంలోని నాయకులు","యుద్ధానికి సిద్ధమైన వీరులు","రెండు సైన్యాల బలంపై దుర్యోధనుని మాట","భీష్ముని రక్షించమని ఆదేశం","భీష్ముడు శంఖం పూరించడం","యుద్ధ వాద్యాల నాదం","కృష్ణుడు, అర్జునుడు శంఖనాదం చేయడం","పంచజన్యం, దేవదత్తం, పౌండ్రం","యుధిష్ఠిరుడు, నకులుడు, సహదేవుడు","పాండవ పక్షంలోని ఇతర వీరులు","ద్రుపదుడు, ద్రౌపదేయులు శంఖాలు పూరించడం","శంఖనాదం ప్రభావం","అర్జునుడు గాండీవం ఎత్తడం","రథాన్ని మధ్యలో నిలపమని అర్జునుని కోరిక","ఎవరితో యుద్ధం చేయాలో చూడాలనే కోరిక","దుర్యోధనుని పక్షాన నిలిచినవారిని చూడటం","కృష్ణుడు రథాన్ని మధ్యలో నిలపడం","కురువంశీయులను చూడమని కృష్ణుని మాట","బంధువులు, గురువులు, స్నేహితులను చూడటం","రెండు పక్షాల్లోని బంధువులను గుర్తించడం","అర్జునునిలో కరుణ, విషాదం","శరీరంలో కలిగిన వణుకు","గాండీవం చేతి నుంచి జారిపోవడం","అశుభ సూచనలు కనిపిస్తున్నాయని అర్జునుని మాట","విజయం, రాజ్యం, సుఖాలపై ఆసక్తి లేకపోవడం","ఎవరి కోసం రాజ్యం కోరారో వారే ఎదురుగా ఉండటం","బంధువుల జాబితా","బంధువులను చంపాలనే కోరిక లేకపోవడం","చంపడంలో ఆనందం లేదని అర్జునుని మాట","బంధువులను చంపి సంతోషంగా ఉండలేమని వాదన","లోభం వల్ల ధర్మదోషాన్ని చూడకపోవడం","కుటుంబ నాశనంలోని దోషాన్ని గుర్తించడం","కుటుంబ ధర్మాలు నశించడం","అధర్మం పెరిగితే కుటుంబంపై ప్రభావం","వర్ణసంకరం, పితృకర్మలపై ఆందోళన","కుటుంబ, సామాజిక ఆచారాలు నశించడం","కుటుంబ ధర్మాలు నశించినవారి గతి","రాజ్యసుఖాల కోసం పాపకార్యానికి సిద్ధమయ్యామనే విచారం","ఆయుధం లేకుండా మరణించడమే మేలని అర్జునుని మాట","అర్జునుడు విల్లు విడిచి రథంలో కూర్చోవడం"];
+const gitaChapterOneSpeakers=Array.from({length:47},(_,i)=>i===0?'ధృతరాష్ట్రుడు':i===24?'కృష్ణుడు (సంజయుని ఉటంకింపు)':i>=27&&i<=45?'అర్జునుడు':i===46?'సంజయుడు':'సంజయుడు');
+function renderChapterOne(){
+ const rows=gitaChapterOneLabels.map((label,i)=>'<button class="scripture-chapter-row" data-scripture-route="gita1/'+(i+1)+'"><span class="scripture-chapter-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>శ్లోకం 1.'+(i+1)+'</strong><small>'+esc(gitaChapterOneSpeakers[i])+' · '+esc(label)+'</small></span><span class="entry-arrow">›</span></button>').join('');
+ return '<section class="scripture-section"><div class="scripture-section-heading"><h2>అధ్యాయం 1 · 47 శ్లోకాలు</h2><span>ఒక్కొక్కటిగా చదవండి</span></div><div class="scripture-chapter-list">'+rows+'</div></section>';
+}
+function renderChapterOneVerse(v){
+ v=Number(v);if(v<1||v>47)return renderChapter(1);
+ currentRoute={type:'scripture-gita1-verse',verse:v};setNavigation('library');
+ const prev=v>1?'<button class="scripture-open-section" data-scripture-route="gita1/'+(v-1)+'"><span><small>మునుపటి శ్లోకం</small><strong>శ్లోకం 1.'+(v-1)+'</strong></span><b>‹</b></button>':'<span></span>';
+ const next=v<47?'<button class="scripture-open-section" data-scripture-route="gita1/'+(v+1)+'"><span><small>తదుపరి శ్లోకం</small><strong>శ్లోకం 1.'+(v+1)+'</strong></span><b>›</b></button>':'<span></span>';
+ const sections=['తెలుగు లిప్యంతరీకరణ','పదార్థం','సరళ భావం','విశద వివరణ','ఈ శ్లోకం మనకు సూచించేది'];
+ const accordions=sections.map(x=>'<details class="scripture-verse-accordion"><summary><span><strong>'+x+'</strong></span><b>＋</b></summary><div class="scripture-verse-accordion-body"><p class="scripture-intro-copy">ఈ భాగానికి సంబంధించిన మూలాధారాలతో పరిశీలించిన తెలుగు వివరణను చేర్చుతున్నాము.</p></div></details>').join('');
+ const sanskrit=v===1?'<p class="scripture-sanskrit">धृतराष्ट्र उवाच ।<br>धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।<br>मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥ १ ॥</p>':'<p class="scripture-intro-copy">ఈ శ్లోకానికి సంబంధించిన సంస్కృత పాఠాన్ని మూలపాఠంతో సరిపోల్చి చేర్చుతున్నాము.</p>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('భగవద్గీత · అధ్యాయం 1','శ్లోకం 1.'+v,gitaChapterOneSpeakers[v-1]+' · '+gitaChapterOneLabels[v-1],'#scripture-chapter/1','<strong>అర్జున విషాద యోగం</strong><p>శ్లోక పాఠం, పదార్థం మరియు వివరణలను మూలగ్రంథంతో సరిపోల్చి క్రమంగా సమకూరుస్తున్నాము.</p>')+'<section class="scripture-section"><details class="scripture-verse-accordion" open><summary><span><strong>సంస్కృత శ్లోకం</strong></span><b>−</b></summary><div class="scripture-verse-accordion-body">'+sanskrit+'</div></details>'+accordions+'</section><div class="scripture-section scripture-verse-navigation">'+prev+next+'</div></section>';
+}
 function renderChapter(n){
- n=Number(n);const ch=chapters[n-1];if(!ch)return renderText('bhagavad-gita');
+ n=Number(n);const ch=chapters[n-1];if(!ch)return renderText('bhagavad-gita');\n if(n===1){currentRoute={type:'scripture-chapter',chapter:1};setNavigation('library');main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('BHAGAVAD GITA · CHAPTER 1',ch[0],ch[1],'#scripture-text/bhagavad-gita','<strong>అధ్యాయం పరిచయం</strong><p>కురుక్షేత్ర యుద్ధభూమిలో ఇరు పక్షాల సైన్యాలు సమకూడిన సందర్భం నుంచి అర్జునుని విషాదం వరకు ఈ అధ్యాయం సాగుతుంది.</p>')+renderChapterOne()+'</section>';return;}
  currentRoute={type:'scripture-chapter',chapter:n};setNavigation('library');
  const items=passages.filter(p=>p.text==='bhagavad-gita'&&p.chapter===n);
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('BHAGAVAD GITA · CHAPTER '+n,ch[0],ch[1],'#scripture-text/bhagavad-gita','<strong>About this chapter</strong><p>This is one of the 18 chapters of the Bhagavad Gita. Complete chapter text and verse-by-verse explanations will be added in reviewed installments.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Selected verses</h2><span>'+items.length+' featured</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/'+n+'"><span><strong>Open selected verses</strong><small>View featured shlokas from this chapter</small></span><b>›</b></button></section></section>';
@@ -123,7 +140,7 @@ function renderRoute(hash){
  if(r[0]==='category'&&r[1]==='scripture')return renderHome();
  if(r[0]==='item'&&collections.some(c=>c.id===r[1]))return renderText(r[1]);
  if(r[0]==='scripture-text')return renderText(r[1]);
- if(r[0]==='scripture-chapter')return renderChapter(r[1]);
+ if(r[0]==='scripture-chapter')return renderChapter(r[1]);\n if(r[0]==='scripture-gita1')return renderChapterOneVerse(r[1]);
  if(r[0]==='scripture-selected-verses')return renderSelectedVerses(r[1]);
  if(r[0]==='scripture-passage')return renderPassage(r[1]);
  if(r[0]==='scripture-topic')return renderTopic(r[1]);
