@@ -5,7 +5,7 @@ const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm'
 // installation fails safely and the currently active worker remains in control.
 const CORE_FILES=[
   './index.html',
-  './styles.css?v=20261222-5',
+  './styles.css?v=20261222-6',
   './language.js?v=20261222-2',
   './app.js?v=20261222-4',
   './manifest.webmanifest'
