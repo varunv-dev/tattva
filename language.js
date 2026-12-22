@@ -59,7 +59,13 @@
     return language;
   }
 
-  function validateDictionary(dictionary,requiredProfiles=['te','en']){
+  function translate(key,dictionary,language=getLanguage()){
+    const entry=dictionary?.[key];
+    if(!entry||typeof entry[language]!=='string'||entry[language].trim()==='')return null;
+    return entry[language];
+  }
+
+  function validateDictionary(dictionary,requiredProfiles=['te','en','hybrid']){
     const missing=[];
     Object.entries(dictionary||{}).forEach(([key,translations])=>{
       requiredProfiles.forEach(profile=>{
@@ -75,6 +81,6 @@
   global.TattvaLanguage=Object.freeze({
     STORAGE_KEY,PROFILES,LEGACY_DATA_KEYS,
     getLanguage,readStoredLanguage,hasExistingInstallationData,needsOnboarding,
-    setLanguage,validateDictionary
+    setLanguage,translate,validateDictionary
   });
 })(window);
