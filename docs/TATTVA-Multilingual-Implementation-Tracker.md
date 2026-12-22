@@ -14,10 +14,14 @@
 - [x] Restore original bilingual Sadhana category labels and English-first page headings in Hybrid.
 - [x] Restore original Telugu-only Pratah Sadhana guidance content within its original English-headed page layout.
 - [x] Preserve original Hybrid home wisdom and Daily Practice source fields rather than selecting Telugu translations by default.
+- [x] Localize Home date hierarchy so English is primary and Telugu is secondary in English mode.
+- [x] Localize Home Panchangam labels and values with English primary/Telugu secondary in English mode, retaining the original Telugu-first order in Telugu and Hybrid.
+- [x] Localize the Daily Wisdom reflection heading for English mode while preserving the original Telugu heading in Telugu and Hybrid.
+- [x] Present Home festival names in the selected language hierarchy without changing source calendar data.
 - [ ] Visually verify Hybrid on the development preview across Home, Scriptures and Daily Sadhana.
 - [ ] Continue checking Hybrid in Pooja Vidhanam, Mantras, Bhajana Lyrics, Panchangam, Settings and other dynamically rendered screens.
 
-**Step 4 status:** Code corrections are implemented; user visual verification is pending. No changes to `main`.
+**Step 4 status:** Code corrections are implemented, including Home language hierarchy; user visual verification is pending. No changes to `main`.
 
 ## Current implementation notes
 
@@ -26,7 +30,7 @@
 - Daily Sadhana localization is implemented on `development`: home, six categories, 24 practice readers, Pratah information page, My Daily Sadhana, progress, management actions, accessibility labels and Surya Namaskara sequence.
 - Daily Sadhana content uses strict profile resolution; missing translations do not silently fall back. The runtime audit reports zero missing localized fields across Telugu, English and Hybrid.
 - Original Sadhana mantras, transliterations and yoga sequence source text were compared against `main` and remain unchanged.
-- Development asset references are synchronized at `app.js?v=20261222-10`; service-worker cache is `tattva-shell-v133`.
+- Development asset references are synchronized at `app.js?v=20261222-12`; service-worker cache is `tattva-shell-v135`.
 - No changes have been made to `main`. Actual browser/device visual verification remains pending.
 
 ## Product decisions
