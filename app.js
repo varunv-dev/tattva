@@ -105,10 +105,10 @@ function applyContentFontSize(root=document.body){
 const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(document.body));
 contentFontSizeObserver.observe(document.body,{childList:true,subtree:true});
 applyContentFontSize(document.body);
-function localizedText(telugu,english){
+function localizedText(telugu,english,hybrid=telugu){
   const language=getContentLanguage();
-  if(language==='en')return typeof english==='string'?english:'';
-  return typeof telugu==='string'?telugu:'';
+  const value=language==='en'?english:language==='hybrid'?hybrid:telugu;
+  return typeof value==='string'?value:'';
 }
 function applyContentLanguage(root=document){
   const language=getContentLanguage();
@@ -246,6 +246,7 @@ function renderDailyContent(date = new Date()) {
   set('dailyWisdomVerse',wisdom.verse);
   set('dailyWisdomMeaning',wisdom.meaning);
   set('dailyWisdomReflection',localizedText(wisdom.reflection,wisdom.reflectionEn||'',wisdom.reflection));
+  set('dailyWisdomBhavamLabel',localizedText('భావం','Reflection','భావం'));
   set('dailyPracticeSymbol',practice.symbol);
   set('dailyPracticeTitle',localizedText(practice.titleTe||practice.title,practice.title,practice.title));
   set('dailyPracticeDescription',localizedText(practice.descriptionTe||practice.description,practice.description,practice.description));
@@ -361,7 +362,26 @@ function setText(id,value) {
   const node = document.getElementById(id);
   if (node) node.textContent = value ?? '—';
 }
+function setHomePanchangaLanguage(){
+  const english=getContentLanguage()==='en';
+  const labels=[
+    ['homeTithiLabel','homeTithiLabelEn','తిథి','Tithi'],
+    ['homeNakshatraLabel','homeNakshatraLabelEn','నక్షత్రం','Nakshatra'],
+    ['homeMasaLabel','homeMasaLabelEn','మాసం','Masa'],
+    ['homeVaraLabel','homeVaraLabelEn','వారం','Vara']
+  ];
+  labels.forEach(([primaryId,secondaryId,te,en])=>{
+    setText(primaryId,english?en:te);
+    setText(secondaryId,english?te:en);
+  });
+}
+function setHomePanchangaValue(primaryId,secondaryId,telugu,english){
+  const englishPrimary=getContentLanguage()==='en';
+  setText(primaryId,englishPrimary?english:telugu);
+  setText(secondaryId,englishPrimary?telugu:english);
+}
 function renderHomePanchanga() {
+  setHomePanchangaLanguage();
   const token = ++panchangaRenderToken;
   const system = localStorage.getItem('tattva-panchanga-system') || 'drik';
   if (system !== 'drik') {
@@ -390,14 +410,10 @@ function renderHomePanchanga() {
       // Vara aligned with the current Hyderabad calendar date even before sunrise.
       const varaEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(new Date());
       const varaIndex = new Date(hyderabadDateKey(new Date()) + 'T12:00:00+05:30').getDay();
-      setText('homeTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey));
-      setText('homeTithiEnglish',angaLabel(tithi));
-      setText('homeNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey));
-      setText('homeNakshatraEnglish',angaLabel(nakshatra));
-      setText('homeMasa',pcTe(PC_TE_MASA,masa));
-      setText('homeMasaEnglish',masa);
-      setText('homeVara',PC_TE_WEEKDAYS[varaIndex] || '—');
-      setText('homeVaraEnglish',varaEnglish);
+      setHomePanchangaValue('homeTithi','homeTithiEnglish',pcAngaValue(tithi,PC_TE_TITHI,dateKey),angaLabel(tithi));
+      setHomePanchangaValue('homeNakshatra','homeNakshatraEnglish',pcAngaValue(nakshatra,PC_TE_NAK,dateKey),angaLabel(nakshatra));
+      setHomePanchangaValue('homeMasa','homeMasaEnglish',pcTe(PC_TE_MASA,masa),masa);
+      setHomePanchangaValue('homeVara','homeVaraEnglish',PC_TE_WEEKDAYS[varaIndex] || '—',varaEnglish);
       setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
@@ -534,14 +550,15 @@ function renderHomeFestival(date = new Date()) {
     const isToday = todayEvents.length > 0;
     const teluguName = String(nextEvent.telugu || nextEvent.name || '').split('·')[0].trim();
     const englishName = String(nextEvent.name || '').split('·')[0].trim();
+    const englishPrimary=getContentLanguage()==='en';
     const eventDate = new Date(nextEvent.date + 'T12:00:00+05:30');
     const shortDate = new Intl.DateTimeFormat('en-IN',{
       day:'numeric',month:'short',timeZone:PANCHANGA_ZONE
     }).format(eventDate).toUpperCase();
 
     setText('homeFestivalKicker',isToday ? "TODAY'S FESTIVAL" : 'UP NEXT · ' + shortDate);
-    setText('homeFestivalTelugu',teluguName);
-    setText('homeFestivalEnglish',englishName);
+    setText('homeFestivalTelugu',englishPrimary?englishName:teluguName);
+    setText('homeFestivalEnglish',englishPrimary?teluguName:englishName);
     summary.title = nextEvent.telugu + ' · ' + nextEvent.name + ' · ' + nextEvent.date;
   }).catch(() => {
     if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
@@ -582,15 +599,16 @@ function renderHome() {
   const monthShort = new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:PANCHANGA_ZONE}).format(now).replace('.','').toUpperCase();
   const monthYear = new Intl.DateTimeFormat('te-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
   const monthYearEnglish = new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const englishPrimary=getContentLanguage()==='en';
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
-  setText('todayWeekday',weekday);
-  setText('todayWeekdayEnglish',weekdayEnglish);
+  setText('todayWeekday',englishPrimary?weekdayEnglish:weekday);
+  setText('todayWeekdayEnglish',englishPrimary?weekday:weekdayEnglish);
   setText('todayDateDay',dayNumber);
   setText('todayDateMonthShort',monthShort);
-  setText('todayDateMonthYear',monthYear);
-  setText('todayDateMonthYearEnglish',monthYearEnglish);
+  setText('todayDateMonthYear',englishPrimary?monthYearEnglish:monthYear);
+  setText('todayDateMonthYearEnglish',englishPrimary?monthYear:monthYearEnglish);
   setNavigation('home');
   renderDailyContent(now);
   renderHomeSadhanaProgress();
