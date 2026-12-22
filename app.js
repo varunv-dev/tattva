@@ -15,7 +15,8 @@ const categories = {
     intro: 'A growing collection of mantras and stotrams with transliteration, meaning and chanting guidance.',
     items: [
       {id:'daily-mantras',title:'Daily Prarthanas & Mantras',subtitle:'Achamanam, food prayers and Vishnu names',symbol:'🙏',status:'4 collections'},
-      {id:'daily-gayatri',title:'Devata Gayatri Mantras',subtitle:'Individual Gayatri mantras for different deities',symbol:'🕉',status:'9 mantras'}
+      {id:'daily-gayatri',title:'Devata Gayatri Mantras',subtitle:'Individual Gayatri mantras for different deities',symbol:'🕉',status:'9 mantras'},
+      {id:'hanuman-stotrams',title:'Hanuman Stotrams',subtitle:'Hanuman Chalisa and Anjaneya Dandakam',symbol:'🙏',status:'2 prayers'}
     ]
   },
   bhajan: {
@@ -1239,11 +1240,14 @@ async function renderMantraList(listId) {
   currentRoute = {type:'mantra-list',listId};
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">MANTRAS &amp; STOTRAMS · GAYATRI</span><h1>దేవతా గాయత్రీ మంత్రాలు</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  const listConfig = listId === 'hanuman-stotrams'
+    ? {group:'hanuman',eyebrow:'MANTRAS &amp; STOTRAMS · HANUMAN',heading:'శ్రీ హనుమాన్ స్తోత్రాలు'}
+    : {group:'gayatri',eyebrow:'MANTRAS &amp; STOTRAMS · GAYATRI',heading:'దేవతా గాయత్రీ మంత్రాలు'};
+  mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + listConfig.heading + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
     const source = await loadDailyMantraSource();
     if (currentRoute.type !== 'mantra-list' || currentRoute.listId !== listId) return;
-    const entries = Array.from(source.querySelectorAll('[data-mantra-group="gayatri"]'));
+    const entries = Array.from(source.querySelectorAll('[data-mantra-group="' + listConfig.group + '"]'));
     const list = document.getElementById('mantraList');
     if (list) list.innerHTML = entries.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Gayatri mantra')).join('');
   } catch (_) {
@@ -1285,6 +1289,10 @@ function renderItem(id, categoryKey) {
   }
   if (id === 'daily-gayatri') {
     renderMantraList('daily-gayatri');
+    return;
+  }
+  if (id === 'hanuman-stotrams') {
+    renderMantraList('hanuman-stotrams');
     return;
   }
 
@@ -1560,7 +1568,7 @@ document.addEventListener('click', event => {
     const id = currentRoute.id;
     const sourcePromise = mantraEntry(id);
     sourcePromise.then(entry => {
-      const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : '#item/daily-mantras';
+      const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : entry?.dataset.mantraGroup === 'hanuman' ? '#mantra-list/hanuman-stotrams' : '#item/daily-mantras';
       navigateToParent(parentHash);
     });
     return;
