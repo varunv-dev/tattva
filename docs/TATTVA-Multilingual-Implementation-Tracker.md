@@ -5,6 +5,22 @@
 **Status:** Implementation in progress on `development`; structured localization foundation, Scripture localization, Daily Sadhana localization and the first Hybrid consistency correction pass are implemented. Visual verification and the broader app-wide audit remain pending.  
 **Scope:** Establish a complete, extensible language foundation without disturbing existing content, navigation, structure, visual design or user data.
 
+## Step 6 — Regression testing
+
+- [x] JavaScript syntax checks pass for `app.js` and `language.js`.
+- [x] Shared UI dictionary validation passes with zero missing Telugu, English or Hybrid entries.
+- [x] Strict content resolver checks: Telugu selects Telugu, English selects English, Hybrid selects the explicit source profile, and blank Hybrid values return `null` rather than silently falling back.
+- [x] Asset references in `index.html` match the service-worker precache references.
+- [x] Daily Sadhana localization audit previously reported valid: 6 groups, 24 practices, zero missing fields.
+- [x] Scripture localization audit hook is present and covers collections, topics, stories, glossary, passages and all 47 Chapter 1 verses; live browser execution remains pending.
+- [ ] Run full route-by-route checks in Telugu, English and Hybrid, including settings persistence and back navigation.
+- [ ] Verify dynamic Panchangam calculations, festival panels, Sankalpam and error/loading states in each profile.
+- [ ] Verify search interaction and no-results states; multilingual matching remains a separate Search Enhancement phase.
+- [ ] Reconfirm protected source content and PWA behaviour on iPhone/desktop; Android when available.
+- [ ] Obtain user visual verification before marking regression testing complete.
+
+**Step 6 status:** Code-level checks are passing; browser/device regression testing is pending.
+
 ## Step 5 — App-wide localization audit
 
 - [x] Inspect shared navigation, Settings, Search UI, Pooja controls, Mantra pages, Bhajana pages and Panchangam entry points.
@@ -25,7 +41,7 @@
 - [ ] Recheck protected Sanskrit, Mantra, Bhajana and Pooja source content against `main`.
 - [ ] User visual verification across all audited screens.
 
-**Step 5 status:** First code audit and targeted corrections are in progress on `development`; visual verification and full regression remain pending.
+**Step 5 status:** Broad code audit and targeted corrections are in progress on `development`; visual verification and final dynamic-label sweep remain pending.
 
 ## Step 4 — Hybrid consistency audit
 
