@@ -136,6 +136,10 @@ function applyContentLanguage(root=document){
   document.documentElement.lang=window.TattvaLanguage.PROFILES[language].documentLanguage;
 }
 
+window.addEventListener('tattva:languagechange',()=>{
+  navigate(currentRouteHash||'#home',false);
+  applyContentLanguage(document);
+});
 
 function enhanceScreenBackButtons() {
   main.querySelectorAll('.back-link:not(.back-arrow-ready)').forEach(button => {
@@ -1681,7 +1685,7 @@ document.addEventListener('input', event => {
   }).join('') || '<p class="page-note">No matching collections yet. Try another word.</p>';
 });
 document.addEventListener('change', event => {
-  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);navigate(currentRouteHash||'#home',false);applyContentLanguage(document);return;}
+  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);return;}
   if(event.target.id==='contentFontSizeSelect'){setContentFontSize(event.target.value);renderSettings();return;}
   if(event.target.id==='themeSelect'){localStorage.setItem('tattva-theme',event.target.value);applyTheme(event.target.value);renderSettings();return;}
   if (event.target.id === 'panchangaSystem') {
