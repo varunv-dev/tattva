@@ -531,6 +531,7 @@ function renderHomeFestival(date = new Date()) {
 
   homeFestivalCalendarPromise.then(calendar => {
     if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    const englishPrimary=getContentLanguage()==='en';
     const events = Array.isArray(calendar.events) ? calendar.events : [];
     const todayEvents = events.filter(event => event.date === dateKey);
     const nextEvent = todayEvents[0] || events
@@ -548,7 +549,6 @@ function renderHomeFestival(date = new Date()) {
     const isToday = todayEvents.length > 0;
     const teluguName = String(nextEvent.telugu || nextEvent.name || '').split('·')[0].trim();
     const englishName = String(nextEvent.name || '').split('·')[0].trim();
-    const englishPrimary=getContentLanguage()==='en';
     const eventDate = new Date(nextEvent.date + 'T12:00:00+05:30');
     const shortDate = new Intl.DateTimeFormat('en-IN',{
       day:'numeric',month:'short',timeZone:PANCHANGA_ZONE
