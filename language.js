@@ -288,6 +288,6 @@
   global.TattvaLanguage=Object.freeze({
     STORAGE_KEY,PROFILES,LEGACY_DATA_KEYS,
     getLanguage,readStoredLanguage,hasExistingInstallationData,needsOnboarding,
-    setLanguage,translate,validateDictionary,applyInterfaceTranslations,UI_DICTIONARY
+    setLanguage,translate,validateDictionary,resolveInterfaceEntry,applyInterfaceTranslations,UI_DICTIONARY
   });
 })(window);
