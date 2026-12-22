@@ -387,6 +387,14 @@ Object.assign(SCRIPTURE_UI_TE,{
  'Source:':'మూలం:'
 });
 const SCRIPTURE_UI_EN=Object.fromEntries(Object.entries(SCRIPTURE_UI_TE).map(([en,te])=>[te,en]));
+/* Resolve intentional duplicate Telugu labels with the most useful English UI wording. */
+Object.assign(SCRIPTURE_UI_EN,{
+ 'జ్ఞానాన్ని అందించే కథలు':'Stories with wisdom',
+ 'భావం':'Reflection',
+ 'ఎంపిక చేసిన శ్లోకాలు':'Selected verses',
+ 'మీ అధ్యయన జాబితా':'Your study list',
+ 'శ్లోకం, అర్థం చదవడానికి తాకండి':'Tap to read the verse and meaning'
+});
 function applyScriptureUiLanguage(root=main){
  const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
  if(!root||!root.querySelectorAll||lang==='hybrid')return;
