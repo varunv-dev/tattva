@@ -96,7 +96,7 @@ function scriptureHeader(eyebrow,title,subtitle,back,info){
 }
 function card(p,compact=false){
  const saved=bookmarks().has(p.id),lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
- const meaning=english?p.en:p.te,reflection=english?(p.reflectionEn||p.reflection):p.reflection;
+ const meaning=window.TattvaLanguage?.resolveContent?window.TattvaLanguage.resolveContent({te:p.te,en:p.en,hybrid:p.te},lang):(english?p.en:p.te),reflection=window.TattvaLanguage?.resolveContent?window.TattvaLanguage.resolveContent({te:p.reflection,en:p.reflectionEn,hybrid:p.reflection},lang):(english?p.reflectionEn:p.reflection);
  const verseScript=english?'':'<p class="scripture-telugu-verse">'+esc(teluguVerses[p.id]||'')+'</p>';
  const englishSupplement=lang==='hybrid'?'<details class="scripture-english"><summary>English translation</summary><p>'+esc(p.en)+'</p></details>':'';
  return '<article class="scripture-passage-card"><div class="scripture-passage-top"><span class="eyebrow">'+esc(p.ref)+'</span><button type="button" class="scripture-bookmark '+(saved?'is-saved':'')+'" data-scripture-bookmark="'+p.id+'" aria-label="'+(saved?'Remove bookmark':'Bookmark passage')+'">'+(saved?'♥':'♡')+'</button></div><p class="scripture-sanskrit">'+esc(p.verse)+'</p>'+verseScript+'<p class="scripture-transliteration">'+esc(p.iast)+'</p><p class="scripture-meaning">'+esc(meaning)+'</p>'+englishSupplement+(compact?'':'<details class="scripture-reflection"><summary>'+(english?'Reflection':telugu?'భావం':'Reflection · భావం')+'</summary><p>'+esc(reflection)+'</p><p class="scripture-source">'+esc(p.source)+'</p></details>')+'<button type="button" class="text-button" data-scripture-route="passage/'+p.id+'">'+(english?'Read explanation':telugu?'వివరణ చదవండి':'Read explanation')+' <span>→</span></button></article>';
@@ -228,6 +228,48 @@ document.addEventListener('click',function(e){
 });
 
 /* Scripture module interface localization. Source verses, IAST and references are excluded. */
+
+Object.assign(SCRIPTURE_UI_TE,{
+ '18 chapters · Karma, Bhakti and Jnana':'18 అధ్యాయాలు · కర్మ, భక్తి, జ్ఞాన మార్గాలు',
+ 'Principal teachings on Atman and Brahman':'ఆత్మ, బ్రహ్మం గురించి ప్రధాన బోధనలు',
+ 'Dharma, devotion and ideal conduct':'ధర్మం, భక్తి, ఆదర్శ ప్రవర్తన',
+ 'Dharma and difficult choices':'ధర్మం మరియు క్లిష్ట నిర్ణయాలు',
+ 'Stories, traditions and divine teachings':'కథలు, సంప్రదాయాలు, దైవబోధనలు',
+ 'The four Vedic traditions':'నాలుగు వేద సంప్రదాయాలు',
+ '6 collections':'6 సంపుటాలు',
+ 'Explore the wisdom of sacred texts, one teaching at a time.':'పవిత్ర గ్రంథాల జ్ఞానాన్ని ఒక్కో బోధ ద్వారా తెలుసుకోండి.',
+ 'Original passages, Telugu meanings, clear explanations and references—presented with respect for different traditions.':'మూల శ్లోకాలు, తెలుగు అర్థాలు, స్పష్టమైన వివరణలు, ఆధార సూచనలు — విభిన్న సంప్రదాయాలను గౌరవిస్తూ.',
+ 'About this topic':'ఈ విషయం గురించి',
+ 'About this story':'ఈ కథ గురించి',
+ 'Explore by topic':'విషయం ఆధారంగా తెలుసుకోండి',
+ 'Selected passages are being prepared':'ఎంపిక చేసిన శ్లోకాలు సిద్ధం చేయబడుతున్నాయి',
+ 'No saved passages yet':'ఇంకా శ్లోకాలు భద్రపరచలేదు',
+ 'Your study list':'మీ అధ్యయన జాబితా',
+ 'Saved passages':'భద్రపరచిన శ్లోకాలు',
+ 'bookmark':'భద్రపరచు',
+ 'Remove bookmark':'భద్రపరచిన దానిని తొలగించు',
+ 'Bookmark passage':'శ్లోకాన్ని భద్రపరచు',
+ 'Verse navigation':'శ్లోక నావిగేషన్',
+ 'Chapter 1':'అధ్యాయం 1',
+ 'Chapter 2':'అధ్యాయం 2',
+ 'Chapter 3':'అధ్యాయం 3',
+ 'Chapter 4':'అధ్యాయం 4',
+ 'Chapter 5':'అధ్యాయం 5',
+ 'Chapter 6':'అధ్యాయం 6',
+ 'Chapter 7':'అధ్యాయం 7',
+ 'Chapter 8':'అధ్యాయం 8',
+ 'Chapter 9':'అధ్యాయం 9',
+ 'Chapter 10':'అధ్యాయం 10',
+ 'Chapter 11':'అధ్యాయం 11',
+ 'Chapter 12':'అధ్యాయం 12',
+ 'Chapter 13':'అధ్యాయం 13',
+ 'Chapter 14':'అధ్యాయం 14',
+ 'Chapter 15':'అధ్యాయం 15',
+ 'Chapter 16':'అధ్యాయం 16',
+ 'Chapter 17':'అధ్యాయం 17',
+ 'Chapter 18':'అధ్యాయం 18'
+});
+
 const SCRIPTURE_UI_TE={"Scriptures":"గ్రంథాలు","Explore the scriptures":"గ్రంథాలను అన్వేషించండి","Explore by topic":"విషయం ఆధారంగా తెలుసుకోండి","Find a teaching":"బోధనను కనుగొనండి","Stories with wisdom":"జ్ఞానాన్ని అందించే కథలు","Selected episodes":"ఎంపిక చేసిన ఘట్టాలు","Study Sanskrit concepts":"సంస్కృత భావాలను తెలుసుకోండి","Sanskrit word meanings":"సంస్కృత పదాల అర్థాలు","Explore key spiritual terms":"ముఖ్యమైన ఆధ్యాత్మిక పదాలను తెలుసుకోండి","Continue reading":"చదవడం కొనసాగించండి","Saved passages":"భద్రపరచిన శ్లోకాలు","SCRIPTURES · READING LIBRARY":"గ్రంథాలు · పఠన విభాగం","18 chapters":"18 అధ్యాయాలు","About this text":"ఈ గ్రంథం గురించి","Introduction":"పరిచయం","Selected verses":"ఎంపిక చేసిన శ్లోకాలు","Study by chapter":"అధ్యాయం వారీగా అధ్యయనం","Open selected verses":"ఎంపిక చేసిన శ్లోకాలను తెరవండి","Read and reflect on featured shlokas":"ఎంపిక చేసిన శ్లోకాలను చదివి మననం చేయండి","Featured passages":"ముఖ్యమైన శ్లోకాలు","Begin with":"వీటితో ప్రారంభించండి","Reading plan":"పఠన ప్రణాళిక","SCRIPTURE STUDY · GLOSSARY":"గ్రంథ అధ్యయనం · పదకోశం","Understand key ideas used across the scriptures.":"గ్రంథాలలోని ముఖ్య భావాలను అర్థం చేసుకోండి.","About this glossary":"ఈ పదకోశం గురించి","STORIES WITH WISDOM":"జ్ఞానాన్ని అందించే కథలు","About this story":"ఈ కథ గురించి","YOUR STUDY LIST":"మీ అధ్యయన జాబితా","Return to teachings you want to revisit.":"మళ్లీ చదవాలనుకునే బోధనలను ఇక్కడ చూడండి.","No saved passages yet":"ఇంకా శ్లోకాలు భద్రపరచలేదు","Use the bookmark icon on any passage to save it here.":"శ్లోకంపై భద్రపరచు గుర్తును ఎంచుకుంటే అది ఇక్కడ కనిపిస్తుంది.","Tap to read the shloka and meaning":"శ్లోకం, అర్థం చదవడానికి తాకండి","Read explanation":"వివరణ చదవండి","Apply the teaching":"ఈ బోధను ఆచరణలో పెట్టండి","Study note":"అధ్యయన గమనిక","Verse & meaning":"శ్లోకం మరియు భావం","Read slowly. Reflect thoughtfully.":"నెమ్మదిగా చదవండి. ఆలోచనతో మననం చేయండి.","Reflection":"భావం","Reflection · భావం":"భావం","Source:":"మూలం:","About this chapter":"ఈ అధ్యాయం గురించి","Selected shlokas from the Bhagavad Gita":"భగవద్గీత నుంచి ఎంపిక చేసిన శ్లోకాలు","About selected verses":"ఎంపిక చేసిన శ్లోకాల గురించి","Featured shlokas":"ఎంపిక చేసిన శ్లోకాలు","verses":"శ్లోకాలు","Dharma":"ధర్మం","Karma":"కర్మ","Bhakti":"భక్తి","Jnana":"జ్ఞానం","Atman":"ఆత్మ","Moksha":"మోక్షం","Samatva":"సమత్వం","Self-discipline":"ఆత్మ నియంత్రణ","Bhagavad Gita":"భగవద్గీత","Upanishads":"ఉపనిషత్తులు","Ramayana":"రామాయణం","Mahabharata":"మహాభారతం","Puranas":"పురాణాలు","Vedas":"వేదాలు","Arjuna Vishada Yoga":"అర్జున విషాద యోగం","Sankhya Yoga":"సాంఖ్య యోగం","Karma Yoga":"కర్మ యోగం","Jnana Karma Sannyasa Yoga":"జ్ఞాన కర్మ సన్యాస యోగం","Karma Sannyasa Yoga":"కర్మ సన్యాస యోగం","Dhyana Yoga":"ధ్యాన యోగం","Jnana Vijnana Yoga":"జ్ఞాన విజ్ఞాన యోగం","Akshara Brahma Yoga":"అక్షర బ్రహ్మ యోగం","Raja Vidya Raja Guhya Yoga":"రాజవిద్యా రాజగుహ్య యోగం","Vibhuti Yoga":"విభూతి యోగం","Vishvarupa Darshana Yoga":"విశ్వరూప దర్శన యోగం","Bhakti Yoga":"భక్తి యోగం","Kshetra Kshetrajna Vibhaga Yoga":"క్షేత్రక్షేత్రజ్ఞ విభాగ యోగం","Gunatraya Vibhaga Yoga":"గుణత్రయ విభాగ యోగం","Purushottama Yoga":"పురుషోత్తమ యోగం","Daivasura Sampad Vibhaga Yoga":"దైవాసుర సంపద్విభాగ యోగం","Shraddhatraya Vibhaga Yoga":"శ్రద్ధాత్రయ విభాగ యోగం","Moksha Sannyasa Yoga":"మోక్ష సన్యాస యోగం","Rama and the promise of Dharma":"రాముడు మరియు ధర్మపాలన వాగ్దానం","Bharata and the Padukas":"భరతుడు మరియు పాదుకలు","Vidura’s counsel":"విదురుని హితవు","Nachiketa’s questions":"నచికేతుని ప్రశ్నలు"};
 const SCRIPTURE_UI_EN=Object.fromEntries(Object.entries(SCRIPTURE_UI_TE).map(([en,te])=>[te,en]));
 function applyScriptureUiLanguage(root=main){
@@ -264,4 +306,22 @@ renderTopic=withScriptureLocalization(renderTopic);
 renderStory=withScriptureLocalization(renderStory);
 renderGlossary=withScriptureLocalization(renderGlossary);
 renderBookmarks=withScriptureLocalization(renderBookmarks);
+
+/* Explicit coverage report: incomplete Chapter 1 commentary must not be mistaken for translated content. */
+window.TattvaScriptureLocalizationAudit=(()=>{
+ const missing=[];
+ passages.forEach(p=>{
+  ['te','en','hybrid'].forEach(profile=>{
+   const required=['meaning','reflection'];
+   required.forEach(field=>{
+    const value=field==='meaning'?({te:p.te,en:p.en,hybrid:p.te})[profile]:({te:p.reflection,en:p.reflectionEn,hybrid:p.reflection})[profile];
+    if(typeof value!=='string'||!value.trim())missing.push({id:p.id,field,profile});
+   });
+  });
+ });
+ for(let i=0;i<gitaChapterOneStudy.length;i++){
+  missing.push({id:'gita-1-'+(i+1),field:'padartha/sarala/vivarana/practicalReflection',profile:'en',reason:'English translation not yet authored'});
+ }
+ return {module:'scriptures',profileFields:['te','en','hybrid'],passageRecords:passages.length,chapterOneVerses:gitaChapterOneStudy.length,missing};
+})();
 })();
