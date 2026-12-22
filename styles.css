@@ -2271,3 +2271,57 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .scripture-verse-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
 .scripture-verse-text-link{display:inline-block;color:var(--gold);font-size:13px;font-weight:600;text-decoration:none;padding:8px 0}
 .scripture-verse-text-link:focus-visible{text-decoration:underline;outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+
+
+/* TATTVA shared back control — one visible, consistent mobile touch target. */
+.back-link,
+.pooja-reader-back,
+.inner-page .with-back-arrow>.back-link,
+.pooja-reader-heading>.pooja-reader-back,
+.sadhana-page .pooja-reader-heading>.pooja-reader-back,
+.scripture-reader-heading .pooja-reader-back{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  max-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid var(--line)!important;
+  border-radius:50%!important;
+  background:var(--surface)!important;
+  color:var(--green)!important;
+  font-family:var(--font-body)!important;
+  font-size:27px!important;
+  font-weight:500!important;
+  line-height:1!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-link span,
+.pooja-reader-back span,
+.scripture-reader-heading .pooja-reader-back span,
+.sadhana-page .pooja-reader-heading>.pooja-reader-back span{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font-family:var(--font-body)!important;
+  font-size:27px!important;
+  font-weight:400!important;
+  line-height:1!important;
+}
+.back-link:focus-visible,
+.pooja-reader-back:focus-visible{
+  outline:2px solid var(--gold)!important;
+  outline-offset:3px!important;
+}
+.inner-page .with-back-arrow{align-items:center;gap:10px}
+.pooja-reader-heading{gap:10px}
