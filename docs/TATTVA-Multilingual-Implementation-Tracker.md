@@ -1,0 +1,125 @@
+# TATTVA Multilingual Foundation — Implementation Tracker
+
+**Project:** TATTVA PWA  
+**Branch:** `development`  
+**Status:** Planning / implementation not started  
+**Scope:** Establish a complete, extensible language foundation without disturbing existing content, navigation, structure, visual design or user data.
+
+## Product decisions
+
+- [x] Support three initial language profiles: Telugu (`te`), English (`en`) and Hybrid (`hybrid`).
+- [x] Hybrid is a first-class profile that preserves the current application wording and presentation. It is not a fallback or an automatically mixed translation.
+- [x] Telugu means a fully Telugu interface, including navigation, headings, labels, settings, buttons and explanatory content.
+- [x] English means a fully English interface, including navigation, headings, labels, settings, buttons and explanatory content.
+- [x] Keep original Sanskrit shlokas, mantras and source material intact and independent of interface language.
+- [x] Keep original-language devotional lyrics intact; translating surrounding UI must not rewrite lyrics.
+- [x] Design the system so future languages can be added through language packs/registry entries without redesigning core application modules.
+- [x] Do not add future languages to the selectable list in this implementation.
+- [ ] Decide the default for new installations: Hybrid or Telugu.
+- [ ] Define and verify migration of existing `tattva-content-language` values so existing users do not unexpectedly change experience.
+
+## Non-negotiable safeguards
+
+- Preserve all existing content, content IDs, references, routes, hierarchy and navigation behaviour.
+- Preserve visual design, spacing, typography hierarchy, back-button consistency and information controls.
+- Preserve saved items, bookmarks, Sadhana progress, theme and text-size preferences.
+- Do not silently machine-translate spiritual explanations. Translations must be authored/reviewed.
+- Keep Sanskrit/source text, transliteration, translation, explanation and references as distinct content fields.
+- Support Unicode and appropriate font stacks for future Indic and other scripts.
+- Define an explicit missing-translation policy. Do not accidentally mix languages in Telugu or English mode.
+- Make language selection global and persistent across refreshes and PWA reopen.
+- Work on `development`; do not modify `main` until the user approves the completed work.
+
+## Phase 1 — Audit and architecture
+
+- [ ] Inventory all hardcoded user-facing strings in `index.html`, `app.js`, `scriptures.js` and other content modules.
+- [ ] Inventory dynamic templates, generated screens, modal/dialog content, search UI, empty states, alerts and accessibility labels.
+- [ ] Inventory existing Telugu/English content pairs and identify content available in only one language.
+- [ ] Identify language-specific rendering logic and existing uses of `tattva-content-language`.
+- [ ] Define stable translation keys and a central translation registry.
+- [ ] Define language metadata schema (identifier, native display name, direction, font configuration, availability).
+- [ ] Define content schema for language-specific meanings/explanations while preserving original/source fields.
+- [ ] Define fallback behaviour and migration rules before changing runtime behaviour.
+- [ ] Record baseline screenshots and verify current routes/content before implementation.
+
+**Phase 1 exit criteria:** Architecture and complete string/content inventory reviewed; no application behaviour changed.
+
+## Phase 2 — Language infrastructure
+
+- [ ] Implement central language registry for `te`, `en` and `hybrid`.
+- [ ] Implement a single language resolver/API used by all application modules.
+- [ ] Implement persistent global preference and safe legacy preference migration.
+- [ ] Implement explicit Hybrid profile using the current wording/presentation.
+- [ ] Implement language-aware rendering for static and dynamically generated content.
+- [ ] Implement document language metadata and script/font handling.
+- [ ] Implement explicit missing-key diagnostics/fallback rules for development.
+- [ ] Ensure changing language does not reset theme, text size, saved items, bookmarks or progress.
+
+**Phase 2 exit criteria:** Language infrastructure works in isolation and existing screens remain visually and functionally stable.
+
+## Phase 3 — Complete interface localization
+
+- [ ] Home screen and devotional carousel.
+- [ ] Main navigation, drawer and global navigation labels.
+- [ ] Library categories, collection titles, subtitles and descriptions.
+- [ ] Pooja Vidhanam screens and controls.
+- [ ] Mantras & Stotrams screens and controls.
+- [ ] Bhajana Lyrics navigation and surrounding UI.
+- [ ] Scripture library, chapter/verse navigation and controls.
+- [ ] Daily Sadhana screens and controls.
+- [ ] Panchangam labels, controls and explanatory UI.
+- [ ] Settings screen, including language names, theme and text-size labels.
+- [ ] Information pages, dialogs, confirmations, empty states and error messages.
+- [ ] Search UI, placeholders, filters and result labels.
+- [ ] PWA/update notification messages and other user-facing system messages.
+
+**Phase 3 exit criteria:** Telugu and English modes contain no unintended English/Telugu UI leakage; Hybrid remains visually and textually equivalent to the current experience.
+
+## Phase 4 — Explanatory content localization
+
+- [ ] Home Daily Wisdom, Sankalpam and daily practice content.
+- [ ] Pooja procedures, instructions, meanings and explanations.
+- [ ] Mantra meanings, explanations and chanting guidance.
+- [ ] Sadhana instructions, reflections and practice descriptions.
+- [ ] Scripture introductions, chapter titles, translations, meanings, reflections, glossary and story summaries.
+- [ ] Panchangam notes and explanatory content.
+- [ ] Review content that currently exists only in Telugu or only in English.
+- [ ] Keep original Sanskrit, mantras, source references and original-language lyrics unchanged.
+- [ ] Review translations for accuracy, natural language and consistency of spiritual terminology.
+
+**Phase 4 exit criteria:** All in-scope explanatory content has a deliberate language treatment; no original devotional/source material has been overwritten.
+
+## Phase 5 — Verification and release readiness
+
+- [ ] Verify all three language profiles on Home and every major section.
+- [ ] Verify nested pages, previous/next navigation, back navigation and information pages.
+- [ ] Verify dynamically rendered content, search, dialogs, empty/error states and notifications.
+- [ ] Verify long Telugu strings, wrapping, font rendering and responsive layouts.
+- [ ] Verify refresh, PWA close/reopen and preference persistence.
+- [ ] Verify saved items, bookmarks, Sadhana progress, theme and text size remain intact.
+- [ ] Verify no missing translation keys in Telugu or English mode.
+- [ ] Compare Hybrid against the pre-migration baseline.
+- [ ] Test on iPhone PWA and desktop; test Android when available.
+- [ ] Review changes and obtain user approval before merging to `main` or deploying.
+
+**Phase 5 exit criteria:** All checks pass, no regressions remain, and the user explicitly approves release.
+
+## Language architecture reference
+
+Recommended separation:
+
+1. **Interface translations:** navigation, headings, labels, buttons, settings, accessibility text and messages.
+2. **Explanatory content translations:** meanings, instructions, interpretations, reflections and notes.
+3. **Original/source content:** Sanskrit, original mantras, source references, transliteration and original-language devotional lyrics.
+
+Hybrid is a deliberate third profile. It must not be implemented as a fallback between Telugu and English.
+
+Future language examples (not part of this implementation): Hindi (`hi`), Kannada (`kn`), Tamil (`ta`), Malayalam (`ml`) and Marathi (`mr`).
+
+## Working protocol
+
+- Update this tracker as each task is started, completed, verified or deferred.
+- Implement in small, reviewable changes; avoid a large one-shot rewrite.
+- After each phase, report files changed, checks performed, remaining risks and the next tracker items.
+- Do not mark a task complete merely because code was written; verify the actual application behaviour.
+- If an existing content/structure/design regression appears, stop and fix it before proceeding.
