@@ -1382,7 +1382,7 @@ function renderPoojaSectionList(target){
  const note=target.querySelector(':scope > .note');
  const sections=Array.from(target.querySelectorAll(':scope > section.section')).filter(section=>section.id!=='sequence');
  const progress=getPoojaProgress();
- target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>పూజా క్రమం</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="Reset all completed sections">Reset</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
+ target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>'+localizedText('పూజా క్రమం','Pooja sequence','పూజా క్రమం')+'</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="'+localizedText('పూర్తయిన విభాగాలను రీసెట్ చేయండి','Reset all completed sections','పూర్తయిన విభాగాలను రీసెట్ చేయండి')+'">'+localizedText('Reset','Reset','Reset')+'</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
   const id=section.id,title=poojaSectionTitle(section);
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
@@ -1401,7 +1401,7 @@ async function renderPoojaSection(id){
   // The reader header owns the section title and completion control.
   // Remove the source heading from this display-only clone to avoid duplicates.
   clone.querySelector(':scope > h2')?.remove();
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> పూర్తయింది</label></div>';
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div>';
   reader.append(clone);clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
@@ -1425,6 +1425,7 @@ function mantraEntry(id) {
 }
 function mantraPageShell(content, extraClass = '') {
   main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 const bhajanCollections = {
@@ -1497,7 +1498,7 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   currentRoute = {type:'mantra-library',categoryKey};
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>నిత్య ప్రార్థనలు &amp; మంత్రాలు</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>${localizedText('నిత్య ప్రార్థనలు & మంత్రాలు','Daily Prayers & Mantras','నిత్య ప్రార్థనలు & మంత్రాలు')}</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
     const source = await loadDailyMantraSource();
     if (currentRoute.type !== 'mantra-library') return;
@@ -1505,7 +1506,10 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
     const daily = entries.filter(entry => entry.dataset.mantraGroup === 'daily');
     const rows = daily.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Daily prayer')).join('');
     const menu = document.getElementById('mantraMenu');
-    if (menu) menu.innerHTML = rows;
+    if (menu) {
+      menu.innerHTML = rows;
+      window.TattvaLanguage.applyInterfaceTranslations(menu);
+    }
   } catch (_) {
     const menu = document.getElementById('mantraMenu');
     if (menu) menu.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -1521,13 +1525,16 @@ async function renderMantraList(listId) {
   const listConfig = listId === 'hanuman-stotrams'
     ? {group:'hanuman',eyebrow:'MANTRAS &amp; STOTRAMS · HANUMAN',heading:'శ్రీ హనుమాన్ స్తోత్రాలు'}
     : {group:'gayatri',eyebrow:'MANTRAS &amp; STOTRAMS · GAYATRI',heading:'దేవతా గాయత్రీ మంత్రాలు'};
-  mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + listConfig.heading + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + localizedText(listConfig.heading,listId === 'hanuman-stotrams' ? 'Hanuman Stotrams' : 'Devata Gayatri Mantras',listConfig.heading) + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
     const source = await loadDailyMantraSource();
     if (currentRoute.type !== 'mantra-list' || currentRoute.listId !== listId) return;
     const entries = Array.from(source.querySelectorAll('[data-mantra-group="' + listConfig.group + '"]'));
     const list = document.getElementById('mantraList');
-    if (list) list.innerHTML = entries.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Gayatri mantra')).join('');
+    if (list) {
+      list.innerHTML = entries.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Gayatri mantra')).join('');
+      window.TattvaLanguage.applyInterfaceTranslations(list);
+    }
   } catch (_) {
     const list = document.getElementById('mantraList');
     if (list) list.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
