@@ -139,6 +139,7 @@ function applyContentLanguage(root=document){
 window.addEventListener('tattva:languagechange',()=>{
   navigate(currentRouteHash||'#home',false);
   applyContentLanguage(document);
+  window.TattvaLanguage.applyInterfaceTranslations(document);
 });
 
 function enhanceScreenBackButtons() {
@@ -1732,6 +1733,11 @@ document.addEventListener('click',event=>{
 
 initializeLanguageOnboarding();
 applyContentLanguage();
+window.TattvaLanguage.applyInterfaceTranslations(document);
+const interfaceTranslationObserver=new MutationObserver(records=>{
+  if(records.some(record=>record.addedNodes.length))window.TattvaLanguage.applyInterfaceTranslations(document);
+});
+interfaceTranslationObserver.observe(document.body,{childList:true,subtree:true});
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
 const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
