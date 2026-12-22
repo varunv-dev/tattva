@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-4">
+  <link rel="stylesheet" href="styles.css?v=20261222-5">
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -26,6 +26,28 @@
       if (saved ? saved === 'dark' : legacy === 'true') document.body.classList.add('dark');
     } catch (_) {}
   </script>
+  <section class="language-onboarding" id="languageOnboarding" aria-labelledby="languageOnboardingTitle" hidden>
+    <div class="language-onboarding-brand"><span class="language-onboarding-om" aria-hidden="true">ॐ</span><span>TATTVA</span></div>
+    <div class="language-onboarding-content">
+      <p class="language-onboarding-eyebrow">WELCOME · BEGIN YOUR JOURNEY</p>
+      <h1 id="languageOnboardingTitle">Choose your language</h1>
+      <p class="language-onboarding-intro">Select how you would like to experience TATTVA. You can change this anytime in Settings.</p>
+      <div class="language-choice-list" role="group" aria-label="Choose app language">
+        <button class="language-choice" type="button" data-language-choice="te">
+          <span class="language-choice-symbol" lang="te">అ</span><span class="language-choice-copy"><strong lang="te">తెలుగు</strong><small>తెలుగు భాషలో TATTVA అనుభవం</small></span><span class="language-choice-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="language-choice" type="button" data-language-choice="en">
+          <span class="language-choice-symbol">A</span><span class="language-choice-copy"><strong>English</strong><small>Experience TATTVA in English</small></span><span class="language-choice-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="language-choice" type="button" data-language-choice="hybrid">
+          <span class="language-choice-symbol">文</span><span class="language-choice-copy"><strong>Hybrid</strong><small>Keep the existing Telugu and English presentation</small></span><span class="language-choice-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <p class="language-onboarding-note">Your choice will be saved on this device.</p>
+    </div>
+    <footer class="language-onboarding-footer">Rooted in tradition. Open to every seeker.</footer>
+  </section>
+
   <header class="topbar">
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <a class="brand" href="#home" aria-label="TATTVA home">
@@ -175,7 +197,7 @@
     <button id="navSaved" data-nav="saved"><span>♡</span>Saved</button>
   </nav>
   <script src="language.js?v=20261222-1"></script>
-  <script src="app.js?v=20261222-2"></script>
+  <script src="app.js?v=20261222-3"></script>
   <script src="scriptures.js"></script>
 </body>
 </html>
