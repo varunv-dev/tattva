@@ -260,9 +260,9 @@ function renderTopic(id){
  const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
  currentRoute={type:'scripture-topic',id};setNavigation('library');
  const items=passages.filter(p=>t.links.includes(p.id));
- const title=english?t.title:telugu?t.te:t.title+' · '+t.te;
+ const title=english?t.title:telugu?t.te:t.title,subtitle=lang==='hybrid'?t.te:'';
  const desc=scriptureDescription('topic',t.id,t.desc)||'';
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'EXPLORE BY TOPIC':telugu?'విషయం ఆధారంగా తెలుసుకోండి':'EXPLORE BY TOPIC',title,'','#category/scripture','<strong>'+(english?'About this topic':telugu?'ఈ విషయం గురించి':'About this topic')+'</strong><p>'+esc(desc)+'</p>')+'<section class="scripture-section">'+items.map(p=>card(p)).join('')+'</section></section>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'EXPLORE BY TOPIC':telugu?'విషయం ఆధారంగా తెలుసుకోండి':'EXPLORE BY TOPIC',title,subtitle,'#category/scripture','<strong>'+(english?'About this topic':telugu?'ఈ విషయం గురించి':'About this topic')+'</strong><p>'+esc(desc)+'</p>')+'<section class="scripture-section">'+items.map(p=>card(p)).join('')+'</section></section>';
 }
 function renderStory(id){
  const story=stories.find(x=>x.id===id);if(!story)return renderHome();
