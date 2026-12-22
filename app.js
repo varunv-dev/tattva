@@ -1771,6 +1771,7 @@ function renderSettings(){
       <div class="settings-row"><label class="settings-row-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="light" ${theme==='light'?'selected':''}>${localizedText('లైట్','Light','Light')}</option><option value="dark" ${theme==='dark'?'selected':''}>${localizedText('డార్క్','Dark','Dark')}</option></select></div>
     </section>
   </section>`;
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 function renderSaved() {
