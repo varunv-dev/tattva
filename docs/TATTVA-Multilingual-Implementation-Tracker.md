@@ -2,8 +2,18 @@
 
 **Project:** TATTVA PWA  
 **Branch:** `development`  
-**Status:** Planning / implementation not started  
+**Status:** Implementation in progress on `development`; structured localization foundation, Scripture localization and Daily Sadhana localization are implemented, with visual verification and app-wide coverage still pending.  
 **Scope:** Establish a complete, extensible language foundation without disturbing existing content, navigation, structure, visual design or user data.
+
+## Current implementation notes
+
+- Structured content resolver and language profiles are implemented in `language.js`.
+- Scripture localization has been implemented and is awaiting/under user visual verification.
+- Daily Sadhana localization is implemented on `development`: home, six categories, 24 practice readers, Pratah information page, My Daily Sadhana, progress, management actions, accessibility labels and Surya Namaskara sequence.
+- Daily Sadhana content uses strict profile resolution; missing translations do not silently fall back. The runtime audit reports zero missing localized fields across Telugu, English and Hybrid.
+- Original Sadhana mantras, transliterations and yoga sequence source text were compared against `main` and remain unchanged.
+- Development asset references are synchronized at `app.js?v=20261222-10`; service-worker cache is `tattva-shell-v133`.
+- No changes have been made to `main`. Actual browser/device visual verification remains pending.
 
 ## Product decisions
 
@@ -66,7 +76,7 @@
 - [ ] Mantras & Stotrams screens and controls.
 - [ ] Bhajana Lyrics navigation and surrounding UI.
 - [ ] Scripture library, chapter/verse navigation and controls.
-- [ ] Daily Sadhana screens and controls.
+- [x] Daily Sadhana screens and controls.
 - [ ] Panchangam labels, controls and explanatory UI.
 - [ ] Settings screen, including language names, theme and text-size labels.
 - [ ] Information pages, dialogs, confirmations, empty states and error messages.
@@ -80,7 +90,7 @@
 - [ ] Home Daily Wisdom, Sankalpam and daily practice content.
 - [ ] Pooja procedures, instructions, meanings and explanations.
 - [ ] Mantra meanings, explanations and chanting guidance.
-- [ ] Sadhana instructions, reflections and practice descriptions.
+- [x] Sadhana instructions, reflections and practice descriptions (24 practices across six sections; Telugu, English and Hybrid profiles audited).
 - [ ] Scripture introductions, chapter titles, translations, meanings, reflections, glossary and story summaries.
 - [ ] Panchangam notes and explanatory content.
 - [ ] Review content that currently exists only in Telugu or only in English.
