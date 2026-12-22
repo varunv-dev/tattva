@@ -251,8 +251,10 @@ function renderDailyContent(date = new Date()) {
   set('dailyPracticeTitle',localizedText(practice.titleTe||practice.title,practice.title,practice.title));
   set('dailyPracticeDescription',localizedText(practice.descriptionTe||practice.description,practice.description,practice.description));
   const sankalpam = dailySankalpamEntries[getDailyIndex(dateKey,dailySankalpamEntries.length,2)];
-  set('homeSankalpamTelugu',sankalpam.te);
-  set('homeSankalpamEnglish',sankalpam.en);
+  const englishPrimary=getContentLanguage()==='en';
+  set('homeSankalpamTelugu',englishPrimary?sankalpam.en:sankalpam.te);
+  set('homeSankalpamEnglish',englishPrimary?sankalpam.te:sankalpam.en);
+  set('homeSankalpamTitle',localizedText('నేటి సంకల్పం',"Today's Sankalpam","Today's Sankalpam"));
 }
 
 
