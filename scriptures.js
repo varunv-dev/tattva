@@ -85,7 +85,10 @@ const scriptureDescriptionsTe={
 };
 function scriptureDescription(section,id,englishValue){
  const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
- return lang==='te'?(scriptureDescriptionsTe[section]?.[id]||englishValue):englishValue;
+ const teluguValue=scriptureDescriptionsTe[section]?.[id];
+ const record={te:teluguValue,en:englishValue,hybrid:englishValue};
+ if(window.TattvaLanguage?.resolveContent)return window.TattvaLanguage.resolveContent(record,lang)||null;
+ return lang==='te'?(teluguValue||null):englishValue;
 }
 
 function progress(){try{return JSON.parse(localStorage.getItem(keyProgress)||'{}')}catch(_){return {}}}
