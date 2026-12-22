@@ -2266,3 +2266,8 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
   height:calc(72px + env(safe-area-inset-top));
   padding-top:env(safe-area-inset-top);
 }
+
+/* Simple text navigation between Bhagavad Gita Chapter 1 verses */
+.scripture-verse-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.scripture-verse-text-link{display:inline-block;color:var(--gold);font-size:13px;font-weight:600;text-decoration:none;padding:8px 0}
+.scripture-verse-text-link:focus-visible{text-decoration:underline;outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
