@@ -65,6 +65,47 @@
     return entry[language];
   }
 
+  // Structured content localization is deliberately stricter than the UI dictionary.
+  // Every localizable field must explicitly provide te, en and hybrid values.
+  // Hybrid is the source/original presentation; missing translations never fall
+  // back to another language because that hides incomplete localization.
+  const CONTENT_PROFILES=Object.freeze(['te','en','hybrid']);
+
+  function resolveContent(value,language=getLanguage()){
+    if(!Object.prototype.hasOwnProperty.call(PROFILES,language))return null;
+    if(!value||typeof value!=='object'||Array.isArray(value))return null;
+    const resolved=value[language];
+    return typeof resolved==='string'&&resolved.trim()!==''?resolved:null;
+  }
+
+  function resolveContentField(record,field,language=getLanguage()){
+    if(!record||typeof record!=='object'||typeof field!=='string')return null;
+    return resolveContent(record[field],language);
+  }
+
+  function readContentPath(record,path){
+    return String(path).split('.').reduce((value,key)=>value==null?undefined:value[key],record);
+  }
+
+  function validateContentRecords(records,fields,requiredProfiles=CONTENT_PROFILES){
+    const missing=[];
+    const list=Array.isArray(records)?records:[];
+    const paths=Array.isArray(fields)?fields:[];
+    list.forEach((record,index)=>{
+      paths.forEach(path=>{
+        const value=readContentPath(record,path);
+        requiredProfiles.forEach(profile=>{
+          if(!Object.prototype.hasOwnProperty.call(PROFILES,profile))return;
+          if(!value||typeof value!=='object'||Array.isArray(value)||
+             typeof value[profile]!=='string'||value[profile].trim()===''){
+            missing.push({id:record?.id??index,field:path,profile});
+          }
+        });
+      });
+    });
+    return {valid:missing.length===0,totalRecords:list.length,checkedFields:paths.length,missing};
+  }
+
   function validateDictionary(dictionary,requiredProfiles=['te','en','hybrid']){
     const missing=[];
     Object.entries(dictionary||{}).forEach(([key,translations])=>{
@@ -288,6 +329,6 @@
   global.TattvaLanguage=Object.freeze({
     STORAGE_KEY,PROFILES,LEGACY_DATA_KEYS,
     getLanguage,readStoredLanguage,hasExistingInstallationData,needsOnboarding,
-    setLanguage,translate,validateDictionary,resolveInterfaceEntry,applyInterfaceTranslations,UI_DICTIONARY
+    setLanguage,translate,validateDictionary,resolveContent,resolveContentField,validateContentRecords,CONTENT_PROFILES,resolveInterfaceEntry,applyInterfaceTranslations,UI_DICTIONARY
   });
 })(window);
