@@ -1498,7 +1498,7 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   currentRoute = {type:'mantra-library',categoryKey};
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>${localizedText('నిత్య ప్రార్థనలు & మంత్రాలు','Daily Prayers & Mantras','నిత్య ప్రార్థనలు & మంత్రాలు')}</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>'+localizedText('నిత్య ప్రార్థనలు & మంత్రాలు','Daily Prayers & Mantras','నిత్య ప్రార్థనలు & మంత్రాలు')+'</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
     const source = await loadDailyMantraSource();
     if (currentRoute.type !== 'mantra-library') return;
