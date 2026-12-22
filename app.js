@@ -1712,6 +1712,25 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#151F2C' : '#EDF1F4');
 }
 
+function initializeLanguageOnboarding(){
+  const screen=document.getElementById('languageOnboarding');
+  if(!screen||!window.TattvaLanguage.needsOnboarding())return;
+  document.body.classList.add('language-onboarding-active');
+  screen.hidden=false;
+}
+document.addEventListener('click',event=>{
+  const choice=event.target.closest('[data-language-choice]');
+  if(!choice)return;
+  const language=choice.dataset.languageChoice;
+  if(!['te','en','hybrid'].includes(language))return;
+  setContentLanguage(language);
+  document.body.classList.remove('language-onboarding-active');
+  const screen=document.getElementById('languageOnboarding');
+  if(screen)screen.hidden=true;
+  navigate('#home',false);
+});
+
+initializeLanguageOnboarding();
 applyContentLanguage();
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
