@@ -179,11 +179,15 @@ function renderChapter(n){
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'BHAGAVAD GITA · CHAPTER '+n:telugu?'భగవద్గీత · అధ్యాయం '+n:'BHAGAVAD GITA · CHAPTER '+n,title,subtitle,'#scripture-text/bhagavad-gita','<strong>'+(english?'About this chapter':'ఈ అధ్యాయం గురించి')+'</strong><p>'+(english?'This is one of the 18 chapters of the Bhagavad Gita. Complete chapter text and verse-by-verse explanations will be added in reviewed installments.':'ఇది భగవద్గీతలోని 18 అధ్యాయాల్లో ఒకటి. పూర్తి అధ్యాయ పాఠ్యం, శ్లోకం వారీ వివరణలను సమీక్షించిన విడతలుగా చేర్చుతాము.')+'</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>'+(english?'Selected verses':telugu?'ఎంపిక చేసిన శ్లోకాలు':'Selected verses')+'</h2><span>'+items.length+' '+(english?'featured':telugu?'ఎంపిక చేసినవి':'featured')+'</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/'+n+'"><span><strong>'+(english?'Open selected verses':telugu?'ఎంపిక చేసిన శ్లోకాలను తెరవండి':'Open selected verses')+'</strong><small>'+(english?'View featured shlokas from this chapter':telugu?'ఈ అధ్యాయంలోని ముఖ్యమైన శ్లోకాలను చూడండి':'View featured shlokas from this chapter')+'</small></span><b>›</b></button></section></section>';
 }
 function renderSelectedVerses(n){
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
  const all=String(n)==='all';n=all?0:Number(n);const ch=chapters[n-1];if(!all&&!ch)return renderText('bhagavad-gita');
  currentRoute={type:'scripture-selected-verses',chapter:n};setNavigation('library');
  const items=passages.filter(p=>p.text==='bhagavad-gita'&&(all||p.chapter===n));
- const accordions=items.length?items.map(p=>'<details class="scripture-verse-accordion"><summary><span><strong>'+esc(p.ref)+'</strong><small>Tap to read the shloka and meaning</small></span><b>＋</b></summary><div class="scripture-verse-accordion-body">'+card(p)+'</div></details>').join(''):'<div class="scripture-coming-soon"><strong>Selected verses are being prepared</strong><p>Source-checked Sanskrit, Telugu script, meaning and explanation will be added in a future content installment.</p></div>';
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(all?'BHAGAVAD GITA · STUDY LIBRARY':'BHAGAVAD GITA · CHAPTER '+n,'Selected verses',all?'Selected shlokas from the Bhagavad Gita':ch[0]+' · '+ch[1],all?'#scripture-text/bhagavad-gita':'#scripture-chapter/'+n,'<strong>About selected verses</strong><p>Each shloka opens independently so you can read, reflect and return to the list without a long page.</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>Featured shlokas</h2><span>'+items.length+' verses</span></div>'+accordions+'</section></section>';
+ const accordions=items.length?items.map(p=>'<details class="scripture-verse-accordion"><summary><span><strong>'+esc(p.ref)+'</strong><small>'+(english?'Tap to read the verse and meaning':telugu?'శ్లోకం, అర్థం చదవడానికి తాకండి':'Tap to read the shloka and meaning')+'</small></span><b>＋</b></summary><div class="scripture-verse-accordion-body">'+card(p)+'</div></details>').join(''):'<div class="scripture-coming-soon"><strong>'+(english?'Selected verses are being prepared':telugu?'ఎంపిక చేసిన శ్లోకాలు సిద్ధం చేయబడుతున్నాయి':'Selected verses are being prepared')+'</strong><p>'+(english?'Source-checked Sanskrit, Telugu script, meaning and explanation will be added in a future content installment.':telugu?'మూలాధారంతో కూడిన సంస్కృత శ్లోకం, తెలుగు లిపి, అర్థం, వివరణలను తదుపరి విడతలో చేర్చుతాము.':'Source-checked Sanskrit, Telugu script, meaning and explanation will be added in a future content installment.')+'</p></div>';
+ const title=english?'Selected verses':telugu?'ఎంపిక చేసిన శ్లోకాలు':'Selected verses';
+ const subtitle=all?(english?'Selected shlokas from the Bhagavad Gita':telugu?'భగవద్గీత నుంచి ఎంపిక చేసిన శ్లోకాలు':'Selected shlokas from the Bhagavad Gita'):(english?ch[0]:telugu?ch[1]:ch[0]+' · '+ch[1]);
+ const eyebrow=english?(all?'BHAGAVAD GITA · STUDY LIBRARY':'BHAGAVAD GITA · CHAPTER '+n):telugu?(all?'భగవద్గీత · అధ్యయన గ్రంథాలయం':'భగవద్గీత · అధ్యాయం '+n):'BHAGAVAD GITA · STUDY LIBRARY';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(eyebrow,title,subtitle,all?'#scripture-text/bhagavad-gita':'#scripture-chapter/'+n,'<strong>'+(english?'About selected verses':telugu?'ఎంపిక చేసిన శ్లోకాల గురించి':'About selected verses')+'</strong><p>'+(english?'Each verse opens independently so you can read, reflect and return to the list without a long page.':telugu?'ప్రతి శ్లోకాన్ని విడిగా తెరిచి చదవవచ్చు, మననం చేయవచ్చు; తరువాత జాబితాకు తిరిగి రావచ్చు.':'Each verse opens independently so you can read, reflect and return to the list without a long page.')+'</p>')+'<section class="scripture-section"><div class="scripture-section-heading"><h2>'+(english?'Featured shlokas':telugu?'ముఖ్యమైన శ్లోకాలు':'Featured shlokas')+'</h2><span>'+items.length+' '+(english?'verses':telugu?'శ్లోకాలు':'verses')+'</span></div>'+accordions+'</section></section>';
 }
 function renderPassage(id){
  const p=passages.find(x=>x.id===id);if(!p)return renderHome();
@@ -194,23 +198,41 @@ function renderPassage(id){
 }
 function renderTopic(id){
  const t=topics.find(x=>x.id===id);if(!t)return renderHome();
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
  currentRoute={type:'scripture-topic',id};setNavigation('library');
  const items=passages.filter(p=>t.links.includes(p.id));
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('EXPLORE BY TOPIC',t.title,t.te,'#category/scripture','<strong>About this topic</strong><p>'+esc(scriptureDescription('topic',t.id,t.desc))+'</p>')+'<section class="scripture-section">'+items.map(p=>card(p)).join('')+'</section></section>';
+ const title=english?t.title:telugu?t.te:t.title+' · '+t.te;
+ const desc=scriptureDescription('topic',t.id,t.desc)||'';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'EXPLORE BY TOPIC':telugu?'విషయం ఆధారంగా తెలుసుకోండి':'EXPLORE BY TOPIC',title,'','#category/scripture','<strong>'+(english?'About this topic':telugu?'ఈ విషయం గురించి':'About this topic')+'</strong><p>'+esc(desc)+'</p>')+'<section class="scripture-section">'+items.map(p=>card(p)).join('')+'</section></section>';
 }
 function renderStory(id){
- const s=stories.find(x=>x.id===id);if(!s)return renderHome();
+ const story=stories.find(x=>x.id===id);if(!story)return renderHome();
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
  currentRoute={type:'scripture-story',id};setNavigation('library');
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('STORIES WITH WISDOM',s.title,s.source,'#category/scripture','<strong>About this story</strong><p>'+esc(scriptureDescription('story',s.id,s.desc))+'</p>')+'<p class="scripture-editorial-note">This is a brief learning summary. Episode details can differ between regional recensions and translations; consult the cited source text for the full account.</p></section>';
+ const title=english?story.title:telugu?({'rama-dharma':'రాముడు మరియు ధర్మపాలన వాగ్దానం','bharata-paduka':'భరతుడు మరియు పాదుకలు','vidura-wisdom':'విదురుని హితవు','nachiketa':'నచికేతుని ప్రశ్నలు'}[story.id]):story.title;
+ const desc=scriptureDescription('story',story.id,story.desc)||'';
+ const note=english?'This is a brief learning summary. Episode details can differ between regional recensions and translations; consult the cited source text for the full account.':telugu?'ఇది సంక్షిప్త అధ్యయన సారాంశం మాత్రమే. ప్రాంతీయ పాఠాంతరాలు, అనువాదాల్లో ఘట్టాల వివరాలు మారవచ్చు; పూర్తి వివరాల కోసం సూచించిన మూలగ్రంథాన్ని చూడండి.':'This is a brief learning summary. Episode details can differ between regional recensions and translations; consult the cited source text for the full account.';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'STORIES WITH WISDOM':telugu?'జ్ఞానాన్ని అందించే కథలు':'STORIES WITH WISDOM',title,story.source,'#category/scripture','<strong>'+(english?'About this story':telugu?'ఈ కథ గురించి':'About this story')+'</strong><p>'+esc(desc)+'</p>')+'<p class="scripture-editorial-note">'+note+'</p></section>';
 }
 function renderGlossary(){
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
  window.currentRoute={type:'scripture-glossary'};window.setNavigation('library');
- window.main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · GLOSSARY','Sanskrit word meanings','Understand key ideas used across the scriptures.','#category/scripture','<strong>About this glossary</strong><p>These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.</p>')+'<div class="scripture-glossary-list">'+glossary.map(x=>'<article><div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div><p>'+scriptureDescription('glossary',x[0],x[2])+'</p></article>').join('')+'</div></section>';
+ const heading=english?'Sanskrit word meanings':telugu?'సంస్కృత పదాల అర్థాలు':'Sanskrit word meanings';
+ const intro=english?'Understand key ideas used across the scriptures.':telugu?'గ్రంథాలలోని ముఖ్య భావాలను అర్థం చేసుకోండి.':'Understand key ideas used across the scriptures.';
+ const note=english?'These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.':telugu?'ఇవి ప్రాథమిక అర్థాలు మాత్రమే. సందర్భం, తాత్విక సంప్రదాయాన్ని బట్టి సంస్కృత పదానికి వివిధ భావాలు ఉండవచ్చు.':'These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.';
+ const termsTe={'Dharma':'ధర్మం','Karma':'కర్మ','Yoga':'యోగం','Atman':'ఆత్మ','Brahman':'బ్రహ్మం','Moksha':'మోక్షం','Bhakti':'భక్తి','Jnana':'జ్ఞానం'};
+ const list=glossary.map(x=>'<article><div><strong>'+(english?x[0]:telugu?x[1]:x[0])+'</strong>'+(lang==='hybrid'?'<small>'+x[1]+'</small>':'')+'</div><p>'+esc(scriptureDescription('glossary',x[0],x[2])||'')+'</p></article>').join('');
+ window.main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'SCRIPTURE STUDY · GLOSSARY':telugu?'గ్రంథ అధ్యయనం · పదకోశం':'SCRIPTURE STUDY · GLOSSARY',heading,intro,'#category/scripture','<strong>'+(english?'About this glossary':telugu?'ఈ పదకోశం గురించి':'About this glossary')+'</strong><p>'+note+'</p>')+'<div class="scripture-glossary-list">'+list+'</div></section>';
 }
 function renderBookmarks(){
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en',telugu=lang==='te';
  currentRoute={type:'scripture-bookmarks'};setNavigation('library');
  const ids=bookmarks(),items=passages.filter(p=>ids.has(p.id));
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('YOUR STUDY LIST','Saved passages','Return to teachings you want to revisit.','#category/scripture','<strong>Saved passages</strong><p>Bookmark a passage while reading to keep it here for later study.</p>')+(items.length?items.map(p=>card(p)).join(''):'<div class="scripture-coming-soon"><strong>No saved passages yet</strong><p>Use the bookmark icon on any passage to save it here.</p></div>')+'</section>';
+ const title=english?'Saved passages':telugu?'భద్రపరచిన శ్లోకాలు':'Saved passages';
+ const intro=english?'Return to teachings you want to revisit.':telugu?'మళ్లీ చదవాలనుకునే బోధనలను ఇక్కడ చూడండి.':'Return to teachings you want to revisit.';
+ const empty=english?'No saved passages yet':telugu?'ఇంకా శ్లోకాలు భద్రపరచలేదు':'No saved passages yet';
+ const hint=english?'Use the bookmark icon on any passage to save it here.':telugu?'శ్లోకంపై భద్రపరచు గుర్తును ఎంచుకుంటే అది ఇక్కడ కనిపిస్తుంది.':'Use the bookmark icon on any passage to save it here.';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader(english?'YOUR STUDY LIST':telugu?'మీ అధ్యయన జాబితా':'YOUR STUDY LIST',title,intro,'#category/scripture','<strong>'+title+'</strong><p>'+(english?'Bookmark a passage while reading to keep it here for later study.':telugu?'చదువుతున్నప్పుడు శ్లోకాన్ని భద్రపరిస్తే తరువాత అధ్యయనం కోసం ఇక్కడ కనిపిస్తుంది.':'Bookmark a passage while reading to keep it here for later study.')+'</p>')+(items.length?items.map(p=>card(p)).join(''):'<div class="scripture-coming-soon"><strong>'+empty+'</strong><p>'+hint+'</p></div>')+'</section>';
 }
 function renderRoute(hash){
  const r=hash.replace(/^#/,'').split('/');
