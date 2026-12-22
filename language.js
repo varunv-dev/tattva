@@ -262,7 +262,7 @@
     while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(node=>{
       const parent=node.parentElement;
-      if(!parent||parent.closest('script,style,textarea,input,select,option,svg,.pooja-handbook,.mantra-entry,.bhajan-lyrics,[data-no-translate]'))return;
+      if(!parent||parent.closest('script,style,textarea,input,select,option,svg,.pooja-handbook,.mantra-entry,.bhajan-lyrics,.bhajan-reader-lyrics,[data-no-translate]'))return;
       if(!Object.prototype.hasOwnProperty.call(node,'__tattvaOriginalText'))node.__tattvaOriginalText=node.nodeValue;
       const original=node.__tattvaOriginalText;
       const entry=resolveInterfaceEntry(original);
@@ -275,7 +275,7 @@
     });
     const elements=scope.querySelectorAll?scope.querySelectorAll('[aria-label],[title],[placeholder]'):[];
     elements.forEach(element=>{
-      if(element.closest('select,option,.pooja-handbook,.mantra-entry,.bhajan-lyrics,[data-no-translate]'))return;
+      if(element.closest('select,option,.pooja-handbook,.mantra-entry,.bhajan-lyrics,.bhajan-reader-lyrics,[data-no-translate]'))return;
       ['aria-label','title','placeholder'].forEach(attribute=>{
         const current=element.getAttribute(attribute),storage='__tattvaOriginal_'+attribute;
         if(current&&!Object.prototype.hasOwnProperty.call(element,storage))element[storage]=current;
