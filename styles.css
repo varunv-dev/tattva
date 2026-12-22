@@ -2380,3 +2380,27 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
   .inner-page .scripture-reader-heading,
   .inner-page .with-back-arrow{margin-left:-30px!important;width:calc(100% + 30px)}
 }
+
+
+/* First-launch language selection — shown only when no saved language or legacy app data exists. */
+.language-onboarding[hidden]{display:none!important}
+.language-onboarding{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}
+.language-onboarding-active{overflow:hidden}
+.language-onboarding-active>.topbar,.language-onboarding-active>main,.language-onboarding-active>.bottom-nav{visibility:hidden;pointer-events:none}
+.language-onboarding-brand{display:flex;align-items:center;gap:11px;color:var(--green);font-size:17px;font-weight:700;letter-spacing:3px}
+.language-onboarding-om{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-family:var(--font-display);font-size:25px}
+.language-onboarding-content{width:100%;max-width:440px;margin:auto 0;padding:34px 0}
+.language-onboarding-eyebrow{margin:0 0 12px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:2px}
+.language-onboarding-content h1{margin:0 0 12px;color:var(--ink);font-family:var(--font-display);font-size:clamp(32px,8vw,42px);font-weight:500;line-height:1.15}
+.language-onboarding-intro{max-width:360px;margin:0 0 26px;color:var(--muted);font-size:13px;line-height:1.75}
+.language-choice-list{display:grid;gap:11px}
+.language-choice{width:100%;display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease}
+.language-choice:active{transform:scale(.985);border-color:var(--gold)}
+.language-choice-symbol{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:12px;background:var(--surface-2);color:var(--gold);font-family:"Noto Sans Telugu",var(--font-display);font-size:22px}
+.language-choice-copy{display:grid;gap:5px;flex:1;min-width:0}
+.language-choice-copy strong{font-size:14px;font-weight:700}
+.language-choice-copy small{color:var(--muted);font-size:11px;line-height:1.5}
+.language-choice-arrow{color:var(--gold);font-size:24px}
+.language-onboarding-note{margin:18px 0 0;color:var(--muted);font-size:10px;text-align:center}
+.language-onboarding-footer{color:var(--muted);font-family:var(--font-display);font-size:12px;text-align:center}
+@media(min-width:700px){.language-onboarding{padding-left:30px;padding-right:30px}}
