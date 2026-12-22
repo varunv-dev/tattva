@@ -1114,16 +1114,34 @@ const TATTVA_SURYA_SEQUENCE_EN=[
 function sadhanaSequenceText(index,field,original){
  return getContentLanguage()==='en'?(TATTVA_SURYA_SEQUENCE_EN[index]?.[field==='breath'?'0':'1']||original):original;
 }
+function sadhanaProfileValue(source,translations,language){
+ const text=typeof source==='string'?source:null;
+ const translated=translations&&typeof translations[language]==='string'&&translations[language].trim()?translations[language]:null;
+ if(translated!==null)return translated;
+ if(language==='hybrid')return text;
+ if(text===null)return null;
+ const containsTelugu=/[\\u0C00-\\u0C7F]/.test(text);
+ if(language==='te'&&containsTelugu)return text;
+ if(language==='en'&&!containsTelugu)return text;
+ return null;
+}
 function sadhanaLocalized(practice,field){
- const language=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
- if(language==='hybrid')return practice[field]||'';
- const translation=TATTVA_SADHANA_TRANSLATIONS[practice.id]?.[language]?.[field];
- return translation||practice[field]||'';
+ const language=getContentLanguage();
+ const source=practice?.[field];
+ // Mantras and transliterations are source material, not translated interface content.
+ if(field==='mantra'||field==='transliteration')return typeof source==='string'?source:null;
+ const translations=TATTVA_SADHANA_TRANSLATIONS[practice?.id]||{};
+ const profileRecord={
+  te:sadhanaProfileValue(source,translations.te?.[field]!==undefined?{te:translations.te[field]}:null,'te'),
+  en:sadhanaProfileValue(source,translations.en?.[field]!==undefined?{en:translations.en[field]}:null,'en'),
+  hybrid:typeof source==='string'?source:null
+ };
+ return window.TattvaLanguage.resolveContent(profileRecord,language);
 }
 function sadhanaGroupLocalized(group,field){
- const language=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
- if(language==='hybrid')return group[field]||'';
- const key=group.id;
+ const language=getContentLanguage();
+ const source=group?.[field];
+ const key=group?.id;
  const values={
   pratah:{en:{intro:'Pratah Sadhana is a simple, structured way to begin the day with calm, remembrance, gratitude and a good intention. Traditionally, Brahma Muhurta is considered suitable for prayer, meditation and study, but there is no need to force an early wake-up. Practise at a time that supports your health and sleep. Begin with gratitude, remember the Karagre verse and offer respect to the Earth. These are not rigid rules; follow them with devotion in a way that suits your family tradition and daily life.'}},
   yoga:{en:{intro:'A collection of gentle yoga practices to support mobility, steadiness and body awareness. Work within your ability, keep breathing naturally and never force a posture. Learn Surya Namaskara gradually and use easier variations when needed.'}},
@@ -1132,8 +1150,47 @@ function sadhanaGroupLocalized(group,field){
   'nitya-karma':{te:{intro:'మీ కుటుంబ మరియు ఆధ్యాత్మిక సంప్రదాయాలకు అనుగుణంగా నిత్య ప్రార్థనలు, భక్తి ఆచరణలను ఎంచుకోండి. కొన్ని వైదిక ఆచారాలకు నిర్దిష్ట సంప్రదాయ నియమాలు ఉంటాయి.'}},
   ahara:{te:{intro:'సమతుల్యమైన, అవగాహనతో కూడిన జీవనశైలికి తోడ్పడే చిన్న, స్థిరమైన అలవాట్లు.'}}
  };
- return values[key]?.[language]?.[field]||group[field]||'';
+ const profileRecord={
+  te:sadhanaProfileValue(source,values[key]?.te?.[field]!==undefined?{te:values[key].te[field]}:null,'te'),
+  en:sadhanaProfileValue(source,values[key]?.en?.[field]!==undefined?{en:values[key].en[field]}:null,'en'),
+  hybrid:typeof source==='string'?source:null
+ };
+ return window.TattvaLanguage.resolveContent(profileRecord,language);
 }
+function auditSadhanaLocalization(){
+ const profiles=['te','en','hybrid'];
+ const fields=['subtitle','when','meaning','steps','practice','benefits','reflection','prayer','prayerNote','note'];
+ const missing=[];
+ sadhanaGroups.forEach(group=>{
+  const intro=sadhanaGroupLocalizedForAudit(group,'intro');
+  profiles.forEach(profile=>{if(!intro[profile])missing.push({id:group.id,field:'intro',profile});});
+  group.practices.forEach(practice=>{
+   fields.filter(field=>Object.prototype.hasOwnProperty.call(practice,field)).forEach(field=>{
+    const translations=TATTVA_SADHANA_TRANSLATIONS[practice.id]||{};
+    const source=practice[field];
+    profiles.forEach(profile=>{
+     const value=profile==='hybrid'?source:sadhanaProfileValue(source,translations[profile]?.[field]!==undefined?{[profile]:translations[profile][field]}:null,profile);
+     if(typeof value!=='string'||!value.trim())missing.push({id:practice.id,field,profile});
+    });
+   });
+  });
+ });
+ return {valid:missing.length===0,profiles,groups:sadhanaGroups.length,practices:sadhanaGroups.reduce((n,g)=>n+g.practices.length,0),missingCount:missing.length,missing};
+}
+function sadhanaGroupLocalizedForAudit(group,field){
+ const languageValues={
+  pratah:{en:{intro:'Pratah Sadhana is a simple, structured way to begin the day with calm, remembrance, gratitude and a good intention. Traditionally, Brahma Muhurta is considered suitable for prayer, meditation and study, but there is no need to force an early wake-up. Practise at a time that supports your health and sleep. Begin with gratitude, remember the Karagre verse and offer respect to the Earth. These are not rigid rules; follow them with devotion in a way that suits your family tradition and daily life.'}},
+  yoga:{en:{intro:'A collection of gentle yoga practices to support mobility, steadiness and body awareness. Work within your ability, keep breathing naturally and never force a posture. Learn Surya Namaskara gradually and use easier variations when needed.'}},
+  pranayama:{te:{intro:'శ్వాసను సౌకర్యంగా, సహజంగా గమనిస్తూ చేసే సరళమైన ప్రాణాయామ అభ్యాసాలు. శ్వాసను బలవంతం చేయవద్దు, బిగపట్టి ఉంచవద్దు. తల తిరిగితే లేదా అసౌకర్యం కలిగితే వెంటనే ఆపండి.'}},
+  dhyana:{te:{intro:'ఏకాగ్రత, అంతరంగ ప్రశాంతతను పెంపొందించుకునే సరళమైన ధ్యాన పద్ధతులు. ప్రారంభంలో కొద్దిసేపు మాత్రమే సాధన చేయండి. మనసును బలవంతంగా ఆలోచనలులేని స్థితిలో ఉంచాల్సిన అవసరం లేదు; దృష్టి చెదిరినప్పుడు మెల్లగా తిరిగి సాధనపైకి తీసుకురండి.'}},
+  'nitya-karma':{te:{intro:'మీ కుటుంబ మరియు ఆధ్యాత్మిక సంప్రదాయాలకు అనుగుణంగా నిత్య ప్రార్థనలు, భక్తి ఆచరణలను ఎంచుకోండి. కొన్ని వైదిక ఆచారాలకు నిర్దిష్ట సంప్రదాయ నియమాలు ఉంటాయి.'}},
+  ahara:{te:{intro:'సమతుల్యమైన, అవగాహనతో కూడిన జీవనశైలికి తోడ్పడే చిన్న, స్థిరమైన అలవాట్లు.'}}
+ };
+ const source=group?.[field],profiles=['te','en','hybrid'],record={hybrid:typeof source==='string'?source:null};
+ profiles.slice(0,2).forEach(profile=>record[profile]=sadhanaProfileValue(source,languageValues[group.id]?.[profile]?.[field]!==undefined?{[profile]:languageValues[group.id][profile][field]}:null,profile));
+ return record;
+}
+window.TattvaSadhanaLocalizationAudit=auditSadhanaLocalization;
 
 function renderSadhanaHome(){
  currentRoute={type:'sadhana'};setNavigation('library');
