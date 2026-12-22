@@ -1120,7 +1120,7 @@ function sadhanaProfileValue(source,translations,language){
  if(translated!==null)return translated;
  if(language==='hybrid')return text;
  if(text===null)return null;
- const containsTelugu=/[\\u0C00-\\u0C7F]/.test(text);
+ const containsTelugu=/[\u0C00-\u0C7F]/.test(text);
  if(language==='te'&&containsTelugu)return text;
  if(language==='en'&&!containsTelugu)return text;
  return null;
