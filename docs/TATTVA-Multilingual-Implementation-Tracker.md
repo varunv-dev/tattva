@@ -12,6 +12,10 @@
 - [x] Apply interface translations to the Mantra page shell and asynchronously populated Mantra menus/lists.
 - [x] Localize the Mantra library and Mantra category headings for English mode while preserving Telugu/Hybrid presentation.
 - [x] Localize Pooja section-list toolbar and completion labels without modifying protected Pooja source text.
+- [x] Localize Settings text-size and theme option labels, which native select options intentionally bypass in the shared text-node translator.
+- [x] Apply interface translation after asynchronous Mantra reader content is inserted.
+- [x] Validate the shared UI dictionary: all entries have Telugu, English and Hybrid values (zero missing entries).
+- [x] Compare devotional source files against `main`: all six Bhajana lyric modules and the Daily Mantras source are byte-identical; Pooja source differs only in previously added localization data attributes/explanatory-content wrappers, not in this audit's edits.
 - [ ] Complete the remaining screen-by-screen English/Telugu/Hybrid audit and correct any uncovered UI strings.
 - [ ] Verify Search UI in all profiles; bilingual/transliteration matching remains assigned to the dedicated Search Enhancement phase.
 - [ ] Recheck protected Sanskrit, Mantra, Bhajana and Pooja source content against `main`.
