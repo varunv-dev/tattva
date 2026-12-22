@@ -226,4 +226,42 @@ document.addEventListener('click',function(e){
  const daily=e.target.closest('[data-daily-scripture]');if(daily){go('#scripture-passage/'+daily.dataset.dailyScripture);return;}
  const mark=e.target.closest('[data-scripture-bookmark]');if(mark){const ids=bookmarks(),id=mark.dataset.scriptureBookmark;ids.has(id)?ids.delete(id):ids.add(id);localStorage.setItem(keyBookmarks,JSON.stringify([...ids]));renderRoute(location.hash);return;}
 });
+
+/* Scripture module interface localization. Source verses, IAST and references are excluded. */
+const SCRIPTURE_UI_TE={"Scriptures":"గ్రంథాలు","Explore the scriptures":"గ్రంథాలను అన్వేషించండి","Explore by topic":"విషయం ఆధారంగా తెలుసుకోండి","Find a teaching":"బోధనను కనుగొనండి","Stories with wisdom":"జ్ఞానాన్ని అందించే కథలు","Selected episodes":"ఎంపిక చేసిన ఘట్టాలు","Study Sanskrit concepts":"సంస్కృత భావాలను తెలుసుకోండి","Sanskrit word meanings":"సంస్కృత పదాల అర్థాలు","Explore key spiritual terms":"ముఖ్యమైన ఆధ్యాత్మిక పదాలను తెలుసుకోండి","Continue reading":"చదవడం కొనసాగించండి","Saved passages":"భద్రపరచిన శ్లోకాలు","SCRIPTURES · READING LIBRARY":"గ్రంథాలు · పఠన విభాగం","18 chapters":"18 అధ్యాయాలు","About this text":"ఈ గ్రంథం గురించి","Introduction":"పరిచయం","Selected verses":"ఎంపిక చేసిన శ్లోకాలు","Study by chapter":"అధ్యాయం వారీగా అధ్యయనం","Open selected verses":"ఎంపిక చేసిన శ్లోకాలను తెరవండి","Read and reflect on featured shlokas":"ఎంపిక చేసిన శ్లోకాలను చదివి మననం చేయండి","Featured passages":"ముఖ్యమైన శ్లోకాలు","Begin with":"వీటితో ప్రారంభించండి","Reading plan":"పఠన ప్రణాళిక","SCRIPTURE STUDY · GLOSSARY":"గ్రంథ అధ్యయనం · పదకోశం","Understand key ideas used across the scriptures.":"గ్రంథాలలోని ముఖ్య భావాలను అర్థం చేసుకోండి.","About this glossary":"ఈ పదకోశం గురించి","STORIES WITH WISDOM":"జ్ఞానాన్ని అందించే కథలు","About this story":"ఈ కథ గురించి","YOUR STUDY LIST":"మీ అధ్యయన జాబితా","Return to teachings you want to revisit.":"మళ్లీ చదవాలనుకునే బోధనలను ఇక్కడ చూడండి.","No saved passages yet":"ఇంకా శ్లోకాలు భద్రపరచలేదు","Use the bookmark icon on any passage to save it here.":"శ్లోకంపై భద్రపరచు గుర్తును ఎంచుకుంటే అది ఇక్కడ కనిపిస్తుంది.","Tap to read the shloka and meaning":"శ్లోకం, అర్థం చదవడానికి తాకండి","Read explanation":"వివరణ చదవండి","Apply the teaching":"ఈ బోధను ఆచరణలో పెట్టండి","Study note":"అధ్యయన గమనిక","Verse & meaning":"శ్లోకం మరియు భావం","Read slowly. Reflect thoughtfully.":"నెమ్మదిగా చదవండి. ఆలోచనతో మననం చేయండి.","Reflection":"భావం","Reflection · భావం":"భావం","Source:":"మూలం:","About this chapter":"ఈ అధ్యాయం గురించి","Selected shlokas from the Bhagavad Gita":"భగవద్గీత నుంచి ఎంపిక చేసిన శ్లోకాలు","About selected verses":"ఎంపిక చేసిన శ్లోకాల గురించి","Featured shlokas":"ఎంపిక చేసిన శ్లోకాలు","verses":"శ్లోకాలు","Dharma":"ధర్మం","Karma":"కర్మ","Bhakti":"భక్తి","Jnana":"జ్ఞానం","Atman":"ఆత్మ","Moksha":"మోక్షం","Samatva":"సమత్వం","Self-discipline":"ఆత్మ నియంత్రణ","Bhagavad Gita":"భగవద్గీత","Upanishads":"ఉపనిషత్తులు","Ramayana":"రామాయణం","Mahabharata":"మహాభారతం","Puranas":"పురాణాలు","Vedas":"వేదాలు","Arjuna Vishada Yoga":"అర్జున విషాద యోగం","Sankhya Yoga":"సాంఖ్య యోగం","Karma Yoga":"కర్మ యోగం","Jnana Karma Sannyasa Yoga":"జ్ఞాన కర్మ సన్యాస యోగం","Karma Sannyasa Yoga":"కర్మ సన్యాస యోగం","Dhyana Yoga":"ధ్యాన యోగం","Jnana Vijnana Yoga":"జ్ఞాన విజ్ఞాన యోగం","Akshara Brahma Yoga":"అక్షర బ్రహ్మ యోగం","Raja Vidya Raja Guhya Yoga":"రాజవిద్యా రాజగుహ్య యోగం","Vibhuti Yoga":"విభూతి యోగం","Vishvarupa Darshana Yoga":"విశ్వరూప దర్శన యోగం","Bhakti Yoga":"భక్తి యోగం","Kshetra Kshetrajna Vibhaga Yoga":"క్షేత్రక్షేత్రజ్ఞ విభాగ యోగం","Gunatraya Vibhaga Yoga":"గుణత్రయ విభాగ యోగం","Purushottama Yoga":"పురుషోత్తమ యోగం","Daivasura Sampad Vibhaga Yoga":"దైవాసుర సంపద్విభాగ యోగం","Shraddhatraya Vibhaga Yoga":"శ్రద్ధాత్రయ విభాగ యోగం","Moksha Sannyasa Yoga":"మోక్ష సన్యాస యోగం","Rama and the promise of Dharma":"రాముడు మరియు ధర్మపాలన వాగ్దానం","Bharata and the Padukas":"భరతుడు మరియు పాదుకలు","Vidura’s counsel":"విదురుని హితవు","Nachiketa’s questions":"నచికేతుని ప్రశ్నలు"};
+const SCRIPTURE_UI_EN=Object.fromEntries(Object.entries(SCRIPTURE_UI_TE).map(([en,te])=>[te,en]));
+function applyScriptureUiLanguage(root=main){
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
+ if(!root||!root.querySelectorAll||lang==='hybrid')return;
+ const dict=lang==='te'?SCRIPTURE_UI_TE:SCRIPTURE_UI_EN;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{
+  const parent=node.parentElement;
+  if(!parent||parent.closest('script,style,textarea,input,select,option,.scripture-sanskrit,.scripture-transliteration,.scripture-telugu-verse,[data-no-translate]'))return;
+  if(!Object.prototype.hasOwnProperty.call(node,'__scriptureOriginal'))node.__scriptureOriginal=node.nodeValue;
+  const original=node.__scriptureOriginal,trimmed=original.trim();
+  if(Object.prototype.hasOwnProperty.call(dict,trimmed)){
+   const leading=original.match(/^\\s*/)?.[0]||'',trailing=original.match(/\\s*$/)?.[0]||'';
+   node.nodeValue=leading+dict[trimmed]+trailing;
+  }
+ });
+ root.querySelectorAll('[aria-label],[title]').forEach(el=>['aria-label','title'].forEach(attr=>{
+  const key='__scripture_'+attr;
+  if(!Object.prototype.hasOwnProperty.call(el,key))el[key]=el.getAttribute(attr);
+  if(Object.prototype.hasOwnProperty.call(dict,el[key]))el.setAttribute(attr,dict[el[key]]);
+ }));
+}
+function withScriptureLocalization(fn){return function(...args){const result=fn.apply(this,args);applyScriptureUiLanguage(main);return result;};}
+renderHome=withScriptureLocalization(renderHome);
+renderText=withScriptureLocalization(renderText);
+renderChapter=withScriptureLocalization(renderChapter);
+renderChapterOne=withScriptureLocalization(renderChapterOne);
+renderChapterOneVerse=withScriptureLocalization(renderChapterOneVerse);
+renderSelectedVerses=withScriptureLocalization(renderSelectedVerses);
+renderPassage=withScriptureLocalization(renderPassage);
+renderTopic=withScriptureLocalization(renderTopic);
+renderStory=withScriptureLocalization(renderStory);
+renderGlossary=withScriptureLocalization(renderGlossary);
+renderBookmarks=withScriptureLocalization(renderBookmarks);
 })();
