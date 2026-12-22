@@ -67,9 +67,9 @@ function readSavedItems() {
 
 const saved = readSavedItems();
 const main = document.querySelector('main');
-const CONTENT_LANGUAGE_KEY = 'tattva-content-language';
-function getContentLanguage(){return localStorage.getItem(CONTENT_LANGUAGE_KEY)==='en'?'en':'te';}
-function setContentLanguage(language){localStorage.setItem(CONTENT_LANGUAGE_KEY,language==='en'?'en':'te');}
+const CONTENT_LANGUAGE_KEY = window.TattvaLanguage.STORAGE_KEY;
+function getContentLanguage(){return window.TattvaLanguage.getLanguage();}
+function setContentLanguage(language){return window.TattvaLanguage.setLanguage(language);}
 
 const CONTENT_FONT_SIZE_KEY = 'tattva-content-font-size';
 const CONTENT_FONT_SCALES = {default:1, medium:1.08, large:1.16};
@@ -105,15 +105,35 @@ function applyContentFontSize(root=document.body){
 const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(document.body));
 contentFontSizeObserver.observe(document.body,{childList:true,subtree:true});
 applyContentFontSize(document.body);
-function localizedText(telugu,english){return getContentLanguage()==='en'?(english||telugu):(telugu||english);}
+function localizedText(telugu,english){
+  const language=getContentLanguage();
+  if(language==='en')return typeof english==='string'?english:'';
+  return typeof telugu==='string'?telugu:'';
+}
 function applyContentLanguage(root=document){
-  root.querySelectorAll('[data-content-te][data-content-en]').forEach(node=>{
-    node.textContent=localizedText(node.dataset.contentTe,node.dataset.contentEn);
-  });
-  root.querySelectorAll('[data-content-html-te][data-content-html-en]').forEach(node=>{
-    node.innerHTML=localizedText(node.dataset.contentHtmlTe,node.dataset.contentHtmlEn);
-  });
-  document.documentElement.lang=getContentLanguage()==='te'?'te':'en';
+  const language=getContentLanguage();
+  const textNodes=root.querySelectorAll('[data-content-te][data-content-en]');
+  const htmlNodes=root.querySelectorAll('[data-content-html-te][data-content-html-en]');
+  if(language==='hybrid'){
+    textNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady==='true')node.textContent=node.dataset.tattvaHybridText;
+      else{node.dataset.tattvaHybridText=node.textContent;node.dataset.tattvaHybridReady='true';}
+    });
+    htmlNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady==='true')node.innerHTML=node.dataset.tattvaHybridHtml;
+      else{node.dataset.tattvaHybridHtml=node.innerHTML;node.dataset.tattvaHybridReady='true';}
+    });
+  }else{
+    textNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady!=='true'){node.dataset.tattvaHybridText=node.textContent;node.dataset.tattvaHybridReady='true';}
+      node.textContent=localizedText(node.dataset.contentTe,node.dataset.contentEn);
+    });
+    htmlNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady!=='true'){node.dataset.tattvaHybridHtml=node.innerHTML;node.dataset.tattvaHybridReady='true';}
+      node.innerHTML=localizedText(node.dataset.contentHtmlTe,node.dataset.contentHtmlEn);
+    });
+  }
+  document.documentElement.lang=window.TattvaLanguage.PROFILES[language].documentLanguage;
 }
 
 
@@ -1475,7 +1495,7 @@ function renderSettings(){
   main.innerHTML=`<section class="inner-page settings-page">
     <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Personalise your reading experience.</p></header></div>
     <section class="settings-table" aria-label="App settings">
-      <div class="settings-row"><label class="settings-row-label" for="contentLanguageSelect">Language</label><select class="settings-select" id="contentLanguageSelect"><option value="te" ${language==='te'?'selected':''}>తెలుగు</option><option value="en" ${language==='en'?'selected':''}>English</option></select></div>
+      <div class="settings-row"><label class="settings-row-label" for="contentLanguageSelect">Language</label><select class="settings-select" id="contentLanguageSelect"><option value="te" ${language==='te'?'selected':''}>తెలుగు</option><option value="en" ${language==='en'?'selected':''}>English</option><option value="hybrid" ${language==='hybrid'?'selected':''}>Hybrid</option></select></div>
       <div class="settings-row"><label class="settings-row-label" for="contentFontSizeSelect">Text size</label><select class="settings-select" id="contentFontSizeSelect"><option value="default" ${fontSize==='default'?'selected':''}>Default</option><option value="medium" ${fontSize==='medium'?'selected':''}>Medium</option><option value="large" ${fontSize==='large'?'selected':''}>Large</option></select></div>
       <div class="settings-row"><label class="settings-row-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="light" ${theme==='light'?'selected':''}>Light</option><option value="dark" ${theme==='dark'?'selected':''}>Dark</option></select></div>
     </section>
@@ -1661,7 +1681,7 @@ document.addEventListener('input', event => {
   }).join('') || '<p class="page-note">No matching collections yet. Try another word.</p>';
 });
 document.addEventListener('change', event => {
-  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);renderSettings();return;}
+  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);return;}
   if(event.target.id==='contentFontSizeSelect'){setContentFontSize(event.target.value);renderSettings();return;}
   if(event.target.id==='themeSelect'){localStorage.setItem('tattva-theme',event.target.value);applyTheme(event.target.value);renderSettings();return;}
   if (event.target.id === 'panchangaSystem') {
