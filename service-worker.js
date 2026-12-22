@@ -6,8 +6,8 @@ const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm'
 const CORE_FILES=[
   './index.html',
   './styles.css?v=20261222-5',
-  './language.js?v=20261222-1',
-  './app.js?v=20261222-3',
+  './language.js?v=20261222-2',
+  './app.js?v=20261222-4',
   './manifest.webmanifest'
 ];
 
