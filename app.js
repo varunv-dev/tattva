@@ -1097,6 +1097,31 @@ Object.assign(TATTVA_SADHANA_TRANSLATIONS['cat-cow'].en,{when:'When comfortably 
 Object.assign(TATTVA_SADHANA_TRANSLATIONS['balasana'].en,{when:'When you need a resting pause during practice'});
 Object.assign(TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].en,{when:'During a practice performed lying on the back'});
 Object.assign(TATTVA_SADHANA_TRANSLATIONS['shavasana'].en,{when:'At the end of yoga practice'});
+TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].te={...(TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].te||{}),subtitle:'ఉదయ కృతజ్ఞత',when:'నిద్రలేచిన తర్వాత, రోజు పనులు ప్రారంభించే ముందు'};
+TATTVA_SADHANA_TRANSLATIONS.karagre.te={...(TATTVA_SADHANA_TRANSLATIONS.karagre.te||{}),subtitle:'కరాగ్రే వసతే లక్ష్మీ'};
+TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].te={...(TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].te||{}),subtitle:'భూమి ప్రార్థన'};
+TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].te={...(TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].te||{}),subtitle:'మైత్రీ భావన'};
+TATTVA_SADHANA_TRANSLATIONS['surya-namaskara'].en.subtitle='Sun Salutation';
+TATTVA_SADHANA_TRANSLATIONS.tadasana.en.subtitle='Mountain Pose';
+TATTVA_SADHANA_TRANSLATIONS.vrikshasana.en.subtitle='Tree Pose';
+TATTVA_SADHANA_TRANSLATIONS['cat-cow'].en.subtitle='Cat–Cow';
+TATTVA_SADHANA_TRANSLATIONS.balasana.en.subtitle='Child’s Pose';
+TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].en.subtitle='Bridge Pose';
+TATTVA_SADHANA_TRANSLATIONS.shavasana.en.subtitle='Relaxation Pose';
+TATTVA_SADHANA_TRANSLATIONS['deep-breathing'].en.subtitle='Diaphragmatic Breathing';
+TATTVA_SADHANA_TRANSLATIONS['anulom-vilom'].en.subtitle='Alternate-Nostril Breathing';
+TATTVA_SADHANA_TRANSLATIONS.bhramari.en.subtitle='Humming Bee Breath';
+TATTVA_SADHANA_TRANSLATIONS['breath-awareness'].en.subtitle='Breath Awareness';
+TATTVA_SADHANA_TRANSLATIONS['mantra-meditation'].en.subtitle='Mantra Meditation';
+TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].en.subtitle='Cultivating goodwill';
+TATTVA_SADHANA_TRANSLATIONS['deepa-aradhana'].en.subtitle='Lamp worship and prayer';
+TATTVA_SADHANA_TRANSLATIONS['nama-japa'].en.subtitle='Repetition of the Divine Name';
+TATTVA_SADHANA_TRANSLATIONS['surya-prarthana'].en.subtitle='Prayer to the Sun';
+TATTVA_SADHANA_TRANSLATIONS.sandhyavandanam.en.subtitle='Sandhya Vandanam';
+TATTVA_SADHANA_TRANSLATIONS['morning-hydration'].en.subtitle='Mindful hydration';
+TATTVA_SADHANA_TRANSLATIONS['balanced-meals'].en.subtitle='Balanced meals';
+TATTVA_SADHANA_TRANSLATIONS['mindful-eating'].en.subtitle='Mindful eating';
+TATTVA_SADHANA_TRANSLATIONS['sleep-discipline'].en.subtitle='A regular sleep routine';
 const TATTVA_SURYA_SEQUENCE_EN=[
  ['Keep the breath natural.','Stand upright on the mat with your feet close together or at a comfortable distance. Bring your palms together in prayer at the chest and relax your shoulders.'],
  ['Inhale.','Raise your arms beside your ears and gently open the chest. Do not force a bend from the lower back.'],
