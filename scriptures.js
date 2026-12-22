@@ -372,7 +372,19 @@ Object.assign(SCRIPTURE_UI_TE,{
  'Chapter 15':'అధ్యాయం 15',
  'Chapter 16':'అధ్యాయం 16',
  'Chapter 17':'అధ్యాయం 17',
- 'Chapter 18':'అధ్యాయం 18'
+ 'Chapter 18':'అధ్యాయం 18',
+ 'TATTVA · KNOWLEDGE & WISDOM':'తత్త్వ · జ్ఞానం మరియు విజ్ఞానం',
+ 'Read. Reflect. Practise.':'చదవండి. మననం చేయండి. ఆచరించండి.',
+ 'Original passages, Telugu meanings, clear explanations and references—presented with respect for different traditions.':'మూల పాఠ్యాలు, తెలుగు అర్థాలు, స్పష్టమైన వివరణలు, ఆధార సూచనలు — విభిన్న సంప్రదాయాలను గౌరవిస్తూ.',
+ 'Explore the scriptures':'గ్రంథాలను అన్వేషించండి',
+ '6 collections':'6 సంపుటాలు',
+ 'Stories with wisdom':'జ్ఞానాన్ని అందించే కథలు',
+ 'Selected episodes':'ఎంపిక చేసిన ఘట్టాలు',
+ 'Study Sanskrit concepts':'సంస్కృత భావాలను అధ్యయనం చేయండి',
+ 'Read. Reflect. Practise.':'చదవండి. మననం చేయండి. ఆచరించండి.',
+ 'Texts and explanations are being curated progressively. Chapter and verse references help readers consult their preferred edition and tradition.':'గ్రంథ పాఠ్యాలు, వివరణలు దశలవారీగా సమకూర్చబడుతున్నాయి. అధ్యాయం, శ్లోక సూచనలు పాఠకులు తమకు ఇష్టమైన సంచిక, సంప్రదాయాన్ని పరిశీలించేందుకు సహాయపడతాయి.',
+ 'Tap to read the verse and meaning':'శ్లోకం, అర్థం చదవడానికి తాకండి',
+ 'Source:':'మూలం:'
 });
 const SCRIPTURE_UI_EN=Object.fromEntries(Object.entries(SCRIPTURE_UI_TE).map(([en,te])=>[te,en]));
 function applyScriptureUiLanguage(root=main){
