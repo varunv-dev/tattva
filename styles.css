@@ -2325,3 +2325,18 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 }
 .inner-page .with-back-arrow{align-items:center;gap:10px}
 .pooja-reader-heading{gap:10px}
+
+
+/* Plain, unframed back arrow across all reader and inner-page headers */
+.pooja-reader-heading .pooja-reader-back,
+.inner-page .back-link,
+.inner-page .with-back-arrow>.back-link,
+.scripture-reader-heading .pooja-reader-back,
+.sadhana-page .pooja-reader-heading>.pooja-reader-back{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;outline-offset:3px;width:24px;min-width:24px;height:34px;
+  padding:0!important;color:var(--gold);appearance:none;-webkit-appearance:none;
+}
+.pooja-reader-heading .pooja-reader-back span{font-size:32px;font-weight:300;line-height:1}
+.inner-page .back-link{gap:4px}
+.inner-page .back-link span{font-size:25px;font-weight:300;line-height:1}
