@@ -1151,26 +1151,31 @@ function sadhanaProfileValue(source,translations,language){
  return null;
 }
 function sadhanaLocalized(practice,field){
- const language=getContentLanguage();
- const source=practice?.[field];
+ const language=getContentLanguage(),source=practice?.[field];
  if(field==='mantra'||field==='transliteration')return typeof source==='string'?source:null;
  const translations=TATTVA_SADHANA_TRANSLATIONS[practice?.id]||{};
- const translated=translations[language]?.[field];
- if(typeof translated==='string'&&translated.trim())return translated;
- return typeof source==='string'?source:'';
+ const record={
+  te:sadhanaProfileValue(source,translations.te?.[field]!==undefined?{te:translations.te[field]}:null,'te'),
+  en:sadhanaProfileValue(source,translations.en?.[field]!==undefined?{en:translations.en[field]}:null,'en'),
+  hybrid:typeof source==='string'?source:null
+ };
+ return window.TattvaLanguage.resolveContent(record,language);
 }
 function sadhanaGroupLocalized(group,field){
- const language=getContentLanguage();
- const key=group?.id;
- const values={
-  pratah:{en:{intro:'Pratah Sadhana is a simple, structured way to begin the day with calm, remembrance, gratitude and a good intention. Traditionally, Brahma Muhurta is considered suitable for prayer, meditation and study, but there is no need to force an early wake-up. Practise at a time that supports your health and sleep. Begin with gratitude, remember the Karagre verse and offer respect to the Earth. These are not rigid rules; follow them with devotion in a way that suits your family tradition and daily life.'}},
-  yoga:{en:{intro:'A collection of gentle yoga practices to support mobility, steadiness and body awareness. Work within your ability, keep breathing naturally and never force a posture. Learn Surya Namaskara gradually and use easier variations when needed.'}},
-  pranayama:{te:{intro:'శ్వాసను సౌకర్యంగా, సహజంగా గమనిస్తూ చేసే సరళమైన ప్రాణాయామ అభ్యాసాలు. శ్వాసను బలవంతం చేయవద్దు, బిగపట్టి ఉంచవద్దు. తల తిరిగితే లేదా అసౌకర్యం కలిగితే వెంటనే ఆపండి.'}},
-  dhyana:{te:{intro:'ఏకాగ్రత, అంతరంగ ప్రశాంతతను పెంపొందించుకునే సరళమైన ధ్యాన పద్ధతులు. ప్రారంభంలో కొద్దిసేపు మాత్రమే సాధన చేయండి. మనసును బలవంతంగా ఆలోచనలులేని స్థితిలో ఉంచాల్సిన అవసరం లేదు; దృష్టి చెదిరినప్పుడు మెల్లగా తిరిగి సాధనపైకి తీసుకురండి.'}},
-  'nitya-karma':{te:{intro:'మీ కుటుంబ మరియు ఆధ్యాత్మిక సంప్రదాయాలకు అనుగుణంగా నిత్య ప్రార్థనలు, భక్తి ఆచరణలను ఎంచుకోండి. కొన్ని వైదిక ఆచారాలకు నిర్దిష్ట సంప్రదాయ నియమాలు ఉంటాయి.'}},
-  ahara:{te:{intro:'సమతుల్యమైన, అవగాహనతో కూడిన జీవనశైలికి తోడ్పడే చిన్న, స్థిరమైన అలవాట్లు.'}}
- };
- return values[key]?.[language]?.[field]||group?.[field]||'';
+ const record=sadhanaGroupLocalizedForAudit(group,field);
+ return window.TattvaLanguage.resolveContent(record,getContentLanguage());
+}
+function sadhanaUiText(te,en,hybrid=en){
+ return window.TattvaLanguage.resolveContent({te,en,hybrid},getContentLanguage())||'';
+}
+function sadhanaGroupName(group){
+ return sadhanaUiText(group.telugu,group.title,group.title+' · '+group.telugu);
+}
+function sadhanaSequenceName(step){
+ const name=step?.name||'';
+ if(getContentLanguage()==='en')return name.split('·')[0].trim();
+ if(getContentLanguage()==='te')return name.includes('·')?name.split('·').slice(1).join('·').trim():name;
+ return name;
 }
 function auditSadhanaLocalization(){
  const profiles=['te','en','hybrid'];
