@@ -109,7 +109,8 @@ function renderHome(){
  currentRoute={type:'scripture-home'};setNavigation('library');
  const saved=bookmarks(),state=progress(),last=passages.find(p=>p.id===state.lastPassage);
  const list=collections.map(c=>'<button class="scripture-collection" data-scripture-route="text/'+c.id+'"><span class="scripture-collection-symbol">'+c.symbol+'</span><span><strong>'+c.title+'</strong><small>'+c.sub+'</small></span><span class="entry-arrow">›</span></button>').join('');
- const topicList=topics.map(t=>'<button class="scripture-topic-chip" data-scripture-route="topic/'+t.id+'"><strong>'+t.title+'</strong><small>'+t.te+'</small></button>').join('');
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
+ const topicList=topics.map(t=>'<button class="scripture-topic-chip" data-scripture-route="topic/'+t.id+'"><strong>'+(lang==='te'?t.te:t.title)+'</strong>'+(lang==='hybrid'?'<small>'+t.te+'</small>':'')+'</button>').join('');
  const glossaryButton='<button class="scripture-glossary-link" data-scripture-route="glossary"><span>अ</span><strong>Sanskrit word meanings</strong><small>Explore key spiritual terms</small><b>›</b></button>';
  const storyList=stories.map(s=>'<button class="scripture-story-row" data-scripture-route="story/'+s.id+'"><span><strong>'+s.title+'</strong><small>'+s.source+'</small></span><span>›</span></button>').join('');
  const continueBlock=last?'<details class="scripture-continue"><summary><strong>Continue reading</strong><span>'+esc(last.ref)+'</span></summary>'+card(last,true)+'</details>':'';
@@ -250,7 +251,8 @@ function renderPassage(id){
  const p=passages.find(x=>x.id===id);if(!p)return renderHome();
  currentRoute={type:'scripture-passage',id};setNavigation('library');
  const s=progress();s.lastPassage=id;localStorage.setItem(keyProgress,JSON.stringify(s));
- const english=typeof getContentLanguage==='function'&&getContentLanguage()==='en',reflection=english?(p.reflectionEn||p.reflection):p.reflection;
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en';
+ const reflection=window.TattvaLanguage?.resolveContent?window.TattvaLanguage.resolveContent({te:p.reflection,en:p.reflectionEn,hybrid:p.reflection},lang):null;
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · '+p.ref,english?'Verse & meaning':'శ్లోకం & భావం',english?'Read slowly. Reflect thoughtfully.':'నెమ్మదిగా చదవండి. ఆలోచనతో మననం చేయండి.','#scripture-text/'+p.text,'<strong>'+(english?'Study note':'అధ్యయన గమనిక')+'</strong><p>'+(english?'Interpretations may vary across Vedanta and other traditions. This study aid does not replace a full commentary or guidance from a qualified teacher.':'వేదాంతం మరియు ఇతర సంప్రదాయాల్లో వ్యాఖ్యానాలు భిన్నంగా ఉండవచ్చు. ఈ సరళమైన అధ్యయన సహాయం సంపూర్ణ భాష్యానికి లేదా అర్హత కలిగిన గురువు మార్గదర్శకత్వానికి ప్రత్యామ్నాయం కాదు.')+'</p>')+card(p)+'<section class="scripture-section"><h2>'+(english?'Apply the teaching':'ఆచరణలో అన్వయించుకోండి')+'</h2><p class="scripture-intro-copy">'+esc(reflection)+'</p></section><p class="scripture-editorial-note">'+(english?'Source: ':'మూలం: ')+esc(p.source)+'</p></section>';
 }
 function renderTopic(id){
@@ -411,20 +413,47 @@ renderBookmarks=withScriptureLocalization(renderBookmarks);
 /* Explicit coverage report: incomplete Chapter 1 commentary must not be mistaken for translated content. */
 window.TattvaScriptureLocalizationAudit=(()=>{
  const missing=[];
- passages.forEach(p=>{
+ const check=(id,field,values)=>{
   ['te','en','hybrid'].forEach(profile=>{
-   const required=['meaning','reflection'];
-   required.forEach(field=>{
-    const value=field==='meaning'?({te:p.te,en:p.en,hybrid:p.te})[profile]:({te:p.reflection,en:p.reflectionEn,hybrid:p.reflection})[profile];
-    if(typeof value!=='string'||!value.trim())missing.push({id:p.id,field,profile});
-   });
+   const value=values?.[profile];
+   if(typeof value!=='string'||!value.trim())missing.push({id,field,profile});
   });
+ };
+ const collectionTe={'bhagavad-gita':'భగవద్గీత',upanishads:'ఉపనిషత్తులు',ramayana:'రామాయణం',mahabharata:'మహాభారతం',puranas:'పురాణాలు',vedas:'వేదాలు'};
+ collections.forEach(c=>{
+  check(c.id,'title',{te:collectionTe[c.id],en:c.title,hybrid:c.title});
+  check(c.id,'subtitle',{te:SCRIPTURE_UI_TE[c.sub],en:c.sub,hybrid:c.sub});
+  check(c.id,'description',{te:scriptureDescriptionsTe.collection[c.id],en:c.desc,hybrid:c.desc});
  });
+ topics.forEach(t=>{
+  check(t.id,'title',{te:t.te,en:t.title,hybrid:t.title+' · '+t.te});
+  check(t.id,'description',{te:scriptureDescriptionsTe.topic[t.id],en:t.desc,hybrid:t.desc});
+ });
+ stories.forEach(story=>{
+  check(story.id,'title',{te:SCRIPTURE_UI_TE[story.title],en:story.title,hybrid:story.title});
+  check(story.id,'description',{te:scriptureDescriptionsTe.story[story.id],en:story.desc,hybrid:story.desc});
+ });
+ glossary.forEach(item=>{
+  check(item[0],'term',{te:item[1],en:item[0],hybrid:item[0]});
+  check(item[0],'definition',{te:scriptureDescriptionsTe.glossary[item[0]],en:item[2],hybrid:item[2]});
+ });
+ passages.forEach(p=>{
+  check(p.id,'meaning',{te:p.te,en:p.en,hybrid:p.te});
+  check(p.id,'reflection',{te:p.reflection,en:p.reflectionEn,hybrid:p.reflection});
+ });
+ chapters.forEach((chapter,index)=>check('gita-chapter-'+(index+1),'title',{te:chapter[1],en:chapter[0],hybrid:chapter[0]+' · '+chapter[1]}));
  for(let i=0;i<gitaChapterOneStudy.length;i++){
   ['wordMeanings','simpleMeaning','detailedExplanation','practicalReflection'].forEach((field,j)=>{
    if(typeof gitaChapterOneStudyEn[i]?.[j]!=='string'||!gitaChapterOneStudyEn[i][j].trim())missing.push({id:'gita-1-'+(i+1),field,profile:'en',reason:'English translation not yet authored'});
   });
  }
- return {module:'scriptures',profileFields:['te','en','hybrid'],passageRecords:passages.length,chapterOneVerses:gitaChapterOneStudy.length,chapterOneEnglishTranslatedVerses:gitaChapterOneStudyEn.filter(Boolean).length,missing};
+ return {
+  module:'scriptures',profileFields:['te','en','hybrid'],
+  collectionRecords:collections.length,topicRecords:topics.length,storyRecords:stories.length,glossaryRecords:glossary.length,
+  passageRecords:passages.length,chapterRecords:chapters.length,chapterOneVerses:gitaChapterOneStudy.length,
+  chapterOneEnglishTranslatedVerses:gitaChapterOneStudyEn.filter(Boolean).length,
+  checkedProfileFields:collections.length*3+topics.length*2+stories.length*2+glossary.length*2+passages.length*2+chapters.length,
+  missing
+ };
 })();
 })();
