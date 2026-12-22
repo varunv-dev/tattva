@@ -2365,3 +2365,18 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .inner-page .with-back-arrow>.screen-heading-content{flex:1;min-width:0;margin:0!important;padding:0!important}
 .inner-page .with-back-arrow>.screen-heading-content h1{margin-top:0}
 .inner-page .mantra-reader-heading>div{margin:0!important}
+
+
+/* Align the shared arrow to the page's left edge; keep the title immediately beside it. */
+.inner-page .pooja-reader-heading,
+.inner-page .mantra-reader-heading,
+.inner-page .scripture-reader-heading,
+.inner-page .with-back-arrow{
+  margin-left:-21px!important;width:calc(100% + 21px);
+}
+@media(min-width:700px){
+  .inner-page .pooja-reader-heading,
+  .inner-page .mantra-reader-heading,
+  .inner-page .scripture-reader-heading,
+  .inner-page .with-back-arrow{margin-left:-30px!important;width:calc(100% + 30px)}
+}
