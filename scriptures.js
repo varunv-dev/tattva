@@ -46,6 +46,48 @@ const stories=[
 {id:'nachiketa',title:'Nachiketa’s questions',source:'Katha Upanishad',desc:'A young seeker asks Yama about what lies beyond death and learns to distinguish lasting wisdom from passing pleasures.'}
 ];
 const keyProgress='tattva-scripture-progress',keyBookmarks='tattva-scripture-bookmarks';
+
+const scriptureDescriptionsTe={
+ collection:{
+  'bhagavad-gita':'శ్రీకృష్ణుడు, అర్జునునికి కర్తవ్యం, వివేకం, భక్తి, ధ్యానం మరియు ఆత్మజ్ఞానం గురించి అందించిన ఉపదేశాల సంభాషణ.',
+  upanishads:'ఆత్మ, పరమసత్యం, జ్ఞానం మరియు మోక్షాన్ని పరిశీలించే తాత్విక బోధనలు. ముఖ్య ఉపనిషత్తుల ఎంపికతో ప్రారంభించండి.',
+  ramayana:'శ్రీరాముని జీవితం మరియు ధర్మం, ధైర్యం, నిబద్ధత, కరుణ, నిజాయితీని ప్రతిబింబించే పాత్రల కథ.',
+  mahabharata:'కుటుంబం, బాధ్యత, నైతిక సంక్లిష్టతల మహాకావ్యం. క్లిష్ట పరిస్థితుల్లో ధర్మాన్ని వివేకంతో గుర్తించే బోధనలు ఇందులో ఉన్నాయి.',
+  puranas:'దైవకథలు, సృష్టి విశేషాలు, భక్తి సంప్రదాయాలు మరియు వివిధ దైవ స్వరూపాలకు సంబంధించిన బోధనల విస్తృత సంప్రదాయం.',
+  vedas:'ఋగ్వేదం, యజుర్వేదం, సామవేదం, అథర్వవేదం పరిచయం; ఎంపిక చేసిన మంత్రాలు మరియు వాటి వివరణలు.'
+ },
+ topic:{
+  dharma:'సందర్భానుసారంగా ధర్మబద్ధమైన ప్రవర్తన, బాధ్యత మరియు వివేకంతో నిర్ణయం తీసుకోవడం.',
+  karma:'చర్య, ఉద్దేశం మరియు మన బాధ్యతల మధ్య సంబంధం.',
+  bhakti:'దైవభక్తి, శరణాగతి మరియు ప్రేమతో కూడిన స్మరణ.',
+  jnana:'ఆత్మపరిశీలన, అభ్యాసం మరియు వివేకంతో సత్యాన్ని తెలుసుకోవడం.',
+  atma:'ఆత్మ స్వరూపం మరియు అంతరంగ అవగాహన కోసం చేసే అన్వేషణ.',
+  moksha:'విముక్తి, జ్ఞానం మరియు ఆధ్యాత్మిక పరిపూర్ణత.',
+  samatva:'మారుతున్న పరిస్థితుల మధ్య అంతరంగ స్థిరత్వాన్ని నిలుపుకోవడం.',
+  'self-discipline':'నిరంతర ప్రయత్నం, క్రమశిక్షణ మరియు అవగాహనతో కూడిన అలవాట్లు.'
+ },
+ story:{
+  'rama-dharma':'కష్టమైన వ్యక్తిగత నిర్ణయం ధర్మం, నిబద్ధత మరియు కుటుంబం పట్ల శ్రద్ధను ఎలా ప్రతిబింబిస్తుందో పరిశీలించండి. ఇది అధ్యయన సారాంశం మాత్రమే; మూల కాండానికి ప్రత్యామ్నాయం కాదు.',
+  'bharata-paduka':'వినయం మరియు బాధ్యతకు సంబంధించిన కథ. భరతుడు సింహాసనాన్ని స్వాధీనం చేసుకోకుండా శ్రీరాముని పాదుకలను గౌరవించి, బాధ్యతను సేవాభావంతో స్వీకరిస్తాడు.',
+  'vidura-wisdom':'ఆత్మనిగ్రహం, సత్సాంగత్యం, సత్యవచనం మరియు బాధ్యతాయుత నాయకత్వంపై విదురుని హితవచనాల ఎంపిక.',
+  nachiketa:'యముని వద్దకు వెళ్లిన నచికేతుడు మరణానంతర సత్యం గురించి ప్రశ్నించి, శాశ్వతమైన జ్ఞానాన్ని తాత్కాలిక భోగాల నుంచి వేరు చేయడం నేర్చుకుంటాడు.'
+ },
+ glossary:{
+  Dharma:'నిలబెట్టేది లేదా పోషించేది అనే భావం. సందర్భాన్ని బట్టి కర్తవ్యం, నైతిక క్రమం మరియు ధర్మబద్ధమైన ప్రవర్తనను సూచిస్తుంది.',
+  Karma:'చర్య మరియు దాని ఫలితాలు; అలాగే వ్యక్తి ఉద్దేశపూర్వకంగా చేసే కార్యం.',
+  Yoga:'సమన్వయం, స్థిరత్వం మరియు ఆధ్యాత్మిక సాధనకు సంబంధించిన క్రమశిక్షణ లేదా మార్గం.',
+  Atman:'ఆత్మ లేదా స్వరూపం. వేదాంత సంప్రదాయాల ప్రకారం దీని స్వభావానికి వివిధ వివరణలు ఉన్నాయి.',
+  Brahman:'ఉపనిషత్తులు, వేదాంత సంప్రదాయాల్లో పరమసత్యాన్ని సూచించే పదం; వివిధ తాత్విక పాఠశాలలు దీనిని భిన్నంగా వివరిస్తాయి.',
+  Moksha:'బంధనాల నుంచి విముక్తి. దాని స్వరూపాన్ని సంప్రదాయాలు తమ తమ దృష్టితో వివరిస్తాయి.',
+  Bhakti:'దైవంపై ప్రేమతో కూడిన భక్తి, అంకితభావం.',
+  Jnana:'జ్ఞానం లేదా అంతర్దృష్టి; ఆధ్యాత్మిక సందర్భంలో విముక్తికి దారితీసే అవగాహన.'
+ }
+};
+function scriptureDescription(section,id,englishValue){
+ const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
+ return lang==='te'?(scriptureDescriptionsTe[section]?.[id]||englishValue):englishValue;
+}
+
 function progress(){try{return JSON.parse(localStorage.getItem(keyProgress)||'{}')}catch(_){return {}}}
 function bookmarks(){try{return new Set(JSON.parse(localStorage.getItem(keyBookmarks)||'[]'))}catch(_){return new Set()}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -76,11 +118,11 @@ function renderText(id){
  const items=passages.filter(p=>p.text===id);let body='';
  if(id==='bhagavad-gita'){
   body='<section class="scripture-section"><div class="scripture-section-heading"><h2>18 chapters</h2></div><div class="scripture-chapter-list">'+chapters.map((ch,i)=>'<button class="scripture-chapter-row" data-scripture-route="chapter/'+(i+1)+'"><span class="scripture-chapter-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>Chapter '+(i+1)+': '+ch[0]+'</strong><small>'+ch[1]+'</small></span><span class="entry-arrow">›</span></button>').join('')+'</div></section>';
- }else body='<section class="scripture-section"><div class="scripture-section-heading"><h2>About this text</h2><span>Introduction</span></div><p class="scripture-intro-copy">'+c.desc+'</p></section>';
+ }else body='<section class="scripture-section"><div class="scripture-section-heading"><h2>About this text</h2><span>Introduction</span></div><p class="scripture-intro-copy">'+scriptureDescription('collection',c.id,c.desc)+'</p></section>';
  if(id==='bhagavad-gita')body+='<section class="scripture-section"><div class="scripture-section-heading"><h2>Selected verses</h2><span>Study by chapter</span></div><button class="scripture-open-section" data-scripture-route="selected-verses/all"><span><strong>Open selected verses</strong><small>Read and reflect on featured shlokas</small></span><b>›</b></button></section>';else body+='<section class="scripture-section"><div class="scripture-section-heading"><h2>Featured passages</h2><span>'+items.length+' passages</span></div>'+(items.length?items.map(p=>card(p)).join(''):'<div class="scripture-coming-soon"><strong>Selected passages are being prepared</strong><p>We will add source-checked text, Telugu meaning and explanations progressively.</p></div>')+'</section>';
  if(id==='upanishads')body+='<section class="scripture-section"><h2>Begin with</h2><p class="scripture-intro-copy">Isha, Kena, Katha, Mundaka and Taittiriya Upanishads. Passages will identify their recension and source where relevant.</p></section>';
  if(['ramayana','mahabharata','puranas','vedas'].includes(id))body+='<section class="scripture-section"><h2>Reading plan</h2><p class="scripture-intro-copy">This collection begins with selected episodes and introductory material. We will add source-specific chapters and passages progressively rather than presenting summaries as the complete original text.</p></section>';
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURES · READING LIBRARY',c.title,c.sub,'#category/scripture','<strong>About '+esc(c.title)+'</strong><p>'+esc(c.desc)+'</p>')+body+'</section>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURES · READING LIBRARY',c.title,c.sub,'#category/scripture','<strong>About '+esc(c.title)+'</strong><p>'+esc(scriptureDescription('collection',c.id,c.desc))+'</p>')+body+'</section>';
 }
 
 const gitaChapterOneLabels=["ధృతరాష్ట్రుని ప్రశ్న","దుర్యోధనుడు పాండవ సైన్యాన్ని చూడటం","పాండవ పక్షంలోని మహారథులు","పాండవ పక్షంలోని వీరులు","పాండవ పక్షంలోని వీరుల పేర్లు","మహారథుల పరిచయం","దుర్యోధనుడు ద్రోణునితో మాట్లాడటం","కౌరవ పక్షంలోని నాయకులు","యుద్ధానికి సిద్ధమైన వీరులు","రెండు సైన్యాల బలంపై దుర్యోధనుని మాట","భీష్ముని రక్షించమని ఆదేశం","భీష్ముడు శంఖం పూరించడం","యుద్ధ వాద్యాల నాదం","కృష్ణుడు, అర్జునుడు శంఖనాదం చేయడం","పంచజన్యం, దేవదత్తం, పౌండ్రం","యుధిష్ఠిరుడు, నకులుడు, సహదేవుడు","పాండవ పక్షంలోని ఇతర వీరులు","ద్రుపదుడు, ద్రౌపదేయులు శంఖాలు పూరించడం","శంఖనాదం ప్రభావం","అర్జునుడు గాండీవం ఎత్తడం","రథాన్ని మధ్యలో నిలపమని అర్జునుని కోరిక","ఎవరితో యుద్ధం చేయాలో చూడాలనే కోరిక","దుర్యోధనుని పక్షాన నిలిచినవారిని చూడటం","కృష్ణుడు రథాన్ని మధ్యలో నిలపడం","కురువంశీయులను చూడమని కృష్ణుని మాట","బంధువులు, గురువులు, స్నేహితులను చూడటం","రెండు పక్షాల్లోని బంధువులను గుర్తించడం","అర్జునునిలో కరుణ, విషాదం","శరీరంలో కలిగిన వణుకు","గాండీవం చేతి నుంచి జారిపోవడం","అశుభ సూచనలు కనిపిస్తున్నాయని అర్జునుని మాట","విజయం, రాజ్యం, సుఖాలపై ఆసక్తి లేకపోవడం","ఎవరి కోసం రాజ్యం కోరారో వారే ఎదురుగా ఉండటం","బంధువుల జాబితా","బంధువులను చంపాలనే కోరిక లేకపోవడం","చంపడంలో ఆనందం లేదని అర్జునుని మాట","బంధువులను చంపి సంతోషంగా ఉండలేమని వాదన","లోభం వల్ల ధర్మదోషాన్ని చూడకపోవడం","కుటుంబ నాశనంలోని దోషాన్ని గుర్తించడం","కుటుంబ ధర్మాలు నశించడం","అధర్మం పెరిగితే కుటుంబంపై ప్రభావం","వర్ణసంకరం, పితృకర్మలపై ఆందోళన","కుటుంబ, సామాజిక ఆచారాలు నశించడం","కుటుంబ ధర్మాలు నశించినవారి గతి","రాజ్యసుఖాల కోసం పాపకార్యానికి సిద్ధమయ్యామనే విచారం","ఆయుధం లేకుండా మరణించడమే మేలని అర్జునుని మాట","అర్జునుడు విల్లు విడిచి రథంలో కూర్చోవడం"];
@@ -133,16 +175,16 @@ function renderTopic(id){
  const t=topics.find(x=>x.id===id);if(!t)return renderHome();
  currentRoute={type:'scripture-topic',id};setNavigation('library');
  const items=passages.filter(p=>t.links.includes(p.id));
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('EXPLORE BY TOPIC',t.title,t.te,'#category/scripture','<strong>About this topic</strong><p>'+esc(t.desc)+'</p>')+'<section class="scripture-section">'+items.map(p=>card(p)).join('')+'</section></section>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('EXPLORE BY TOPIC',t.title,t.te,'#category/scripture','<strong>About this topic</strong><p>'+esc(scriptureDescription('topic',t.id,t.desc))+'</p>')+'<section class="scripture-section">'+items.map(p=>card(p)).join('')+'</section></section>';
 }
 function renderStory(id){
  const s=stories.find(x=>x.id===id);if(!s)return renderHome();
  currentRoute={type:'scripture-story',id};setNavigation('library');
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('STORIES WITH WISDOM',s.title,s.source,'#category/scripture','<strong>About this story</strong><p>'+esc(s.desc)+'</p>')+'<p class="scripture-editorial-note">This is a brief learning summary. Episode details can differ between regional recensions and translations; consult the cited source text for the full account.</p></section>';
+ main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('STORIES WITH WISDOM',s.title,s.source,'#category/scripture','<strong>About this story</strong><p>'+esc(scriptureDescription('story',s.id,s.desc))+'</p>')+'<p class="scripture-editorial-note">This is a brief learning summary. Episode details can differ between regional recensions and translations; consult the cited source text for the full account.</p></section>';
 }
 function renderGlossary(){
  window.currentRoute={type:'scripture-glossary'};window.setNavigation('library');
- window.main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · GLOSSARY','Sanskrit word meanings','Understand key ideas used across the scriptures.','#category/scripture','<strong>About this glossary</strong><p>These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.</p>')+'<div class="scripture-glossary-list">'+glossary.map(x=>'<article><div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div><p>'+x[2]+'</p></article>').join('')+'</div></section>';
+ window.main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('SCRIPTURE STUDY · GLOSSARY','Sanskrit word meanings','Understand key ideas used across the scriptures.','#category/scripture','<strong>About this glossary</strong><p>These are introductory meanings. A Sanskrit term can carry different shades of meaning depending on its context and philosophical tradition.</p>')+'<div class="scripture-glossary-list">'+glossary.map(x=>'<article><div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div><p>'+scriptureDescription('glossary',x[0],x[2])+'</p></article>').join('')+'</div></section>';
 }
 function renderBookmarks(){
  currentRoute={type:'scripture-bookmarks'};setNavigation('library');
