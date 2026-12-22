@@ -417,12 +417,9 @@ function renderHomePanchanga() {
       setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
-      setText('homeTithi','లభ్యం కాదు');
-      setText('homeTithiEnglish','Unavailable');
-      setText('homeNakshatra','లభ్యం కాదు');
-      setText('homeNakshatraEnglish','Unavailable');
-      setText('homeMasa','లభ్యం కాదు');
-      setText('homeMasaEnglish','Unavailable');
+      setHomePanchangaValue('homeTithi','homeTithiEnglish','లభ్యం కాదు','Unavailable');
+      setHomePanchangaValue('homeNakshatra','homeNakshatraEnglish','లభ్యం కాదు','Unavailable');
+      setHomePanchangaValue('homeMasa','homeMasaEnglish','లభ్యం కాదు','Unavailable');
       setText('homeVara','—');
       setText('homeVaraEnglish','—');
       setText('homePanchangaNote','Panchangam could not be loaded. Connect to the internet and reopen this page; no estimated values are shown.');
@@ -515,9 +512,10 @@ function renderHomeFestival(date = new Date()) {
   const dateKey = getIndiaDateKey(date);
   const summary = document.getElementById('homeFestivalSummary');
   if (!summary) return;
+  const englishPrimary=getContentLanguage()==='en';
   setText('homeFestivalKicker','FESTIVAL');
-  setText('homeFestivalTelugu','—');
-  setText('homeFestivalEnglish','Loading calendar…');
+  setText('homeFestivalTelugu',englishPrimary?'Loading calendar…':'—');
+  setText('homeFestivalEnglish',englishPrimary?'పంచాంగం':'Loading calendar…');
 
   if (!homeFestivalCalendarPromise) {
     homeFestivalCalendarPromise = fetch('./data/festivals-2026-27.json')
@@ -541,8 +539,8 @@ function renderHomeFestival(date = new Date()) {
 
     if (!nextEvent) {
       setText('homeFestivalKicker','FESTIVAL');
-      setText('homeFestivalTelugu','పంచాంగం');
-      setText('homeFestivalEnglish','No listing available');
+      setText('homeFestivalTelugu',englishPrimary?'Panchangam':'పంచాంగం');
+      setText('homeFestivalEnglish',englishPrimary?'పంచాంగం':'No listing available');
       summary.title = 'No festival listing is available for this date in the current calendar.';
       return;
     }
@@ -562,9 +560,10 @@ function renderHomeFestival(date = new Date()) {
     summary.title = nextEvent.telugu + ' · ' + nextEvent.name + ' · ' + nextEvent.date;
   }).catch(() => {
     if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    const englishPrimary=getContentLanguage()==='en';
     setText('homeFestivalKicker','FESTIVAL');
-    setText('homeFestivalTelugu','పంచాంగం');
-    setText('homeFestivalEnglish','Calendar unavailable');
+    setText('homeFestivalTelugu',englishPrimary?'Calendar unavailable':'పంచాంగం');
+    setText('homeFestivalEnglish',englishPrimary?'పంచాంగం':'Calendar unavailable');
     summary.title = 'Festival calendar could not be loaded.';
   });
 }
