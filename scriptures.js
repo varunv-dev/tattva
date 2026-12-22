@@ -97,23 +97,13 @@ function renderChapterOneVerse(v){
  v=Number(v);if(v<1||v>47)return renderChapter(1);
  const i=v-1,entry=gitaChapterOneStudy[i],sanskrit=gitaChapterOneSanskrit[i];
  currentRoute={type:'scripture-gita1-verse',verse:v};setNavigation('library');
- const prev=v>1?'<a class="scripture-verse-text-link" href="#scripture-gita1/'+(v-1)+'" data-scripture-route="gita1/'+(v-1)+'">‹ మునుపటి శ్లోకం · 1.'+(v-1)+'</a>':'<span></span>';
+ const prev=v>1?'<a class="scripture-verse-text-link" href="#scripture-gita1/'+(v-1)+'" data-scripture-route="gita1/'+(v-1)+'">‹ મునుపటి శ్లోకం · 1.'+(v-1)+'</a>':'<span></span>';
  const next=v<47?'<a class="scripture-verse-text-link" href="#scripture-gita1/'+(v+1)+'" data-scripture-route="gita1/'+(v+1)+'">తదుపరి శ్లోకం · 1.'+(v+1)+' ›</a>':'<span></span>';
  const names=['పదార్థం','సరళ భావం','విశద వివరణ','ఈ శ్లోకం మనకు సూచించేది'];
  const accordions=names.map((name,j)=>'<details class="scripture-verse-accordion"><summary><span><strong>'+name+'</strong></span><b>＋</b></summary><div class="scripture-verse-accordion-body"><p class="scripture-intro-copy">'+entry[j]+'</p></div></details>').join('');
- const sanskritHtml='<p class="scripture-sanskrit">'+sanskrit.replace(/\n/g,'<br>')+'</p>';
+ const sanskritHtml='<p class="scripture-sanskrit">'+sanskrit+'</p>';
  const transliteration='<p class="scripture-telugu-verse">'+gitaTeluguTransliteration(sanskrit)+'</p>';
  main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('భగవద్గీత · అధ్యాయం 1','శ్లోకం 1.'+v,gitaChapterOneSpeakers[i]+' · '+gitaChapterOneLabels[i],'#scripture-chapter/1','<strong>అర్జున విషాద యోగం</strong><p>ఈ అధ్యాయం కురుక్షేత్రంలో అర్జునుడు ఎదుర్కొన్న నైతిక, భావోద్వేగ సంక్షోభాన్ని వివరిస్తుంది. ప్రతి శ్లోకాన్ని దాని సందర్భంలో చదివి, మన జీవితానికి వర్తించే బోధను పరిశీలించండి.</p>')+'<section class="scripture-section"><details class="scripture-verse-accordion" open><summary><span><strong>సంస్కృత శ్లోకం</strong></span><b>−</b></summary><div class="scripture-verse-accordion-body">'+sanskritHtml+'</div></details><details class="scripture-verse-accordion"><summary><span><strong>తెలుగు లిప్యంతరీకరణ</strong></span><b>＋</b></summary><div class="scripture-verse-accordion-body">'+transliteration+'</div></details>'+accordions+'</section><nav class="scripture-section scripture-verse-navigation" aria-label="Verse navigation">'+prev+next+'</nav></section>';
-}
-
- v=Number(v);if(v<1||v>47)return renderChapter(1);
- currentRoute={type:'scripture-gita1-verse',verse:v};setNavigation('library');
- const prev=v>1?'<button class="scripture-open-section" data-scripture-route="gita1/'+(v-1)+'"><span><small>మునుపటి శ్లోకం</small><strong>శ్లోకం 1.'+(v-1)+'</strong></span><b>‹</b></button>':'<span></span>';
- const next=v<47?'<button class="scripture-open-section" data-scripture-route="gita1/'+(v+1)+'"><span><small>తదుపరి శ్లోకం</small><strong>శ్లోకం 1.'+(v+1)+'</strong></span><b>›</b></button>':'<span></span>';
- const sections=['తెలుగు లిప్యంతరీకరణ','పదార్థం','సరళ భావం','విశద వివరణ','ఈ శ్లోకం మనకు సూచించేది'];
- const accordions=sections.map(x=>'<details class="scripture-verse-accordion"><summary><span><strong>'+x+'</strong></span><b>＋</b></summary><div class="scripture-verse-accordion-body"><p class="scripture-intro-copy">ఈ భాగానికి సంబంధించిన మూలాధారాలతో పరిశీలించిన తెలుగు వివరణను చేర్చుతున్నాము.</p></div></details>').join('');
- const sanskrit=v===1?'<p class="scripture-sanskrit">धृतराष्ट्र उवाच ।<br>धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।<br>मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥ १ ॥</p>':'<p class="scripture-intro-copy">ఈ శ్లోకానికి సంబంధించిన సంస్కృత పాఠాన్ని మూలపాఠంతో సరిపోల్చి చేర్చుతున్నాము.</p>';
- main.innerHTML='<section class="inner-page scripture-page">'+scriptureHeader('భగవద్గీత · అధ్యాయం 1','శ్లోకం 1.'+v,gitaChapterOneSpeakers[v-1]+' · '+gitaChapterOneLabels[v-1],'#scripture-chapter/1','<strong>అర్జున విషాద యోగం</strong><p>శ్లోక పాఠం, పదార్థం మరియు వివరణలను మూలగ్రంథంతో సరిపోల్చి క్రమంగా సమకూరుస్తున్నాము.</p>')+'<section class="scripture-section"><details class="scripture-verse-accordion" open><summary><span><strong>సంస్కృత శ్లోకం</strong></span><b>−</b></summary><div class="scripture-verse-accordion-body">'+sanskrit+'</div></details>'+accordions+'</section><div class="scripture-section scripture-verse-navigation">'+prev+next+'</div></section>';
 }
 function renderChapter(n){
  n=Number(n);const ch=chapters[n-1];if(!ch)return renderText('bhagavad-gita');
