@@ -5,6 +5,20 @@
 **Status:** Implementation in progress on `development`; structured localization foundation, Scripture localization, Daily Sadhana localization and the first Hybrid consistency correction pass are implemented. Visual verification and the broader app-wide audit remain pending.  
 **Scope:** Establish a complete, extensible language foundation without disturbing existing content, navigation, structure, visual design or user data.
 
+## Step 5 — App-wide localization audit
+
+- [x] Inspect shared navigation, Settings, Search UI, Pooja controls, Mantra pages, Bhajana pages and Panchangam entry points.
+- [x] Identify async-rendered menu content that was inserted after the initial interface-translation pass.
+- [x] Apply interface translations to the Mantra page shell and asynchronously populated Mantra menus/lists.
+- [x] Localize the Mantra library and Mantra category headings for English mode while preserving Telugu/Hybrid presentation.
+- [x] Localize Pooja section-list toolbar and completion labels without modifying protected Pooja source text.
+- [ ] Complete the remaining screen-by-screen English/Telugu/Hybrid audit and correct any uncovered UI strings.
+- [ ] Verify Search UI in all profiles; bilingual/transliteration matching remains assigned to the dedicated Search Enhancement phase.
+- [ ] Recheck protected Sanskrit, Mantra, Bhajana and Pooja source content against `main`.
+- [ ] User visual verification across all audited screens.
+
+**Step 5 status:** First code audit and targeted corrections are in progress on `development`; visual verification and full regression remain pending.
+
 ## Step 4 — Hybrid consistency audit
 
 - [x] Compare Scripture Hybrid output against the original `main` presentation.
