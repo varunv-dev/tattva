@@ -1852,12 +1852,22 @@ body:has(.pooja-section-page){padding-bottom:0}
 .sadhana-progress-track{height:7px;margin-top:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .sadhana-progress-track i{display:block;height:100%;border-radius:9px;background:var(--gold)}
 .sadhana-my-list{display:flex;flex-direction:column;gap:7px}
-.sadhana-my-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.sadhana-my-row input{width:18px;height:18px;accent-color:var(--gold)}
-.sadhana-my-row>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.sadhana-my-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sadhana-my-row input{width:18px;height:18px;flex:none;accent-color:var(--gold)}
+.sadhana-my-open{display:flex;flex:1;min-width:0;align-items:center;gap:10px;padding:2px 0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.sadhana-my-open>span:first-child{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.sadhana-my-open:disabled{opacity:1;cursor:default}
 .sadhana-my-row strong{font-size:13px;color:var(--ink)}
 .sadhana-my-row small{font-size:10px;color:var(--muted)}
-.sadhana-my-row button{border:0;background:transparent;color:var(--muted);font-size:21px;padding:4px 8px}
+.sadhana-my-arrow{color:var(--muted);font-size:22px;line-height:1}
+.sadhana-manage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;margin:2px 0 8px}
+.sadhana-manage-bar>span{font-size:11px;color:var(--muted)}
+.sadhana-manage-bar>div{display:flex;align-items:center;gap:12px}
+.sadhana-manage-button,.sadhana-manage-cancel{border:0;background:transparent;color:var(--gold);font:inherit;font-size:12px;font-weight:600;padding:5px 2px;cursor:pointer}
+.sadhana-manage-button{border-bottom:1px solid currentColor}
+.sadhana-manage-cancel{color:var(--muted)}
+.sadhana-remove-selected{border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.sadhana-remove-selected:disabled{opacity:.42;cursor:default}
 .sadhana-empty{text-align:center;padding:26px 16px;border:1px dashed var(--line);border-radius:14px}
 .sadhana-empty>span{font-size:30px}
 .sadhana-empty strong{display:block;margin:8px 0;color:var(--ink)}
@@ -2176,8 +2186,6 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .scripture-glossary-list strong{font-size:15px}
 .scripture-glossary-list small{font-family:"Noto Sans Telugu",sans-serif;color:var(--gold);font-size:12px}
 .scripture-glossary-list p{margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.85}
-.scripture-progress-track{height:5px;margin:-2px 0 12px;overflow:hidden;border-radius:9px;background:var(--surface-2)}
-.scripture-progress-track span{display:block;height:100%;border-radius:9px;background:var(--gold);transition:width .2s ease}
 
 .scripture-telugu-verse{margin:0 0 8px;color:var(--ink);font-family:"Noto Sans Telugu",sans-serif;font-size:19px;line-height:2;text-align:center}
 .scripture-english{margin-top:10px;border-top:1px solid var(--line)}
@@ -2257,4 +2265,118 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .topbar{
   height:calc(72px + env(safe-area-inset-top));
   padding-top:env(safe-area-inset-top);
+}
+
+/* Simple text navigation between Bhagavad Gita Chapter 1 verses */
+.scripture-verse-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.scripture-verse-text-link{display:inline-block;color:var(--gold);font-size:13px;font-weight:600;text-decoration:none;padding:8px 0}
+.scripture-verse-text-link:focus-visible{text-decoration:underline;outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+
+
+/* TATTVA shared back control — one visible, consistent mobile touch target. */
+.back-link,
+.pooja-reader-back,
+.inner-page .with-back-arrow>.back-link,
+.pooja-reader-heading>.pooja-reader-back,
+.sadhana-page .pooja-reader-heading>.pooja-reader-back,
+.scripture-reader-heading .pooja-reader-back{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  max-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid var(--line)!important;
+  border-radius:50%!important;
+  background:var(--surface)!important;
+  color:var(--green)!important;
+  font-family:var(--font-body)!important;
+  font-size:27px!important;
+  font-weight:500!important;
+  line-height:1!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-link span,
+.pooja-reader-back span,
+.scripture-reader-heading .pooja-reader-back span,
+.sadhana-page .pooja-reader-heading>.pooja-reader-back span{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font-family:var(--font-body)!important;
+  font-size:27px!important;
+  font-weight:400!important;
+  line-height:1!important;
+}
+.back-link:focus-visible,
+.pooja-reader-back:focus-visible{
+  outline:2px solid var(--gold)!important;
+  outline-offset:3px!important;
+}
+.inner-page .with-back-arrow{align-items:center;gap:10px}
+.pooja-reader-heading{gap:10px}
+
+
+/* Plain, unframed back arrow across all reader and inner-page headers */
+.pooja-reader-heading .pooja-reader-back,
+.inner-page .back-link,
+.inner-page .with-back-arrow>.back-link,
+.scripture-reader-heading .pooja-reader-back,
+.sadhana-page .pooja-reader-heading>.pooja-reader-back{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;outline-offset:3px;width:24px;min-width:24px;height:34px;
+  padding:0!important;color:var(--gold);appearance:none;-webkit-appearance:none;
+}
+.pooja-reader-heading .pooja-reader-back span{font-size:32px;font-weight:300;line-height:1}
+.inner-page .back-link{gap:4px}
+.inner-page .back-link span{font-size:25px;font-weight:300;line-height:1}
+
+
+/* Shared TATTVA header: Puja Vidhanam template — flush-left plain chevron, title immediately beside it. */
+.inner-page .pooja-reader-heading,
+.inner-page .mantra-reader-heading,
+.inner-page .mantra-page-heading.with-back-arrow,
+.inner-page .page-intro.with-back-arrow,
+.inner-page .detail-heading.with-back-arrow,
+.inner-page .pc-page-heading.with-back-arrow{
+  display:flex;align-items:center;justify-content:flex-start;gap:0!important;
+}
+.inner-page .pooja-reader-heading>.pooja-reader-back,
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .with-back-arrow>.back-link{
+  display:inline-flex;align-items:center;justify-content:flex-start;flex:0 0 30px;
+  width:30px;min-width:30px;height:34px;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--gold)!important;font-family:Georgia,serif;
+  font-size:32px;font-weight:300;line-height:1;appearance:none;-webkit-appearance:none;
+}
+.inner-page .pooja-reader-heading>.pooja-reader-back span{font-size:32px;font-weight:300;line-height:1}
+.inner-page .mantra-reader-heading>.mantra-reader-back{font-size:32px;font-weight:300;line-height:1}
+.inner-page .with-back-arrow>.screen-heading-content{flex:1;min-width:0;margin:0!important;padding:0!important}
+.inner-page .with-back-arrow>.screen-heading-content h1{margin-top:0}
+.inner-page .mantra-reader-heading>div{margin:0!important}
+
+
+/* Align the shared arrow to the page's left edge; keep the title immediately beside it. */
+.inner-page .pooja-reader-heading,
+.inner-page .mantra-reader-heading,
+.inner-page .scripture-reader-heading,
+.inner-page .with-back-arrow{
+  margin-left:-21px!important;width:calc(100% + 21px);
+}
+@media(min-width:700px){
+  .inner-page .pooja-reader-heading,
+  .inner-page .mantra-reader-heading,
+  .inner-page .scripture-reader-heading,
+  .inner-page .with-back-arrow{margin-left:-30px!important;width:calc(100% + 30px)}
 }
