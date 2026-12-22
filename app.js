@@ -1128,19 +1128,14 @@ function sadhanaProfileValue(source,translations,language){
 function sadhanaLocalized(practice,field){
  const language=getContentLanguage();
  const source=practice?.[field];
- // Mantras and transliterations are source material, not translated interface content.
  if(field==='mantra'||field==='transliteration')return typeof source==='string'?source:null;
  const translations=TATTVA_SADHANA_TRANSLATIONS[practice?.id]||{};
- const profileRecord={
-  te:sadhanaProfileValue(source,translations.te?.[field]!==undefined?{te:translations.te[field]}:null,'te'),
-  en:sadhanaProfileValue(source,translations.en?.[field]!==undefined?{en:translations.en[field]}:null,'en'),
-  hybrid:typeof source==='string'?source:null
- };
- return window.TattvaLanguage.resolveContent(profileRecord,language);
+ const translated=translations[language]?.[field];
+ if(typeof translated==='string'&&translated.trim())return translated;
+ return typeof source==='string'?source:'';
 }
 function sadhanaGroupLocalized(group,field){
  const language=getContentLanguage();
- const source=group?.[field];
  const key=group?.id;
  const values={
   pratah:{en:{intro:'Pratah Sadhana is a simple, structured way to begin the day with calm, remembrance, gratitude and a good intention. Traditionally, Brahma Muhurta is considered suitable for prayer, meditation and study, but there is no need to force an early wake-up. Practise at a time that supports your health and sleep. Begin with gratitude, remember the Karagre verse and offer respect to the Earth. These are not rigid rules; follow them with devotion in a way that suits your family tradition and daily life.'}},
@@ -1150,12 +1145,7 @@ function sadhanaGroupLocalized(group,field){
   'nitya-karma':{te:{intro:'మీ కుటుంబ మరియు ఆధ్యాత్మిక సంప్రదాయాలకు అనుగుణంగా నిత్య ప్రార్థనలు, భక్తి ఆచరణలను ఎంచుకోండి. కొన్ని వైదిక ఆచారాలకు నిర్దిష్ట సంప్రదాయ నియమాలు ఉంటాయి.'}},
   ahara:{te:{intro:'సమతుల్యమైన, అవగాహనతో కూడిన జీవనశైలికి తోడ్పడే చిన్న, స్థిరమైన అలవాట్లు.'}}
  };
- const profileRecord={
-  te:sadhanaProfileValue(source,values[key]?.te?.[field]!==undefined?{te:values[key].te[field]}:null,'te'),
-  en:sadhanaProfileValue(source,values[key]?.en?.[field]!==undefined?{en:values[key].en[field]}:null,'en'),
-  hybrid:typeof source==='string'?source:null
- };
- return window.TattvaLanguage.resolveContent(profileRecord,language);
+ return values[key]?.[language]?.[field]||group?.[field]||'';
 }
 function auditSadhanaLocalization(){
  const profiles=['te','en','hybrid'];
