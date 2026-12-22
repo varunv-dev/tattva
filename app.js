@@ -245,10 +245,10 @@ function renderDailyContent(date = new Date()) {
   set('dailyWisdomReference',wisdom.reference);
   set('dailyWisdomVerse',wisdom.verse);
   set('dailyWisdomMeaning',wisdom.meaning);
-  set('dailyWisdomReflection',localizedText(wisdom.reflection,wisdom.reflectionEn||''));
+  set('dailyWisdomReflection',localizedText(wisdom.reflection,wisdom.reflectionEn||'',wisdom.reflection));
   set('dailyPracticeSymbol',practice.symbol);
-  set('dailyPracticeTitle',localizedText(practice.titleTe||practice.title,practice.title));
-  set('dailyPracticeDescription',localizedText(practice.descriptionTe||practice.description,practice.description));
+  set('dailyPracticeTitle',localizedText(practice.titleTe||practice.title,practice.title,practice.title));
+  set('dailyPracticeDescription',localizedText(practice.descriptionTe||practice.description,practice.description,practice.description));
   const sankalpam = dailySankalpamEntries[getDailyIndex(dateKey,dailySankalpamEntries.length,2)];
   set('homeSankalpamTelugu',sankalpam.te);
   set('homeSankalpamEnglish',sankalpam.en);
@@ -558,7 +558,7 @@ function renderHomeSadhanaProgress(){
  const done=new Set(progress.date===today?progress.done||[]:[]);
  const completed=entries.filter(practice=>done.has(practice.id)).length;
  const percent=entries.length?Math.round(completed/entries.length*100):0;
- const countText=entries.length?sadhanaUiText(completed+' / '+entries.length+' సాధనలు పూర్తయ్యాయి',completed+' of '+entries.length+' practices completed',completed+' of '+entries.length+' practices completed · సాధనలు పూర్తయ్యాయి'):sadhanaUiText('మీ నిత్య సాధనను రూపొందించండి','Build your daily routine','Build your daily routine');
+ const countText=entries.length?sadhanaUiText(completed+' / '+entries.length+' సాధనలు పూర్తయ్యాయి',completed+' of '+entries.length+' practices completed',completed+' of '+entries.length+' practices completed'):sadhanaUiText('మీ నిత్య సాధనను రూపొందించండి','Build your daily routine','Build your daily routine');
  const message=entries.length?(completed===entries.length?sadhanaUiText('అద్భుతం! ఈ రోజుకు ఎంచుకున్న సాధనలన్నీ పూర్తయ్యాయి.','Wonderful work. Your selected practices are complete for today.','Wonderful work. Your selected practices are complete for today.'):sadhanaUiText('మీ కోసం కొంత సమయం కేటాయించడం రోజును మరింత అవగాహనతో గడపడానికి సహాయపడుతుంది.','A little time for yourself can make the day more mindful.','A little time for yourself can make the day more mindful.')):sadhanaUiText('మీ రోజుకు అనుకూలమైన సాధనలను ఎంచుకుని మీ దినచర్యలో చేర్చుకోండి.','Choose practices that suit your day and make them your own.','Choose practices that suit your day and make them your own.');
  setText('homeSadhanaCount',countText);
  setText('homeSadhanaMessage',message);
