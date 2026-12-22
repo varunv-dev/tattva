@@ -2,8 +2,22 @@
 
 **Project:** TATTVA PWA  
 **Branch:** `development`  
-**Status:** Implementation in progress on `development`; structured localization foundation, Scripture localization and Daily Sadhana localization are implemented, with visual verification and app-wide coverage still pending.  
+**Status:** Implementation in progress on `development`; structured localization foundation, Scripture localization, Daily Sadhana localization and the first Hybrid consistency correction pass are implemented. Visual verification and the broader app-wide audit remain pending.  
 **Scope:** Establish a complete, extensible language foundation without disturbing existing content, navigation, structure, visual design or user data.
+
+## Step 4 — Hybrid consistency audit
+
+- [x] Compare Scripture Hybrid output against the original `main` presentation.
+- [x] Restore original English headings and supporting copy on Scripture passage pages in Hybrid while retaining original Telugu reflection content.
+- [x] Restore original English supporting copy on non-first Bhagavad Gita chapter pages in Hybrid.
+- [x] Restore original English collection introductions for Upanishads and the Ramayana/Mahabharata/Puranas/Vedas reading-plan sections in Hybrid.
+- [x] Restore original bilingual Sadhana category labels and English-first page headings in Hybrid.
+- [x] Restore original Telugu-only Pratah Sadhana guidance content within its original English-headed page layout.
+- [x] Preserve original Hybrid home wisdom and Daily Practice source fields rather than selecting Telugu translations by default.
+- [ ] Visually verify Hybrid on the development preview across Home, Scriptures and Daily Sadhana.
+- [ ] Continue checking Hybrid in Pooja Vidhanam, Mantras, Bhajana Lyrics, Panchangam, Settings and other dynamically rendered screens.
+
+**Step 4 status:** Code corrections are implemented; user visual verification is pending. No changes to `main`.
 
 ## Current implementation notes
 
