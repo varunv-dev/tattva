@@ -520,8 +520,9 @@ window.TattvaScriptureLocalizationAudit=(()=>{
  });
  chapters.forEach((chapter,index)=>check('gita-chapter-'+(index+1),'title',{te:chapter[1],en:chapter[0],hybrid:chapter[0]+' · '+chapter[1]}));
  for(let i=0;i<gitaChapterOneStudy.length;i++){
+  check('gita-1-'+(i+1),'verseLabel',{te:gitaChapterOneLabels[i],en:gitaChapterOneLabelsEn[i],hybrid:gitaChapterOneLabels[i]});
   ['wordMeanings','simpleMeaning','detailedExplanation','practicalReflection'].forEach((field,j)=>{
-   if(typeof gitaChapterOneStudyEn[i]?.[j]!=='string'||!gitaChapterOneStudyEn[i][j].trim())missing.push({id:'gita-1-'+(i+1),field,profile:'en',reason:'English translation not yet authored'});
+   check('gita-1-'+(i+1),field,{te:gitaChapterOneStudy[i]?.[j],en:gitaChapterOneStudyEn[i]?.[j],hybrid:gitaChapterOneStudy[i]?.[j]});
   });
  }
  return {
@@ -529,6 +530,8 @@ window.TattvaScriptureLocalizationAudit=(()=>{
   collectionRecords:collections.length,topicRecords:topics.length,storyRecords:stories.length,glossaryRecords:glossary.length,
   passageRecords:passages.length,chapterRecords:chapters.length,chapterOneVerses:gitaChapterOneStudy.length,
   chapterOneEnglishTranslatedVerses:gitaChapterOneStudyEn.filter(Boolean).length,
+  chapterOneEnglishVerseLabels:gitaChapterOneLabelsEn.filter(Boolean).length,
+  scriptureUiDictionaryEntries:Object.keys(SCRIPTURE_UI_TE).length,
   checkedProfileFields:collections.length*3+topics.length*2+stories.length*2+glossary.length*2+passages.length*2+chapters.length,
   missing
  };
