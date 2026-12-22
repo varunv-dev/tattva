@@ -16,6 +16,10 @@
 - [x] Apply interface translation after asynchronous Mantra reader content is inserted.
 - [x] Validate the shared UI dictionary: all entries have Telugu, English and Hybrid values (zero missing entries).
 - [x] Compare devotional source files against `main`: all six Bhajana lyric modules and the Daily Mantras source are byte-identical; Pooja source differs only in previously added localization data attributes/explanatory-content wrappers, not in this audit's edits.
+- [x] Extend the audit to Panchangam, Search, Library, Favourites, Settings and Bhajana list/reader rendering.
+- [x] Ensure shared interface translation runs after these screens render and after asynchronously loaded Bhajana content is inserted.
+- [x] Add dictionary coverage for the common navigation, Search, Panchangam and Settings labels found in this pass.
+- [ ] Complete a final sweep of dynamic Panchangam result/error/loading labels, navigation drawer and accessibility attributes.
 - [ ] Complete the remaining screen-by-screen English/Telugu/Hybrid audit and correct any uncovered UI strings.
 - [ ] Verify Search UI in all profiles; bilingual/transliteration matching remains assigned to the dedicated Search Enhancement phase.
 - [ ] Recheck protected Sanskrit, Mantra, Bhajana and Pooja source content against `main`.
