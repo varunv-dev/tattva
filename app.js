@@ -640,6 +640,7 @@ function renderLibrary() {
       <div class="library-category-list">${cards}</div>
     </section>`;
   setNavigation('library');
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 
@@ -882,6 +883,7 @@ function renderPanchangam() {
       <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Loading Drik calculations…</strong><p id="panchangaStatusText">Calculating Panchangam for Hyderabad.</p></div></div>
       <p class="data-integrity-note panchanga-method-note">Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad.</p>
     </section>`;
+  window.TattvaLanguage.applyInterfaceTranslations(main);
   const savedSystem=localStorage.getItem('tattva-panchanga-system')||'drik';
   document.getElementById('panchangaSystem').value=savedSystem;
   const dateKey=hyderabadDateKey(panchangaSelectedDate);
@@ -991,6 +993,7 @@ function renderSearch(query='') {
       ${q && !matches.length ? '<p class="page-note">No matching collections yet. Try another word.</p>' : ''}
     </section>`;
   setNavigation('library');
+  window.TattvaLanguage.applyInterfaceTranslations(main);
   document.getElementById('globalSearchInput')?.focus({preventScroll:true});
 }
 
@@ -1465,6 +1468,7 @@ async function renderBhajanList(collectionId) {
       const title = escapeBhajanText(song.title || 'భజన');
       return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong><span class="bhajan-song-number">' + String(index + 1).padStart(2, '0') + '</span>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
     }).join('') || '<p class="page-note">ఈ విభాగంలో ఇంకా భజనలు లేవు.</p>';
+    if(menu) window.TattvaLanguage.applyInterfaceTranslations(menu);
   } catch (_) {
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = '<p class="page-note">భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -1488,6 +1492,7 @@ async function renderBhajanReader(collectionId, index) {
     if (reader) {
       reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics"></div>';
       reader.querySelector('.bhajan-reader-lyrics').textContent = song.lyrics || '';
+      window.TattvaLanguage.applyInterfaceTranslations(reader);
     }
   } catch (_) {
     const reader = document.getElementById('bhajanReaderContent');
@@ -1782,6 +1787,7 @@ function renderSaved() {
       ${entries.length ? '' : '<p class="page-note">Your saved collections will appear here. Tap the heart on any collection to save it.</p>'}
     </section>`;
   setNavigation('saved');
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 document.addEventListener('click', event => {
