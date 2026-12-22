@@ -202,20 +202,70 @@
     "Read guide":{te:"వివరణ చదవండి",en:"Read guide",hybrid:"Read guide"},
     "Your day at a glance":{te:"మీ రోజు ఒక చూపులో",en:"Your day at a glance",hybrid:"Your day at a glance"},
     "Today's Panchangam":{te:"నేటి పంచాంగం",en:"Today's Panchangam",hybrid:"Today's Panchangam"},
+
+    "Ayyappa Pooja Vidhanam":{te:"అయ్యప్ప పూజా విధానం",en:"Ayyappa Pooja Vidhanam",hybrid:"Ayyappa Pooja Vidhanam"},
+    "అయ్యప్ప పూజా విధానం":{te:"అయ్యప్ప పూజా విధానం",en:"Ayyappa Pooja Vidhanam",hybrid:"అయ్యప్ప పూజా విధానం"},
+    "Daily Prarthanas & Mantras":{te:"నిత్య ప్రార్థనలు & మంత్రాలు",en:"Daily Prarthanas & Mantras",hybrid:"Daily Prarthanas & Mantras"},
+    "నిత్య ప్రార్థనలు & మంత్రాలు":{te:"నిత్య ప్రార్థనలు & మంత్రాలు",en:"Daily Prarthanas & Mantras",hybrid:"నిత్య ప్రార్థనలు & మంత్రాలు"},
+    "Devata Gayatri Mantras":{te:"దేవతా గాయత్రీ మంత్రాలు",en:"Devata Gayatri Mantras",hybrid:"Devata Gayatri Mantras"},
+    "దేవతా గాయత్రీ మంత్రాలు":{te:"దేవతా గాయత్రీ మంత్రాలు",en:"Devata Gayatri Mantras",hybrid:"దేవతా గాయత్రీ మంత్రాలు"},
+    "Hanuman Stotrams":{te:"హనుమాన్ స్తోత్రాలు",en:"Hanuman Stotrams",hybrid:"Hanuman Stotrams"},
+    "హనుమాన్ స్తోత్రాలు":{te:"హనుమాన్ స్తోత్రాలు",en:"Hanuman Stotrams",hybrid:"హనుమాన్ స్తోత్రాలు"},
+    "Ayyappa Bhajans":{te:"అయ్యప్ప భజనలు",en:"Ayyappa Bhajans",hybrid:"Ayyappa Bhajans"},
+    "అయ్యప్ప భజనలు":{te:"అయ్యప్ప భజనలు",en:"Ayyappa Bhajans",hybrid:"అయ్యప్ప భజనలు"},
+    "Shiva Bhajans":{te:"శివ భజనలు",en:"Shiva Bhajans",hybrid:"Shiva Bhajans"},
+    "శివ భజనలు":{te:"శివ భజనలు",en:"Shiva Bhajans",hybrid:"శివ భజనలు"},
+    "Ganesh Bhajans":{te:"గణేశ భజనలు",en:"Ganesh Bhajans",hybrid:"Ganesh Bhajans"},
+    "గణేశ భజనలు":{te:"గణేశ భజనలు",en:"Ganesh Bhajans",hybrid:"గణేశ భజనలు"},
+    "Subramanya Bhajans":{te:"సుబ్రహ్మణ్య భజనలు",en:"Subramanya Bhajans",hybrid:"Subramanya Bhajans"},
+    "సుబ్రహ్మణ్య భజనలు":{te:"సుబ్రహ్మణ్య భజనలు",en:"Subramanya Bhajans",hybrid:"సుబ్రహ్మణ్య భజనలు"},
+    "Ammavari Bhajana":{te:"అమ్మవారి భజనలు",en:"Ammavari Bhajana",hybrid:"Ammavari Bhajana"},
+    "అమ్మవారి భజనలు":{te:"అమ్మవారి భజనలు",en:"Ammavari Bhajana",hybrid:"అమ్మవారి భజనలు"},
+    "Rama Bhajans":{te:"రామ భజనలు",en:"Rama Bhajans",hybrid:"Rama Bhajans"},
+    "రామ భజనలు":{te:"రామ భజనలు",en:"Rama Bhajans",hybrid:"రామ భజనలు"},
+    "శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము":{te:"శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము",en:"Sri Ayyappa Swamy Daily Pooja Procedure",hybrid:"శ్రీ అయ్యప్ప స్వామి నిత్య పూజా క్రమము"},
+    "TATTVA · AYYAPPA SWAMY":{te:"తత్త్వ · అయ్యప్ప స్వామి",en:"TATTVA · AYYAPPA SWAMY",hybrid:"TATTVA · AYYAPPA SWAMY"},
+    "A devotional worship guide":{te:"భక్తితో కూడిన పూజా మార్గదర్శిని",en:"A devotional worship guide",hybrid:"A devotional worship guide"},
+    "Traditional worship, explained step by step.":{te:"సాంప్రదాయ పూజా విధానం — ఒక్కో దశను వివరిస్తూ.",en:"Traditional worship, explained step by step.",hybrid:"Traditional worship, explained step by step."},
+    "Telugu devotional songs and lyrics":{te:"తెలుగు భక్తి గీతాలు మరియు సాహిత్యం",en:"Telugu devotional songs and lyrics",hybrid:"Telugu devotional songs and lyrics"},
+    "Telugu devotional songs to Lord Shiva":{te:"శివుని తెలుగు భక్తి గీతాలు",en:"Telugu devotional songs to Lord Shiva",hybrid:"Telugu devotional songs to Lord Shiva"},
+    "Telugu devotional songs to Lord Ganesha":{te:"గణేశుని తెలుగు భక్తి గీతాలు",en:"Telugu devotional songs to Lord Ganesha",hybrid:"Telugu devotional songs to Lord Ganesha"},
+    "Telugu devotional songs to Lord Subramanya":{te:"సుబ్రహ్మణ్యుని తెలుగు భక్తి గీతాలు",en:"Telugu devotional songs to Lord Subramanya",hybrid:"Telugu devotional songs to Lord Subramanya"},
+    "Telugu devotional songs to the Divine Mother":{te:"అమ్మవారి తెలుగు భక్తి గీతాలు",en:"Telugu devotional songs to the Divine Mother",hybrid:"Telugu devotional songs to the Divine Mother"},
+    "Telugu devotional songs to Lord Rama":{te:"శ్రీరాముని తెలుగు భక్తి గీతాలు",en:"Telugu devotional songs to Lord Rama",hybrid:"Telugu devotional songs to Lord Rama"},
     "Search across poojas, mantras, bhajans, scriptures and daily practice.":{te:"పూజలు, మంత్రాలు, భజనలు, గ్రంథాలు మరియు నిత్య సాధనలో వెతకండి.",en:"Search across poojas, mantras, bhajans, scriptures and daily practice.",hybrid:"Search across poojas, mantras, bhajans, scriptures and daily practice."},
   });
+  // Resolve either the canonical English dictionary key or an already-localized
+  // Telugu/English/Hybrid label. Dynamic screens often render their source label
+  // in Telugu, so a one-way English-key lookup is not sufficient.
+  const UI_TRANSLATION_INDEX=(()=>{
+    const index=new Map();
+    Object.entries(UI_DICTIONARY).forEach(([key,entry])=>{
+      index.set(key,entry);
+      ['te','en','hybrid'].forEach(profile=>{
+        const value=entry[profile];
+        if(typeof value==='string'&&!index.has(value))index.set(value,entry);
+      });
+    });
+    return index;
+  })();
+  function resolveInterfaceEntry(value){
+    const exact=String(value??'').trim();
+    return UI_DICTIONARY[exact]||UI_TRANSLATION_INDEX.get(exact)||null;
+  }
   function applyInterfaceTranslations(root=document,language=getLanguage()){
     const scope=root&&root.nodeType?root:document;
+    if(!PROFILES[language])return;
     const isHybrid=language==='hybrid';
     const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
     const nodes=[];
     while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(node=>{
       const parent=node.parentElement;
-      if(!parent||parent.closest('script,style,textarea,input,select,option,[data-no-translate]'))return;
+      if(!parent||parent.closest('script,style,textarea,input,select,option,svg,.pooja-handbook,.mantra-entry,.bhajan-lyrics,[data-no-translate]'))return;
       if(!Object.prototype.hasOwnProperty.call(node,'__tattvaOriginalText'))node.__tattvaOriginalText=node.nodeValue;
       const original=node.__tattvaOriginalText;
-      const entry=UI_DICTIONARY[original.trim()];
+      const entry=resolveInterfaceEntry(original);
       if(!entry)return;
       const translated=isHybrid?original:entry[language];
       if(typeof translated!=='string')return;
@@ -225,10 +275,11 @@
     });
     const elements=scope.querySelectorAll?scope.querySelectorAll('[aria-label],[title],[placeholder]'):[];
     elements.forEach(element=>{
+      if(element.closest('select,option,.pooja-handbook,.mantra-entry,.bhajan-lyrics,[data-no-translate]'))return;
       ['aria-label','title','placeholder'].forEach(attribute=>{
         const current=element.getAttribute(attribute),storage='__tattvaOriginal_'+attribute;
         if(current&&!Object.prototype.hasOwnProperty.call(element,storage))element[storage]=current;
-        const original=element[storage],entry=UI_DICTIONARY[original];
+        const original=element[storage],entry=resolveInterfaceEntry(original);
         if(entry)element.setAttribute(attribute,isHybrid?original:entry[language]);
       });
     });
