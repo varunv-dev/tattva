@@ -267,14 +267,17 @@ function renderChapterOne(){
 }
 function renderChapterOneVerse(v){
  v=Number(v);if(v<1||v>47)return renderChapter(1);
- const i=v-1,entry=gitaChapterOneStudy[i],studyEntry=typeof gitaChapterOneStudyEn!=='undefined'&&gitaChapterOneStudyEn[i]?gitaChapterOneStudyEn[i]:entry,sanskrit=gitaChapterOneSanskrit[i];
+ const i=v-1,entry=gitaChapterOneStudy[i],sanskrit=gitaChapterOneSanskrit[i];
  const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid',english=lang==='en';
  currentRoute={type:'scripture-gita1-verse',verse:v};setNavigation('library');
  const prev=v>1?'<a class="scripture-verse-text-link" href="#scripture-gita1/'+(v-1)+'" data-scripture-route="gita1/'+(v-1)+'">'+(english?'‹ Previous verse · 1.':'‹ మునుపటి శ్లోకం · 1.')+(v-1)+'</a>':'<span></span>';
  const next=v<47?'<a class="scripture-verse-text-link" href="#scripture-gita1/'+(v+1)+'" data-scripture-route="gita1/'+(v+1)+'">'+(english?'Next verse · 1.':'తదుపరి శ్లోకం · 1.')+(v+1)+' ›</a>':'<span></span>';
  const names=english?['Word meanings','Simple meaning','Detailed explanation','Practical reflection']:['పదార్థం','సరళ భావం','విశద వివరణ','ఈ శ్లోకం మనకు సూచించేది'];
  const pending='The English explanation for this verse is being prepared and has not yet been reviewed. The Sanskrit source and Telugu explanation remain available in the Telugu profile.';
- const accordions=names.map((name,j)=>'<details class="scripture-verse-accordion"><summary><span><strong>'+name+'</strong></span><b>＋</b></summary><div class="scripture-verse-accordion-body"><p class="scripture-intro-copy">'+esc(english?(gitaChapterOneStudyEn[i]?.[j]||pending):entry[j])+'</p></div></details>').join('');
+ const accordions=names.map((name,j)=>{
+  const profileValue=window.TattvaLanguage?.resolveContent?window.TattvaLanguage.resolveContent({te:entry[j],en:gitaChapterOneStudyEn[i]?.[j],hybrid:entry[j]},lang):((english?gitaChapterOneStudyEn[i]?.[j]:entry[j])||null);
+  return '<details class="scripture-verse-accordion"><summary><span><strong>'+name+'</strong></span><b>＋</b></summary><div class="scripture-verse-accordion-body"><p class="scripture-intro-copy">'+esc(profileValue|| (english?pending:'ఈ వివరణ ప్రస్తుతం అందుబాటులో లేదు.'))+'</p></div></details>';
+ }).join('');
  const speaker=english?(i===0?'Dhritarashtra':i<=26?'Sanjaya':i<=45?'Arjuna':'Sanjaya'):gitaChapterOneSpeakers[i];
  const about=english?'This chapter explores Arjuna’s moral and emotional crisis at Kurukshetra. Read each verse in context and consider its relevance to human life.':'ఈ అధ్యాయం కురుక్షేత్రంలో అర్జునుడు ఎదుర్కొన్న నైతిక, భావోద్వేగ సంక్షోభాన్ని వివరిస్తుంది. ప్రతి శ్లోకాన్ని దాని సందర్భంలో చదివి, మన జీవితానికి వర్తించే బోధను పరిశీలించండి.';
  const sanskritHtml='<p class="scripture-sanskrit">'+sanskrit+'</p>';
