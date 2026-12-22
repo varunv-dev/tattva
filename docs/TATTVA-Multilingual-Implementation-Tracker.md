@@ -8,7 +8,7 @@
 ## Current implementation notes
 
 - Structured content resolver and language profiles are implemented in `language.js`.
-- Scripture localization has been implemented and is awaiting/under user visual verification.
+- Scripture localization has been implemented and positively visually verified by the user in development.
 - Daily Sadhana localization is implemented on `development`: home, six categories, 24 practice readers, Pratah information page, My Daily Sadhana, progress, management actions, accessibility labels and Surya Namaskara sequence.
 - Daily Sadhana content uses strict profile resolution; missing translations do not silently fall back. The runtime audit reports zero missing localized fields across Telugu, English and Hybrid.
 - Original Sadhana mantras, transliterations and yoga sequence source text were compared against `main` and remain unchanged.
