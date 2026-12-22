@@ -553,22 +553,24 @@ function renderHomeFestival(date = new Date()) {
 }
 
 function renderHomeSadhanaProgress(){
-  const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey();
-  const entries=sadhanaGroups.flatMap(group=>group.practices.filter(practice=>selected.has(practice.id)));
-  const done=new Set(progress.date===today?progress.done||[]:[]);
-  const completed=entries.filter(practice=>done.has(practice.id)).length;
-  const percent=entries.length?Math.round(completed/entries.length*100):0,te=getContentLanguage()==='te';
-  setText('homeSadhanaCount',entries.length?(te?completed+' / '+entries.length+' సాధనలు పూర్తయ్యాయి':completed+' of '+entries.length+' practices completed'):(te?'మీ నిత్య సాధనను రూపొందించండి':'Build your daily routine'));
-  setText('homeSadhanaMessage',entries.length?(completed===entries.length?(te?'అద్భుతం! ఈ రోజుకు ఎంచుకున్న సాధనలన్నీ పూర్తయ్యాయి.':'Wonderful work. Your selected practices are complete for today.'):(te?'మీ కోసం కొంత సమయం కేటాయించడం రోజును మరింత అవగాహనతో గడపడానికి సహాయపడుతుంది.':'A little time for yourself can make the day more mindful.')):(te?'మీ రోజుకు అనుకూలమైన సాధనలను ఎంచుకుని మీ దినచర్యలో చేర్చుకోండి.':'Choose practices that suit your day and make them your own.'));
-  setText('homeSadhanaPercent',percent+(te?'% పూర్తయ్యాయి':'% completed'));
-  const bar=document.getElementById('homeSadhanaProgressBar');if(bar)bar.style.width=percent+'%';
-  const track=document.querySelector('.home-sadhana-progress-track');if(track)track.setAttribute('aria-valuenow',String(percent));
-  const action=document.getElementById('homeSadhanaAction');
-  if(action){
-    action.innerHTML=(entries.length?(te?'సాధన కొనసాగించండి':'Continue Sadhana'):(te?'సాధనలను అన్వేషించండి':'Explore Sadhana'))+' <span>→</span>';
-    if(entries.length){action.removeAttribute('data-open-sadhana');action.setAttribute('data-open-my-sadhana','');}
-    else{action.removeAttribute('data-open-my-sadhana');action.setAttribute('data-open-sadhana','');}
-  }
+ const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey();
+ const entries=sadhanaGroups.flatMap(group=>group.practices.filter(practice=>selected.has(practice.id)));
+ const done=new Set(progress.date===today?progress.done||[]:[]);
+ const completed=entries.filter(practice=>done.has(practice.id)).length;
+ const percent=entries.length?Math.round(completed/entries.length*100):0;
+ const countText=entries.length?sadhanaUiText(completed+' / '+entries.length+' సాధనలు పూర్తయ్యాయి',completed+' of '+entries.length+' practices completed',completed+' of '+entries.length+' practices completed · సాధనలు పూర్తయ్యాయి'):sadhanaUiText('మీ నిత్య సాధనను రూపొందించండి','Build your daily routine','Build your daily routine · మీ నిత్య సాధనను రూపొందించండి');
+ const message=entries.length?(completed===entries.length?sadhanaUiText('అద్భుతం! ఈ రోజుకు ఎంచుకున్న సాధనలన్నీ పూర్తయ్యాయి.','Wonderful work. Your selected practices are complete for today.','Wonderful work. Your selected practices are complete for today · ఈ రోజుకు ఎంచుకున్న సాధనలన్నీ పూర్తయ్యాయి.'):sadhanaUiText('మీ కోసం కొంత సమయం కేటాయించడం రోజును మరింత అవగాహనతో గడపడానికి సహాయపడుతుంది.','A little time for yourself can make the day more mindful.','A little time for yourself can make the day more mindful · మీ కోసం కొంత సమయం కేటాయించండి.')):sadhanaUiText('మీ రోజుకు అనుకూలమైన సాధనలను ఎంచుకుని మీ దినచర్యలో చేర్చుకోండి.','Choose practices that suit your day and make them your own.','Choose practices that suit your day · మీ దినచర్యలో చేర్చుకోండి.');
+ setText('homeSadhanaCount',countText);
+ setText('homeSadhanaMessage',message);
+ setText('homeSadhanaPercent',percent+sadhanaUiText('% పూర్తయ్యాయి','% completed','% completed · పూర్తయ్యాయి'));
+ const bar=document.getElementById('homeSadhanaProgressBar');if(bar)bar.style.width=percent+'%';
+ const track=document.querySelector('.home-sadhana-progress-track');if(track)track.setAttribute('aria-valuenow',String(percent));
+ const action=document.getElementById('homeSadhanaAction');
+ if(action){
+  action.innerHTML=(entries.length?sadhanaUiText('సాధన కొనసాగించండి','Continue Sadhana','Continue Sadhana · సాధన కొనసాగించండి'):sadhanaUiText('సాధనలను అన్వేషించండి','Explore Sadhana','Explore Sadhana · సాధనలను అన్వేషించండి'))+' <span>→</span>';
+  if(entries.length){action.removeAttribute('data-open-sadhana');action.setAttribute('data-open-my-sadhana','');}
+  else{action.removeAttribute('data-open-my-sadhana');action.setAttribute('data-open-sadhana','');}
+ }
 }
 function renderHome() {
   currentRoute = {type:'home'};
@@ -1240,31 +1242,36 @@ function renderSadhanaCategory(id){
  main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+sadhanaGroupName(group)+'</h1><p>'+sadhanaUiText(group.telugu,group.subtitle,group.telugu+' · '+group.subtitle)+'</p></header>'+infoControl+'</div><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row" data-sadhana-open="'+p.id+'"><button type="button" class="sadhana-practice-open"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+sadhanaLocalized(p,'subtitle')+'</small><em>'+p.duration+' · '+sadhanaUiText('వివరాలు చదవండి','Read guide','వివరాలు చదవండి · Read guide')+'</em></span><span class="sadhana-practice-arrow">›</span></button><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?sadhanaUiText('నా నిత్య సాధన నుంచి తొలగించండి','Remove from My Daily Sadhana','Remove from My Daily Sadhana · నా నిత్య సాధన'):sadhanaUiText('నా నిత్య సాధనలో చేర్చండి','Add to My Daily Sadhana','Add to My Daily Sadhana · నా నిత్య సాధన'))+'">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">'+safety+'</p></section>';
 }
 function renderSadhanaInfoPage(id){
-  if(id!=='pratah')return renderSadhanaHome();
-  currentRoute={type:'sadhana-info',id};setNavigation('library');
-  const english=getContentLanguage()==='en';
-  const pointsTe=[
-    ['ప్రాతః అంటే ఉదయం; సాధన అంటే ఆధ్యాత్మిక అభ్యాసం.','మనసును ప్రశాంతంగా, ఆలోచనలను స్వచ్ఛంగా ఉంచుకునే మార్గం.'],
-    ['రోజును దైవస్మరణతో ప్రారంభించండి.','నిద్రలేవగానే ఫోన్ లేదా రోజువారీ పనుల గురించి ఆలోచించకుండా, కొన్ని క్షణాలు ప్రశాంతంగా ఉండండి.'],
-    ['కృతజ్ఞతతో రోజును ఆహ్వానించండి.','మనకు లభించిన జీవితం, ఆరోగ్యం, కుటుంబం, అవకాశాలను గుర్తుచేసుకుని కృతజ్ఞతతో ఉండండి.'],
-    ['కరాగ్రే శ్లోకాన్ని స్మరించండి.','సంపదను సద్వినియోగం చేసుకోవాలని, జ్ఞానాన్ని పెంపొందించుకోవాలని, ప్రతి పనిని నిజాయితీతో చేయాలని సంకల్పించండి.'],
-    ['భూమాతకు నమస్కరించండి.','మనకు ఆహారం, నీరు, గాలి, ఆశ్రయం అందించే ప్రకృతిని గౌరవించండి. వనరులను బాధ్యతతో వినియోగించండి.'],
-    ['బ్రహ్మ ముహూర్తం సాధనకు అనుకూలమైన సమయంగా సంప్రదాయంలో భావిస్తారు.','అయితే ఆ సమయానికే పరిమితం కావాల్సిన అవసరం లేదు. మీ ఆరోగ్యం, నిద్ర, దైనందిన జీవితానికి అనుగుణంగా సాధన చేయండి.'],
-    ['చిన్న సాధనైనా శ్రద్ధతో చేయండి.','ప్రతిరోజూ కొద్దిసేపు కేటాయించడం ద్వారా ప్రశాంతత, క్రమశిక్షణ, భక్తి క్రమంగా జీవితంలో భాగమవుతాయి.']
-  ];
-  const pointsEn=[
-    ['Pratah means morning; sadhana is a disciplined spiritual practice.','It is a way to cultivate calmness and clarity in the mind.'],
-    ['Begin the day with remembrance.','After waking, pause for a few quiet moments before turning to your phone or the tasks ahead.'],
-    ['Welcome the day with gratitude.','Remember the life, health, family and opportunities you have received, and meet the day with appreciation.'],
-    ['Remember the Karagre verse.','Resolve to use prosperity wisely, cultivate knowledge and act with honesty in all that you do.'],
-    ['Offer respect to the Earth.','Honour the natural world that provides food, water, air and shelter, and use its resources responsibly.'],
-    ['Tradition considers Brahma Muhurta a favourable time for practice.','You do not have to restrict your practice to that time. Choose a time that respects your health, sleep and daily responsibilities.'],
-    ['Practise with attention, even for a short time.','A few mindful moments each day can gradually make calmness, discipline and devotion part of everyday life.']
-  ];
-  const points=english?pointsEn:pointsTe;
-  const sankalpam=english?'May my thoughts be clear, my words be kind and my actions bring benefit to others.':'నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి.';
-  const note=english?'Each morning is a new opportunity. Begin it with a good thought and a sincere intention.':'ప్రతి ఉదయం ఒక కొత్త అవకాశం. దానిని మంచి ఆలోచనతో, మంచి సంకల్పంతో ప్రారంభించండి.';
-  main.innerHTML='<section class="inner-page sadhana-page sadhana-info-page"><div class="pooja-reader-heading sadhana-info-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA · INFORMATION</p><h1>Pratah Sadhana</h1><p>'+(english?'A calm beginning to a meaningful day':'ప్రాతః సాధన · ఒక మంచి రోజుకు శుభారంభం')+'</p></header></div><div class="sadhana-info-points">'+points.map((point,index)=>'<section class="sadhana-info-point"><span class="sadhana-info-number">'+String(index+1).padStart(2,'0')+'</span><div><h2>'+point[0]+'</h2><p>'+point[1]+'</p></div></section>').join('')+'</div><section class="sadhana-info-sankalpam"><span class="eyebrow">'+(english?'TODAY’S INTENTION':'ఈ రోజు సంకల్పం')+'</span><h2>'+(english?'A simple intention for today':'ఈ రోజు మీ సంకల్పం')+'</h2><p>'+sankalpam+'</p><small>'+note+'</small></section></section>';
+ if(id!=='pratah')return renderSadhanaHome();
+ currentRoute={type:'sadhana-info',id};setNavigation('library');
+ const pointsTe=[
+  ['ప్రాతః అంటే ఉదయం; సాధన అంటే ఆధ్యాత్మిక అభ్యాసం.','మనసును ప్రశాంతంగా, ఆలోచనలను స్వచ్ఛంగా ఉంచుకునే మార్గం.'],
+  ['రోజును దైవస్మరణతో ప్రారంభించండి.','నిద్రలేవగానే ఫోన్ లేదా రోజువారీ పనుల గురించి ఆలోచించకుండా, కొన్ని క్షణాలు ప్రశాంతంగా ఉండండి.'],
+  ['కృతజ్ఞతతో రోజును ఆహ్వానించండి.','మనకు లభించిన జీవితం, ఆరోగ్యం, కుటుంబం, అవకాశాలను గుర్తుచేసుకుని కృతజ్ఞతతో ఉండండి.'],
+  ['కరాగ్రే శ్లోకాన్ని స్మరించండి.','సంపదను సద్వినియోగం చేసుకోవాలని, జ్ఞానాన్ని పెంపొందించుకోవాలని, ప్రతి పనిని నిజాయితీతో చేయాలని సంకల్పించండి.'],
+  ['భూమాతకు నమస్కరించండి.','మనకు ఆహారం, నీరు, గాలి, ఆశ్రయం అందించే ప్రకృతిని గౌరవించండి. వనరులను బాధ్యతతో వినియోగించండి.'],
+  ['బ్రహ్మ ముహూర్తం సాధనకు అనుకూలమైన సమయంగా సంప్రదాయంలో భావిస్తారు.','అయితే ఆ సమయానికే పరిమితం కావాల్సిన అవసరం లేదు. మీ ఆరోగ్యం, నిద్ర, దైనందిన జీవితానికి అనుగుణంగా సాధన చేయండి.'],
+  ['చిన్న సాధనైనా శ్రద్ధతో చేయండి.','ప్రతిరోజూ కొద్దిసేపు కేటాయించడం ద్వారా ప్రశాంతత, క్రమశిక్షణ, భక్తి క్రమంగా జీవితంలో భాగమవుతాయి.']
+ ];
+ const pointsEn=[
+  ['Pratah means morning; sadhana is a disciplined spiritual practice.','It is a way to cultivate calmness and clarity in the mind.'],
+  ['Begin the day with remembrance.','After waking, pause for a few quiet moments before turning to your phone or the tasks ahead.'],
+  ['Welcome the day with gratitude.','Remember the life, health, family and opportunities you have received, and meet the day with appreciation.'],
+  ['Remember the Karagre verse.','Resolve to use prosperity wisely, cultivate knowledge and act with honesty in all that you do.'],
+  ['Offer respect to the Earth.','Honour the natural world that provides food, water, air and shelter, and use its resources responsibly.'],
+  ['Tradition considers Brahma Muhurta a favourable time for practice.','You do not have to restrict your practice to that time. Choose a time that respects your health, sleep and daily responsibilities.'],
+  ['Practise with attention, even for a short time.','A few mindful moments each day can gradually make calmness, discipline and devotion part of everyday life.']
+ ];
+ const language=getContentLanguage();
+ const points=language==='te'?pointsTe:language==='en'?pointsEn:pointsTe.map((point,index)=>[point[0]+' · '+pointsEn[index][0],point[1]+' '+pointsEn[index][1]]);
+ const sankalpam=sadhanaUiText('నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి.','May my thoughts be clear, my words be kind and my actions bring benefit to others.','నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి. · May my thoughts be clear, my words be kind and my actions bring benefit to others.');
+ const note=sadhanaUiText('ప్రతి ఉదయం ఒక కొత్త అవకాశం. దానిని మంచి ఆలోచనతో, మంచి సంకల్పంతో ప్రారంభించండి.','Each morning is a new opportunity. Begin it with a good thought and a sincere intention.','ప్రతి ఉదయం ఒక కొత్త అవకాశం. Begin it with a good thought and a sincere intention.');
+ const eyebrow=sadhanaUiText('నిత్య సాధన · సమాచారం','DAILY SADHANA · INFORMATION','DAILY SADHANA · INFORMATION · నిత్య సాధన');
+ const title=sadhanaUiText('ప్రాతః సాధన','Pratah Sadhana','Pratah Sadhana · ప్రాతః సాధన');
+ const subtitle=sadhanaUiText('ప్రశాంతమైన రోజుకు ప్రశాంతమైన ప్రారంభం','A calm beginning to a meaningful day','A calm beginning to a meaningful day · ప్రశాంతమైన రోజుకు ప్రశాంతమైన ప్రారంభం');
+ const todayLabel=sadhanaUiText('ఈ రోజు సంకల్పం','TODAY’S INTENTION','TODAY’S INTENTION · ఈ రోజు సంకల్పం');
+ const sankalpamTitle=sadhanaUiText('ఈ రోజు మీ సంకల్పం','A simple intention for today','A simple intention for today · ఈ రోజు మీ సంకల్పం');
+ main.innerHTML='<section class="inner-page sadhana-page sadhana-info-page"><div class="pooja-reader-heading sadhana-info-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p>'+subtitle+'</p></header></div><div class="sadhana-info-points">'+points.map((point,index)=>'<section class="sadhana-info-point"><span class="sadhana-info-number">'+String(index+1).padStart(2,'0')+'</span><div><h2>'+point[0]+'</h2><p>'+point[1]+'</p></div></section>').join('')+'</div><section class="sadhana-info-sankalpam"><span class="eyebrow">'+todayLabel+'</span><h2>'+sankalpamTitle+'</h2><p>'+sankalpam+'</p><small>'+note+'</small></section></section>';
 }
 function renderSadhanaReader(id){
  const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===id));
