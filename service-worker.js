@@ -1,11 +1,11 @@
-const CACHE='tattva-shell-v112';
+const CACHE='tattva-shell-v113';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
 // installation fails safely and the currently active worker remains in control.
 const CORE_FILES=[
   './index.html',
-  './styles.css?v=20261222-3',
+  './styles.css?v=20261222-4',
   './app.js?v=20261222-1',
   './manifest.webmanifest'
 ];
