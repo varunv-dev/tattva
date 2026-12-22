@@ -1139,7 +1139,8 @@ const TATTVA_SURYA_SEQUENCE_EN=[
  ['Exhale and bring your palms together.','Stand upright and bring your palms together at the chest. Take a few natural breaths and notice how you feel. In the next round, change the leading leg in postures 4 and 9.']
 ];
 function sadhanaSequenceText(index,field,original){
- return getContentLanguage()==='en'?(TATTVA_SURYA_SEQUENCE_EN[index]?.[field==='breath'?'0':'1']||original):original;
+ const english=TATTVA_SURYA_SEQUENCE_EN[index]?.[field==='breath'?'0':'1'];
+ return window.TattvaLanguage.resolveContent({te:original,en:typeof english==='string'?english:null,hybrid:original},getContentLanguage());
 }
 function sadhanaProfileValue(source,translations,language){
  const text=typeof source==='string'?source:null;
@@ -1175,9 +1176,8 @@ function sadhanaGroupName(group){
 }
 function sadhanaSequenceName(step){
  const name=step?.name||'';
- if(getContentLanguage()==='en')return name.split('·')[0].trim();
- if(getContentLanguage()==='te')return name.includes('·')?name.split('·').slice(1).join('·').trim():name;
- return name;
+ const parts=name.split('·');
+ return window.TattvaLanguage.resolveContent({te:parts.length>1?parts.slice(1).join('·').trim():null,en:parts[0]?.trim()||null,hybrid:name},getContentLanguage());
 }
 function auditSadhanaLocalization(){
  const profiles=['te','en','hybrid'];
@@ -1195,6 +1195,21 @@ function auditSadhanaLocalization(){
      if(typeof value!=='string'||!value.trim())missing.push({id:practice.id,field,profile});
     });
    });
+  });
+  group.practices.forEach(practice=>{
+   if(Array.isArray(practice.sequence)){
+    practice.sequence.forEach((step,index)=>{
+     const name=step.name||'',parts=name.split('·');
+     const records={
+      name:{te:parts.length>1?parts.slice(1).join('·').trim():null,en:parts[0]?.trim()||null,hybrid:name},
+      breath:{te:step.breath||null,en:TATTVA_SURYA_SEQUENCE_EN[index]?.[0]||null,hybrid:step.breath||null},
+      instruction:{te:step.instruction||null,en:TATTVA_SURYA_SEQUENCE_EN[index]?.[1]||null,hybrid:step.instruction||null}
+     };
+     Object.entries(records).forEach(([field,record])=>profiles.forEach(profile=>{
+      if(typeof record[profile]!=='string'||!record[profile].trim())missing.push({id:practice.id,field:'sequence.'+index+'.'+field,profile});
+     }));
+    });
+   }
   });
  });
  return {valid:missing.length===0,profiles,groups:sadhanaGroups.length,practices:sadhanaGroups.reduce((n,g)=>n+g.practices.length,0),missingCount:missing.length,missing};
