@@ -2502,3 +2502,30 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
   .reader-bhavam>summary{min-height:34px}
 }
 @media(prefers-reduced-motion:reduce){.reader-bhavam-chevron{transition:none}}
+
+/* Visible, high-contrast reader back control. Keep this rule last in the reader styles. */
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+  box-sizing:border-box!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:34px!important;min-height:34px!important;
+  margin:0 5px 0 0!important;padding:0!important;
+  border:1px solid var(--line)!important;border-radius:8px!important;
+  background:var(--surface-2)!important;color:var(--ink)!important;
+  opacity:1!important;visibility:visible!important;
+  font-family:Georgia,serif!important;font-size:30px!important;
+  font-weight:400!important;line-height:1!important;text-align:center!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.10)!important;
+  -webkit-appearance:none!important;appearance:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.inner-page .pooja-reader-heading>.pooja-reader-back span{
+  display:block!important;color:var(--ink)!important;
+  font-family:Georgia,serif!important;font-size:29px!important;
+  font-weight:400!important;line-height:1!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back:focus-visible,
+.inner-page .pooja-reader-heading>.pooja-reader-back:focus-visible{
+  outline:2px solid var(--gold)!important;outline-offset:2px!important;
+}
