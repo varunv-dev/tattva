@@ -2634,3 +2634,25 @@ body.dark #home .wisdom-bhavam summary:after{color:#ead9b4}
 body.dark #home .wisdom-bhavam summary{background:transparent;border:0;box-shadow:none;color:var(--gold)}
 body.dark #home .daily-wisdom-open{color:var(--muted)}
 @media(max-width:360px){#home .daily-wisdom-open{font-size:9px}}
+
+
+/* Reader back button alignment fix: keep the control inside the reader's content bounds. */
+.inner-page .mantra-reader-heading,
+.inner-page .pooja-reader-heading,
+.inner-page .scripture-reader-heading{
+  box-sizing:border-box!important;
+  width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+  box-sizing:border-box!important;
+  flex:0 0 34px!important;
+  width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  margin:0 8px 0 0!important;padding:0!important;
+  border:1px solid var(--line)!important;border-radius:9px!important;
+  background:var(--surface-2)!important;color:var(--ink)!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.08)!important;
+}
