@@ -2581,3 +2581,44 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .inner-page .pooja-reader-heading>.pooja-reader-back:focus-visible{
  outline:2px solid var(--gold)!important;outline-offset:2px!important;
 }
+
+/* Bhavam entry point — compact, clearly tappable bordered tile */
+.reader-bhavam>summary,
+#home .wisdom-bhavam summary{
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid #c9b58d;
+  border-radius:10px;
+  background:#f7f3e9;
+  color:#5f4b2a;
+  font-weight:700;
+  box-shadow:0 2px 7px rgba(73,57,30,.045);
+}
+.reader-bhavam>summary{gap:10px}
+.reader-bhavam-label{
+  color:#5f4b2a;
+  font-size:12.5px;
+  font-weight:700;
+}
+.reader-bhavam-chevron{color:#80663a;font-size:18px}
+#home .wisdom-bhavam{border-top:0;padding-top:0}
+#home .wisdom-bhavam summary{
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:12.5px;
+  color:#5f4b2a;
+}
+#home .wisdom-bhavam summary:after{color:#80663a}
+.reader-bhavam>summary:focus-visible,
+#home .wisdom-bhavam summary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+body.dark .reader-bhavam>summary,
+body.dark #home .wisdom-bhavam summary{
+  background:#2a3025;
+  border-color:#8f7950;
+  color:#ead9b4;
+}
+body.dark .reader-bhavam-label,
+body.dark .reader-bhavam-chevron,
+body.dark #home .wisdom-bhavam summary:after{color:#ead9b4}
