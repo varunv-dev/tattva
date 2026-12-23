@@ -2450,3 +2450,50 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
   .pooja-section-page .pooja-reader-content{padding:6px 8px}
   .pooja-section-page .pooja-reader-content .mantra{padding:8px 9px;margin:5px 0}
 }
+
+
+/* Mantra reader refinements: smaller Hanuman text and a visible, high-contrast back control. */
+.mantra-reader-content.hanuman-mantra-reader .mantra-reader-verse .sanskrit{font-size:19px!important}
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+  box-sizing:border-box!important;
+  width:30px!important;min-width:30px!important;height:34px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 30px!important;margin:0 7px 0 0!important;padding:0!important;
+  color:var(--ink)!important;background:var(--surface)!important;
+  border:1px solid var(--line)!important;border-radius:7px!important;
+  font-family:Georgia,serif!important;font-size:29px!important;font-weight:400!important;
+  line-height:1!important;opacity:1!important;visibility:visible!important;
+}
+.inner-page .pooja-reader-heading>.pooja-reader-back span{color:var(--ink)!important;font-size:29px!important;line-height:1!important}
+
+/* Bhavam stays visible outside the mantra/puja text scroller. */
+.mantra-reader-content .mantra-meaning-details{
+  flex:none;width:100%;max-width:620px;margin:7px auto 0;padding:9px 2px;
+}
+.mantra-reader-content .mantra-meaning-details summary{display:flex;align-items:center;justify-content:space-between;min-height:28px}
+.mantra-reader-content .mantra-meaning-content{max-height:25dvh;overflow-y:auto;overscroll-behavior:contain}
+.mantra-reader-content .mantra-reader-scroll{min-height:0}
+.pooja-section-page #poojaSectionReader{min-height:0}
+.pooja-section-page .pooja-reader-scroll{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-gutter:stable;
+}
+.pooja-section-page .pooja-reader-content{
+  min-height:0;overflow:visible;padding:8px 10px 12px;margin:0;
+}
+.pooja-section-page .pooja-reader-bhavam{
+  flex:none;max-height:30dvh;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;padding:5px 10px 8px;
+  border-top:1px solid var(--line);background:var(--surface);
+}
+.pooja-section-page .pooja-reader-bhavam .meaning-accordion{
+  margin:3px 0;padding:8px 2px;border-top:0;
+}
+.pooja-section-page .pooja-reader-bhavam .meaning-accordion:first-child{margin-top:0}
+.pooja-section-page .pooja-reader-bhavam .meaning-content{max-height:22dvh;overflow-y:auto}
+.pooja-section-page .pooja-reader-bhavam .meaning-accordion summary{min-height:28px}
+@media(max-height:650px){
+  .pooja-section-page .pooja-reader-bhavam{max-height:25dvh;padding:3px 8px 5px}
+  .pooja-section-page .pooja-reader-content{padding:5px 8px 8px}
+}
