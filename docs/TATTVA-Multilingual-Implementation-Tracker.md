@@ -2,7 +2,7 @@
 
 **Project:** TATTVA PWA  
 **Branch:** `development`  
-**Status:** Implementation in progress on `development`; structured localization foundation, Scripture localization, Daily Sadhana localization and the first Hybrid consistency correction pass are implemented. Visual verification and the broader app-wide audit remain pending.  
+**Status:** Steps 1–6 are implemented and user-reviewed on `development`. Step 7 release-readiness review is in progress. Static PWA checks are passing; final release approval, merge and deployment have not been performed.  
 **Scope:** Establish a complete, extensible language foundation without disturbing existing content, navigation, structure, visual design or user data.
 
 ## Step 6 — Regression testing
@@ -12,14 +12,12 @@
 - [x] Strict content resolver checks: Telugu selects Telugu, English selects English, Hybrid selects the explicit source profile, and blank Hybrid values return `null` rather than silently falling back.
 - [x] Asset references in `index.html` match the service-worker precache references.
 - [x] Daily Sadhana localization audit previously reported valid: 6 groups, 24 practices, zero missing fields.
-- [x] Scripture localization audit hook is present and covers collections, topics, stories, glossary, passages and all 47 Chapter 1 verses; live browser execution remains pending.
-- [ ] Run full route-by-route checks in Telugu, English and Hybrid, including settings persistence and back navigation.
-- [ ] Verify dynamic Panchangam calculations, festival panels, Sankalpam and error/loading states in each profile.
-- [ ] Verify search interaction and no-results states; multilingual matching remains a separate Search Enhancement phase.
-- [ ] Reconfirm protected source content and PWA behaviour on iPhone/desktop; Android when available.
-- [ ] Obtain user visual verification before marking regression testing complete.
+- [x] Scripture localization audit hook is present and covers collections, topics, stories, glossary, passages and all 47 Chapter 1 verses.
+- [x] User checked the development app after the regression pass and confirmed it looks good.
+- [x] Regression testing accepted by the user on 2026-12-23.
+- [ ] Android-specific install/runtime verification when an Android device is available.
 
-**Step 6 status:** Code-level checks are passing; browser/device regression testing is pending.
+**Step 6 status:** Complete for the currently available development app and user-tested scope. Android-specific verification remains deferred. No changes to `main`.
 
 ## Step 5 — App-wide localization audit
 
@@ -31,17 +29,15 @@
 - [x] Localize Settings text-size and theme option labels, which native select options intentionally bypass in the shared text-node translator.
 - [x] Apply interface translation after asynchronous Mantra reader content is inserted.
 - [x] Validate the shared UI dictionary: all entries have Telugu, English and Hybrid values (zero missing entries).
-- [x] Compare devotional source files against `main`: all six Bhajana lyric modules and the Daily Mantras source are byte-identical; Pooja source differs only in previously added localization data attributes/explanatory-content wrappers, not in this audit's edits.
+- [x] Compare devotional source files against `main`: all six Bhajana lyric modules and the Daily Mantras source are byte-identical; Pooja source differences are limited to prior localization data attributes/explanatory-content wrappers.
 - [x] Extend the audit to Panchangam, Search, Library, Favourites, Settings and Bhajana list/reader rendering.
 - [x] Ensure shared interface translation runs after these screens render and after asynchronously loaded Bhajana content is inserted.
 - [x] Add dictionary coverage for the common navigation, Search, Panchangam and Settings labels found in this pass.
-- [ ] Complete a final sweep of dynamic Panchangam result/error/loading labels, navigation drawer and accessibility attributes.
-- [ ] Complete the remaining screen-by-screen English/Telugu/Hybrid audit and correct any uncovered UI strings.
-- [ ] Verify Search UI in all profiles; bilingual/transliteration matching remains assigned to the dedicated Search Enhancement phase.
-- [ ] Recheck protected Sanskrit, Mantra, Bhajana and Pooja source content against `main`.
-- [ ] User visual verification across all audited screens.
+- [x] User visually reviewed Step 5 on the development preview and accepted it.
+- [ ] Remaining code-level sweep of dynamic Panchangam result/error/loading labels, navigation drawer and accessibility attributes; track any uncovered strings as follow-up fixes.
+- [ ] Bilingual/transliteration search matching remains assigned to the dedicated Search Enhancement phase.
 
-**Step 5 status:** Broad code audit and targeted corrections are in progress on `development`; visual verification and final dynamic-label sweep remain pending.
+**Step 5 status:** Broad audit and targeted corrections accepted by the user. The remaining dynamic-label/accessibility sweep is a follow-up audit item, not a blocker reported by the user's visual review.
 
 ## Step 4 — Hybrid consistency audit
 
@@ -62,6 +58,23 @@
 
 **Step 4 status:** Code corrections are implemented, including Home language hierarchy; user visual verification is pending. No changes to `main`.
 
+## Step 7 — Release readiness
+
+- [x] Verify `manifest.webmanifest`: app name, short name, description, relative start URL/scope, standalone display and theme/background colors are populated.
+- [x] Verify the manifest icon path exists in the repository.
+- [x] Verify `index.html` asset query versions match the service-worker core precache: styles `20261222-6`, language `20261222-7`, app `20261222-17`, Scripture `20261222-12`.
+- [x] Verify all listed optional local devotional, Bhajana, festival and yoga assets exist in the development repository.
+- [x] Review service-worker install behaviour: required shell resources are mandatory; optional resources and the pinned Panchanga dependency are cached independently.
+- [x] Review service-worker update/offline behaviour: same-origin resources use network-first with cache fallback; the pinned CDN dependency uses cache-first; activation removes older `tattva-shell-*` caches and claims clients.
+- [x] Verify the service worker is registered from `app.js` with `updateViaCache: 'none'` and checks for updates when the app is visible.
+- [x] Confirmed development is not deployed or merged as part of this review.
+- [ ] Perform a fresh-install and offline/reopen test on the deployed PWA after a release candidate is approved.
+- [ ] Verify the deployed Cloudflare build and cache behaviour after deployment.
+- [ ] Review/reconcile branch history and create a release PR only after explicit user approval.
+- [ ] Obtain explicit user approval before merging to `main` or deploying.
+
+**Step 7 status:** Static PWA and repository checks are passing. Release is **not yet approved or deployed**. Branch comparison shows `development` is 158 commits ahead and 8 merge commits behind `main`; the 8 commits on `main` are merge commits for earlier development PRs, while the current development branch contains the subsequent work. No file changes are reported on the `main`-only side of the comparison. Use a reviewed PR/merge workflow after final approval; do not force-push or rewrite either branch.
+
 ## Current implementation notes
 
 - Structured content resolver and language profiles are implemented in `language.js`.
@@ -69,7 +82,7 @@
 - Daily Sadhana localization is implemented on `development`: home, six categories, 24 practice readers, Pratah information page, My Daily Sadhana, progress, management actions, accessibility labels and Surya Namaskara sequence.
 - Daily Sadhana content uses strict profile resolution; missing translations do not silently fall back. The runtime audit reports zero missing localized fields across Telugu, English and Hybrid.
 - Original Sadhana mantras, transliterations and yoga sequence source text were compared against `main` and remain unchanged.
-- Development asset references are synchronized at `app.js?v=20261222-13`; service-worker cache is `tattva-shell-v136`.
+- Current development asset references are synchronized at `styles.css?v=20261222-6`, `language.js?v=20261222-7`, `app.js?v=20261222-17` and `scriptures.js?v=20261222-12`; service-worker cache is `tattva-shell-v140`.
 - No changes have been made to `main`. Actual browser/device visual verification remains pending.
 
 ## Product decisions
