@@ -2556,3 +2556,28 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 #home .wisdom-bhavam summary:after{content:"⌄";font-size:17px}
 #home .wisdom-bhavam .wisdom-source{display:block;margin:0;font-size:13px;line-height:1.85;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.bhavam-overlay-panel{transition:none}}
+
+/* Back control: use a geometric SVG chevron instead of a font glyph to avoid platform-dependent shapes. */
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ margin:0 7px 0 0!important;padding:0!important;
+ border:1px solid var(--line)!important;border-radius:9px!important;
+ background:var(--surface-2)!important;color:var(--ink)!important;
+ box-shadow:0 1px 3px rgba(0,0,0,.09)!important;
+ opacity:1!important;visibility:visible!important;
+ -webkit-appearance:none!important;appearance:none!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back svg,
+.inner-page .pooja-reader-heading>.pooja-reader-back svg{
+ display:block!important;flex:none!important;width:19px!important;height:19px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back:focus-visible,
+.inner-page .pooja-reader-heading>.pooja-reader-back:focus-visible{
+ outline:2px solid var(--gold)!important;outline-offset:2px!important;
+}
