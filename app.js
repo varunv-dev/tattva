@@ -67,9 +67,9 @@ function readSavedItems() {
 
 const saved = readSavedItems();
 const main = document.querySelector('main');
-const CONTENT_LANGUAGE_KEY = 'tattva-content-language';
-function getContentLanguage(){return localStorage.getItem(CONTENT_LANGUAGE_KEY)==='en'?'en':'te';}
-function setContentLanguage(language){localStorage.setItem(CONTENT_LANGUAGE_KEY,language==='en'?'en':'te');}
+const CONTENT_LANGUAGE_KEY = window.TattvaLanguage.STORAGE_KEY;
+function getContentLanguage(){return window.TattvaLanguage.getLanguage();}
+function setContentLanguage(language){return window.TattvaLanguage.setLanguage(language);}
 
 const CONTENT_FONT_SIZE_KEY = 'tattva-content-font-size';
 const CONTENT_FONT_SCALES = {default:1, medium:1.08, large:1.16};
@@ -105,17 +105,42 @@ function applyContentFontSize(root=document.body){
 const contentFontSizeObserver=new MutationObserver(()=>applyContentFontSize(document.body));
 contentFontSizeObserver.observe(document.body,{childList:true,subtree:true});
 applyContentFontSize(document.body);
-function localizedText(telugu,english){return getContentLanguage()==='en'?(english||telugu):(telugu||english);}
+function localizedText(telugu,english,hybrid=telugu){
+  const language=getContentLanguage();
+  const value=language==='en'?english:language==='hybrid'?hybrid:telugu;
+  return typeof value==='string'?value:'';
+}
 function applyContentLanguage(root=document){
-  root.querySelectorAll('[data-content-te][data-content-en]').forEach(node=>{
-    node.textContent=localizedText(node.dataset.contentTe,node.dataset.contentEn);
-  });
-  root.querySelectorAll('[data-content-html-te][data-content-html-en]').forEach(node=>{
-    node.innerHTML=localizedText(node.dataset.contentHtmlTe,node.dataset.contentHtmlEn);
-  });
-  document.documentElement.lang=getContentLanguage()==='te'?'te':'en';
+  const language=getContentLanguage();
+  const textNodes=root.querySelectorAll('[data-content-te][data-content-en]');
+  const htmlNodes=root.querySelectorAll('[data-content-html-te][data-content-html-en]');
+  if(language==='hybrid'){
+    textNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady==='true')node.textContent=node.dataset.tattvaHybridText;
+      else{node.dataset.tattvaHybridText=node.textContent;node.dataset.tattvaHybridReady='true';}
+    });
+    htmlNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady==='true')node.innerHTML=node.dataset.tattvaHybridHtml;
+      else{node.dataset.tattvaHybridHtml=node.innerHTML;node.dataset.tattvaHybridReady='true';}
+    });
+  }else{
+    textNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady!=='true'){node.dataset.tattvaHybridText=node.textContent;node.dataset.tattvaHybridReady='true';}
+      node.textContent=localizedText(node.dataset.contentTe,node.dataset.contentEn);
+    });
+    htmlNodes.forEach(node=>{
+      if(node.dataset.tattvaHybridReady!=='true'){node.dataset.tattvaHybridHtml=node.innerHTML;node.dataset.tattvaHybridReady='true';}
+      node.innerHTML=localizedText(node.dataset.contentHtmlTe,node.dataset.contentHtmlEn);
+    });
+  }
+  document.documentElement.lang=window.TattvaLanguage.PROFILES[language].documentLanguage;
 }
 
+window.addEventListener('tattva:languagechange',()=>{
+  navigate(currentRouteHash||'#home',false);
+  applyContentLanguage(document);
+  window.TattvaLanguage.applyInterfaceTranslations(document);
+});
 
 function enhanceScreenBackButtons() {
   main.querySelectorAll('.back-link:not(.back-arrow-ready)').forEach(button => {
@@ -145,25 +170,25 @@ const dailyWisdomEntries = [
     reference:'BHAGAVAD GITA · 2.47',
     verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
     meaning:"karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.",
-    reflection:"ఈ శ్లోకం ఫలితాలపై అతిగా ఆసక్తి పెట్టకుండా, మన కర్తవ్యాన్ని శ్రద్ధతో మరియు వివేకంతో చేయమని బోధిస్తుంది. మన చేతిలో ఉన్నది నిజాయితీగా ప్రయత్నించడం; ఫలితం అనేక కారణాలపై ఆధారపడి ఉంటుంది. ప్రతిఫలమే లక్ష్యంగా పని చేయకూడదని, అలాగే ఫలితం గురించి ఆలోచిస్తూ కర్తవ్యాన్ని వదిలేయకూడదని ఈ బోధ గుర్తుచేస్తుంది. కాబట్టి ఫలితంపై మమకారం లేకుండా, మన వంతు కృషిని సంపూర్ణంగా చేయాలి."
+    reflection:"ఈ శ్లోకం ఫలితాలపై అతిగా ఆసక్తి పెట్టకుండా, మన కర్తవ్యాన్ని శ్రద్ధతో మరియు వివేకంతో చేయమని బోధిస్తుంది. మన చేతిలో ఉన్నది నిజాయితీగా ప్రయత్నించడం; ఫలితం అనేక కారణాలపై ఆధారపడి ఉంటుంది. ప్రతిఫలమే లక్ష్యంగా పని చేయకూడదని, అలాగే ఫలితం గురించి ఆలోచిస్తూ కర్తవ్యాన్ని వదిలేయకూడదని ఈ బోధ గుర్తుచేస్తుంది. కాబట్టి ఫలితంపై మమకారం లేకుండా, మన వంతు కృషిని సంపూర్ణంగా చేయాలి.",reflectionEn:"This verse teaches us to fulfil our responsibilities with care and discernment, without becoming overly attached to the outcome. We can offer an honest effort, while recognising that results depend on many factors. We should neither work only for reward nor abandon our responsibilities out of worry about the result. The teaching invites us to give our best without clinging to the fruits of action."
   },
   {
     reference:'BHAGAVAD GITA · 2.48',
     verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
     meaning:'yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate.',
-    reflection:"ఆందోళన, గర్వం లేదా భయానికి లోనుకాకుండా అంతరంగ సమతతో కర్తవ్యాన్ని నిర్వహించమని శ్రీకృష్ణుడు అర్జునునికి ఉపదేశిస్తున్నాడు. విజయం, అపజయం రెండూ జీవితంలో సహజమే; వాటి వల్ల మన ధర్మబుద్ధి, స్పష్టత దెబ్బతినకూడదు. సమత్వం అంటే నిర్లక్ష్యం కాదు. ఫలితం ఏదైనా మన శక్తిమేరకు న్యాయంగా, నిబద్ధతతో పని చేస్తూ మనశ్శాంతిని నిలుపుకోవడం."
+    reflection:"ఆందోళన, గర్వం లేదా భయానికి లోనుకాకుండా అంతరంగ సమతతో కర్తవ్యాన్ని నిర్వహించమని శ్రీకృష్ణుడు అర్జునునికి ఉపదేశిస్తున్నాడు. విజయం, అపజయం రెండూ జీవితంలో సహజమే; వాటి వల్ల మన ధర్మబుద్ధి, స్పష్టత దెబ్బతినకూడదు. సమత్వం అంటే నిర్లక్ష్యం కాదు. ఫలితం ఏదైనా మన శక్తిమేరకు న్యాయంగా, నిబద్ధతతో పని చేస్తూ మనశ్శాంతిని నిలుపుకోవడం.",reflectionEn:"Krishna asks Arjuna to act with inner balance rather than being carried away by anxiety, pride or fear. Success and failure are both part of life; neither should unsettle our sense of responsibility or clarity. Equanimity is not indifference. It means doing what is right with sincerity and commitment, while preserving steadiness whatever the outcome."
   },
   {
     reference:'BHAGAVAD GITA · 6.5',
     verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
     meaning:'uddhared ātmanātmānaṃ nātmānam avasādayet, ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ.',
-    reflection:"మనసును సరిగ్గా మార్గనిర్దేశం చేసుకుంటే అది మన ఎదుగుదలకు తోడ్పడుతుంది; అదుపు లేకుండా అల్లకల్లోలంగా ఉంటే మనకే అడ్డంకిగా మారుతుంది. ఆత్మోన్నతి కోసం మన ఆలోచనలు, అలవాట్లు, చర్యలపై అవగాహనతో బాధ్యత తీసుకోవాలి. మనల్ని మనం నిరుత్సాహపరచకుండా, నిజాయితీతో మరియు కరుణతో చూసుకుంటూ, మనలో స్పష్టతను పెంచే మార్గాన్ని ఎంచుకోవాలని ఈ శ్లోకం ప్రోత్సహిస్తుంది."
+    reflection:"మనసును సరిగ్గా మార్గనిర్దేశం చేసుకుంటే అది మన ఎదుగుదలకు తోడ్పడుతుంది; అదుపు లేకుండా అల్లకల్లోలంగా ఉంటే మనకే అడ్డంకిగా మారుతుంది. ఆత్మోన్నతి కోసం మన ఆలోచనలు, అలవాట్లు, చర్యలపై అవగాహనతో బాధ్యత తీసుకోవాలి. మనల్ని మనం నిరుత్సాహపరచకుండా, నిజాయితీతో మరియు కరుణతో చూసుకుంటూ, మనలో స్పష్టతను పెంచే మార్గాన్ని ఎంచుకోవాలని ఈ శ్లోకం ప్రోత్సహిస్తుంది.",reflectionEn:"When we guide the mind wisely, it can support our growth; when it is left unsettled, it can become an obstacle. This verse encourages us to take responsibility for our thoughts, habits and actions. Rather than discouraging ourselves, we can respond with honesty and compassion and choose habits that bring greater clarity."
   },
   {
     reference:'BHAGAVAD GITA · 2.14',
     verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
     meaning:"mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.",
-    reflection:"ఇంద్రియాలు, బాహ్య ప్రపంచం కలిసినప్పుడు సుఖదుఃఖాలు, చలి వేడి వంటి అనుభవాలు కలుగుతాయి. అవి శాశ్వతం కావు; సుఖం ఎప్పటికీ ఉండదు, కష్టమూ అలాగే నిలవదు. తాత్కాలిక అనుభవాల వల్ల మన వివేకం, ధైర్యం, ధర్మబద్ధమైన నిర్ణయం దెబ్బతినకుండా సహనంతో వాటిని ఎదుర్కోవాలని శ్రీకృష్ణుడు బోధిస్తున్నాడు. ఇది బాధను అణచివేయడం కాదు; మార్పును అర్థం చేసుకుని స్థిరంగా నిలవడం."
+    reflection:"ఇంద్రియాలు, బాహ్య ప్రపంచం కలిసినప్పుడు సుఖదుఃఖాలు, చలి వేడి వంటి అనుభవాలు కలుగుతాయి. అవి శాశ్వతం కావు; సుఖం ఎప్పటికీ ఉండదు, కష్టమూ అలాగే నిలవదు. తాత్కాలిక అనుభవాల వల్ల మన వివేకం, ధైర్యం, ధర్మబద్ధమైన నిర్ణయం దెబ్బతినకుండా సహనంతో వాటిని ఎదుర్కోవాలని శ్రీకృష్ణుడు బోధిస్తున్నాడు. ఇది బాధను అణచివేయడం కాదు; మార్పును అర్థం చేసుకుని స్థిరంగా నిలవడం.",reflectionEn:"Contact with the world brings changing experiences such as heat and cold, pleasure and pain. None of these lasts forever. Krishna teaches us to meet temporary experiences with patience so they do not take away our discernment, courage or ability to act rightly. This is not about suppressing pain; it is about understanding change and remaining steady."
   }
 ];
 
@@ -180,18 +205,18 @@ const dailySankalpamEntries = [
 const dailyPracticeEntries = [
   {
     symbol:'ॐ',
-    title:'Pause. Breathe. Remember.',
-    description:'Sit quietly for five minutes. Follow your natural breath and gently bring your attention back whenever the mind wanders.'
+    title:'Pause. Breathe. Remember.',titleTe:'ఆగండి. శ్వాసను గమనించండి. స్మరించండి.',
+    description:'Sit quietly for five minutes. Follow your natural breath and gently bring your attention back whenever the mind wanders.',descriptionTe:'ఐదు నిమిషాలు ప్రశాంతంగా కూర్చోండి. సహజమైన శ్వాసను గమనించండి. మనసు చెదిరినప్పుడు మెల్లగా మళ్లీ శ్వాసపై దృష్టి పెట్టండి.'
   },
   {
     symbol:'🙏',
-    title:'Begin with gratitude.',
-    description:'Recall three things you are grateful for. Offer a quiet prayer of thanks before beginning your day.'
+    title:'Begin with gratitude.',titleTe:'కృతజ్ఞతతో ప్రారంభించండి.',
+    description:'Recall three things you are grateful for. Offer a quiet prayer of thanks before beginning your day.',descriptionTe:'మీకు కృతజ్ఞత కలిగించే మూడు విషయాలను గుర్తు చేసుకోండి. రోజును ప్రారంభించే ముందు మనసులో కృతజ్ఞతా ప్రార్థన చేయండి.'
   },
   {
     symbol:'🕉',
-    title:'Make time for japa.',
-    description:'Choose a mantra you know and repeat it mindfully for five minutes, giving your attention to each repetition.'
+    title:'Make time for japa.',titleTe:'జపానికి కొంత సమయం కేటాయించండి.',
+    description:'Choose a mantra you know and repeat it mindfully for five minutes, giving your attention to each repetition.',descriptionTe:'మీకు తెలిసిన మంత్రాన్ని ఎంచుకుని ఐదు నిమిషాలు శ్రద్ధగా జపించండి. ప్రతి పునరావృతిపై ప్రశాంతంగా దృష్టి ఉంచండి.'
   }
 ];
 
@@ -220,13 +245,16 @@ function renderDailyContent(date = new Date()) {
   set('dailyWisdomReference',wisdom.reference);
   set('dailyWisdomVerse',wisdom.verse);
   set('dailyWisdomMeaning',wisdom.meaning);
-  set('dailyWisdomReflection',wisdom.reflection);
+  set('dailyWisdomReflection',localizedText(wisdom.reflection,wisdom.reflectionEn||'',wisdom.reflection));
+  set('dailyWisdomBhavamLabel',localizedText('భావం','Reflection','భావం'));
   set('dailyPracticeSymbol',practice.symbol);
-  set('dailyPracticeTitle',practice.title);
-  set('dailyPracticeDescription',practice.description);
+  set('dailyPracticeTitle',localizedText(practice.titleTe||practice.title,practice.title,practice.title));
+  set('dailyPracticeDescription',localizedText(practice.descriptionTe||practice.description,practice.description,practice.description));
   const sankalpam = dailySankalpamEntries[getDailyIndex(dateKey,dailySankalpamEntries.length,2)];
-  set('homeSankalpamTelugu',sankalpam.te);
-  set('homeSankalpamEnglish',sankalpam.en);
+  const englishPrimary=getContentLanguage()==='en';
+  set('homeSankalpamTelugu',englishPrimary?sankalpam.en:sankalpam.te);
+  set('homeSankalpamEnglish',englishPrimary?sankalpam.te:sankalpam.en);
+  set('homeSankalpamTitle',localizedText('నేటి సంకల్పం',"Today's Sankalpam","Today's Sankalpam"));
 }
 
 
@@ -336,7 +364,26 @@ function setText(id,value) {
   const node = document.getElementById(id);
   if (node) node.textContent = value ?? '—';
 }
+function setHomePanchangaLanguage(){
+  const english=getContentLanguage()==='en';
+  const labels=[
+    ['homeTithiLabel','homeTithiLabelEn','తిథి','Tithi'],
+    ['homeNakshatraLabel','homeNakshatraLabelEn','నక్షత్రం','Nakshatra'],
+    ['homeMasaLabel','homeMasaLabelEn','మాసం','Masa'],
+    ['homeVaraLabel','homeVaraLabelEn','వారం','Vara']
+  ];
+  labels.forEach(([primaryId,secondaryId,te,en])=>{
+    setText(primaryId,english?en:te);
+    setText(secondaryId,english?te:en);
+  });
+}
+function setHomePanchangaValue(primaryId,secondaryId,telugu,english){
+  const englishPrimary=getContentLanguage()==='en';
+  setText(primaryId,englishPrimary?english:telugu);
+  setText(secondaryId,englishPrimary?telugu:english);
+}
 function renderHomePanchanga() {
+  setHomePanchangaLanguage();
   const token = ++panchangaRenderToken;
   const system = localStorage.getItem('tattva-panchanga-system') || 'drik';
   if (system !== 'drik') {
@@ -365,23 +412,16 @@ function renderHomePanchanga() {
       // Vara aligned with the current Hyderabad calendar date even before sunrise.
       const varaEnglish = new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:PANCHANGA_ZONE}).format(new Date());
       const varaIndex = new Date(hyderabadDateKey(new Date()) + 'T12:00:00+05:30').getDay();
-      setText('homeTithi',pcAngaValue(tithi,PC_TE_TITHI,dateKey));
-      setText('homeTithiEnglish',angaLabel(tithi));
-      setText('homeNakshatra',pcAngaValue(nakshatra,PC_TE_NAK,dateKey));
-      setText('homeNakshatraEnglish',angaLabel(nakshatra));
-      setText('homeMasa',pcTe(PC_TE_MASA,masa));
-      setText('homeMasaEnglish',masa);
-      setText('homeVara',PC_TE_WEEKDAYS[varaIndex] || '—');
-      setText('homeVaraEnglish',varaEnglish);
+      setHomePanchangaValue('homeTithi','homeTithiEnglish',pcAngaValue(tithi,PC_TE_TITHI,dateKey),angaLabel(tithi));
+      setHomePanchangaValue('homeNakshatra','homeNakshatraEnglish',pcAngaValue(nakshatra,PC_TE_NAK,dateKey),angaLabel(nakshatra));
+      setHomePanchangaValue('homeMasa','homeMasaEnglish',pcTe(PC_TE_MASA,masa),masa);
+      setHomePanchangaValue('homeVara','homeVaraEnglish',PC_TE_WEEKDAYS[varaIndex] || '—',varaEnglish);
       setText('homePanchangaNote','Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad local sunrise.');
     } catch (error) {
       if (token !== panchangaRenderToken || currentRoute.type !== 'home') return;
-      setText('homeTithi','లభ్యం కాదు');
-      setText('homeTithiEnglish','Unavailable');
-      setText('homeNakshatra','లభ్యం కాదు');
-      setText('homeNakshatraEnglish','Unavailable');
-      setText('homeMasa','లభ్యం కాదు');
-      setText('homeMasaEnglish','Unavailable');
+      setHomePanchangaValue('homeTithi','homeTithiEnglish','లభ్యం కాదు','Unavailable');
+      setHomePanchangaValue('homeNakshatra','homeNakshatraEnglish','లభ్యం కాదు','Unavailable');
+      setHomePanchangaValue('homeMasa','homeMasaEnglish','లభ్యం కాదు','Unavailable');
       setText('homeVara','—');
       setText('homeVaraEnglish','—');
       setText('homePanchangaNote','Panchangam could not be loaded. Connect to the internet and reopen this page; no estimated values are shown.');
@@ -474,9 +514,10 @@ function renderHomeFestival(date = new Date()) {
   const dateKey = getIndiaDateKey(date);
   const summary = document.getElementById('homeFestivalSummary');
   if (!summary) return;
+  const englishPrimary=getContentLanguage()==='en';
   setText('homeFestivalKicker','FESTIVAL');
-  setText('homeFestivalTelugu','—');
-  setText('homeFestivalEnglish','Loading calendar…');
+  setText('homeFestivalTelugu',englishPrimary?'Loading calendar…':'—');
+  setText('homeFestivalEnglish',englishPrimary?'పంచాంగం':'Loading calendar…');
 
   if (!homeFestivalCalendarPromise) {
     homeFestivalCalendarPromise = fetch('./data/festivals-2026-27.json')
@@ -492,6 +533,7 @@ function renderHomeFestival(date = new Date()) {
 
   homeFestivalCalendarPromise.then(calendar => {
     if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    const englishPrimary=getContentLanguage()==='en';
     const events = Array.isArray(calendar.events) ? calendar.events : [];
     const todayEvents = events.filter(event => event.date === dateKey);
     const nextEvent = todayEvents[0] || events
@@ -500,8 +542,8 @@ function renderHomeFestival(date = new Date()) {
 
     if (!nextEvent) {
       setText('homeFestivalKicker','FESTIVAL');
-      setText('homeFestivalTelugu','పంచాంగం');
-      setText('homeFestivalEnglish','No listing available');
+      setText('homeFestivalTelugu',englishPrimary?'Panchangam':'పంచాంగం');
+      setText('homeFestivalEnglish',englishPrimary?'పంచాంగం':'No listing available');
       summary.title = 'No festival listing is available for this date in the current calendar.';
       return;
     }
@@ -515,35 +557,38 @@ function renderHomeFestival(date = new Date()) {
     }).format(eventDate).toUpperCase();
 
     setText('homeFestivalKicker',isToday ? "TODAY'S FESTIVAL" : 'UP NEXT · ' + shortDate);
-    setText('homeFestivalTelugu',teluguName);
-    setText('homeFestivalEnglish',englishName);
+    setText('homeFestivalTelugu',englishPrimary?englishName:teluguName);
+    setText('homeFestivalEnglish',englishPrimary?teluguName:englishName);
     summary.title = nextEvent.telugu + ' · ' + nextEvent.name + ' · ' + nextEvent.date;
   }).catch(() => {
     if (currentRoute.type !== 'home' || !document.getElementById('homeFestivalSummary')) return;
+    const englishPrimary=getContentLanguage()==='en';
     setText('homeFestivalKicker','FESTIVAL');
-    setText('homeFestivalTelugu','పంచాంగం');
-    setText('homeFestivalEnglish','Calendar unavailable');
+    setText('homeFestivalTelugu',englishPrimary?'Calendar unavailable':'పంచాంగం');
+    setText('homeFestivalEnglish',englishPrimary?'పంచాంగం':'Calendar unavailable');
     summary.title = 'Festival calendar could not be loaded.';
   });
 }
 
 function renderHomeSadhanaProgress(){
-  const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey();
-  const entries=sadhanaGroups.flatMap(group=>group.practices.filter(practice=>selected.has(practice.id)));
-  const done=new Set(progress.date===today?progress.done||[]:[]);
-  const completed=entries.filter(practice=>done.has(practice.id)).length;
-  const percent=entries.length?Math.round(completed/entries.length*100):0;
-  setText('homeSadhanaCount',entries.length?completed+' of '+entries.length+' practices completed':'Build your daily routine');
-  setText('homeSadhanaMessage',entries.length?(completed===entries.length?'Wonderful work. Your selected practices are complete for today.':'A little time for yourself can make the day more mindful.'):'Choose practices that suit your day and make them your own.');
-  setText('homeSadhanaPercent',percent+'% completed');
-  const bar=document.getElementById('homeSadhanaProgressBar');if(bar)bar.style.width=percent+'%';
-  const track=document.querySelector('.home-sadhana-progress-track');if(track)track.setAttribute('aria-valuenow',String(percent));
-  const action=document.getElementById('homeSadhanaAction');
-  if(action){
-    action.innerHTML=(entries.length?'Continue Sadhana':'Explore Sadhana')+' <span>→</span>';
-    if(entries.length){action.removeAttribute('data-open-sadhana');action.setAttribute('data-open-my-sadhana','');}
-    else{action.removeAttribute('data-open-my-sadhana');action.setAttribute('data-open-sadhana','');}
-  }
+ const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey();
+ const entries=sadhanaGroups.flatMap(group=>group.practices.filter(practice=>selected.has(practice.id)));
+ const done=new Set(progress.date===today?progress.done||[]:[]);
+ const completed=entries.filter(practice=>done.has(practice.id)).length;
+ const percent=entries.length?Math.round(completed/entries.length*100):0;
+ const countText=entries.length?sadhanaUiText(completed+' / '+entries.length+' సాధనలు పూర్తయ్యాయి',completed+' of '+entries.length+' practices completed',completed+' of '+entries.length+' practices completed'):sadhanaUiText('మీ నిత్య సాధనను రూపొందించండి','Build your daily routine','Build your daily routine');
+ const message=entries.length?(completed===entries.length?sadhanaUiText('అద్భుతం! ఈ రోజుకు ఎంచుకున్న సాధనలన్నీ పూర్తయ్యాయి.','Wonderful work. Your selected practices are complete for today.','Wonderful work. Your selected practices are complete for today.'):sadhanaUiText('మీ కోసం కొంత సమయం కేటాయించడం రోజును మరింత అవగాహనతో గడపడానికి సహాయపడుతుంది.','A little time for yourself can make the day more mindful.','A little time for yourself can make the day more mindful.')):sadhanaUiText('మీ రోజుకు అనుకూలమైన సాధనలను ఎంచుకుని మీ దినచర్యలో చేర్చుకోండి.','Choose practices that suit your day and make them your own.','Choose practices that suit your day and make them your own.');
+ setText('homeSadhanaCount',countText);
+ setText('homeSadhanaMessage',message);
+ setText('homeSadhanaPercent',percent+sadhanaUiText('% పూర్తయ్యాయి','% completed','% completed'));
+ const bar=document.getElementById('homeSadhanaProgressBar');if(bar)bar.style.width=percent+'%';
+ const track=document.querySelector('.home-sadhana-progress-track');if(track)track.setAttribute('aria-valuenow',String(percent));
+ const action=document.getElementById('homeSadhanaAction');
+ if(action){
+  action.innerHTML=(entries.length?sadhanaUiText('సాధన కొనసాగించండి','Continue Sadhana','Continue Sadhana'):sadhanaUiText('సాధనలను అన్వేషించండి','Explore Sadhana','Explore Sadhana'))+' <span>→</span>';
+  if(entries.length){action.removeAttribute('data-open-sadhana');action.setAttribute('data-open-my-sadhana','');}
+  else{action.removeAttribute('data-open-my-sadhana');action.setAttribute('data-open-sadhana','');}
+ }
 }
 function renderHome() {
   currentRoute = {type:'home'};
@@ -555,15 +600,16 @@ function renderHome() {
   const monthShort = new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:PANCHANGA_ZONE}).format(now).replace('.','').toUpperCase();
   const monthYear = new Intl.DateTimeFormat('te-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
   const monthYearEnglish = new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:PANCHANGA_ZONE}).format(now);
+  const englishPrimary=getContentLanguage()==='en';
   const preferredSystem = localStorage.getItem('tattva-panchanga-system') || 'drik';
   const systemTag = document.querySelector('.panchanga-system-tag');
   if (systemTag) systemTag.textContent = preferredSystem === 'traditional' ? 'TRADITIONAL' : 'DRIK';
-  setText('todayWeekday',weekday);
-  setText('todayWeekdayEnglish',weekdayEnglish);
+  setText('todayWeekday',englishPrimary?weekdayEnglish:weekday);
+  setText('todayWeekdayEnglish',englishPrimary?weekday:weekdayEnglish);
   setText('todayDateDay',dayNumber);
   setText('todayDateMonthShort',monthShort);
-  setText('todayDateMonthYear',monthYear);
-  setText('todayDateMonthYearEnglish',monthYearEnglish);
+  setText('todayDateMonthYear',englishPrimary?monthYearEnglish:monthYear);
+  setText('todayDateMonthYearEnglish',englishPrimary?monthYear:monthYearEnglish);
   setNavigation('home');
   renderDailyContent(now);
   renderHomeSadhanaProgress();
@@ -594,6 +640,7 @@ function renderLibrary() {
       <div class="library-category-list">${cards}</div>
     </section>`;
   setNavigation('library');
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 
@@ -693,7 +740,7 @@ function pcRenderSpecialYogas(result){
   const rows=result.specialYogas||[];
   root.innerHTML=rows.length?rows.map(yoga=>'<div class="pc-special-yoga"><strong>'+pcEscapeHTML(yoga.name||'Yoga')+'</strong><small>'+pcEscapeHTML(String(yoga.type||'').replace(/_/g,' '))+'</small></div>').join(''):'<p class="pc-time-empty">No special yoga is formed on this date.</p>';
 }
-function pcMakeSankalpam(result,key){const t=result.angas.tithis[0],n=result.angas.nakshatras[0],y=result.angas.yogas[0],c=result.angas.karanas[0],day=PC_TE_WEEKDAYS[pcDateFromKey(key).getDay()],masa=result.calendar.chandramasa.amantaName||result.calendar.chandramasa.name||'—',masaTe=PC_TE_MASA[masa]||masa,paksha=String(t?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం';setText('pcSankalpam','శుభే శోభనే ముహూర్తే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, '+masaTe+' మాసే, '+paksha+', '+pcTe(PC_TE_TITHI,t?.name)+' తిథౌ, '+day+' వాసరే, '+pcTe(PC_TE_NAK,n?.name)+' నక్షత్రే, '+pcTe(PC_TE_YOGA,y?.name)+' యోగే, '+pcTe(PC_TE_KARANA,c?.name)+' కరణే, మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం నిత్యపూజాం కరిష్యే।');setText('pcSankalpamMeaning','For '+key+' ('+day+'), in '+masaTe+' ('+masa+'), '+paksha+', '+(t?.name||'—')+' tithi, '+(n?.name||'—')+' nakshatra, '+(y?.name||'—')+' yoga and '+(c?.name||'—')+' karana, I begin this daily worship with devotion to the Divine.')}
+function pcMakeSankalpam(result,key){const t=result.angas.tithis[0],n=result.angas.nakshatras[0],y=result.angas.yogas[0],c=result.angas.karanas[0],day=PC_TE_WEEKDAYS[pcDateFromKey(key).getDay()],masa=result.calendar.chandramasa.amantaName||result.calendar.chandramasa.name||'—',masaTe=PC_TE_MASA[masa]||masa,paksha=String(t?.paksha||'').toLowerCase().includes('krishna')?'బహుళ పక్షం':'శుక్ల పక్షం';setText('pcSankalpam','శుభే శోభనే ముహూర్తే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, '+masaTe+' మాసే, '+paksha+', '+pcTe(PC_TE_TITHI,t?.name)+' తిథౌ, '+day+' వాసరే, '+pcTe(PC_TE_NAK,n?.name)+' నక్షత్రే, '+pcTe(PC_TE_YOGA,y?.name)+' యోగే, '+pcTe(PC_TE_KARANA,c?.name)+' కరణే, మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం నిత్యపూజాం కరిష్యే।');const english='For '+key+' ('+day+'), in '+masaTe+' ('+masa+'), '+paksha+', '+(t?.name||'—')+' tithi, '+(n?.name||'—')+' nakshatra, '+(y?.name||'—')+' yoga and '+(c?.name||'—')+' karana, I begin this daily worship with devotion to the Divine.';const telugu=key+' తేదీన, '+masaTe+' మాసంలో, '+paksha+', '+pcTe(PC_TE_TITHI,t?.name)+' తిథి, '+pcTe(PC_TE_NAK,n?.name)+' నక్షత్రం, '+pcTe(PC_TE_YOGA,y?.name)+' యోగం, '+pcTe(PC_TE_KARANA,c?.name)+' కరణం కలిగిన ఈ సమయంలో, దైవప్రీత్యర్థం నిత్యపూజను భక్తితో ఆచరించాలనే సంకల్పం చేస్తున్నాను.';setText('pcSankalpamMeaning',getContentLanguage()==='te'?telugu:english);}
 function pcSelectDate(key){panchangaSelectedDate=pcDateFromKey(key);pcCalendarMonth=new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1);renderPanchangam()}
 let pcActiveSlide=0;
 function pcSetActiveSlide(index){
@@ -836,6 +883,7 @@ function renderPanchangam() {
       <div class="panchanga-status"><span class="status-dot"></span><div><strong id="panchangaStatusTitle">Loading Drik calculations…</strong><p id="panchangaStatusText">Calculating Panchangam for Hyderabad.</p></div></div>
       <p class="data-integrity-note panchanga-method-note">Drik Ganita · panchang-ts v5.4.0 · Lahiri ayanamsa · Telugu Amanta month · Hyderabad.</p>
     </section>`;
+  window.TattvaLanguage.applyInterfaceTranslations(main);
   const savedSystem=localStorage.getItem('tattva-panchanga-system')||'drik';
   document.getElementById('panchangaSystem').value=savedSystem;
   const dateKey=hyderabadDateKey(panchangaSelectedDate);
@@ -945,6 +993,7 @@ function renderSearch(query='') {
       ${q && !matches.length ? '<p class="page-note">No matching collections yet. Try another word.</p>' : ''}
     </section>`;
   setNavigation('library');
+  window.TattvaLanguage.applyInterfaceTranslations(main);
   document.getElementById('globalSearchInput')?.focus({preventScroll:true});
 }
 
@@ -1035,57 +1084,289 @@ let sadhanaManageSelected=new Set();
 function getSadhanaSelected(){try{return new Set(JSON.parse(localStorage.getItem(SADHANA_SELECTION_KEY)||'[]'))}catch(_){return new Set()}}
 function getSadhanaProgress(){try{return JSON.parse(localStorage.getItem(SADHANA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
 function sadhanaTodayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date())}
+
+const TATTVA_SADHANA_TRANSLATIONS={
+ 'morning-gratitude':{en:{meaning:'A gratitude practice shifts attention away from what feels missing and towards the gifts and opportunities already present. A clear intention helps turn gratitude into everyday conduct.',steps:'Before beginning the day, sit comfortably and become quiet for a few moments. Recognise that you have been given a new day. Recall three things for which you feel grateful, such as family, friends, health, shelter or an opportunity to begin again. Then choose one quality to practise today, such as patience, kindness, honesty or focus.',practice:'Sit comfortably with relaxed shoulders and take a few natural breaths. Recall three things for which you are grateful. Choose one simple intention for the day and repeat it quietly. Do not force a particular feeling; sincerity is what matters.',reflection:'May my thoughts be clear, my words gentle and my actions beneficial to others.',prayer:'Gratitude to the Divine for this new day. May my thoughts be wholesome, my words kind and my actions devoted to good.',prayerNote:'This is a simple personal gratitude intention, not a traditional mantra.'}},
+ 'karagre':{en:{meaning:'The verse remembers Lakshmi at the fingertips, Saraswati in the middle of the palms and Govinda at their base. It is traditionally recited while looking at the hands upon waking.',steps:'After waking, bring your palms together or hold them open before you. Look at your hands calmly and recite the verse. Remember that our hands can be used to learn, work honestly, serve and do good. Resolve to use them in ways that are useful and beneficial to others.',reflection:'The verse reminds us to use prosperity wisely, cultivate knowledge and bring honesty and kindness to every action.'}},
+ 'bhoomi-prarthana':{en:{meaning:'The prayer addresses Bhudevi, the Earth, as the one clothed by the oceans and adorned by mountains. It asks forgiveness before the feet touch the ground.',steps:'After your morning prayer, pause before placing your feet on the ground. Recite the prayer with reverence. Remember that the Earth supports all life and provides food, water and shelter. Then place your feet gently on the ground.',reflection:'Our lives depend on the Earth’s gifts of food, water, air and shelter. Honouring the Earth reminds us to respect nature and use its resources responsibly.'}},
+ 'surya-namaskara':{en:{meaning:'Surya Namaskara is a sequence of twelve postures coordinated with the breath. Traditionally, it expresses gratitude and reverence to the Sun. Its practice also develops gentle movement, breath coordination and attention.',steps:'Learn one round slowly at first. Keep breathing comfortably and move without strain. If your hands do not reach the floor, bend your knees slightly or use a chair or wall for support. When extending backwards, gently open the chest rather than forcing the lower back.',benefits:'Traditionally, the practice expresses gratitude to the Sun. When adapted to your ability, it can gently move several parts of the body and help practise coordination and body awareness. Benefits vary from person to person.',reflection:'Move without rushing and coordinate each movement with your breath. Attention and comfort matter more than achieving a perfect posture.',note:'Stop if you experience sharp pain, dizziness, breathlessness or discomfort. Seek appropriate professional guidance if you have a medical condition or are unsure whether the sequence is suitable.'}},
+ 'tadasana':{en:{meaning:'Tadasana is a foundational standing posture for practising steadiness, balance and awareness of alignment.',steps:'Stand with your feet about hip-width apart and distribute your weight evenly. Keep the knees soft and lengthen the spine naturally. Relax the shoulders and look forward. Breathe naturally for 30–45 seconds.',benefits:'Helps practise standing balance and body awareness.',reflection:'Standing steadily does not mean stiffening the body; it means finding balance with ease and attention.',note:'Stand near a wall if balance is difficult. Sit and rest if you feel dizzy.'}},
+ 'vrikshasana':{en:{meaning:'Vrikshasana is a standing posture used to practise focus, steadiness and balance.',steps:'Begin in Tadasana and use a wall for support if needed. Lift one foot and place it near the ankle or on the lower leg of the other leg. Do not press the foot against the knee joint. Bring your hands together at the chest or hold the wall. Breathe naturally and repeat on the other side.',benefits:'Helps practise balance, concentration and steadiness in the legs.',reflection:'Like a tree that moves with the wind while remaining rooted, we can practise balance amid change.',note:'Use a wall or chair for support. If your knee is uncomfortable, keep the lifted foot lower or choose a simpler standing balance.'}},
+ 'cat-cow':{en:{meaning:'A gentle movement that coordinates the breath with slow movement of the spine.',steps:'Place your hands below your shoulders and knees below your hips. As you exhale, gently round your back. As you inhale, return to a neutral or slightly open position. Keep the neck comfortable and repeat slowly five times.',benefits:'Encourages awareness of spinal movement and can serve as a gentle warm-up.',reflection:'Listen to your body. The movement can be small; comfort comes first.',note:'Use soft support if your wrists or knees are uncomfortable, or practise small movements while seated. Do not move your neck into pain.'}},
+ 'balasana':{en:{meaning:'A gentle resting posture used to relax the body and observe the breath.',steps:'Kneel comfortably and move your hips towards your heels. Fold forward and extend your arms, or rest them beside your body. You may place a cushion beneath your forehead. Continue breathing naturally.',benefits:'Can provide a pause during practice and help the body relax.',reflection:'Rest is also part of practice. Respect the pause your body needs.',note:'Avoid this posture if it causes knee pain. Use cushions for support around the hips or ankles.'}},
+ 'setu-bandha':{en:{meaning:'A controlled posture in which the hips are gently lifted while lying on the back.',steps:'Lie on your back with knees bent and feet hip-width apart on the floor. Keep your arms beside the body. Exhale and gently lift your hips to a comfortable height. Pause briefly, then lower slowly. Keep the neck neutral and do not turn your head while holding the posture.',benefits:'Gently engages the hips, backs of the thighs and trunk.',reflection:'Even a small, controlled movement can be a mindful practice.',note:'Stop if you feel neck or back pain. Do not force the height; work within a comfortable range.'}},
+ 'shavasana':{en:{meaning:'A finishing posture that allows the body to rest while the breath is observed naturally.',steps:'Lie comfortably on your back with your legs slightly apart. Let your arms rest beside you, palms facing upward. You may close your eyes. Observe the breath without trying to change it. After two to five minutes, slowly roll to one side and sit up.',benefits:'Offers rest after practice and time to notice how the body feels.',reflection:'Use this quiet moment to give the body and mind room to rest.',note:'If lying on your back is uncomfortable, place a cushion beneath your knees or rest on your side.'}},
+ 'deep-breathing':{te:{steps:'ఒక చేతిని పొట్టపై ఉంచండి. ముక్కు ద్వారా మెల్లగా శ్వాస తీసుకుంటూ పొట్ట సహజంగా విస్తరించనివ్వండి. తరువాత సౌకర్యంగా శ్వాసను బయటకు వదలండి. శ్వాసను బలవంతంగా లోతుగా చేయవద్దు.'}},
+ 'anulom-vilom':{te:{steps:'సౌకర్యమైన చేతి ముద్రతో ఒక నాసికా రంధ్రం ద్వారా మెల్లగా శ్వాస తీసుకుని, మరొక రంధ్రం ద్వారా వదలండి. తరువాత వైపు మార్చండి. శ్వాస సులభంగా, నిరంతరంగా ఉండాలి. ప్రారంభంలో శ్వాసను బిగపట్టి ఉంచవద్దు.'}},
+ 'bhramari':{te:{steps:'సౌకర్యంగా మెల్లగా శ్వాస తీసుకోండి. శ్వాసను బయటకు వదులుతూ మృదువైన హమ్మింగ్ ధ్వని చేయండి. ధ్వని తక్కువగా ఉంచండి; అసౌకర్యం కలిగితే ఆపండి.'}},
+ 'breath-awareness':{te:{steps:'సౌకర్యంగా కూర్చొని సహజంగా జరిగే శ్వాసను గమనించండి. ఆలోచనలు వచ్చినప్పుడు వాటిని తీర్పు లేకుండా గుర్తించి, మెల్లగా మళ్లీ శ్వాసపై దృష్టి పెట్టండి.'}},
+ 'mantra-meditation':{te:{steps:'మీ సంప్రదాయానికి పరిచయమైన మంత్రాన్ని ఎంచుకోండి. దాని ధ్వని, అర్థంపై దృష్టి ఉంచుతూ ప్రశాంతంగా మౌనంగా లేదా మృదువుగా పునరావృతం చేయండి.'}},
+ 'loving-kindness':{te:{steps:'ప్రశాంతంగా కూర్చొని ముందుగా మీకు, తరువాత కుటుంబ సభ్యులకు, స్నేహితులకు, చివరగా సమస్త జీవులకు శ్రేయస్సు కలగాలని హృదయపూర్వకంగా కోరుకోండి.'}},
+ 'nama-japa':{te:{steps:'మీకు అర్థవంతమైన దైవనామం లేదా మంత్రాన్ని ఎంచుకోండి. శ్రద్ధను నిలిపి దానిని పునరావృతం చేయండి. మీ సాధనలో భాగమైతే జపమాలను ఉపయోగించవచ్చు.'}},
+ 'sandhyavandanam':{te:{steps:'ఇది సంప్రదాయ వైదిక నిత్యకర్మ. మీ కుటుంబ సంప్రదాయం లేదా అర్హత కలిగిన గురువు నేర్పిన విధానాన్ని అనుసరించండి.'}},
+ 'morning-hydration':{te:{steps:'దాహం మరియు మీ వ్యక్తిగత అవసరాలకు అనుగుణంగా నీరు త్రాగండి. అవసరానికి మించి బలవంతంగా ఎక్కువ నీరు త్రాగాల్సిన అవసరం లేదు.'}},
+ 'balanced-meals':{te:{steps:'కూరగాయలు లేదా పండ్లు, ప్రోటీన్ అందించే ఆహారాలు, సంపూర్ణ ధాన్యాలు మరియు ఆరోగ్యకరమైన కొవ్వులతో కూడిన వైవిధ్యమైన భోజనం తీసుకోవడానికి ప్రయత్నించండి. మీ ఆరోగ్య అవసరాలు, ఆహార అభిరుచులకు అనుగుణంగా ఎంపిక చేసుకోండి.'}},
+ 'mindful-eating':{te:{steps:'సౌకర్యమైన వేగంతో భోజనం చేయండి. ఆకలి, తృప్తి సంకేతాలను గమనించండి. సాధ్యమైనప్పుడు భోజన సమయంలో దృష్టి మరల్చే అంశాలను తగ్గించండి.'}},
+ 'sleep-discipline':{te:{steps:'సాధ్యమైనంతవరకు ప్రతిరోజూ ఒకే సమయానికి నిద్రపోయి, మేల్కొనే అలవాటు ఉంచుకోండి. నిద్రకు ముందు ప్రశాంతమైన దినచర్యను ఏర్పరచుకుని, తగినంత విశ్రాంతికి సమయం కేటాయించండి.'}},
+ 'deepa-aradhana':{en:{when:'Morning or evening, when lighting the lamp at your home worship space',meaning:'This prayer honours the flame as a symbol of auspiciousness, wellbeing and prosperity. The light is understood as a reminder of the Divine presence and of wisdom that dispels inner darkness. The phrase about removing hostile thoughts can also be understood as a prayer to overcome hatred, envy and harmful thoughts within ourselves.',steps:'1. Keep the home worship area clean and place the lamp on a stable, fire-safe surface.\n2. Prepare the wick with oil or ghee according to your family practice.\n3. Light the lamp reverently and gaze at the flame calmly.\n4. Recite the verse slowly, remembering its meaning.\n5. Sit quietly for a moment and pray for peace, goodwill and wisdom in the home.',benefits:'The lamp reminds us to cultivate wisdom and clear understanding. A quiet moment of prayer can help gather attention and provide a meaningful beginning or close to the day. Worship together can also help families share devotion, gratitude and good values.',reflection:'As the lamp is lit, may the light of wisdom, kindness, patience and goodwill grow within us. May our words and actions, like the light in our home, bring benefit to others.',note:'Keep the lamp on a stable surface away from curtains, paper, children and pets. Never leave a burning lamp unattended. Extinguish the flame fully before sleeping or leaving home.'}},
+ 'surya-prarthana':{en:{when:'In the morning, near sunrise or at another quiet time convenient to you',meaning:'The verse salutes the radiant Sun, compared to the red hibiscus, the son of Kashyapa and the dispeller of darkness. Darkness can also symbolise inner confusion and ignorance.',steps:'1. In the morning, stand or sit in a safe, comfortable place and turn your attention eastward if convenient.\n2. Relax and take a few natural breaths.\n3. Recite the verse while remembering the Sun as a source of light, energy and life.\n4. You may offer a respectful salutation or water according to your family custom; this is optional.\n5. Offer a prayer of gratitude for the wellbeing of your family, community and all living beings.',benefits:'Remembering sunlight and the energy that supports life can nurture gratitude towards nature. A regular morning prayer can support a steady daily rhythm. Recitation and quiet attention offer a simple way to gather the mind and reconnect with the natural cycles of the day.',reflection:'Each morning brings a new opportunity. May our thoughts be clear, our actions guided by dharma and our lives useful to others, like the light of the Sun.',note:'Do not look directly at the Sun, including at sunrise. Avoid bright light that causes discomfort. Follow your family tradition for offerings or other observances.'}},
+};
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].en,{when:'After waking and before beginning the day'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['karagre'].en,{when:'Immediately after waking, before getting out of bed, while looking at your palms',note:'“Karamule tu Govindah” is a widely recited traditional reading. Some families recite the variant “Sthita Gauri”. Follow the version taught in your family tradition.'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].en,{when:'Before placing your feet on the ground',note:'This verse is traditionally recited to express reverence and gratitude to Bhudevi. Minor variations in wording or pronunciation may be followed according to family tradition.'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['surya-namaskara'].en,{when:'In the morning or at another convenient time; traditionally practised on an empty stomach'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['tadasana'].en,{when:'At the beginning of a standing practice'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['vrikshasana'].en,{when:'After Tadasana'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['cat-cow'].en,{when:'When comfortably positioned on hands and knees on a mat'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['balasana'].en,{when:'When you need a resting pause during practice'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].en,{when:'During a practice performed lying on the back'});
+Object.assign(TATTVA_SADHANA_TRANSLATIONS['shavasana'].en,{when:'At the end of yoga practice'});
+TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].te={...(TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].te||{}),subtitle:'ఉదయ కృతజ్ఞత',when:'నిద్రలేచిన తర్వాత, రోజు పనులు ప్రారంభించే ముందు'};
+TATTVA_SADHANA_TRANSLATIONS.karagre.te={...(TATTVA_SADHANA_TRANSLATIONS.karagre.te||{}),subtitle:'కరాగ్రే వసతే లక్ష్మీ'};
+TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].te={...(TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].te||{}),subtitle:'భూమి ప్రార్థన'};
+TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].te={...(TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].te||{}),subtitle:'మైత్రీ భావన'};
+TATTVA_SADHANA_TRANSLATIONS['surya-namaskara'].en={...(TATTVA_SADHANA_TRANSLATIONS['surya-namaskara'].en||{}),subtitle:'Sun Salutation'};
+TATTVA_SADHANA_TRANSLATIONS.tadasana.en={...(TATTVA_SADHANA_TRANSLATIONS.tadasana.en||{}),subtitle:'Mountain Pose'};
+TATTVA_SADHANA_TRANSLATIONS.vrikshasana.en={...(TATTVA_SADHANA_TRANSLATIONS.vrikshasana.en||{}),subtitle:'Tree Pose'};
+TATTVA_SADHANA_TRANSLATIONS['cat-cow'].en={...(TATTVA_SADHANA_TRANSLATIONS['cat-cow'].en||{}),subtitle:'Cat–Cow'};
+TATTVA_SADHANA_TRANSLATIONS.balasana.en={...(TATTVA_SADHANA_TRANSLATIONS.balasana.en||{}),subtitle:'Child’s Pose'};
+TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].en={...(TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].en||{}),subtitle:'Bridge Pose'};
+TATTVA_SADHANA_TRANSLATIONS.shavasana.en={...(TATTVA_SADHANA_TRANSLATIONS.shavasana.en||{}),subtitle:'Relaxation Pose'};
+TATTVA_SADHANA_TRANSLATIONS['deep-breathing'].en={...(TATTVA_SADHANA_TRANSLATIONS['deep-breathing'].en||{}),subtitle:'Diaphragmatic Breathing'};
+TATTVA_SADHANA_TRANSLATIONS['anulom-vilom'].en={...(TATTVA_SADHANA_TRANSLATIONS['anulom-vilom'].en||{}),subtitle:'Alternate-Nostril Breathing'};
+TATTVA_SADHANA_TRANSLATIONS.bhramari.en={...(TATTVA_SADHANA_TRANSLATIONS.bhramari.en||{}),subtitle:'Humming Bee Breath'};
+TATTVA_SADHANA_TRANSLATIONS['breath-awareness'].en={...(TATTVA_SADHANA_TRANSLATIONS['breath-awareness'].en||{}),subtitle:'Breath Awareness'};
+TATTVA_SADHANA_TRANSLATIONS['mantra-meditation'].en={...(TATTVA_SADHANA_TRANSLATIONS['mantra-meditation'].en||{}),subtitle:'Mantra Meditation'};
+TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].en={...(TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].en||{}),subtitle:'Cultivating goodwill'};
+TATTVA_SADHANA_TRANSLATIONS['deepa-aradhana'].en={...(TATTVA_SADHANA_TRANSLATIONS['deepa-aradhana'].en||{}),subtitle:'Lamp worship and prayer'};
+TATTVA_SADHANA_TRANSLATIONS['nama-japa'].en={...(TATTVA_SADHANA_TRANSLATIONS['nama-japa'].en||{}),subtitle:'Repetition of the Divine Name'};
+TATTVA_SADHANA_TRANSLATIONS['surya-prarthana'].en={...(TATTVA_SADHANA_TRANSLATIONS['surya-prarthana'].en||{}),subtitle:'Prayer to the Sun'};
+TATTVA_SADHANA_TRANSLATIONS.sandhyavandanam.en={...(TATTVA_SADHANA_TRANSLATIONS.sandhyavandanam.en||{}),subtitle:'Sandhya Vandanam'};
+TATTVA_SADHANA_TRANSLATIONS['morning-hydration'].en={...(TATTVA_SADHANA_TRANSLATIONS['morning-hydration'].en||{}),subtitle:'Mindful hydration'};
+TATTVA_SADHANA_TRANSLATIONS['balanced-meals'].en={...(TATTVA_SADHANA_TRANSLATIONS['balanced-meals'].en||{}),subtitle:'Balanced meals'};
+TATTVA_SADHANA_TRANSLATIONS['mindful-eating'].en={...(TATTVA_SADHANA_TRANSLATIONS['mindful-eating'].en||{}),subtitle:'Mindful eating'};
+TATTVA_SADHANA_TRANSLATIONS['sleep-discipline'].en={...(TATTVA_SADHANA_TRANSLATIONS['sleep-discipline'].en||{}),subtitle:'A regular sleep routine'};
+TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].te={...(TATTVA_SADHANA_TRANSLATIONS['morning-gratitude'].te||{}),title:'ఉదయ కృతజ్ఞత'};
+TATTVA_SADHANA_TRANSLATIONS['karagre'].te={...(TATTVA_SADHANA_TRANSLATIONS['karagre'].te||{}),title:'కరాగ్రే వసతే లక్ష్మీ'};
+TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].te={...(TATTVA_SADHANA_TRANSLATIONS['bhoomi-prarthana'].te||{}),title:'భూమి ప్రార్థన'};
+TATTVA_SADHANA_TRANSLATIONS['surya-namaskara'].te={...(TATTVA_SADHANA_TRANSLATIONS['surya-namaskara'].te||{}),title:'సూర్య నమస్కారం'};
+TATTVA_SADHANA_TRANSLATIONS['tadasana'].te={...(TATTVA_SADHANA_TRANSLATIONS['tadasana'].te||{}),title:'తాడాసనం'};
+TATTVA_SADHANA_TRANSLATIONS['vrikshasana'].te={...(TATTVA_SADHANA_TRANSLATIONS['vrikshasana'].te||{}),title:'వృక్షాసనం'};
+TATTVA_SADHANA_TRANSLATIONS['cat-cow'].te={...(TATTVA_SADHANA_TRANSLATIONS['cat-cow'].te||{}),title:'మార్జారాసనం–బితిలాసనం'};
+TATTVA_SADHANA_TRANSLATIONS['balasana'].te={...(TATTVA_SADHANA_TRANSLATIONS['balasana'].te||{}),title:'బాలాసనం'};
+TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].te={...(TATTVA_SADHANA_TRANSLATIONS['setu-bandha'].te||{}),title:'సేతుబంధాసనం'};
+TATTVA_SADHANA_TRANSLATIONS['shavasana'].te={...(TATTVA_SADHANA_TRANSLATIONS['shavasana'].te||{}),title:'శవాసనం'};
+TATTVA_SADHANA_TRANSLATIONS['deep-breathing'].te={...(TATTVA_SADHANA_TRANSLATIONS['deep-breathing'].te||{}),title:'ఉదర శ్వాస'};
+TATTVA_SADHANA_TRANSLATIONS['anulom-vilom'].te={...(TATTVA_SADHANA_TRANSLATIONS['anulom-vilom'].te||{}),title:'అనులోమ విలోమం'};
+TATTVA_SADHANA_TRANSLATIONS['bhramari'].te={...(TATTVA_SADHANA_TRANSLATIONS['bhramari'].te||{}),title:'భ్రమరి'};
+TATTVA_SADHANA_TRANSLATIONS['breath-awareness'].te={...(TATTVA_SADHANA_TRANSLATIONS['breath-awareness'].te||{}),title:'శ్వాసపై అవగాహన'};
+TATTVA_SADHANA_TRANSLATIONS['mantra-meditation'].te={...(TATTVA_SADHANA_TRANSLATIONS['mantra-meditation'].te||{}),title:'మంత్ర ధ్యానం'};
+TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].te={...(TATTVA_SADHANA_TRANSLATIONS['loving-kindness'].te||{}),title:'మైత్రీ భావన'};
+TATTVA_SADHANA_TRANSLATIONS['deepa-aradhana'].te={...(TATTVA_SADHANA_TRANSLATIONS['deepa-aradhana'].te||{}),title:'దీపారాధన'};
+TATTVA_SADHANA_TRANSLATIONS['nama-japa'].te={...(TATTVA_SADHANA_TRANSLATIONS['nama-japa'].te||{}),title:'నామ జపం'};
+TATTVA_SADHANA_TRANSLATIONS['surya-prarthana'].te={...(TATTVA_SADHANA_TRANSLATIONS['surya-prarthana'].te||{}),title:'సూర్య ప్రార్థన'};
+TATTVA_SADHANA_TRANSLATIONS['sandhyavandanam'].te={...(TATTVA_SADHANA_TRANSLATIONS['sandhyavandanam'].te||{}),title:'సంధ్యావందనం'};
+TATTVA_SADHANA_TRANSLATIONS['morning-hydration'].te={...(TATTVA_SADHANA_TRANSLATIONS['morning-hydration'].te||{}),title:'అవగాహనతో నీరు త్రాగడం'};
+TATTVA_SADHANA_TRANSLATIONS['balanced-meals'].te={...(TATTVA_SADHANA_TRANSLATIONS['balanced-meals'].te||{}),title:'సమతుల ఆహారం'};
+TATTVA_SADHANA_TRANSLATIONS['mindful-eating'].te={...(TATTVA_SADHANA_TRANSLATIONS['mindful-eating'].te||{}),title:'అవగాహనతో భోజనం'};
+TATTVA_SADHANA_TRANSLATIONS['sleep-discipline'].te={...(TATTVA_SADHANA_TRANSLATIONS['sleep-discipline'].te||{}),title:'క్రమబద్ధమైన నిద్ర'};
+const TATTVA_SURYA_SEQUENCE_EN=[
+ ['Keep the breath natural.','Stand upright on the mat with your feet close together or at a comfortable distance. Bring your palms together in prayer at the chest and relax your shoulders.'],
+ ['Inhale.','Raise your arms beside your ears and gently open the chest. Do not force a bend from the lower back.'],
+ ['Exhale.','Fold forward slowly from the hips. Bend your knees if needed and rest your hands on your thighs, shins or the floor. Do not pull your head down.'],
+ ['Inhale.','Step your right leg back and lower the knee. Keep the left knee above the ankle and look forward comfortably without forcing the neck back.'],
+ ['Exhale as you step the other leg back.','Step your left leg back into a plank position. Aim for a straight line from head to heels, or lower your knees for support.'],
+ ['Exhale comfortably.','Lower your knees to the floor, then gently lower your chest and chin or forehead. Keep the hips slightly raised. If uncomfortable, rest in Child’s Pose instead.'],
+ ['Inhale.','Lie comfortably on your abdomen with your palms beside the chest. Gently lift the chest; keep the elbows bent if needed, shoulders away from the ears and neck neutral.'],
+ ['Exhale.','Press through your palms and feet to lift the hips up and back. Your heels need not touch the floor; bend your knees and lengthen the spine.'],
+ ['Inhale.','Bring your right foot forward between your hands. Lower the left knee and adjust so the front knee stays above the ankle. Use your hands to help the foot forward if needed.'],
+ ['Exhale.','Bring your left foot forward beside the right. Bend your knees if needed and rest comfortably in the forward fold.'],
+ ['Inhale.','Bend your knees slightly and rise slowly, taking your arms overhead. Gently open the chest without arching the back excessively.'],
+ ['Exhale and bring your palms together.','Stand upright and bring your palms together at the chest. Take a few natural breaths and notice how you feel. In the next round, change the leading leg in postures 4 and 9.']
+];
+function sadhanaSequenceText(index,field,original){
+ const english=TATTVA_SURYA_SEQUENCE_EN[index]?.[field==='breath'?'0':'1'];
+ return window.TattvaLanguage.resolveContent({te:original,en:typeof english==='string'?english:null,hybrid:original},getContentLanguage());
+}
+function sadhanaProfileValue(source,translations,language){
+ const text=typeof source==='string'?source:null;
+ const translated=translations&&typeof translations[language]==='string'&&translations[language].trim()?translations[language]:null;
+ if(translated!==null)return translated;
+ if(language==='hybrid')return text;
+ if(text===null)return null;
+ const containsTelugu=/[\u0C00-\u0C7F]/.test(text);
+ if(language==='te'&&containsTelugu)return text;
+ if(language==='en'&&!containsTelugu)return text;
+ return null;
+}
+function sadhanaLocalized(practice,field){
+ const language=getContentLanguage(),source=practice?.[field];
+ if(field==='mantra'||field==='transliteration')return typeof source==='string'?source:null;
+ const translations=TATTVA_SADHANA_TRANSLATIONS[practice?.id]||{};
+ const record={
+  te:sadhanaProfileValue(source,translations.te?.[field]!==undefined?{te:translations.te[field]}:null,'te'),
+  en:sadhanaProfileValue(source,translations.en?.[field]!==undefined?{en:translations.en[field]}:null,'en'),
+  hybrid:typeof source==='string'?source:null
+ };
+ return window.TattvaLanguage.resolveContent(record,language);
+}
+function sadhanaGroupLocalized(group,field){
+ const record=sadhanaGroupLocalizedForAudit(group,field);
+ return window.TattvaLanguage.resolveContent(record,getContentLanguage());
+}
+function sadhanaUiText(te,en,hybrid=en){
+ return window.TattvaLanguage.resolveContent({te,en,hybrid},getContentLanguage())||'';
+}
+function sadhanaGroupName(group){
+ return sadhanaUiText(group.telugu,group.title,group.title);
+}
+function sadhanaSequenceName(step){
+ const name=step?.name||'';
+ const parts=name.split('·');
+ return window.TattvaLanguage.resolveContent({te:parts.length>1?parts.slice(1).join('·').trim():null,en:parts[0]?.trim()||null,hybrid:name},getContentLanguage());
+}
+function auditSadhanaLocalization(){
+ const profiles=['te','en','hybrid'];
+ const fields=['title','subtitle','when','meaning','steps','practice','benefits','reflection','prayer','prayerNote','note'];
+ const missing=[];
+ sadhanaGroups.forEach(group=>{
+  const intro=sadhanaGroupLocalizedForAudit(group,'intro');
+  profiles.forEach(profile=>{if(!intro[profile])missing.push({id:group.id,field:'intro',profile});});
+  group.practices.forEach(practice=>{
+   fields.filter(field=>Object.prototype.hasOwnProperty.call(practice,field)).forEach(field=>{
+    const translations=TATTVA_SADHANA_TRANSLATIONS[practice.id]||{};
+    const source=practice[field];
+    profiles.forEach(profile=>{
+     const value=profile==='hybrid'?source:sadhanaProfileValue(source,translations[profile]?.[field]!==undefined?{[profile]:translations[profile][field]}:null,profile);
+     if(typeof value!=='string'||!value.trim())missing.push({id:practice.id,field,profile});
+    });
+   });
+  });
+  group.practices.forEach(practice=>{
+   if(Array.isArray(practice.sequence)){
+    practice.sequence.forEach((step,index)=>{
+     const name=step.name||'',parts=name.split('·');
+     const records={
+      name:{te:parts.length>1?parts.slice(1).join('·').trim():null,en:parts[0]?.trim()||null,hybrid:name},
+      breath:{te:step.breath||null,en:TATTVA_SURYA_SEQUENCE_EN[index]?.[0]||null,hybrid:step.breath||null},
+      instruction:{te:step.instruction||null,en:TATTVA_SURYA_SEQUENCE_EN[index]?.[1]||null,hybrid:step.instruction||null}
+     };
+     Object.entries(records).forEach(([field,record])=>profiles.forEach(profile=>{
+      if(typeof record[profile]!=='string'||!record[profile].trim())missing.push({id:practice.id,field:'sequence.'+index+'.'+field,profile});
+     }));
+    });
+   }
+  });
+ });
+ return {valid:missing.length===0,profiles,groups:sadhanaGroups.length,practices:sadhanaGroups.reduce((n,g)=>n+g.practices.length,0),missingCount:missing.length,missing};
+}
+function sadhanaGroupLocalizedForAudit(group,field){
+ const languageValues={
+  pratah:{en:{intro:'Pratah Sadhana is a simple, structured way to begin the day with calm, remembrance, gratitude and a good intention. Traditionally, Brahma Muhurta is considered suitable for prayer, meditation and study, but there is no need to force an early wake-up. Practise at a time that supports your health and sleep. Begin with gratitude, remember the Karagre verse and offer respect to the Earth. These are not rigid rules; follow them with devotion in a way that suits your family tradition and daily life.'}},
+  yoga:{en:{intro:'A collection of gentle yoga practices to support mobility, steadiness and body awareness. Work within your ability, keep breathing naturally and never force a posture. Learn Surya Namaskara gradually and use easier variations when needed.'}},
+  pranayama:{te:{intro:'శ్వాసను సౌకర్యంగా, సహజంగా గమనిస్తూ చేసే సరళమైన ప్రాణాయామ అభ్యాసాలు. శ్వాసను బలవంతం చేయవద్దు, బిగపట్టి ఉంచవద్దు. తల తిరిగితే లేదా అసౌకర్యం కలిగితే వెంటనే ఆపండి.'}},
+  dhyana:{te:{intro:'ఏకాగ్రత, అంతరంగ ప్రశాంతతను పెంపొందించుకునే సరళమైన ధ్యాన పద్ధతులు. ప్రారంభంలో కొద్దిసేపు మాత్రమే సాధన చేయండి. మనసును బలవంతంగా ఆలోచనలులేని స్థితిలో ఉంచాల్సిన అవసరం లేదు; దృష్టి చెదిరినప్పుడు మెల్లగా తిరిగి సాధనపైకి తీసుకురండి.'}},
+  'nitya-karma':{te:{intro:'మీ కుటుంబ మరియు ఆధ్యాత్మిక సంప్రదాయాలకు అనుగుణంగా నిత్య ప్రార్థనలు, భక్తి ఆచరణలను ఎంచుకోండి. కొన్ని వైదిక ఆచారాలకు నిర్దిష్ట సంప్రదాయ నియమాలు ఉంటాయి.'}},
+  ahara:{te:{intro:'సమతుల్యమైన, అవగాహనతో కూడిన జీవనశైలికి తోడ్పడే చిన్న, స్థిరమైన అలవాట్లు.'}}
+ };
+ const source=group?.[field],profiles=['te','en','hybrid'],record={hybrid:typeof source==='string'?source:null};
+ profiles.slice(0,2).forEach(profile=>record[profile]=sadhanaProfileValue(source,languageValues[group.id]?.[profile]?.[field]!==undefined?{[profile]:languageValues[group.id][profile][field]}:null,profile));
+ return record;
+}
+window.TattvaSadhanaLocalizationAudit=auditSadhanaLocalization;
+
 function renderSadhanaHome(){
  currentRoute={type:'sadhana'};setNavigation('library');
  sadhanaManageMode=false;sadhanaManageSelected.clear();
  const count=getSadhanaSelected().size;
- main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading sadhana-home-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · DAILY PRACTICE</p><h1>Daily Sadhana</h1><p>Build a daily rhythm for body, mind and spirit.</p></header><details class="sadhana-info"><summary aria-label="About Daily Sadhana" title="About Daily Sadhana">ⓘ</summary><div class="sadhana-info-content"><strong>About Daily Sadhana</strong><p>Build a steady personal rhythm through simple practices for body, mind and spirit. Choose the practices that suit your day and add them to your own routine.</p></div></details></div><button type="button" class="my-sadhana-card" data-open-my-sadhana><span class="my-sadhana-icon">✓</span><span><strong>My Daily Sadhana</strong><small>'+count+' practices in your personal routine</small></span><span class="entry-arrow">›</span></button><div class="sadhana-section-title"><span class="eyebrow">EXPLORE PRACTICES</span><h2>Choose your path</h2></div><div class="sadhana-category-list">'+sadhanaGroups.map(group=>'<button type="button" class="sadhana-category-card" data-sadhana-category="'+group.id+'"><span class="sadhana-category-symbol">'+group.symbol+'</span><span class="sadhana-category-copy"><strong>'+group.title+'</strong><small>'+group.telugu+' · '+group.subtitle+'</small><em>'+group.practices.length+' practices</em></span><span class="entry-arrow">›</span></button>').join('')+'</div></section>';
+ const eyebrow=sadhanaUiText('తత్త్వ · నిత్య సాధన','TATTVA · DAILY PRACTICE','TATTVA · DAILY PRACTICE');
+ const title=sadhanaUiText('నిత్య సాధన','Daily Sadhana','Daily Sadhana');
+ const intro=sadhanaUiText('Build a daily rhythm for body, mind and spirit.','Build a daily rhythm for body, mind and spirit.','Build a daily rhythm for body, mind and spirit.');
+ const about=sadhanaUiText('నిత్య సాధన గురించి','About Daily Sadhana','About Daily Sadhana');
+ const aboutText=sadhanaUiText('శరీరం, మనస్సు, ఆత్మకు తోడ్పడే సరళమైన సాధనలతో స్థిరమైన వ్యక్తిగత దినచర్యను ఏర్పరచుకోండి. మీ రోజుకు అనుకూలమైన సాధనలను ఎంచుకుని మీ నిత్య క్రమంలో చేర్చుకోండి.','Build a steady personal rhythm through simple practices for body, mind and spirit. Choose the practices that suit your day and add them to your own routine.','Build a steady personal rhythm through simple practices for body, mind and spirit. Choose the practices that suit your day and add them to your own routine.');
+ const myTitle=sadhanaUiText('నా నిత్య సాధన','My Daily Sadhana','My Daily Sadhana');
+ const myCount=sadhanaUiText(count+' సాధనలు మీ వ్యక్తిగత దినచర్యలో ఉన్నాయి',count+' practices in your personal routine',count+' practices in your personal routine');
+ const explore=sadhanaUiText('సాధనలను అన్వేషించండి','EXPLORE PRACTICES','EXPLORE PRACTICES');
+ const choose=sadhanaUiText('మీ మార్గాన్ని ఎంచుకోండి','Choose your path','Choose your path');
+ main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading sadhana-home-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p>'+intro+'</p></header><details class="sadhana-info"><summary aria-label="'+about+'" title="'+about+'">ⓘ</summary><div class="sadhana-info-content"><strong>'+about+'</strong><p>'+aboutText+'</p></div></details></div><button type="button" class="my-sadhana-card" data-open-my-sadhana><span class="my-sadhana-icon">✓</span><span><strong>'+myTitle+'</strong><small>'+myCount+'</small></span><span class="entry-arrow">›</span></button><div class="sadhana-section-title"><span class="eyebrow">'+explore+'</span><h2>'+choose+'</h2></div><div class="sadhana-category-list">'+sadhanaGroups.map(group=>'<button type="button" class="sadhana-category-card" data-sadhana-category="'+group.id+'"><span class="sadhana-category-symbol">'+group.symbol+'</span><span class="sadhana-category-copy"><strong>'+sadhanaGroupName(group)+'</strong><small>'+sadhanaUiText(group.telugu,group.subtitle,group.telugu+' · '+group.subtitle)+'</small><em>'+group.practices.length+' '+sadhanaUiText('సాధనలు','practices','practices')+'</em></span><span class="entry-arrow">›</span></button>').join('')+'</div></section>';
 }
 function renderSadhanaCategory(id){
-  const group=sadhanaGroups.find(item=>item.id===id);if(!group)return renderSadhanaHome();
-  currentRoute={type:'sadhana-category',id};setNavigation('library');
-  const selected=getSadhanaSelected();
-  const infoControl=id==='pratah'
-    ? '<button type="button" class="sadhana-info-open" data-sadhana-info="pratah" aria-label="Read about Pratah Sadhana" title="Read about Pratah Sadhana">ⓘ</button>'
-    : '<details class="sadhana-info"><summary aria-label="About this section" title="About this section">ⓘ</summary><div class="sadhana-info-content"><strong>About this section</strong><p>'+group.intro+'</p></div></details>';
-  main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA</p><h1>'+group.title+'</h1><p>'+group.telugu+' · '+group.subtitle+'</p></header>'+infoControl+'</div><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row" data-sadhana-open="'+p.id+'"><button type="button" class="sadhana-practice-open"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+p.title+'</strong><small>'+p.subtitle+'</small><em>'+p.duration+' · Read guide</em></span><span class="sadhana-practice-arrow">›</span></button><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?'Remove from':'Add to')+' My Daily Sadhana">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">మీ శారీరక సౌకర్యానికి అనుగుణంగా సాధన చేయండి. నొప్పి, తల తిరగడం లేదా శ్వాస తీసుకోవడంలో ఇబ్బంది కలిగితే వెంటనే ఆపండి. అవసరమైతే అర్హత కలిగిన నిపుణుల మార్గదర్శకత్వం తీసుకోండి.</p></section>';
+ const group=sadhanaGroups.find(item=>item.id===id);if(!group)return renderSadhanaHome();
+ currentRoute={type:'sadhana-category',id};setNavigation('library');
+ const selected=getSadhanaSelected();
+ const eyebrow=sadhanaUiText('నిత్య సాధన','DAILY SADHANA','DAILY SADHANA');
+ const infoLabel=sadhanaUiText('ఈ విభాగం గురించి','About this section','About this section');
+ const infoControl=id==='pratah'
+  ? '<button type="button" class="sadhana-info-open" data-sadhana-info="pratah" aria-label="'+infoLabel+'" title="'+infoLabel+'">ⓘ</button>'
+  : '<details class="sadhana-info"><summary aria-label="'+infoLabel+'" title="'+infoLabel+'">ⓘ</summary><div class="sadhana-info-content"><strong>'+infoLabel+'</strong><p>'+sadhanaGroupLocalized(group,'intro')+'</p></div></details>';
+ const safety=sadhanaUiText('మీ శారీరక సౌకర్యానికి అనుగుణంగా సాధన చేయండి. నొప్పి, తల తిరగడం లేదా శ్వాస తీసుకోవడంలో ఇబ్బంది కలిగితే వెంటనే ఆపండి. అవసరమైతే అర్హత కలిగిన నిపుణుల మార్గదర్శకత్వం తీసుకోండి.','Practise within your physical comfort. Stop if you experience pain, dizziness or difficulty breathing. Seek guidance from a qualified professional when needed.','మీ శారీరక సౌకర్యానికి అనుగుణంగా సాధన చేయండి. నొప్పి, తల తిరగడం లేదా శ్వాస తీసుకోవడంలో ఇబ్బంది కలిగితే వెంటనే ఆపండి. అవసరమైతే అర్హత కలిగిన నిపుణుల మార్గదర్శకత్వం తీసుకోండి.');
+ main.innerHTML='<section class="inner-page sadhana-page"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+sadhanaGroupName(group)+'</h1><p>'+sadhanaUiText(group.telugu,group.subtitle,group.telugu+' · '+group.subtitle)+'</p></header>'+infoControl+'</div><div class="sadhana-practice-list">'+group.practices.map(p=>'<article class="sadhana-practice-row" data-sadhana-open="'+p.id+'"><button type="button" class="sadhana-practice-open"><span class="sadhana-practice-symbol">◦</span><span class="sadhana-practice-copy"><strong>'+sadhanaLocalized(p,'title')+'</strong><small>'+sadhanaLocalized(p,'subtitle')+'</small><em>'+p.duration+' · '+sadhanaUiText('వివరాలు చదవండి','Read guide','Read guide')+'</em></span><span class="sadhana-practice-arrow">›</span></button><button type="button" class="sadhana-add-button '+(selected.has(p.id)?'is-added':'')+'" data-sadhana-toggle="'+p.id+'" aria-label="'+(selected.has(p.id)?sadhanaUiText('నా నిత్య సాధన నుంచి తొలగించండి','Remove from My Daily Sadhana','Remove from My Daily Sadhana'):sadhanaUiText('నా నిత్య సాధనలో చేర్చండి','Add to My Daily Sadhana','Add to My Daily Sadhana'))+'">'+(selected.has(p.id)?'✓':'＋')+'</button></article>').join('')+'</div><p class="sadhana-safety-note">'+safety+'</p></section>';
 }
 function renderSadhanaInfoPage(id){
-  if(id!=='pratah')return renderSadhanaHome();
-  currentRoute={type:'sadhana-info',id};setNavigation('library');
-  const points=[
-    ['ప్రాతః అంటే ఉదయం; సాధన అంటే ఆధ్యాత్మిక అభ్యాసం.','మనసును ప్రశాంతంగా, ఆలోచనలను స్వచ్ఛంగా ఉంచుకునే మార్గం.'],
-    ['రోజును దైవస్మరణతో ప్రారంభించండి.','నిద్రలేవగానే ఫోన్ లేదా రోజువారీ పనుల గురించి ఆలోచించకుండా, కొన్ని క్షణాలు ప్రశాంతంగా ఉండండి.'],
-    ['కృతజ్ఞతతో రోజును ఆహ్వానించండి.','మనకు లభించిన జీవితం, ఆరోగ్యం, కుటుంబం, అవకాశాలను గుర్తుచేసుకుని కృతజ్ఞతతో ఉండండి.'],
-    ['కరాగ్రే శ్లోకాన్ని స్మరించండి.','సంపదను సద్వినియోగం చేసుకోవాలని, జ్ఞానాన్ని పెంపొందించుకోవాలని, ప్రతి పనిని నిజాయితీతో చేయాలని సంకల్పించండి.'],
-    ['భూమాతకు నమస్కరించండి.','మనకు ఆహారం, నీరు, గాలి, ఆశ్రయం అందించే ప్రకృతిని గౌరవించండి. వనరులను బాధ్యతతో వినియోగించండి.'],
-    ['బ్రహ్మ ముహూర్తం సాధనకు అనుకూలమైన సమయంగా సంప్రదాయంలో భావిస్తారు.','అయితే ఆ సమయానికే పరిమితం కావాల్సిన అవసరం లేదు. మీ ఆరోగ్యం, నిద్ర, దైనందిన జీవితానికి అనుగుణంగా సాధన చేయండి.'],
-    ['చిన్న సాధనైనా శ్రద్ధతో చేయండి.','ప్రతిరోజూ కొద్దిసేపు కేటాయించడం ద్వారా ప్రశాంతత, క్రమశిక్షణ, భక్తి క్రమంగా జీవితంలో భాగమవుతాయి.']
-  ];
-  main.innerHTML='<section class="inner-page sadhana-page sadhana-info-page"><div class="pooja-reader-heading sadhana-info-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA · INFORMATION</p><h1>Pratah Sadhana</h1><p>ప్రాతః సాధన · ఒక మంచి రోజుకు శుభారంభం</p></header></div><div class="sadhana-info-points">'+points.map((point,index)=>'<section class="sadhana-info-point"><span class="sadhana-info-number">'+String(index+1).padStart(2,'0')+'</span><div><h2>'+point[0]+'</h2><p>'+point[1]+'</p></div></section>').join('')+'</div><section class="sadhana-info-sankalpam"><span class="eyebrow">TODAY’S SANKALPAM</span><h2>ఈ రోజు మీ సంకల్పం</h2><p>నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి.</p><small>ప్రతి ఉదయం ఒక కొత్త అవకాశం. దానిని మంచి ఆలోచనతో, మంచి సంకల్పంతో ప్రారంభించండి.</small></section></section>';
+ if(id!=='pratah')return renderSadhanaHome();
+ currentRoute={type:'sadhana-info',id};setNavigation('library');
+ const pointsTe=[
+  ['ప్రాతః అంటే ఉదయం; సాధన అంటే ఆధ్యాత్మిక అభ్యాసం.','మనసును ప్రశాంతంగా, ఆలోచనలను స్వచ్ఛంగా ఉంచుకునే మార్గం.'],
+  ['రోజును దైవస్మరణతో ప్రారంభించండి.','నిద్రలేవగానే ఫోన్ లేదా రోజువారీ పనుల గురించి ఆలోచించకుండా, కొన్ని క్షణాలు ప్రశాంతంగా ఉండండి.'],
+  ['కృతజ్ఞతతో రోజును ఆహ్వానించండి.','మనకు లభించిన జీవితం, ఆరోగ్యం, కుటుంబం, అవకాశాలను గుర్తుచేసుకుని కృతజ్ఞతతో ఉండండి.'],
+  ['కరాగ్రే శ్లోకాన్ని స్మరించండి.','సంపదను సద్వినియోగం చేసుకోవాలని, జ్ఞానాన్ని పెంపొందించుకోవాలని, ప్రతి పనిని నిజాయితీతో చేయాలని సంకల్పించండి.'],
+  ['భూమాతకు నమస్కరించండి.','మనకు ఆహారం, నీరు, గాలి, ఆశ్రయం అందించే ప్రకృతిని గౌరవించండి. వనరులను బాధ్యతతో వినియోగించండి.'],
+  ['బ్రహ్మ ముహూర్తం సాధనకు అనుకూలమైన సమయంగా సంప్రదాయంలో భావిస్తారు.','అయితే ఆ సమయానికే పరిమితం కావాల్సిన అవసరం లేదు. మీ ఆరోగ్యం, నిద్ర, దైనందిన జీవితానికి అనుగుణంగా సాధన చేయండి.'],
+  ['చిన్న సాధనైనా శ్రద్ధతో చేయండి.','ప్రతిరోజూ కొద్దిసేపు కేటాయించడం ద్వారా ప్రశాంతత, క్రమశిక్షణ, భక్తి క్రమంగా జీవితంలో భాగమవుతాయి.']
+ ];
+ const pointsEn=[
+  ['Pratah means morning; sadhana is a disciplined spiritual practice.','It is a way to cultivate calmness and clarity in the mind.'],
+  ['Begin the day with remembrance.','After waking, pause for a few quiet moments before turning to your phone or the tasks ahead.'],
+  ['Welcome the day with gratitude.','Remember the life, health, family and opportunities you have received, and meet the day with appreciation.'],
+  ['Remember the Karagre verse.','Resolve to use prosperity wisely, cultivate knowledge and act with honesty in all that you do.'],
+  ['Offer respect to the Earth.','Honour the natural world that provides food, water, air and shelter, and use its resources responsibly.'],
+  ['Tradition considers Brahma Muhurta a favourable time for practice.','You do not have to restrict your practice to that time. Choose a time that respects your health, sleep and daily responsibilities.'],
+  ['Practise with attention, even for a short time.','A few mindful moments each day can gradually make calmness, discipline and devotion part of everyday life.']
+ ];
+ const language=getContentLanguage();
+ const points=language==='en'?pointsEn:pointsTe;
+ const sankalpam=sadhanaUiText('నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి.','May my thoughts be clear, my words be kind and my actions bring benefit to others.','నా ఆలోచనలు స్వచ్ఛంగా ఉండాలి, నా మాటలు మధురంగా ఉండాలి, నా చేతల వల్ల ఇతరులకు మేలు జరగాలి.');
+ const note=sadhanaUiText('ప్రతి ఉదయం ఒక కొత్త అవకాశం. దానిని మంచి ఆలోచనతో, మంచి సంకల్పంతో ప్రారంభించండి.','Each morning is a new opportunity. Begin it with a good thought and a sincere intention.','ప్రతి ఉదయం ఒక కొత్త అవకాశం. దానిని మంచి ఆలోచనతో, మంచి సంకల్పంతో ప్రారంభించండి.');
+ const eyebrow=sadhanaUiText('నిత్య సాధన · సమాచారం','DAILY SADHANA · INFORMATION','DAILY SADHANA · INFORMATION');
+ const title=sadhanaUiText('ప్రాతః సాధన','Pratah Sadhana','Pratah Sadhana');
+ const subtitle=sadhanaUiText('ప్రశాంతమైన రోజుకు ప్రశాంతమైన ప్రారంభం','A calm beginning to a meaningful day','ప్రాతః సాధన · ఒక మంచి రోజుకు శుభారంభం');
+ const todayLabel=sadhanaUiText('ఈ రోజు సంకల్పం','TODAY’S INTENTION','TODAY’S SANKALPAM');
+ const sankalpamTitle=sadhanaUiText('ఈ రోజు మీ సంకల్పం','A simple intention for today','ఈ రోజు మీ సంకల్పం');
+ main.innerHTML='<section class="inner-page sadhana-page sadhana-info-page"><div class="pooja-reader-heading sadhana-info-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p>'+subtitle+'</p></header></div><div class="sadhana-info-points">'+points.map((point,index)=>'<section class="sadhana-info-point"><span class="sadhana-info-number">'+String(index+1).padStart(2,'0')+'</span><div><h2>'+point[0]+'</h2><p>'+point[1]+'</p></div></section>').join('')+'</div><section class="sadhana-info-sankalpam"><span class="eyebrow">'+todayLabel+'</span><h2>'+sankalpamTitle+'</h2><p>'+sankalpam+'</p><small>'+note+'</small></section></section>';
 }
 function renderSadhanaReader(id){
  const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===id));
  const practice=group?.practices.find(p=>p.id===id);
  if(!group||!practice)return renderSadhanaHome();
  currentRoute={type:'sadhana-read',id,groupId:group.id};setNavigation('library');
- const selected=getSadhanaSelected().has(id);
- const block=(label,value,cls='')=>value?'<section class="sadhana-reading-block '+cls+'"><h2>'+label+'</h2><p>'+value.replace(/\n/g,'<br>')+'</p></section>':'';
- const illustration=practice.image?'<figure class="sadhana-pose-illustration"><img src="'+practice.image+'" alt="'+practice.title+' instructional illustration" loading="lazy"></figure>':'';
- const recitation=practice.mantra?block('శ్లోకం · Sanskrit Shloka',practice.mantra,'sadhana-mantra')+block('ఉచ్చారణ · Transliteration',practice.transliteration,'sadhana-transliteration'):practice.prayer?block('కృతజ్ఞతా సంకల్పం · Gratitude Sankalpam',practice.prayer,'sadhana-reflection')+block('గమనిక · Note',practice.prayerNote,'sadhana-meaning'):'';
- const sequence=Array.isArray(practice.sequence)?'<section class="sadhana-reading-block sadhana-sequence"><h2>12 భంగిమలు · THE 12 POSTURES</h2><ol>'+practice.sequence.map(step=>'<li><div><strong>'+step.name+'</strong>'+(step.image?'<img class="sadhana-sequence-photo" src="'+step.image+'" alt="Bhujangasana pose demonstration" loading="lazy">':'')+'<small>'+step.breath+'</small><p>'+step.instruction+'</p></div></li>').join('')+'</ol><p class="sadhana-sequence-note">ఒక రౌండ్‌లో 12 భంగిమలు పూర్తవుతాయి. రెండో రౌండ్‌లో 4వ, 9వ భంగిమల్లో కాలును మార్చండి.</p></section>':'';
- main.innerHTML='<section class="inner-page sadhana-page sadhana-reader"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">DAILY SADHANA · '+group.title.toUpperCase()+'</p><h1>'+practice.title+'</h1><p>'+practice.subtitle+'</p></header></div><div class="sadhana-reading-meta"><span>◷ '+practice.duration+'</span><span>☼ '+(practice.when||'Daily practice')+'</span></div>'+illustration+recitation+block('అర్థం · Meaning',practice.meaning,'sadhana-meaning')+sequence+block('ఎలా ఆచరించాలి · How to practise',practice.steps,'sadhana-instructions')+block('ప్రయోజనాలు · Benefits',practice.benefits,'sadhana-benefits')+block('స్మరణ · Reflection',practice.reflection,'sadhana-reflection')+(practice.note?'<p class="sadhana-safety-note">'+practice.note+'</p>':'')+'<button type="button" class="sadhana-reader-add '+(selected?'is-added':'')+'" data-sadhana-toggle="'+id+'">'+(selected?'✓ Added to My Daily Sadhana':'＋ Add to My Daily Sadhana')+'</button></section>';
+ const selected=getSadhanaSelected().has(id),language=getContentLanguage(),english=language==='en',telugu=language==='te';
+ const block=(label,value,cls='')=>value?'<section class="sadhana-reading-block '+cls+'"><h2>'+label+'</h2><p>'+String(value).replace(/\n/g,'<br>')+'</p></section>':'';
+ const illustration=practice.image?'<figure class="sadhana-pose-illustration"><img src="'+practice.image+'" alt="'+sadhanaLocalized(practice,'title')+' instructional illustration" loading="lazy"></figure>':'';
+ const recitation=practice.mantra?block(sadhanaUiText('శ్లోకం','Sanskrit Shloka','శ్లోకం · Sanskrit Shloka'),practice.mantra,'sadhana-mantra')+block(sadhanaUiText('ఉచ్చారణ','Transliteration','ఉచ్చారణ · Transliteration'),practice.transliteration,'sadhana-transliteration'):practice.prayer?block(sadhanaUiText('కృతజ్ఞతా సంకల్పం','Gratitude Intention','కృతజ్ఞతా సంకల్పం · Gratitude Sankalpam'),practice.prayer,'sadhana-reflection')+block(sadhanaUiText('గమనిక','Note','గమనిక · Note'),sadhanaLocalized(practice,'prayerNote'),'sadhana-meaning'):'';
+ const sequence=Array.isArray(practice.sequence)?'<section class="sadhana-reading-block sadhana-sequence"><h2>'+sadhanaUiText('12 భంగిమలు','12 Postures','12 భంగిమలు · THE 12 POSTURES')+'</h2><ol>'+practice.sequence.map((step,index)=>'<li><div><strong>'+sadhanaSequenceName(step)+'</strong>'+(step.image?'<img class="sadhana-sequence-photo" src="'+step.image+'" alt="'+sadhanaUiText('యోగ భంగిమ ప్రదర్శన','Yoga posture demonstration','Bhujangasana pose demonstration')+'" loading="lazy">':'')+'<small>'+sadhanaSequenceText(index,'breath',step.breath)+'</small><p>'+sadhanaSequenceText(index,'instruction',step.instruction)+'</p></div></li>').join('')+'</ol><p class="sadhana-sequence-note">'+sadhanaUiText('ఒక రౌండ్‌లో 12 భంగిమలు పూర్తవుతాయి. రెండో రౌండ్‌లో 4వ, 9వ భంగిమల్లో కాలును మార్చండి.','One round includes all 12 postures. In the second round, switch the leading leg in postures 4 and 9.','ఒక రౌండ్‌లో 12 భంగిమలు పూర్తవుతాయి. రెండో రౌండ్‌లో 4వ, 9వ భంగిమల్లో కాలును మార్చండి.')+'</p></section>':'';
+ const eyebrow=sadhanaUiText('నిత్య సాధన','DAILY SADHANA','DAILY SADHANA')+' · '+sadhanaGroupName(group).toUpperCase();
+ const when=sadhanaLocalized(practice,'when');
+ const addLabel=selected?sadhanaUiText('✓ నా నిత్య సాధనలో చేర్చబడింది','✓ Added to My Daily Sadhana','✓ Added to My Daily Sadhana'):sadhanaUiText('＋ నా నిత్య సాధనలో చేర్చండి','＋ Add to My Daily Sadhana','＋ Add to My Daily Sadhana');
+ main.innerHTML='<section class="inner-page sadhana-page sadhana-reader"><div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+sadhanaLocalized(practice,'title')+'</h1><p>'+sadhanaLocalized(practice,'subtitle')+'</p></header></div><div class="sadhana-reading-meta"><span>◷ '+practice.duration+'</span><span>☼ '+when+'</span></div>'+illustration+recitation+block(sadhanaUiText('అర్థం','Meaning','అర్థం · Meaning'),sadhanaLocalized(practice,'meaning'),'sadhana-meaning')+sequence+block(sadhanaUiText('ఎలా ఆచరించాలి','How to practise','ఎలా ఆచరించాలి · How to practise'),sadhanaLocalized(practice,'steps'),'sadhana-instructions')+block(sadhanaUiText('ప్రయోజనాలు','Benefits','ప్రయోజనాలు · Benefits'),sadhanaLocalized(practice,'benefits'),'sadhana-benefits')+block(sadhanaUiText('స్మరణ','Reflection','స్మరణ · Reflection'),sadhanaLocalized(practice,'reflection'),'sadhana-reflection')+(sadhanaLocalized(practice,'note')?'<p class="sadhana-safety-note">'+sadhanaLocalized(practice,'note')+'</p>':'')+'<button type="button" class="sadhana-reader-add '+(selected?'is-added':'')+'" data-sadhana-toggle="'+id+'">'+addLabel+'</button></section>';
 }
 function renderMySadhana(){
  currentRoute={type:'my-sadhana'};setNavigation('library');
  const selected=getSadhanaSelected(),progress=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(progress.date===today?progress.done||[]:[]);
- const entries=sadhanaGroups.flatMap(g=>g.practices.filter(p=>selected.has(p.id)).map(p=>({...p,group:g.title})));
+ const entries=sadhanaGroups.flatMap(g=>g.practices.filter(p=>selected.has(p.id)).map(p=>({...p,group:sadhanaGroupName(g)})));
  const completed=entries.filter(p=>done.has(p.id)).length,percent=entries.length?Math.round(completed/entries.length*100):0;
- const manageCount=sadhanaManageSelected.size;
- const manageBar=sadhanaManageMode
-  ? '<div class="sadhana-manage-bar"><span>'+manageCount+' selected</span><div><button type="button" class="sadhana-manage-cancel" data-sadhana-manage-cancel>Cancel</button><button type="button" class="sadhana-remove-selected" data-sadhana-remove-selected '+(manageCount?'':'disabled')+'>Remove selected</button></div></div>'
-  : (entries.length?'<div class="sadhana-manage-bar sadhana-manage-bar-normal"><span></span><button type="button" class="sadhana-manage-button" data-sadhana-manage>Manage</button></div>':'');
- main.innerHTML='<section class="inner-page sadhana-page my-sadhana-page"><div class="pooja-reader-heading my-sadhana-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">YOUR PERSONAL ROUTINE</p><h1>My Daily Sadhana</h1><p>'+(sadhanaManageMode?'Select practices you want to remove.':'Keep the practices that matter to you.')+'</p></header></div>'+manageBar+'<div class="sadhana-progress-card"><div><strong>'+completed+' of '+entries.length+' completed</strong><span>'+percent+'%</span></div><div class="sadhana-progress-track"><i style="width:'+percent+'%"></i></div></div>'+(entries.length?'<div class="sadhana-my-list">'+entries.map(p=>'<div class="sadhana-my-row">'+(sadhanaManageMode?'<input type="checkbox" data-sadhana-manage-select="'+p.id+'" '+(sadhanaManageSelected.has(p.id)?'checked':'')+' aria-label="Select '+p.title+' for removal">':'<input type="checkbox" data-sadhana-done="'+p.id+'" '+(done.has(p.id)?'checked':'')+' aria-label="Mark '+p.title+' completed today">')+'<button type="button" class="sadhana-my-open" data-sadhana-open="'+p.id+'" '+(sadhanaManageMode?'disabled':'')+'><span><strong>'+p.title+'</strong><small>'+p.group+' · '+p.duration+'</small></span><span class="sadhana-my-arrow" aria-hidden="true">›</span></button></div>').join('')+'</div>':'<div class="sadhana-empty"><span>🪷</span><strong>Your routine is ready to be created</strong><p>Explore the six categories and add the practices you would like to follow.</p><button type="button" data-back-to-sadhana>Explore practices</button></div>')+'<p class="sadhana-safety-note">Your selections are saved on this device. Daily completion starts fresh each day.</p></section>';
+ const manageCount=sadhanaManageSelected.size,manageMode=sadhanaManageMode;
+ const eyebrow=sadhanaUiText('మీ వ్యక్తిగత దినచర్య','YOUR PERSONAL ROUTINE','YOUR PERSONAL ROUTINE');
+ const title=sadhanaUiText('నా నిత్య సాధన','My Daily Sadhana','My Daily Sadhana');
+ const intro=manageMode?sadhanaUiText('తొలగించాలనుకునే సాధనలను ఎంచుకోండి.','Select practices you want to remove.','Select practices you want to remove.'):sadhanaUiText('మీకు ముఖ్యమైన సాధనలను కొనసాగించండి.','Keep the practices that matter to you.','Keep the practices that matter to you.');
+ const manageBar=manageMode
+  ? '<div class="sadhana-manage-bar"><span>'+manageCount+' '+sadhanaUiText('ఎంపికయ్యాయి','selected','selected')+'</span><div><button type="button" class="sadhana-manage-cancel" data-sadhana-manage-cancel>'+sadhanaUiText('రద్దు','Cancel','Cancel')+'</button><button type="button" class="sadhana-remove-selected" data-sadhana-remove-selected '+(manageCount?'':'disabled')+'>'+sadhanaUiText('ఎంపిక చేసినవి తొలగించండి','Remove selected','Remove selected')+'</button></div></div>'
+  : (entries.length?'<div class="sadhana-manage-bar sadhana-manage-bar-normal"><span></span><button type="button" class="sadhana-manage-button" data-sadhana-manage>'+sadhanaUiText('నిర్వహించండి','Manage','Manage')+'</button></div>':'');
+ const progressText=sadhanaUiText(completed+' / '+entries.length+' పూర్తయ్యాయి',completed+' of '+entries.length+' completed',completed+' of '+entries.length+' completed');
+ const emptyTitle=sadhanaUiText('మీ నిత్య సాధనను రూపొందించుకోండి','Your routine is ready to be created','Your routine is ready to be created');
+ const emptyText=sadhanaUiText('ఆరు విభాగాలను పరిశీలించి, మీరు ఆచరించాలనుకునే సాధనలను చేర్చుకోండి.','Explore the six categories and add the practices you would like to follow.','Explore the six categories and add the practices you would like to follow.');
+ const emptyButton=sadhanaUiText('సాధనలను అన్వేషించండి','Explore practices','Explore practices');
+ const saveNote=sadhanaUiText('మీ ఎంపికలు ఈ పరికరంలో భద్రపరచబడతాయి. ప్రతి రోజు పూర్తయిన సాధనల లెక్క కొత్తగా ప్రారంభమవుతుంది.','Your selections are saved on this device. Daily completion starts fresh each day.','Your selections are saved on this device. Daily completion starts fresh each day.');
+ main.innerHTML='<section class="inner-page sadhana-page my-sadhana-page"><div class="pooja-reader-heading my-sadhana-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p>'+intro+'</p></header></div>'+manageBar+'<div class="sadhana-progress-card"><div><strong>'+progressText+'</strong><span>'+percent+'%</span></div><div class="sadhana-progress-track"><i style="width:'+percent+'%"></i></div></div>'+(entries.length?'<div class="sadhana-my-list">'+entries.map(p=>'<div class="sadhana-my-row">'+(manageMode?'<input type="checkbox" data-sadhana-manage-select="'+p.id+'" '+(sadhanaManageSelected.has(p.id)?'checked':'')+' aria-label="'+sadhanaUiText('తొలగించడానికి '+sadhanaLocalized(p,'title')+' ఎంచుకోండి','Select '+sadhanaLocalized(p,'title')+' for removal','Select '+sadhanaLocalized(p,'title')+' for removal')+'">':'<input type="checkbox" data-sadhana-done="'+p.id+'" '+(done.has(p.id)?'checked':'')+' aria-label="'+sadhanaUiText(sadhanaLocalized(p,'title')+' పూర్తయినట్లు గుర్తించండి','Mark '+sadhanaLocalized(p,'title')+' completed today','Mark '+sadhanaLocalized(p,'title')+' completed today')+'">')+'<button type="button" class="sadhana-my-open" data-sadhana-open="'+p.id+'" '+(manageMode?'disabled':'')+'><span><strong>'+sadhanaLocalized(p,'title')+'</strong><small>'+p.group+' · '+p.duration+'</small></span><span class="sadhana-my-arrow" aria-hidden="true">›</span></button></div>').join('')+'</div>':'<div class="sadhana-empty"><span>🪷</span><strong>'+emptyTitle+'</strong><p>'+emptyText+'</p><button type="button" data-back-to-sadhana>'+emptyButton+'</button></div>')+'<p class="sadhana-safety-note">'+saveNote+'</p></section>';
 }
 function toggleSadhanaPractice(id){
  const selected=getSadhanaSelected();if(selected.has(id))selected.delete(id);else selected.add(id);
@@ -1104,7 +1385,7 @@ function renderPoojaSectionList(target){
  const note=target.querySelector(':scope > .note');
  const sections=Array.from(target.querySelectorAll(':scope > section.section')).filter(section=>section.id!=='sequence');
  const progress=getPoojaProgress();
- target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>పూజా క్రమం</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="Reset all completed sections">Reset</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
+ target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>'+localizedText('పూజా క్రమం','Pooja sequence','పూజా క్రమం')+'</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="'+localizedText('పూర్తయిన విభాగాలను రీసెట్ చేయండి','Reset all completed sections','పూర్తయిన విభాగాలను రీసెట్ చేయండి')+'">'+localizedText('Reset','Reset','Reset')+'</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
   const id=section.id,title=poojaSectionTitle(section);
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
@@ -1123,8 +1404,8 @@ async function renderPoojaSection(id){
   // The reader header owns the section title and completion control.
   // Remove the source heading from this display-only clone to avoid duplicates.
   clone.querySelector(':scope > h2')?.remove();
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> పూర్తయింది</label></div>';
-  reader.append(clone);clone.classList.add('pooja-reader-content');
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div>';
+  reader.append(clone);clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
@@ -1147,6 +1428,7 @@ function mantraEntry(id) {
 }
 function mantraPageShell(content, extraClass = '') {
   main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 const bhajanCollections = {
@@ -1184,8 +1466,9 @@ async function renderBhajanList(collectionId) {
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = songs.map((song,index) => {
       const title = escapeBhajanText(song.title || 'భజన');
-      return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
+      return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong><span class="bhajan-song-number">' + String(index + 1).padStart(2, '0') + '</span>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
     }).join('') || '<p class="page-note">ఈ విభాగంలో ఇంకా భజనలు లేవు.</p>';
+    if(menu) window.TattvaLanguage.applyInterfaceTranslations(menu);
   } catch (_) {
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = '<p class="page-note">భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -1207,8 +1490,9 @@ async function renderBhajanReader(collectionId, index) {
     const title = escapeBhajanText(song.title || 'భజన');
     const reader = document.getElementById('bhajanReaderContent');
     if (reader) {
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics"></div>';
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics"></div>';
       reader.querySelector('.bhajan-reader-lyrics').textContent = song.lyrics || '';
+      window.TattvaLanguage.applyInterfaceTranslations(reader);
     }
   } catch (_) {
     const reader = document.getElementById('bhajanReaderContent');
@@ -1219,7 +1503,7 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   currentRoute = {type:'mantra-library',categoryKey};
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>నిత్య ప్రార్థనలు &amp; మంత్రాలు</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>'+localizedText('నిత్య ప్రార్థనలు & మంత్రాలు','Daily Prayers & Mantras','నిత్య ప్రార్థనలు & మంత్రాలు')+'</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
     const source = await loadDailyMantraSource();
     if (currentRoute.type !== 'mantra-library') return;
@@ -1227,7 +1511,10 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
     const daily = entries.filter(entry => entry.dataset.mantraGroup === 'daily');
     const rows = daily.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Daily prayer')).join('');
     const menu = document.getElementById('mantraMenu');
-    if (menu) menu.innerHTML = rows;
+    if (menu) {
+      menu.innerHTML = rows;
+      window.TattvaLanguage.applyInterfaceTranslations(menu);
+    }
   } catch (_) {
     const menu = document.getElementById('mantraMenu');
     if (menu) menu.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -1243,13 +1530,16 @@ async function renderMantraList(listId) {
   const listConfig = listId === 'hanuman-stotrams'
     ? {group:'hanuman',eyebrow:'MANTRAS &amp; STOTRAMS · HANUMAN',heading:'శ్రీ హనుమాన్ స్తోత్రాలు'}
     : {group:'gayatri',eyebrow:'MANTRAS &amp; STOTRAMS · GAYATRI',heading:'దేవతా గాయత్రీ మంత్రాలు'};
-  mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + listConfig.heading + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
+  mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + localizedText(listConfig.heading,listId === 'hanuman-stotrams' ? 'Hanuman Stotrams' : 'Devata Gayatri Mantras',listConfig.heading) + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
     const source = await loadDailyMantraSource();
     if (currentRoute.type !== 'mantra-list' || currentRoute.listId !== listId) return;
     const entries = Array.from(source.querySelectorAll('[data-mantra-group="' + listConfig.group + '"]'));
     const list = document.getElementById('mantraList');
-    if (list) list.innerHTML = entries.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Gayatri mantra')).join('');
+    if (list) {
+      list.innerHTML = entries.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Gayatri mantra')).join('');
+      window.TattvaLanguage.applyInterfaceTranslations(list);
+    }
   } catch (_) {
     const list = document.getElementById('mantraList');
     if (list) list.innerHTML = '<p class="page-note">మంత్రాలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -1271,6 +1561,7 @@ async function renderMantraReader(id) {
     const instruction = entry.querySelector('.mantra-instruction');
     const reader = document.getElementById('mantraReaderContent');
     if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
+    if (reader) window.TattvaLanguage.applyInterfaceTranslations(reader);
   } catch (_) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
@@ -1475,11 +1766,12 @@ function renderSettings(){
   main.innerHTML=`<section class="inner-page settings-page">
     <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Personalise your reading experience.</p></header></div>
     <section class="settings-table" aria-label="App settings">
-      <div class="settings-row"><label class="settings-row-label" for="contentLanguageSelect">Language</label><select class="settings-select" id="contentLanguageSelect"><option value="te" ${language==='te'?'selected':''}>తెలుగు</option><option value="en" ${language==='en'?'selected':''}>English</option></select></div>
-      <div class="settings-row"><label class="settings-row-label" for="contentFontSizeSelect">Text size</label><select class="settings-select" id="contentFontSizeSelect"><option value="default" ${fontSize==='default'?'selected':''}>Default</option><option value="medium" ${fontSize==='medium'?'selected':''}>Medium</option><option value="large" ${fontSize==='large'?'selected':''}>Large</option></select></div>
-      <div class="settings-row"><label class="settings-row-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="light" ${theme==='light'?'selected':''}>Light</option><option value="dark" ${theme==='dark'?'selected':''}>Dark</option></select></div>
+      <div class="settings-row"><label class="settings-row-label" for="contentLanguageSelect">Language</label><select class="settings-select" id="contentLanguageSelect"><option value="te" ${language==='te'?'selected':''}>తెలుగు</option><option value="en" ${language==='en'?'selected':''}>English</option><option value="hybrid" ${language==='hybrid'?'selected':''}>Hybrid</option></select></div>
+      <div class="settings-row"><label class="settings-row-label" for="contentFontSizeSelect">Text size</label><select class="settings-select" id="contentFontSizeSelect"><option value="default" ${fontSize==='default'?'selected':''}>${localizedText('సాధారణం','Default','Default')}</option><option value="medium" ${fontSize==='medium'?'selected':''}>${localizedText('మధ్యస్థం','Medium','Medium')}</option><option value="large" ${fontSize==='large'?'selected':''}>${localizedText('పెద్దది','Large','Large')}</option></select></div>
+      <div class="settings-row"><label class="settings-row-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="light" ${theme==='light'?'selected':''}>${localizedText('లైట్','Light','Light')}</option><option value="dark" ${theme==='dark'?'selected':''}>${localizedText('డార్క్','Dark','Dark')}</option></select></div>
     </section>
   </section>`;
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 function renderSaved() {
@@ -1496,6 +1788,7 @@ function renderSaved() {
       ${entries.length ? '' : '<p class="page-note">Your saved collections will appear here. Tap the heart on any collection to save it.</p>'}
     </section>`;
   setNavigation('saved');
+  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
 document.addEventListener('click', event => {
@@ -1516,7 +1809,7 @@ document.addEventListener('click', event => {
   if(event.target.closest('[data-sadhana-manage]')){sadhanaManageMode=true;sadhanaManageSelected.clear();renderMySadhana();return;}
   if(event.target.closest('[data-sadhana-manage-cancel]')){sadhanaManageMode=false;sadhanaManageSelected.clear();renderMySadhana();return;}
   const sadhanaManageSelect=event.target.closest('[data-sadhana-manage-select]');if(sadhanaManageSelect){if(sadhanaManageSelect.checked)sadhanaManageSelected.add(sadhanaManageSelect.dataset.sadhanaManageSelect);else sadhanaManageSelected.delete(sadhanaManageSelect.dataset.sadhanaManageSelect);renderMySadhana();return;}
-  if(event.target.closest('[data-sadhana-remove-selected]')){if(!sadhanaManageSelected.size)return;if(window.confirm('Remove '+sadhanaManageSelected.size+' selected practice(s) from My Daily Sadhana? They will remain available in the Daily Sadhana library.')){const chosen=getSadhanaSelected();sadhanaManageSelected.forEach(id=>chosen.delete(id));localStorage.setItem(SADHANA_SELECTION_KEY,JSON.stringify([...chosen]));sadhanaManageMode=false;sadhanaManageSelected.clear();renderMySadhana();}return;}
+  if(event.target.closest('[data-sadhana-remove-selected]')){if(!sadhanaManageSelected.size)return;if(window.confirm(sadhanaUiText(sadhanaManageSelected.size+' ఎంపిక చేసిన సాధనలను నా నిత్య సాధన నుంచి తొలగించాలా? అవి నిత్య సాధన విభాగంలో అందుబాటులో ఉంటాయి.','Remove '+sadhanaManageSelected.size+' selected practice(s) from My Daily Sadhana? They will remain available in the Daily Sadhana library.','Remove '+sadhanaManageSelected.size+' selected practices from My Daily Sadhana? · అవి నిత్య సాధన విభాగంలో అందుబాటులో ఉంటాయి.'))){const chosen=getSadhanaSelected();sadhanaManageSelected.forEach(id=>chosen.delete(id));localStorage.setItem(SADHANA_SELECTION_KEY,JSON.stringify([...chosen]));sadhanaManageMode=false;sadhanaManageSelected.clear();renderMySadhana();}return;}
   const sadhanaOpen=event.target.closest('[data-sadhana-open]');if(sadhanaOpen&&!event.target.closest('[data-sadhana-toggle]')){sadhanaManageMode=false;sadhanaManageSelected.clear();navigate('#sadhana-read/'+sadhanaOpen.dataset.sadhanaOpen);return;}
   const sadhanaToggle=event.target.closest('[data-sadhana-toggle]');if(sadhanaToggle){toggleSadhanaPractice(sadhanaToggle.dataset.sadhanaToggle);return;}
   const sadhanaDone=event.target.closest('[data-sadhana-done]');if(sadhanaDone){const state=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(state.date===today?state.done||[]:[]);if(sadhanaDone.checked)done.add(sadhanaDone.dataset.sadhanaDone);else done.delete(sadhanaDone.dataset.sadhanaDone);localStorage.setItem(SADHANA_PROGRESS_KEY,JSON.stringify({date:today,done:[...done]}));renderMySadhana();return;}
@@ -1661,7 +1954,7 @@ document.addEventListener('input', event => {
   }).join('') || '<p class="page-note">No matching collections yet. Try another word.</p>';
 });
 document.addEventListener('change', event => {
-  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);renderSettings();return;}
+  if(event.target.id==='contentLanguageSelect'){setContentLanguage(event.target.value);return;}
   if(event.target.id==='contentFontSizeSelect'){setContentFontSize(event.target.value);renderSettings();return;}
   if(event.target.id==='themeSelect'){localStorage.setItem('tattva-theme',event.target.value);applyTheme(event.target.value);renderSettings();return;}
   if (event.target.id === 'panchangaSystem') {
@@ -1688,7 +1981,31 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#151F2C' : '#EDF1F4');
 }
 
+function initializeLanguageOnboarding(){
+  const screen=document.getElementById('languageOnboarding');
+  if(!screen||!window.TattvaLanguage.needsOnboarding())return;
+  document.body.classList.add('language-onboarding-active');
+  screen.hidden=false;
+}
+document.addEventListener('click',event=>{
+  const choice=event.target.closest('[data-language-choice]');
+  if(!choice)return;
+  const language=choice.dataset.languageChoice;
+  if(!['te','en','hybrid'].includes(language))return;
+  setContentLanguage(language);
+  document.body.classList.remove('language-onboarding-active');
+  const screen=document.getElementById('languageOnboarding');
+  if(screen)screen.hidden=true;
+  navigate('#home',false);
+});
+
+initializeLanguageOnboarding();
 applyContentLanguage();
+window.TattvaLanguage.applyInterfaceTranslations(document);
+const interfaceTranslationObserver=new MutationObserver(records=>{
+  if(records.some(record=>record.addedNodes.length))window.TattvaLanguage.applyInterfaceTranslations(document);
+});
+interfaceTranslationObserver.observe(document.body,{childList:true,subtree:true});
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
 const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-4">
+  <link rel="stylesheet" href="styles.css?v=20261222-6">
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -26,6 +26,28 @@
       if (saved ? saved === 'dark' : legacy === 'true') document.body.classList.add('dark');
     } catch (_) {}
   </script>
+  <section class="language-onboarding" id="languageOnboarding" aria-labelledby="languageOnboardingTitle" hidden>
+    <div class="language-onboarding-brand"><span class="language-onboarding-om" aria-hidden="true">ॐ</span><span>TATTVA</span></div>
+    <div class="language-onboarding-content">
+      <p class="language-onboarding-eyebrow">WELCOME · BEGIN YOUR JOURNEY</p>
+      <h1 id="languageOnboardingTitle">Choose your language</h1>
+      <p class="language-onboarding-intro">Select how you would like to experience TATTVA. You can change this anytime in Settings.</p>
+      <div class="language-choice-list" role="group" aria-label="Choose app language">
+        <button class="language-choice" type="button" data-language-choice="te">
+          <span class="language-choice-symbol" lang="te">అ</span><span class="language-choice-copy"><strong lang="te">తెలుగు</strong><small>తెలుగు భాషలో TATTVA అనుభవం</small></span><span class="language-choice-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="language-choice" type="button" data-language-choice="en">
+          <span class="language-choice-symbol">A</span><span class="language-choice-copy"><strong>English</strong><small>Experience TATTVA in English</small></span><span class="language-choice-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="language-choice" type="button" data-language-choice="hybrid">
+          <span class="language-choice-symbol">文</span><span class="language-choice-copy"><strong>Hybrid</strong><small>Keep the existing Telugu and English presentation</small></span><span class="language-choice-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <p class="language-onboarding-note">Your choice will be saved on this device.</p>
+    </div>
+    <footer class="language-onboarding-footer">Rooted in tradition. Open to every seeker.</footer>
+  </section>
+
   <header class="topbar">
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <a class="brand" href="#home" aria-label="TATTVA home">
@@ -74,7 +96,7 @@
               <p class="wisdom-verse" id="dailyWisdomVerse"></p>
               <p class="wisdom-meaning wisdom-transliteration" id="dailyWisdomMeaning"></p>
               <details class="wisdom-bhavam">
-                <summary>భావం</summary>
+                <summary id="dailyWisdomBhavamLabel" data-no-translate>భావం</summary>
                 <p class="wisdom-source" id="dailyWisdomReflection"></p>
               </details>
               <button class="text-button daily-wisdom-open" id="dailyWisdomOpenScripture" type="button" data-daily-scripture="gita-2-47">Read in Scriptures <span>→</span></button>
@@ -126,10 +148,10 @@
         <span class="panchanga-system-tag">DRIK</span>
       </div>
       <div class="panchanga-essentials">
-        <div class="panchanga-essential"><span><b>తిథి</b><small>Tithi</small></span><strong><span id="homeTithi">Calculating…</span><small id="homeTithiEnglish">—</small></strong></div>
-        <div class="panchanga-essential"><span><b>నక్షత్రం</b><small>Nakshatra</small></span><strong><span id="homeNakshatra">Calculating…</span><small id="homeNakshatraEnglish">—</small></strong></div>
-        <div class="panchanga-essential"><span><b>మాసం</b><small>Masa</small></span><strong><span id="homeMasa">Calculating…</span><small id="homeMasaEnglish">—</small></strong></div>
-        <div class="panchanga-essential"><span><b>వారం</b><small>Vara</small></span><strong><span id="homeVara">—</span><small id="homeVaraEnglish">—</small></strong></div>
+        <div class="panchanga-essential"><span data-no-translate><b id="homeTithiLabel">తిథి</b><small id="homeTithiLabelEn">Tithi</small></span><strong><span id="homeTithi">Calculating…</span><small id="homeTithiEnglish">—</small></strong></div>
+        <div class="panchanga-essential"><span data-no-translate><b id="homeNakshatraLabel">నక్షత్రం</b><small id="homeNakshatraLabelEn">Nakshatra</small></span><strong><span id="homeNakshatra">Calculating…</span><small id="homeNakshatraEnglish">—</small></strong></div>
+        <div class="panchanga-essential"><span data-no-translate><b id="homeMasaLabel">మాసం</b><small id="homeMasaLabelEn">Masa</small></span><strong><span id="homeMasa">Calculating…</span><small id="homeMasaEnglish">—</small></strong></div>
+        <div class="panchanga-essential"><span data-no-translate><b id="homeVaraLabel">వారం</b><small id="homeVaraLabelEn">Vara</small></span><strong><span id="homeVara">—</span><small id="homeVaraEnglish">—</small></strong></div>
       </div>
       <div class="panchanga-foot">
         <span>Hyderabad · Local sunrise</span>
@@ -149,7 +171,7 @@
       </div>
     </section>
     <section class="section-wrap home-sankalpam" aria-labelledby="homeSankalpamTitle">
-      <div class="section-heading"><div><p class="eyebrow">A MINDFUL BEGINNING</p><h2 id="homeSankalpamTitle">Today's Sankalpam</h2></div><span class="home-sankalpam-symbol" aria-hidden="true">ॐ</span></div>
+      <div class="section-heading"><div><p class="eyebrow">A MINDFUL BEGINNING</p><h2 id="homeSankalpamTitle" data-no-translate>Today's Sankalpam</h2></div><span class="home-sankalpam-symbol" aria-hidden="true">ॐ</span></div>
       <p class="home-sankalpam-telugu" id="homeSankalpamTelugu">ఈ రోజు నా ఆలోచనలు ప్రశాంతంగా, నా మాటలు మధురంగా, నా చేతలు ధర్మబద్ధంగా ఉండుగాక.</p>
       <p class="home-sankalpam-english" id="homeSankalpamEnglish">May my thoughts be peaceful, my words kind and my actions guided by dharma.</p>
     </section>
@@ -174,7 +196,8 @@
     <button id="navPanchangam" data-nav="panchangam"><span>☼</span>Panchangam</button>
     <button id="navSaved" data-nav="saved"><span>♡</span>Saved</button>
   </nav>
-  <script src="app.js?v=20261222-1"></script>
-  <script src="scriptures.js"></script>
+  <script src="language.js?v=20261222-7"></script>
+  <script src="app.js?v=20261222-17"></script>
+  <script src="scriptures.js?v=20261222-12"></script>
 </body>
 </html>
