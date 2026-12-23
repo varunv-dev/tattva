@@ -2481,7 +2481,7 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .reader-bhavam-content>*:last-child{margin-bottom:0}
 .reader-bhavam-content .mantra-meaning{margin:0 0 8px}
 .pooja-section-page{
-  display:flex;flex-direction:column;height:calc(100dvh - 72px - 66px);
+  display:flex;flex-direction:column;height:calc(100dvh - 147px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   min-height:0;overflow:hidden;padding:8px 21px 8px;
 }
 .pooja-section-page #poojaSectionReader{
@@ -2495,7 +2495,7 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .pooja-section-page .pooja-reader-content h2,
 .pooja-section-page .pooja-reader-content h3{margin-top:7px;margin-bottom:6px;line-height:1.35}
 @media(max-height:650px){
-  .pooja-section-page{height:calc(100dvh - 72px - 62px);padding-top:5px;padding-bottom:5px}
+  .pooja-section-page{height:calc(100dvh - 147px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding-top:5px;padding-bottom:5px}
   .pooja-section-page .pooja-reader-heading{margin-bottom:4px}
   .pooja-section-page .pooja-reader-content{padding:5px 8px 8px}
   .pooja-section-page .pooja-reader-content .mantra{padding:8px 9px;margin:5px 0}
