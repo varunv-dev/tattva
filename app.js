@@ -496,12 +496,7 @@ document.addEventListener('click',event => {
   const dot = event.target.closest('[data-devotional-dot]');
   if (dot) setHomeDevotionalSlide(Number(dot.dataset.devotionalDot),true);
 });
-document.addEventListener('toggle',event => {
-  if (!event.target.matches('.wisdom-bhavam')) return;
-  requestAnimationFrame(homeDevotionalSlideHeight);
-  if (event.target.open) stopHomeDevotionalTimer();
-  else scheduleHomeDevotionalAdvance(10000);
-},true);
+// Daily Wisdom uses the shared adaptive Bhavam overlay; carousel timing resumes on close.
 window.addEventListener('resize',homeDevotionalSlideHeight,{passive:true});
 document.addEventListener('visibilitychange',() => {
   if (document.hidden) stopHomeDevotionalTimer();
@@ -1390,12 +1385,87 @@ function renderPoojaSectionList(target){
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
 }
+let activeBhavamOverlay=null;
+function ensureBhavamOverlay(){
+ let overlay=document.getElementById('tattvaBhavamOverlay');
+ if(overlay)return overlay;
+ overlay=document.createElement('div');
+ overlay.id='tattvaBhavamOverlay';
+ overlay.className='bhavam-overlay';
+ overlay.hidden=true;
+ overlay.innerHTML='<div class="bhavam-overlay-backdrop" data-bhavam-close></div><section class="bhavam-overlay-panel" role="dialog" aria-modal="true" aria-labelledby="bhavamOverlayTitle" tabindex="-1"><header class="bhavam-overlay-heading"><h2 id="bhavamOverlayTitle">ప్రాముఖ్యత & భావం</h2><button type="button" class="bhavam-overlay-close" data-bhavam-close aria-label="Close Bhavam">×</button></header><div class="bhavam-overlay-body"></div></section>';
+ document.body.append(overlay);
+ overlay.addEventListener('click',event=>{
+  if(event.target.closest('[data-bhavam-close]'))closeBhavamOverlay();
+ });
+ return overlay;
+}
+function sizeBhavamOverlay(){
+ if(!activeBhavamOverlay)return;
+ const {overlay,content}=activeBhavamOverlay;
+ const panel=overlay.querySelector('.bhavam-overlay-panel');
+ const heading=overlay.querySelector('.bhavam-overlay-heading');
+ const body=overlay.querySelector('.bhavam-overlay-body');
+ const viewport=window.visualViewport?.height||window.innerHeight;
+ const maxPanelHeight=Math.max(180,Math.floor(viewport*.9));
+ const headingHeight=heading.getBoundingClientRect().height;
+ const panelChrome=28;
+ const naturalContentHeight=content.scrollHeight;
+ const desiredHeight=Math.min(maxPanelHeight,Math.ceil(headingHeight+naturalContentHeight+panelChrome));
+ panel.style.height=desiredHeight+'px';
+ body.style.maxHeight=Math.max(90,desiredHeight-headingHeight-panelChrome)+'px';
+ body.style.overflowY=naturalContentHeight>desiredHeight-headingHeight-panelChrome?'auto':'visible';
+}
+function openBhavamOverlay(details,content,trigger){
+ if(!content||activeBhavamOverlay)return;
+ const overlay=ensureBhavamOverlay();
+ const body=overlay.querySelector('.bhavam-overlay-body');
+ const title=overlay.querySelector('#bhavamOverlayTitle');
+ const parent=content.parentNode;
+ const nextSibling=content.nextSibling;
+ const label=details.classList.contains('wisdom-bhavam')
+  ?localizedText('భావం','Reflection','భావం')
+  :localizedText('ప్రాముఖ్యత & భావం','Significance & Bhavam','ప్రాముఖ్యత & భావం');
+ title.textContent=label;
+ body.replaceChildren();
+ body.append(content);
+ activeBhavamOverlay={overlay,content,parent,nextSibling,trigger,details};
+ overlay.hidden=false;
+ overlay.classList.add('is-open');
+ document.body.classList.add('bhavam-overlay-open');
+ details.setAttribute('aria-expanded','true');
+ trigger?.setAttribute('aria-expanded','true');
+ applyContentLanguage(overlay);
+ sizeBhavamOverlay();
+ requestAnimationFrame(()=>{sizeBhavamOverlay();overlay.querySelector('.bhavam-overlay-close')?.focus();});
+}
+function closeBhavamOverlay(){
+ if(!activeBhavamOverlay)return;
+ const {overlay,content,parent,nextSibling,trigger,details}=activeBhavamOverlay;
+ if(parent){
+  if(nextSibling&&nextSibling.parentNode===parent)parent.insertBefore(content,nextSibling);
+  else parent.append(content);
+ }
+ overlay.querySelector('.bhavam-overlay-body')?.replaceChildren();
+ overlay.classList.remove('is-open');
+ overlay.hidden=true;
+ document.body.classList.remove('bhavam-overlay-open');
+ details.setAttribute('aria-expanded','false');
+ trigger?.setAttribute('aria-expanded','false');
+ const wasWisdom=details.classList.contains('wisdom-bhavam');
+ activeBhavamOverlay=null;
+ trigger?.focus({preventScroll:true});
+ if(wasWisdom&&currentRoute.type==='home')scheduleHomeDevotionalAdvance(10000);
+}
 function createReaderBhavam(contentNodes){
  const nodes=Array.from(contentNodes||[]).filter(Boolean);
  if(!nodes.length)return null;
  const details=document.createElement('details');
  details.className='reader-bhavam';
+ details.setAttribute('aria-expanded','false');
  const summary=document.createElement('summary');
+ summary.setAttribute('role','button');
+ summary.setAttribute('aria-expanded','false');
  const label=document.createElement('span');
  label.className='reader-bhavam-label';
  label.dataset.contentTe='ప్రాముఖ్యత & భావం';
@@ -1413,6 +1483,23 @@ function createReaderBhavam(contentNodes){
  applyContentLanguage(details);
  return details;
 }
+document.addEventListener('click',event=>{
+ const summary=event.target.closest('.reader-bhavam>summary,.wisdom-bhavam>summary');
+ if(!summary)return;
+ event.preventDefault();
+ const details=summary.parentElement;
+ const content=details.classList.contains('reader-bhavam')
+  ?details.querySelector('.reader-bhavam-content')
+  :details.querySelector('.wisdom-source');
+ if(!content)return;
+ if(details.classList.contains('wisdom-bhavam'))stopHomeDevotionalTimer();
+ openBhavamOverlay(details,content,summary);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeBhavamOverlay){event.preventDefault();closeBhavamOverlay();}
+});
+window.addEventListener('resize',sizeBhavamOverlay,{passive:true});
+window.visualViewport?.addEventListener('resize',sizeBhavamOverlay,{passive:true});
 
 async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
