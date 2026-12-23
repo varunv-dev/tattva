@@ -53,10 +53,10 @@
 - [x] Localize the Daily Wisdom reflection heading for English mode while preserving the original Telugu heading in Telugu and Hybrid.
 - [x] Present Home festival names in the selected language hierarchy without changing source calendar data.
 - [x] Localize Today's Sankalpam heading and display English as the primary reflection with Telugu secondary in English mode; retain original Telugu-first ordering in Telugu and Hybrid.
-- [ ] Visually verify Hybrid on the development preview across Home, Scriptures and Daily Sadhana.
-- [ ] Continue checking Hybrid in Pooja Vidhanam, Mantras, Bhajana Lyrics, Panchangam, Settings and other dynamically rendered screens.
+- [x] User visually reviewed Step 4 on the development preview and confirmed it looks good.
+- [x] User's subsequent Step 5/6 review included the app-wide language experience; no additional Hybrid regression was reported.
 
-**Step 4 status:** Code corrections are implemented, including Home language hierarchy; user visual verification is pending. No changes to `main`.
+**Step 4 status:** Code corrections and user visual review are complete for the checked scope. No changes to `main`.
 
 ## Step 7 — Release readiness
 
@@ -83,7 +83,7 @@
 - Daily Sadhana content uses strict profile resolution; missing translations do not silently fall back. The runtime audit reports zero missing localized fields across Telugu, English and Hybrid.
 - Original Sadhana mantras, transliterations and yoga sequence source text were compared against `main` and remain unchanged.
 - Current development asset references are synchronized at `styles.css?v=20261222-6`, `language.js?v=20261222-7`, `app.js?v=20261222-17` and `scriptures.js?v=20261222-12`; service-worker cache is `tattva-shell-v140`.
-- No changes have been made to `main`. Actual browser/device visual verification remains pending.
+- No changes have been made to `main`. User has checked the development app for the multilingual work; Android-specific and deployed-release/offline checks remain deferred to Step 7.
 
 ## Product decisions
 
