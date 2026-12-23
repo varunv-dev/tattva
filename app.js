@@ -1390,6 +1390,30 @@ function renderPoojaSectionList(target){
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
 }
+function createReaderBhavam(contentNodes){
+ const nodes=Array.from(contentNodes||[]).filter(Boolean);
+ if(!nodes.length)return null;
+ const details=document.createElement('details');
+ details.className='reader-bhavam';
+ const summary=document.createElement('summary');
+ const label=document.createElement('span');
+ label.className='reader-bhavam-label';
+ label.dataset.contentTe='ప్రాముఖ్యత & భావం';
+ label.dataset.contentEn='Significance & Bhavam';
+ label.textContent='ప్రాముఖ్యత & భావం';
+ const chevron=document.createElement('span');
+ chevron.className='reader-bhavam-chevron';
+ chevron.setAttribute('aria-hidden','true');
+ chevron.textContent='⌄';
+ summary.append(label,chevron);
+ const content=document.createElement('div');
+ content.className='reader-bhavam-content';
+ nodes.forEach(node=>content.append(node));
+ details.append(summary,content);
+ applyContentLanguage(details);
+ return details;
+}
+
 async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
@@ -1405,10 +1429,12 @@ async function renderPoojaSection(id){
   // Remove the source heading from this display-only clone to avoid duplicates.
   clone.querySelector(':scope > h2')?.remove();
   const bhavamSections=Array.from(clone.querySelectorAll('.meaning-accordion'));
+  const bhavamContents=bhavamSections.map(section=>section.querySelector('.meaning-content')).filter(Boolean);
   bhavamSections.forEach(section=>section.remove());
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>'+(bhavamSections.length?'<div class="pooja-reader-bhavam"></div>':'');
+  const bhavam=createReaderBhavam(bhavamContents);
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>';
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
-  if(bhavamSections.length){const bhavamArea=reader.querySelector('.pooja-reader-bhavam');bhavamSections.forEach(section=>{bhavamArea.append(section);applyContentLanguage(section);});}
+  if(bhavam)reader.append(bhavam);
   clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
@@ -1568,9 +1594,11 @@ async function renderMantraReader(id) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) {
       reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>' + (meanings.length ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary><div class="mantra-meaning-content">' + meanings.map(item => item.outerHTML).join('') + '</div></details>' : '');
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      const bhavam=createReaderBhavam(meanings);
+      if(bhavam)reader.append(bhavam);
     }
-    if (reader) window.TattvaLanguage.applyInterfaceTranslations(reader);
+    if (reader) { applyContentLanguage(reader); window.TattvaLanguage.applyInterfaceTranslations(reader); }
   } catch (_) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
