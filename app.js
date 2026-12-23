@@ -1404,8 +1404,12 @@ async function renderPoojaSection(id){
   // The reader header owns the section title and completion control.
   // Remove the source heading from this display-only clone to avoid duplicates.
   clone.querySelector(':scope > h2')?.remove();
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div>';
-  reader.append(clone);clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
+  const bhavamSections=Array.from(clone.querySelectorAll('.meaning-accordion'));
+  bhavamSections.forEach(section=>section.remove());
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>'+(bhavamSections.length?'<div class="pooja-reader-bhavam"></div>':'');
+  const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
+  if(bhavamSections.length){const bhavamArea=reader.querySelector('.pooja-reader-bhavam');bhavamSections.forEach(section=>bhavamArea.append(section));}
+  clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
@@ -1559,12 +1563,12 @@ async function renderMantraReader(id) {
     // Hanuman Chalisa couplets are composed of two readable lines; preserve their danda while separating the lines.
     if (entry.dataset.mantraGroup === 'hanuman' && id === 'hanuman-chalisa') verse = verse.replace(/ । /g, ' ।<br>');
     const bhojanaVidhi = entry.querySelector('.bhojana-vidhi');
-    const meaning = entry.querySelector('.mantra-meaning');
+    const meanings = Array.from(entry.querySelectorAll('.mantra-meaning'));
     const instruction = entry.querySelector('.mantra-instruction');
     const reader = document.getElementById('mantraReaderContent');
     if (reader) {
       reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '') + '</div>';
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>' + (meanings.length ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary><div class="mantra-meaning-content">' + meanings.map(item => item.outerHTML).join('') + '</div></details>' : '');
     }
     if (reader) window.TattvaLanguage.applyInterfaceTranslations(reader);
   } catch (_) {
