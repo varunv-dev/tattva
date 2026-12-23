@@ -1408,7 +1408,7 @@ async function renderPoojaSection(id){
   bhavamSections.forEach(section=>section.remove());
   reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>'+(bhavamSections.length?'<div class="pooja-reader-bhavam"></div>':'');
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
-  if(bhavamSections.length){const bhavamArea=reader.querySelector('.pooja-reader-bhavam');bhavamSections.forEach(section=>bhavamArea.append(section));}
+  if(bhavamSections.length){const bhavamArea=reader.querySelector('.pooja-reader-bhavam');bhavamSections.forEach(section=>{bhavamArea.append(section);applyContentLanguage(section);});}
   clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
