@@ -48,6 +48,10 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - [x] **CONTENT-01F — Content authoring and validation:** Canonical shared mantra IDs, manifest references, source-preservation rules, and Pooja-specific context ownership are documented below.
 - [x] **CONTENT-01G — Regression verification:** User confirmed the Pooja pilot and the shared Ganesha, Subrahmanya, and Ayyappa Ashtottara reader checks on device. Quantitative cold/repeat load-time benchmarking remains unrecorded; broader cache refresh verification remains part of CONTENT-01C.
 
+## 4A. Reusable content catalogue audit
+
+- [x] **CONTENT-02 — Reusable content catalogue audit:** Completed on 24-Dec-2026. Findings and migration recommendations are documented in `docs/TATTVA-Reusable-Content-Catalogue-Audit.md`. No devotional content or app behavior was changed during the audit.
+
 ## 5. Content integrity requirements
 
 - Preserve existing devotional text, mantras, stanza order, punctuation, and authored line breaks during structural/performance refactors.
