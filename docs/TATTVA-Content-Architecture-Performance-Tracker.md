@@ -136,3 +136,11 @@ The workstream is complete when:
 - Added `data/scriptures/loader.js` with in-flight request reuse and retry after failures. Added the Scripture index and library-reference file to optional pre-cache; collection and chapter passage data are cached on first successful access through the `/data/scriptures/` cache-first route.
 - Service-worker cache is `tattva-shell-v159`; reader asset is `scriptures.js?v=20261224-3`.
 - Static syntax and loader behavior checks passed. Device regression, live performance measurement, deployment and offline-device checks remain pending.
+
+- [x] **CONTENT-02C-4 — Lazy-load Scripture runtime:** Removed the eager `scriptures.js` script from `index.html`; the app now injects the reader on the first Scripture route, shares concurrent load requests, resumes the pending route after initialization, and permits retry after failure. Removed the runtime from install pre-cache so it is cached after first successful use. Updated `app.js` to `20261224-5` and service-worker cache to `tattva-shell-v160`. Static syntax, route-detection and mocked loader checks passed. Device regression remains pending.
+
+### CONTENT-02C-4 close-out
+
+- Scripture reader runtime is dynamically loaded only when a Scripture route is entered. Non-Scripture startup no longer downloads or evaluates `scriptures.js`.
+- The small loader and landing metadata remain in the shell/pre-cache; selected collection/chapter JSON and the reader runtime are cached after first successful access.
+- The project is ready for CONTENT-02C-5 regression, cache and close-out checks. No live deployment, iPhone test, or offline-device test has been performed by the assistant.
