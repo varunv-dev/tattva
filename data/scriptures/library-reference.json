@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "dharma",
+      "title": "Dharma",
+      "te": "ధర్మం",
+      "desc": "Right conduct, responsibility and discernment.",
+      "links": [
+        "gita-2-47",
+        "gita-2-48"
+      ]
+    },
+    {
+      "id": "karma",
+      "title": "Karma",
+      "te": "కర్మ",
+      "desc": "Action, intention and responsibility.",
+      "links": [
+        "gita-2-47",
+        "gita-2-48"
+      ]
+    },
+    {
+      "id": "bhakti",
+      "title": "Bhakti",
+      "te": "భక్తి",
+      "desc": "Devotion, surrender and loving remembrance.",
+      "links": [
+        "isha-1-1"
+      ]
+    },
+    {
+      "id": "jnana",
+      "title": "Jnana",
+      "te": "జ్ఞానం",
+      "desc": "Self-inquiry, learning and discernment.",
+      "links": [
+        "katha-1-3-14",
+        "isha-1-1"
+      ]
+    },
+    {
+      "id": "atma",
+      "title": "Atman",
+      "te": "ఆత్మ",
+      "desc": "The Self and the search for inner understanding.",
+      "links": [
+        "gita-6-5",
+        "katha-1-3-14"
+      ]
+    },
+    {
+      "id": "moksha",
+      "title": "Moksha",
+      "te": "మోక్షం",
+      "desc": "Freedom, wisdom and spiritual fulfilment.",
+      "links": [
+        "isha-1-1",
+        "katha-1-3-14"
+      ]
+    },
+    {
+      "id": "samatva",
+      "title": "Samatva",
+      "te": "సమత్వం",
+      "desc": "Steadiness through changing circumstances.",
+      "links": [
+        "gita-2-48",
+        "gita-2-14"
+      ]
+    },
+    {
+      "id": "self-discipline",
+      "title": "Self-discipline",
+      "te": "ఆత్మ నియంత్రణ",
+      "desc": "Steady effort and mindful habits.",
+      "links": [
+        "gita-6-5",
+        "katha-1-3-14"
+      ]
+    }
+  ],
+  "glossary": [
+    [
+      "Dharma",
+      "ధర్మం",
+      "That which sustains; duty, ethical order and right conduct in context."
+    ],
+    [
+      "Karma",
+      "కర్మ",
+      "Action and its consequences; also the intentional action one performs."
+    ],
+    [
+      "Yoga",
+      "యోగం",
+      "A discipline or path of integration, steadiness and spiritual practice."
+    ],
+    [
+      "Atman",
+      "ఆత్మ",
+      "The Self; its meaning and nature are explored differently across Vedanta schools."
+    ],
+    [
+      "Brahman",
+      "బ్రహ్మం",
+      "Ultimate reality in the Upanishadic and Vedantic traditions, interpreted in different ways."
+    ],
+    [
+      "Moksha",
+      "మోక్షం",
+      "Liberation or freedom from bondage; traditions explain its nature in distinct ways."
+    ],
+    [
+      "Bhakti",
+      "భక్తి",
+      "Devotion or loving dedication to the Divine."
+    ],
+    [
+      "Jnana",
+      "జ్ఞానం",
+      "Knowledge or insight; in spiritual contexts, liberating understanding."
+    ]
+  ],
+  "stories": [
+    {
+      "id": "rama-dharma",
+      "title": "Rama and the promise of Dharma",
+      "source": "Ramayana · Ayodhya Kanda",
+      "desc": "Explore how a difficult personal choice becomes a reflection on duty, commitment and care for family. This is a learning summary, not a substitute for the original Kanda."
+    },
+    {
+      "id": "bharata-paduka",
+      "title": "Bharata and the Padukas",
+      "source": "Ramayana · Ayodhya Kanda",
+      "desc": "A story of humility and responsibility: Bharata honours Rama and accepts stewardship rather than claiming the throne for himself."
+    },
+    {
+      "id": "vidura-wisdom",
+      "title": "Vidura’s counsel",
+      "source": "Mahabharata · Udyoga Parva",
+      "desc": "A selection of Vidura’s advice on self-control, wise company, truthfulness and responsible leadership."
+    },
+    {
+      "id": "nachiketa",
+      "title": "Nachiketa’s questions",
+      "source": "Katha Upanishad",
+      "desc": "A young seeker asks Yama about what lies beyond death and learns to distinguish lasting wisdom from passing pleasures."
+    }
+  ],
+  "descriptionsTe": {
+    "topic": {
+      "dharma": "సందర్భానుసారంగా ధర్మబద్ధమైన ప్రవర్తన, బాధ్యత మరియు వివేకంతో నిర్ణయం తీసుకోవడం.",
+      "karma": "చర్య, ఉద్దేశం మరియు మన బాధ్యతల మధ్య సంబంధం.",
+      "bhakti": "దైవభక్తి, శరణాగతి మరియు ప్రేమతో కూడిన స్మరణ.",
+      "jnana": "ఆత్మపరిశీలన, అభ్యాసం మరియు వివేకంతో సత్యాన్ని తెలుసుకోవడం.",
+      "atma": "ఆత్మ స్వరూపం మరియు అంతరంగ అవగాహన కోసం చేసే అన్వేషణ.",
+      "moksha": "విముక్తి, జ్ఞానం మరియు ఆధ్యాత్మిక పరిపూర్ణత.",
+      "samatva": "మారుతున్న పరిస్థితుల మధ్య అంతరంగ స్థిరత్వాన్ని నిలుపుకోవడం.",
+      "self-discipline": "నిరంతర ప్రయత్నం, క్రమశిక్షణ మరియు అవగాహనతో కూడిన అలవాట్లు."
+    },
+    "glossary": {
+      "Dharma": "నిలబెట్టేది లేదా పోషించేది అనే భావం. సందర్భాన్ని బట్టి కర్తవ్యం, నైతిక క్రమం మరియు ధర్మబద్ధమైన ప్రవర్తనను సూచిస్తుంది.",
+      "Karma": "చర్య మరియు దాని ఫలితాలు; అలాగే వ్యక్తి ఉద్దేశపూర్వకంగా చేసే కార్యం.",
+      "Yoga": "సమన్వయం, స్థిరత్వం మరియు ఆధ్యాత్మిక సాధనకు సంబంధించిన క్రమశిక్షణ లేదా మార్గం.",
+      "Atman": "ఆత్మ లేదా స్వరూపం. వేదాంత సంప్రదాయాల ప్రకారం దీని స్వభావానికి వివిధ వివరణలు ఉన్నాయి.",
+      "Brahman": "ఉపనిషత్తులు, వేదాంత సంప్రదాయాల్లో పరమసత్యాన్ని సూచించే పదం; వివిధ తాత్విక పాఠశాలలు దీనిని భిన్నంగా వివరిస్తాయి.",
+      "Moksha": "బంధనాల నుంచి విముక్తి. దాని స్వరూపాన్ని సంప్రదాయాలు తమ తమ దృష్టితో వివరిస్తాయి.",
+      "Bhakti": "దైవంపై ప్రేమతో కూడిన భక్తి, అంకితభావం.",
+      "Jnana": "జ్ఞానం లేదా అంతర్దృష్టి; ఆధ్యాత్మిక సందర్భంలో విముక్తికి దారితీసే అవగాహన."
+    },
+    "story": {
+      "rama-dharma": "కష్టమైన వ్యక్తిగత నిర్ణయం ధర్మం, నిబద్ధత మరియు కుటుంబం పట్ల శ్రద్ధను ఎలా ప్రతిబింబిస్తుందో పరిశీలించండి. ఇది అధ్యయన సారాంశం మాత్రమే; మూల కాండానికి ప్రత్యామ్నాయం కాదు.",
+      "bharata-paduka": "వినయం మరియు బాధ్యతకు సంబంధించిన కథ. భరతుడు సింహాసనాన్ని స్వాధీనం చేసుకోకుండా శ్రీరాముని పాదుకలను గౌరవించి, బాధ్యతను సేవాభావంతో స్వీకరిస్తాడు.",
+      "vidura-wisdom": "ఆత్మనిగ్రహం, సత్సాంగత్యం, సత్యవచనం మరియు బాధ్యతాయుత నాయకత్వంపై విదురుని హితవచనాల ఎంపిక.",
+      "nachiketa": "యముని వద్దకు వెళ్లిన నచికేతుడు మరణానంతర సత్యం గురించి ప్రశ్నించి, శాశ్వతమైన జ్ఞానాన్ని తాత్కాలిక భోగాల నుంచి వేరు చేయడం నేర్చుకుంటాడు."
+    }
+  }
+}
