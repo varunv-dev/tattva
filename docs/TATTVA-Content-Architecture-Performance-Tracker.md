@@ -1,7 +1,7 @@
 # TATTVA Content Architecture & Performance Workstream
 
 **Branch:** `development`  
-**Status:** Hybrid architecture and reusable-content principle approved; Pooja section-level pilot and shared Ashtottara library implemented on development; user device verification passed  
+**Status:** Hybrid architecture and reusable-content principle approved; Pooja section-level pilot and shared Ashtottara library implemented on development; device verification passed; pilot code review completed  
 **Decision:** Use a hybrid content-file strategy with lazy loading and content-aware caching.
 
 ## 1. Architecture decision
@@ -83,3 +83,13 @@ The workstream is complete when:
 - Content updates reliably replace stale versions.
 - No devotional content changes are introduced by the refactor.
 - Representative mobile performance and regression checks are recorded.
+
+
+## 9. Pilot close-out review (24-Dec-2026)
+
+- Reviewed the shared-mantra loader, Pooja section loader, and service-worker cache paths on `development` after user device verification.
+- Confirmed that the manifest and canonical mantra files are loaded on demand, repeated mantra requests reuse the in-session promise, and missing/invalid shared content produces a local fallback without discarding the consuming Pooja section.
+- Confirmed that the Pooja index, Pooja section files, and canonical shared mantra files are included in optional pre-cache resources and use cache-first delivery with network fallback.
+- Corrected a mismatch where `index.html` referenced `app.js?v=20261224-2` while the service worker's core list still referenced `app.js?v=20261224-1`. The service-worker cache was advanced to `tattva-shell-v154` so the corrected app-shell resource is installed as a new version.
+- The targeted pilot's device regression verification is recorded as passed. No numeric cold-load/repeat-load measurements were collected in this review.
+- Remaining pilot follow-ups: evaluate whether the initial loading note is perceptible on cache hits; record quantitative timing if practical; validate deployment/cache refresh after the next deployment. The broader content cache policy remains outside this pilot's completed scope.
