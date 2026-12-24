@@ -119,8 +119,8 @@ self.addEventListener('fetch',event=>{
 
   if(url.origin!==self.location.origin)return;
 
-  // Pooja sections and canonical shared mantras are static within this app-shell
-  // version. Serve installed copies immediately; cache a fetched item for offline repeat use.
+  // Pooja sections, canonical shared mantras, and grouped Daily Mantras are static
+  // within this app-shell version. Serve installed copies immediately; cache a fetched item for offline repeat use.
   const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/')||url.pathname.includes('/data/daily-mantras/');
   if(isPoojaContent){
     event.respondWith((async()=>{
