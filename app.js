@@ -1887,7 +1887,60 @@ window.addEventListener('pageshow', () => {
   requestAnimationFrame(() => requestAnimationFrame(resetAppScrollPosition));
 });
 
+const scriptureCollectionRouteIds=new Set(['bhagavad-gita','upanishads','ramayana','mahabharata','puranas','vedas']);
+let scriptureRuntimeLoaded=false;
+let scriptureRuntimePromise=null;
+let pendingScriptureNavigation=null;
+function isScriptureRouteHash(hash){
+ const value=String(hash||'');
+ return value==='#category/scripture'||value.startsWith('#scripture-')||(value.startsWith('#item/')&&scriptureCollectionRouteIds.has(value.split('/')[1]));
+}
+function loadScriptureRuntime(){
+ if(scriptureRuntimeLoaded)return Promise.resolve();
+ if(scriptureRuntimePromise)return scriptureRuntimePromise;
+ scriptureRuntimePromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.id='tattvaScriptureRuntime';
+  script.src='./scriptures.js?v=20261224-4';
+  script.async=true;
+  script.onload=()=>{
+   if(typeof window.TattvaScriptureLocalizationAudit==='function'){
+    scriptureRuntimeLoaded=true;
+    resolve();
+   }else{
+    scriptureRuntimePromise=null;
+    script.remove();
+    reject(new Error('Scripture reader did not initialize'));
+   }
+  };
+  script.onerror=()=>{
+   scriptureRuntimePromise=null;
+   script.remove();
+   reject(new Error('Unable to load Scripture reader'));
+  };
+  document.body.appendChild(script);
+ });
+ return scriptureRuntimePromise;
+}
 function navigate(hash, push = true) {
+  if (isScriptureRouteHash(hash) && !scriptureRuntimeLoaded) {
+    pendingScriptureNavigation={hash,push};
+    if (!scriptureRuntimePromise) {
+      loadScriptureRuntime().then(()=>{
+        const pending=pendingScriptureNavigation;
+        pendingScriptureNavigation=null;
+        if(pending)navigate(pending.hash,pending.push);
+      }).catch(()=>{
+        const pending=pendingScriptureNavigation;
+        pendingScriptureNavigation=null;
+        if(!pending)return;
+        const language=getContentLanguage();
+        main.innerHTML='<section class="inner-page"><p class="page-note">'+(language==='te'?'గ్రంథాలు ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'Scriptures could not be loaded. Check your connection and try again.')+'</p></section>';
+      });
+    }
+    return;
+  }
+  if (!isScriptureRouteHash(hash)) pendingScriptureNavigation=null;
   if (push) {
     const state = history.state || {};
     const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack : [];
