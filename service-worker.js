@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v159';
+const CACHE='tattva-shell-v160';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -9,14 +9,13 @@ const CORE_FILES=[
   './language.js?v=20261222-7',
   './data/scriptures/shared-passages.js?v=20261224-1',
   './data/scriptures/loader.js?v=20261224-1',
-  './app.js?v=20261224-4',
+  './app.js?v=20261224-5',
   './manifest.webmanifest'
 ];
 
 // Content and media are optional during installation. Cache each independently
 // so one missing or temporarily unavailable file cannot block the new worker.
 const OPTIONAL_FILES=[
-  './scriptures.js?v=20261224-3',
   './data/scriptures/index.json',
   './data/scriptures/library-reference.json',
   './data/bhajans/ayyappa.js',
