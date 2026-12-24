@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-6">
+  <link rel="stylesheet" href="styles.css?v=20261223-11">
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -92,14 +92,16 @@
           </article>
           <article class="devotional-slide devotional-wisdom" data-devotional-slide="1" aria-label="Slide 2 of 3">
             <article class="wisdom-card" id="dailyWisdomCard">
-              <span class="wisdom-label" id="dailyWisdomReference">BHAGAVAD GITA</span>
+              <div class="wisdom-card-heading">
+                <span class="wisdom-label" id="dailyWisdomReference">BHAGAVAD GITA</span>
+                <button class="text-button daily-wisdom-open" id="dailyWisdomOpenScripture" type="button" data-daily-scripture="gita-2-47">Read scripture <span>→</span></button>
+              </div>
               <p class="wisdom-verse" id="dailyWisdomVerse"></p>
               <p class="wisdom-meaning wisdom-transliteration" id="dailyWisdomMeaning"></p>
               <details class="wisdom-bhavam">
                 <summary id="dailyWisdomBhavamLabel" data-no-translate>భావం</summary>
                 <p class="wisdom-source" id="dailyWisdomReflection"></p>
               </details>
-              <button class="text-button daily-wisdom-open" id="dailyWisdomOpenScripture" type="button" data-daily-scripture="gita-2-47">Read in Scriptures <span>→</span></button>
             </article>
           </article>
           <article class="devotional-slide devotional-practice" data-devotional-slide="2" aria-label="Slide 3 of 3">
@@ -197,7 +199,7 @@
     <button id="navSaved" data-nav="saved"><span>♡</span>Saved</button>
   </nav>
   <script src="language.js?v=20261222-7"></script>
-  <script src="app.js?v=20261222-17"></script>
+  <script src="app.js?v=20261223-11"></script>
   <script src="scriptures.js?v=20261222-12"></script>
 </body>
 </html>

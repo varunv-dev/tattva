@@ -496,12 +496,7 @@ document.addEventListener('click',event => {
   const dot = event.target.closest('[data-devotional-dot]');
   if (dot) setHomeDevotionalSlide(Number(dot.dataset.devotionalDot),true);
 });
-document.addEventListener('toggle',event => {
-  if (!event.target.matches('.wisdom-bhavam')) return;
-  requestAnimationFrame(homeDevotionalSlideHeight);
-  if (event.target.open) stopHomeDevotionalTimer();
-  else scheduleHomeDevotionalAdvance(10000);
-},true);
+// Daily Wisdom uses the shared adaptive Bhavam overlay; carousel timing resumes on close.
 window.addEventListener('resize',homeDevotionalSlideHeight,{passive:true});
 document.addEventListener('visibilitychange',() => {
   if (document.hidden) stopHomeDevotionalTimer();
@@ -1390,6 +1385,122 @@ function renderPoojaSectionList(target){
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
 }
+let activeBhavamOverlay=null;
+function ensureBhavamOverlay(){
+ let overlay=document.getElementById('tattvaBhavamOverlay');
+ if(overlay)return overlay;
+ overlay=document.createElement('div');
+ overlay.id='tattvaBhavamOverlay';
+ overlay.className='bhavam-overlay';
+ overlay.hidden=true;
+ overlay.innerHTML='<div class="bhavam-overlay-backdrop" data-bhavam-close></div><section class="bhavam-overlay-panel" role="dialog" aria-modal="true" aria-labelledby="bhavamOverlayTitle" tabindex="-1"><header class="bhavam-overlay-heading"><h2 id="bhavamOverlayTitle">ప్రాముఖ్యత & భావం</h2><button type="button" class="bhavam-overlay-close" data-bhavam-close aria-label="Close Bhavam">×</button></header><div class="bhavam-overlay-body"></div></section>';
+ document.body.append(overlay);
+ overlay.addEventListener('click',event=>{
+  if(event.target.closest('[data-bhavam-close]'))closeBhavamOverlay();
+ });
+ return overlay;
+}
+function sizeBhavamOverlay(){
+ if(!activeBhavamOverlay)return;
+ const {overlay,content}=activeBhavamOverlay;
+ const panel=overlay.querySelector('.bhavam-overlay-panel');
+ const heading=overlay.querySelector('.bhavam-overlay-heading');
+ const body=overlay.querySelector('.bhavam-overlay-body');
+ const viewport=window.visualViewport?.height||window.innerHeight;
+ const maxPanelHeight=Math.max(180,Math.floor(viewport*.9));
+ const headingHeight=heading.getBoundingClientRect().height;
+ const panelChrome=28;
+ const naturalContentHeight=content.scrollHeight;
+ const desiredHeight=Math.min(maxPanelHeight,Math.ceil(headingHeight+naturalContentHeight+panelChrome));
+ panel.style.height=desiredHeight+'px';
+ body.style.maxHeight=Math.max(90,desiredHeight-headingHeight-panelChrome)+'px';
+ body.style.overflowY=naturalContentHeight>desiredHeight-headingHeight-panelChrome?'auto':'visible';
+}
+function openBhavamOverlay(details,content,trigger){
+ if(!content||activeBhavamOverlay)return;
+ const overlay=ensureBhavamOverlay();
+ const body=overlay.querySelector('.bhavam-overlay-body');
+ const title=overlay.querySelector('#bhavamOverlayTitle');
+ const parent=content.parentNode;
+ const nextSibling=content.nextSibling;
+ const label=details.classList.contains('wisdom-bhavam')
+  ?localizedText('భావం','Reflection','భావం')
+  :localizedText('ప్రాముఖ్యత & భావం','Significance & Bhavam','ప్రాముఖ్యత & భావం');
+ title.textContent=label;
+ body.replaceChildren();
+ body.append(content);
+ activeBhavamOverlay={overlay,content,parent,nextSibling,trigger,details};
+ overlay.hidden=false;
+ overlay.classList.add('is-open');
+ document.body.classList.add('bhavam-overlay-open');
+ details.setAttribute('aria-expanded','true');
+ trigger?.setAttribute('aria-expanded','true');
+ applyContentLanguage(overlay);
+ sizeBhavamOverlay();
+ requestAnimationFrame(()=>{sizeBhavamOverlay();overlay.querySelector('.bhavam-overlay-close')?.focus();});
+}
+function closeBhavamOverlay(){
+ if(!activeBhavamOverlay)return;
+ const {overlay,content,parent,nextSibling,trigger,details}=activeBhavamOverlay;
+ if(parent){
+  if(nextSibling&&nextSibling.parentNode===parent)parent.insertBefore(content,nextSibling);
+  else parent.append(content);
+ }
+ overlay.querySelector('.bhavam-overlay-body')?.replaceChildren();
+ overlay.classList.remove('is-open');
+ overlay.hidden=true;
+ document.body.classList.remove('bhavam-overlay-open');
+ details.setAttribute('aria-expanded','false');
+ trigger?.setAttribute('aria-expanded','false');
+ const wasWisdom=details.classList.contains('wisdom-bhavam');
+ activeBhavamOverlay=null;
+ trigger?.focus({preventScroll:true});
+ if(wasWisdom&&currentRoute.type==='home')scheduleHomeDevotionalAdvance(10000);
+}
+function createReaderBhavam(contentNodes){
+ const nodes=Array.from(contentNodes||[]).filter(Boolean);
+ if(!nodes.length)return null;
+ const details=document.createElement('details');
+ details.className='reader-bhavam';
+ details.setAttribute('aria-expanded','false');
+ const summary=document.createElement('summary');
+ summary.setAttribute('role','button');
+ summary.setAttribute('aria-expanded','false');
+ const label=document.createElement('span');
+ label.className='reader-bhavam-label';
+ label.dataset.contentTe='ప్రాముఖ్యత & భావం';
+ label.dataset.contentEn='Significance & Bhavam';
+ label.textContent='ప్రాముఖ్యత & భావం';
+ const chevron=document.createElement('span');
+ chevron.className='reader-bhavam-chevron';
+ chevron.setAttribute('aria-hidden','true');
+ chevron.textContent='⌄';
+ summary.append(label,chevron);
+ const content=document.createElement('div');
+ content.className='reader-bhavam-content';
+ nodes.forEach(node=>content.append(node));
+ details.append(summary,content);
+ applyContentLanguage(details);
+ return details;
+}
+document.addEventListener('click',event=>{
+ const summary=event.target.closest('.reader-bhavam>summary,.wisdom-bhavam>summary');
+ if(!summary)return;
+ event.preventDefault();
+ const details=summary.parentElement;
+ const content=details.classList.contains('reader-bhavam')
+  ?details.querySelector('.reader-bhavam-content')
+  :details.querySelector('.wisdom-source');
+ if(!content)return;
+ if(details.classList.contains('wisdom-bhavam'))stopHomeDevotionalTimer();
+ openBhavamOverlay(details,content,summary);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeBhavamOverlay){event.preventDefault();closeBhavamOverlay();}
+});
+window.addEventListener('resize',sizeBhavamOverlay,{passive:true});
+window.visualViewport?.addEventListener('resize',sizeBhavamOverlay,{passive:true});
+
 async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
@@ -1404,8 +1515,14 @@ async function renderPoojaSection(id){
   // The reader header owns the section title and completion control.
   // Remove the source heading from this display-only clone to avoid duplicates.
   clone.querySelector(':scope > h2')?.remove();
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div>';
-  reader.append(clone);clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
+  const bhavamSections=Array.from(clone.querySelectorAll('.meaning-accordion'));
+  const bhavamContents=bhavamSections.map(section=>section.querySelector('.meaning-content')).filter(Boolean);
+  bhavamSections.forEach(section=>section.remove());
+  const bhavam=createReaderBhavam(bhavamContents);
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"></path></svg></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>';
+  const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
+  if(bhavam)reader.append(bhavam);
+  clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
@@ -1490,7 +1607,7 @@ async function renderBhajanReader(collectionId, index) {
     const title = escapeBhajanText(song.title || 'భజన');
     const reader = document.getElementById('bhajanReaderContent');
     if (reader) {
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls"><button type="button" data-bhajan-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-bhajan-font="up" aria-label="Increase text size">A+</button></div><div class="bhajan-reader-lyrics"></div>';
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list">‹</button><div><p class="eyebrow">భజన సాహిత్యం · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><div class="bhajan-reader-lyrics"></div>';
       reader.querySelector('.bhajan-reader-lyrics').textContent = song.lyrics || '';
       window.TattvaLanguage.applyInterfaceTranslations(reader);
     }
@@ -1555,13 +1672,20 @@ async function renderMantraReader(id) {
     if (!entry || currentRoute.type !== 'mantra-read' || currentRoute.id !== id) return;
     const title = entry.dataset.title || entry.dataset.menuTitle || 'Mantra';
     const purpose = entry.dataset.purpose || '';
-    const verse = entry.querySelector('.sanskrit')?.outerHTML || '';
+    let verse = entry.querySelector('.sanskrit')?.outerHTML || '';
+    // Hanuman Chalisa couplets are composed of two readable lines; preserve their danda while separating the lines.
+    if (entry.dataset.mantraGroup === 'hanuman' && id === 'hanuman-chalisa') verse = verse.replace(/ । /g, ' ।<br>');
     const bhojanaVidhi = entry.querySelector('.bhojana-vidhi');
-    const meaning = entry.querySelector('.mantra-meaning');
+    const meanings = Array.from(entry.querySelectorAll('.mantra-meaning'));
     const instruction = entry.querySelector('.mantra-instruction');
     const reader = document.getElementById('mantraReaderContent');
-    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen">‹</button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-verse">' + verse + '</div><div class="mantra-reader-controls"><button type="button" data-mantra-font="down" aria-label="Decrease text size">A−</button><span>TEXT SIZE</span><button type="button" data-mantra-font="up" aria-label="Increase text size">A+</button></div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + (meaning ? '<details class="mantra-meaning-details"><summary>భావం · Meaning</summary>' + meaning.innerHTML + '</details>' : '');
-    if (reader) window.TattvaLanguage.applyInterfaceTranslations(reader);
+    if (reader) {
+      reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"></path></svg></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      const bhavam=createReaderBhavam(meanings);
+      if(bhavam)reader.append(bhavam);
+    }
+    if (reader) { applyContentLanguage(reader); window.TattvaLanguage.applyInterfaceTranslations(reader); }
   } catch (_) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';

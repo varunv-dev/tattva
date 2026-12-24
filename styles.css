@@ -2405,3 +2405,284 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .language-onboarding-note{margin:18px 0 0;color:var(--muted);font-size:10px;text-align:center}
 .language-onboarding-footer{color:var(--muted);font-family:var(--font-display);font-size:12px;text-align:center}
 @media(min-width:700px){.language-onboarding{padding-left:30px;padding-right:30px}}
+
+
+/* Shared Mantra, Stotram and Pooja reader layout. */
+.mantra-reading-page{
+  height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;
+  padding:calc(10px + env(safe-area-inset-top)) 20px calc(8px + env(safe-area-inset-bottom));
+}
+.mantra-reader-content{
+  display:flex;flex:1;flex-direction:column;min-height:0;height:100%;
+  width:100%;max-width:620px;margin:0 auto;padding:0;overflow:hidden;text-align:center;
+}
+.mantra-reader-heading,.pooja-section-page .pooja-reader-heading{
+  display:flex;flex:none;align-items:center;justify-content:flex-start;gap:0!important;
+  min-height:34px;margin:0 0 7px;
+}
+.mantra-reader-heading>div{flex:1;min-width:0;margin:0!important;text-align:left}
+.mantra-reader-heading .eyebrow{margin:0 0 2px}
+.mantra-reader-heading h1{margin:0;line-height:1.25}
+.pooja-section-page .pooja-reader-heading h1{flex:1;min-width:0;font-size:clamp(19px,5vw,23px);line-height:1.3}
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+  display:inline-flex;align-items:center;justify-content:flex-start;flex:0 0 30px;
+  width:30px;min-width:30px;height:34px;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:var(--gold)!important;font-family:Georgia,serif!important;font-size:32px!important;
+  font-weight:300!important;line-height:1!important;appearance:none;-webkit-appearance:none;
+}
+.inner-page .pooja-reader-heading>.pooja-reader-back span{font:inherit!important;color:inherit!important}
+.inner-page .mantra-reader-heading,
+.inner-page .pooja-reader-heading{margin-left:-21px!important;width:calc(100% + 21px)}
+@media(min-width:700px){
+  .inner-page .mantra-reader-heading,.inner-page .pooja-reader-heading{margin-left:-30px!important;width:calc(100% + 30px)}
+}
+.mantra-reader-controls{display:flex;flex:none;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;padding:2px 0}
+.mantra-reader-controls button{width:32px;height:30px}
+.mantra-reader-scroll,.pooja-section-page .pooja-reader-scroll{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-gutter:stable;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  box-shadow:0 3px 12px rgba(35,48,38,.035);
+  padding:10px 12px 16px;text-align:left;
+}
+.mantra-reader-verse{padding:4px 0 12px;text-align:center}
+.mantra-reader-verse .sanskrit{margin:0 auto}
+.mantra-reader-content.hanuman-mantra-reader .mantra-reader-verse .sanskrit{font-size:19px}
+.mantra-reader-instruction{margin:8px auto 14px}
+.mantra-reader-content .bhojana-vidhi-details{margin-top:12px}
+.reader-bhavam{
+  display:block;flex:none;width:100%;max-width:620px;margin:6px auto 0;padding:0;
+  border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;
+  color:var(--ink);
+}
+.reader-bhavam>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:36px;padding:0 2px;cursor:pointer;list-style:none;user-select:none;
+}
+.reader-bhavam>summary::-webkit-details-marker{display:none}
+.reader-bhavam-label{
+  color:var(--muted);font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:12px;font-weight:600;line-height:1.3;
+}
+.reader-bhavam-chevron{
+  flex:none;color:var(--muted);font-size:17px;line-height:1;
+  transition:transform .18s ease;
+}
+.reader-bhavam[open] .reader-bhavam-chevron{transform:rotate(180deg)}
+.reader-bhavam-content{
+  max-height:24dvh;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;padding:7px 2px 10px;
+  border-top:1px solid var(--line);color:var(--ink);
+  font-size:12px;line-height:1.75;
+}
+.reader-bhavam-content>*:first-child{margin-top:0}
+.reader-bhavam-content>*:last-child{margin-bottom:0}
+.reader-bhavam-content .mantra-meaning{margin:0 0 8px}
+.pooja-section-page{
+  display:flex;flex-direction:column;height:calc(100dvh - 147px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height:0;overflow:hidden;padding:8px 21px 8px;
+}
+.pooja-section-page #poojaSectionReader{
+  display:flex;flex:1;flex-direction:column;min-height:0;width:100%;margin:0;
+}
+.pooja-section-page .pooja-reader-scroll{flex:1;min-height:0}
+.pooja-section-page .pooja-reader-content{
+  min-height:0;margin:0;padding:8px 10px 12px;overflow:visible;
+}
+.pooja-section-page .pooja-reader-content .mantra{margin:7px 0;padding:10px 11px;line-height:1.9}
+.pooja-section-page .pooja-reader-content h2,
+.pooja-section-page .pooja-reader-content h3{margin-top:7px;margin-bottom:6px;line-height:1.35}
+@media(max-height:650px){
+  .pooja-section-page{height:calc(100dvh - 147px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding-top:5px;padding-bottom:5px}
+  .pooja-section-page .pooja-reader-heading{margin-bottom:4px}
+  .pooja-section-page .pooja-reader-content{padding:5px 8px 8px}
+  .pooja-section-page .pooja-reader-content .mantra{padding:8px 9px;margin:5px 0}
+  .reader-bhavam>summary{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){.reader-bhavam-chevron{transition:none}}
+
+/* Visible, high-contrast reader back control. Keep this rule last in the reader styles. */
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+  box-sizing:border-box!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:34px!important;min-height:34px!important;
+  margin:0 5px 0 0!important;padding:0!important;
+  border:1px solid var(--line)!important;border-radius:8px!important;
+  background:var(--surface-2)!important;color:var(--ink)!important;
+  opacity:1!important;visibility:visible!important;
+  font-family:Georgia,serif!important;font-size:30px!important;
+  font-weight:400!important;line-height:1!important;text-align:center!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.10)!important;
+  -webkit-appearance:none!important;appearance:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.inner-page .pooja-reader-heading>.pooja-reader-back span{
+  display:block!important;color:var(--ink)!important;
+  font-family:Georgia,serif!important;font-size:29px!important;
+  font-weight:400!important;line-height:1!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back:focus-visible,
+.inner-page .pooja-reader-heading>.pooja-reader-back:focus-visible{
+  outline:2px solid var(--gold)!important;outline-offset:2px!important;
+}
+
+/* Shared adaptive Bhavam overlay — compact when content is short, tall when it needs room. */
+.reader-bhavam{border:0;border-top:1px solid var(--line);background:transparent;box-shadow:none;margin:6px auto 0}
+.reader-bhavam>summary{min-height:36px;padding:0 2px;cursor:pointer}
+.reader-bhavam-label{font-size:12px;font-weight:600}
+.reader-bhavam-chevron{font-size:17px}
+.reader-bhavam-content{max-height:none;overflow:visible;padding:0;border:0;font-size:13px;line-height:1.85}
+.bhavam-overlay[hidden]{display:none!important}
+.bhavam-overlay{position:fixed;z-index:1200;inset:0;display:flex;align-items:center;justify-content:center;padding: max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));}
+.bhavam-overlay-backdrop{position:absolute;inset:0;background:rgba(15,20,17,.52);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.bhavam-overlay-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:min(100%,680px);max-height:90dvh;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);box-shadow:0 18px 55px rgba(0,0,0,.24);transition:height .18s ease;will-change:height}
+.bhavam-overlay-heading{display:flex;flex:none;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.bhavam-overlay-heading h2{margin:0;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:13px;line-height:1.5;font-weight:650;color:var(--ink)}
+.bhavam-overlay-close{display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font-size:23px;line-height:1;cursor:pointer}
+.bhavam-overlay-body{min-height:0;padding:12px 16px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;color:var(--ink);font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:13px;line-height:1.9}
+.bhavam-overlay-body>*:first-child{margin-top:0}
+.bhavam-overlay-body>*:last-child{margin-bottom:0}
+.bhavam-overlay-body p{font-size:inherit;line-height:inherit}
+.bhavam-overlay-body .mantra-meaning{margin:0 0 12px}
+.bhavam-overlay-body .meaning-content{padding:0;border:0}
+.bhavam-overlay-body .meaning-content p,.bhavam-overlay-body .meaning-content li{font-size:13px;line-height:1.9}
+.bhavam-overlay-open{overflow:hidden}
+#home .wisdom-bhavam{margin-top:10px;border-top:1px solid var(--line);padding-top:0}
+#home .wisdom-bhavam summary{min-height:36px;font-size:12px;font-weight:600;color:var(--muted)}
+#home .wisdom-bhavam summary:after{content:"⌄";font-size:17px}
+#home .wisdom-bhavam .wisdom-source{display:block;margin:0;font-size:13px;line-height:1.85;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.bhavam-overlay-panel{transition:none}}
+
+/* Back control: use a geometric SVG chevron instead of a font glyph to avoid platform-dependent shapes. */
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ margin:0 7px 0 0!important;padding:0!important;
+ border:1px solid var(--line)!important;border-radius:9px!important;
+ background:var(--surface-2)!important;color:var(--ink)!important;
+ box-shadow:0 1px 3px rgba(0,0,0,.09)!important;
+ opacity:1!important;visibility:visible!important;
+ -webkit-appearance:none!important;appearance:none!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back svg,
+.inner-page .pooja-reader-heading>.pooja-reader-back svg{
+ display:block!important;flex:none!important;width:19px!important;height:19px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back:focus-visible,
+.inner-page .pooja-reader-heading>.pooja-reader-back:focus-visible{
+ outline:2px solid var(--gold)!important;outline-offset:2px!important;
+}
+
+/* Bhavam entry point — compact, clearly tappable bordered tile */
+.reader-bhavam>summary,
+#home .wisdom-bhavam summary{
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid #c9b58d;
+  border-radius:10px;
+  background:#f7f3e9;
+  color:#5f4b2a;
+  font-weight:700;
+  box-shadow:0 2px 7px rgba(73,57,30,.045);
+}
+.reader-bhavam>summary{gap:10px}
+.reader-bhavam-label{
+  color:#5f4b2a;
+  font-size:12.5px;
+  font-weight:700;
+}
+.reader-bhavam-chevron{color:#80663a;font-size:18px}
+#home .wisdom-bhavam{border-top:0;padding-top:0}
+#home .wisdom-bhavam summary{
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:12.5px;
+  color:#5f4b2a;
+}
+#home .wisdom-bhavam summary:after{color:#80663a}
+.reader-bhavam>summary:focus-visible,
+#home .wisdom-bhavam summary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+body.dark .reader-bhavam>summary,
+body.dark #home .wisdom-bhavam summary{
+  background:#2a3025;
+  border-color:#8f7950;
+  color:#ead9b4;
+}
+body.dark .reader-bhavam-label,
+body.dark .reader-bhavam-chevron,
+body.dark #home .wisdom-bhavam summary:after{color:#ead9b4}
+
+
+/* Daily Wisdom: plain Bhavam label and scripture shortcut in the heading row */
+#home .wisdom-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+#home .wisdom-card-heading .wisdom-label{min-width:0}
+#home .daily-wisdom-open{flex:none;margin:0;padding:3px 0;border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap}
+#home .daily-wisdom-open span{color:var(--gold);margin-left:2px}
+#home .wisdom-bhavam summary{min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--gold);font-size:11px;font-weight:700}
+#home .wisdom-bhavam summary:after{font-size:13px;color:var(--muted)}
+body.dark #home .wisdom-bhavam summary{background:transparent;border:0;box-shadow:none;color:var(--gold)}
+body.dark #home .daily-wisdom-open{color:var(--muted)}
+@media(max-width:360px){#home .daily-wisdom-open{font-size:9px}}
+
+
+/* Reader back button alignment fix: keep the control inside the reader's content bounds. */
+.inner-page .mantra-reader-heading,
+.inner-page .pooja-reader-heading,
+.inner-page .scripture-reader-heading{
+  box-sizing:border-box!important;
+  width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.inner-page .mantra-reader-heading>.mantra-reader-back,
+.inner-page .pooja-reader-heading>.pooja-reader-back{
+  box-sizing:border-box!important;
+  flex:0 0 34px!important;
+  width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  margin:0 8px 0 0!important;padding:0!important;
+  border:1px solid var(--line)!important;border-radius:9px!important;
+  background:var(--surface-2)!important;color:var(--ink)!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.08)!important;
+}
+
+
+/* Unified Option 4 font-size control — shared by mantra and bhajan readers. */
+.mantra-reader-controls.font-size-control{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  width:max-content;max-width:100%;min-height:42px;margin:0 auto 8px;padding:4px 7px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-2);
+  box-shadow:0 1px 3px rgba(35,48,38,.06);color:var(--ink);letter-spacing:0;
+}
+.mantra-reader-controls.font-size-control button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:auto;min-width:70px;height:32px;min-height:32px;padding:0 9px;
+  border:0;border-radius:999px;background:transparent;color:var(--ink);
+  font:inherit;font-size:14px;font-weight:700;line-height:1;
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+}
+.mantra-reader-controls.font-size-control button:active{background:var(--surface)}
+.mantra-reader-controls.font-size-control button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.font-size-control-symbol{
+  display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;
+  border-radius:50%;background:var(--surface);color:var(--gold);
+  font-family:var(--font-body);font-size:19px;font-weight:500;line-height:1;
+}
+.font-size-control-label{font-size:14px;font-weight:700;white-space:nowrap}
+.font-size-control-divider{width:1px;height:22px;background:var(--line);flex:none}
+body.dark .mantra-reader-controls.font-size-control{background:var(--surface-2);border-color:var(--line);box-shadow:none}
+body.dark .font-size-control-symbol{background:var(--surface);color:var(--gold)}
+@media(max-width:360px){
+ .mantra-reader-controls.font-size-control button{min-width:64px;gap:6px;padding:0 7px}
+}
