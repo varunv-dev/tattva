@@ -52,6 +52,16 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 
 - [x] **CONTENT-02 — Reusable content catalogue audit:** Completed on 24-Dec-2026. Findings and migration recommendations are documented in `docs/TATTVA-Reusable-Content-Catalogue-Audit.md`. No devotional content or app behavior was changed during the audit.
 
+
+## 4B. CONTENT-02A — Canonical Bhagavad Gita passages
+
+- [x] **CONTENT-02A — Canonical passage source:** Added data/scriptures/shared-passages.js as the single source for Gita 2.47, 2.48, 6.5, and 2.14, including Sanskrit, IAST, Telugu transliteration, and stable passage IDs.
+- Home Daily Wisdom now stores only the passage ID and its context-specific Telugu/English reflections. The daily rotation order and selection calculation are unchanged.
+- The Scripture reader resolves the same four passage records by ID. Its shorter Telugu/English meanings and reflections remain Scripture-specific; the Telugu transliteration is sourced from the canonical record.
+- The two additional Daily Wisdom entries from the Upanishads remain unchanged and continue to use their existing local content.
+- Added the shared source before app.js in the document load order; updated app/scripture asset versions and advanced the service-worker cache to tattva-shell-v155.
+- Static source validation and device regression verification are tracked separately; this code change does not claim live iPhone or offline testing.
+
 ## 5. Content integrity requirements
 
 - Preserve existing devotional text, mantras, stanza order, punctuation, and authored line breaks during structural/performance refactors.
