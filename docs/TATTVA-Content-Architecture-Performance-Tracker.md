@@ -34,7 +34,7 @@ Do not split content into one file per tiny item by default. Avoid both giant ag
 | Daily Mantras | `data/daily-mantras.html` | Related mantra entries are grouped in one source file. Retain grouping unless measurements or growth justify splitting. |
 | Bhajans | `data/bhajans/` | Already organized as a directory of separate content modules. |
 | Scriptures | `scriptures.js` | Large combined scripture data/module; review for collection-level lazy loading before splitting. |
-| Service worker | `service-worker.js` | Same-origin resources currently use network-first with cache fallback. This can add repeat-visit latency for static content. |
+| Service worker | `service-worker.js` | App shell and changing resources use network-first with cache fallback; the Pooja index, Pooja sections, and canonical shared mantras use cache-first with network fallback. |
 
 This is a source-structure audit, not a measured performance benchmark. No content has been moved or rewritten as part of this decision.
 
@@ -46,7 +46,7 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - [ ] **CONTENT-01D — Shared loading behavior:** Avoid unnecessary loading messages on cache hits and provide graceful loading/error states for actual network waits.
 - [ ] **CONTENT-01E — Extend selectively:** Review Mantras, Bhajans, and Scriptures using the same access-pattern criteria; split only where it improves loading, maintainability, or update isolation.
 - [x] **CONTENT-01F — Content authoring and validation:** Canonical shared mantra IDs, manifest references, source-preservation rules, and Pooja-specific context ownership are documented below.
-- [x] **CONTENT-01G — Regression verification:** User confirmed the Pooja pilot and reader interactions look good on device. Quantitative cold/repeat load-time benchmarking remains unrecorded; broader cache refresh verification remains part of CONTENT-01C.
+- [x] **CONTENT-01G — Regression verification:** User confirmed the Pooja pilot and the shared Ganesha, Subrahmanya, and Ayyappa Ashtottara reader checks on device. Quantitative cold/repeat load-time benchmarking remains unrecorded; broader cache refresh verification remains part of CONTENT-01C.
 
 ## 5. Content integrity requirements
 
