@@ -1376,12 +1376,12 @@ const POOJA_PROGRESS_KEY='tattva-ayyappa-pooja-progress';
 function getPoojaProgress(){try{return JSON.parse(localStorage.getItem(POOJA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
 function savePoojaProgress(id,checked){const progress=getPoojaProgress();progress[id]=!!checked;localStorage.setItem(POOJA_PROGRESS_KEY,JSON.stringify(progress))}
 function poojaSectionTitle(section){const heading=section.querySelector(':scope > h2');return heading?heading.textContent.replace(/^\s*\d+\.\s*/,'').trim():'పూజా విభాగం'}
-function renderPoojaSectionList(target){
- const note=target.querySelector(':scope > .note');
- const sections=Array.from(target.querySelectorAll(':scope > section.section')).filter(section=>section.id!=='sequence');
+function renderPoojaSectionList(target,indexData){
  const progress=getPoojaProgress();
- target.innerHTML=(note?note.outerHTML:'')+'<div class="pooja-list-toolbar"><span>'+localizedText('పూజా క్రమం','Pooja sequence','పూజా క్రమం')+'</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="'+localizedText('పూర్తయిన విభాగాలను రీసెట్ చేయండి','Reset all completed sections','పూర్తయిన విభాగాలను రీసెట్ చేయండి')+'">'+localizedText('Reset','Reset','Reset')+'</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
-  const id=section.id,title=poojaSectionTitle(section);
+ const note=indexData.noteHtml||'';
+ const sections=Array.isArray(indexData.sections)?indexData.sections:[];
+ target.innerHTML=note+'<div class="pooja-list-toolbar"><span>'+localizedText('పూజా క్రమం','Pooja sequence','పూజా క్రమం')+'</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="'+localizedText('పూర్తయిన విభాగాలను రీసెట్ చేయండి','Reset all completed sections','పూర్తయిన విభాగాలను రీసెట్ చేయండి')+'">'+localizedText('Reset','Reset','Reset')+'</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
+  const id=section.id,title=section.title;
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
 }
@@ -1505,7 +1505,7 @@ async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
  try{
-  const response=await fetch('./data/ayyappa-pooja.html');if(!response.ok)throw new Error('Unable to load pooja section');
+  const response=await fetch('./data/pooja-sections/'+encodeURIComponent(id)+'.html');if(!response.ok)throw new Error('Unable to load pooja section');
   const html=await response.text();if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
   const template=document.createElement('template');template.innerHTML=html;
   const section=template.content.querySelector('section.section#'+CSS.escape(id));
@@ -1740,26 +1740,15 @@ function renderItem(id, categoryKey) {
       <div id="poojaHandbook" class="pooja-handbook"><p class="page-note">పూజా విధానం లోడ్ అవుతోంది…</p></div>
     </section>`;
 
-  fetch('./data/ayyappa-pooja.html')
+  fetch('./data/ayyappa-pooja-index.json')
     .then(response => {
-      if (!response.ok) throw new Error('Unable to load pooja content');
-      return response.text();
+      if (!response.ok) throw new Error('Unable to load pooja index');
+      return response.json();
     })
-    .then(html => {
+    .then(indexData => {
       const target = document.getElementById('poojaHandbook');
       if (target && currentRoute.type === 'item' && currentRoute.id === id) {
-        target.innerHTML = html;
-        renderPoojaSectionList(target);
-        target.querySelectorAll('a[href^="#"]').forEach(link => {
-          link.addEventListener('click', event => {
-            const targetSection = target.querySelector(link.getAttribute('href'));
-            if (targetSection) {
-              event.preventDefault();
-              if (targetSection.tagName === 'DETAILS') targetSection.open = true;
-              targetSection.scrollIntoView({behavior:'smooth',block:'start'});
-            }
-          });
-        });
+        renderPoojaSectionList(target,indexData);
       }
     })
     .catch(() => {
