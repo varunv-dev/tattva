@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v155';
+const CACHE='tattva-shell-v156';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -8,7 +8,7 @@ const CORE_FILES=[
   './styles.css?v=20261223-11',
   './language.js?v=20261222-7',
   './data/scriptures/shared-passages.js?v=20261224-1',
-  './app.js?v=20261224-3',
+  './app.js?v=20261224-4',
   './manifest.webmanifest'
 ];
 
@@ -42,7 +42,9 @@ const OPTIONAL_FILES=[
   './data/pooja-sections/pradakshina.html',
   './data/pooja-sections/kshamapana.html',
   './data/pooja-sections/pavalimpu-seva.html',
-  './data/daily-mantras.html',
+  './data/daily-mantras/daily.html',
+  './data/daily-mantras/gayatri.html',
+  './data/daily-mantras/hanuman.html',
   './data/festivals-2026-27.json',
   './assets/tattva-hero.jpeg',
   './assets/tattva-app-icon.png',
@@ -119,7 +121,7 @@ self.addEventListener('fetch',event=>{
 
   // Pooja sections and canonical shared mantras are static within this app-shell
   // version. Serve installed copies immediately; cache a fetched item for offline repeat use.
-  const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/');
+  const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/')||url.pathname.includes('/data/daily-mantras/');
   if(isPoojaContent){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
