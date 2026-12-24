@@ -16,6 +16,14 @@
 - Do not translate protected Pooja Vidhanam mantras or procedural text as part of multilingual work. Localize only surrounding interface and approved explanatory guidance.
 - Do not invent missing meanings or explanations.
 
+
+## Grouped content files
+
+- Group small, closely related entries that are normally browsed together into one HTML file, for example `data/daily-mantras/daily.html`, `gayatri.html`, and `hanuman.html`.
+- Keep stable entry IDs and the existing entry markup when splitting an aggregate collection. The reader maps each entry ID to its group and loads only that group's file.
+- Cache each group independently in memory for the current session and through the service worker's versioned content cache.
+- Do not split every small mantra into its own file unless its access pattern or measured growth justifies that extra fragmentation.
+
 ## Loading and offline behavior
 
 - Keep manifests small; they contain IDs, labels, and file references, not full devotional text.
