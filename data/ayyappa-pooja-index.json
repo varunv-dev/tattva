@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "noteHtml": "<details class=\"note pooja-use-note\">\n<summary>ఈ పుస్తకాన్ని ఎలా ఉపయోగించాలి</summary>\n<div class=\"pooja-use-note-content\">\n<p>క్రింది క్రమం 15 విభాగాలుగా అమర్చబడింది. ప్రతి విభాగం పూర్తయ్యాక చెక్ పెట్టవచ్చు. పూజలో మీ కుటుంబ గురుస్వామి లేదా ఆచార్యులు సూచించిన పాఠాంతరానికి ప్రాధాన్యత ఇవ్వండి. ప్రాంతానుసారం అష్టోత్తరాలు, అంగపూజా నామాలు, సంకల్ప వాక్యాలలో స్వల్ప భేదాలు ఉంటాయి.</p>\n<p class=\"small\">మంత్రాల ఉచ్చారణ, పాఠాంతరాల విషయంలో మీ కుటుంబ ఆచారం లేదా గురుస్వామి సూచనను అనుసరించండి.</p>\n</div>\n</details>",
+  "sections": [
+    {
+      "id": "achamanam",
+      "title": "ఆచమనం"
+    },
+    {
+      "id": "sankalpam",
+      "title": "సంకల్పం"
+    },
+    {
+      "id": "vinayaka-anga",
+      "title": "వినాయక అంగ పూజ"
+    },
+    {
+      "id": "vinayaka-ashtottara",
+      "title": "వినాయక అష్టోత్తరం"
+    },
+    {
+      "id": "subrahmanya-anga",
+      "title": "సుబ్రహ్మణ్య అంగ పూజ"
+    },
+    {
+      "id": "subrahmanya-ashtottara",
+      "title": "సుబ్రహ్మణ్య అష్టోత్తరం"
+    },
+    {
+      "id": "ayyappa-anga",
+      "title": "అయ్యప్ప అంగ పూజ"
+    },
+    {
+      "id": "ayyappa-ashtottara",
+      "title": "అయ్యప్ప అష్టోత్తరం"
+    },
+    {
+      "id": "sharanu",
+      "title": "శరణుఘోష — 108 శరణాలు"
+    },
+    {
+      "id": "shasta-stuti",
+      "title": "శాస్తా స్తుతి"
+    },
+    {
+      "id": "harathi",
+      "title": "హారతి (మంగళ హారతి)"
+    },
+    {
+      "id": "mantrapushpam",
+      "title": "మంత్రపుష్పం"
+    },
+    {
+      "id": "pradakshina",
+      "title": "ఆత్మ ప్రదక్షిణ"
+    },
+    {
+      "id": "kshamapana",
+      "title": "క్షమాపణ ప్రార్థన"
+    },
+    {
+      "id": "pavalimpu-seva",
+      "title": "పవళింపు సేవ (హరివరాసనం)"
+    }
+  ]
+}
