@@ -60,7 +60,8 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - The Scripture reader resolves the same four passage records by ID. Its shorter Telugu/English meanings and reflections remain Scripture-specific; the Telugu transliteration is sourced from the canonical record.
 - The two additional Daily Wisdom entries from the Upanishads remain unchanged and continue to use their existing local content.
 - Added the shared source before app.js in the document load order; updated app/scripture asset versions and advanced the service-worker cache to tattva-shell-v155.
-- Static source validation and device regression verification are tracked separately; this code change does not claim live iPhone or offline testing.
+- [x] **Static source validation:** JavaScript syntax checked for the shared data, app, Scripture reader, and service worker. Confirmed all four IDs resolve, each Sanskrit/IAST/Telugu text has one source occurrence, script load order is correct, and index/service-worker asset versions match.
+- [ ] **Device regression verification:** Pending user check of Home Daily Wisdom rotation, all four Gita passage links, both Upanishad entries, Telugu/English/Hybrid profiles, and Scripture reader display/navigation. No live iPhone or offline test is claimed.
 
 ## 5. Content integrity requirements
 
