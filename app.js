@@ -1376,6 +1376,55 @@ const POOJA_PROGRESS_KEY='tattva-ayyappa-pooja-progress';
 function getPoojaProgress(){try{return JSON.parse(localStorage.getItem(POOJA_PROGRESS_KEY)||'{}')}catch(_){return {}}}
 function savePoojaProgress(id,checked){const progress=getPoojaProgress();progress[id]=!!checked;localStorage.setItem(POOJA_PROGRESS_KEY,JSON.stringify(progress))}
 function poojaSectionTitle(section){const heading=section.querySelector(':scope > h2');return heading?heading.textContent.replace(/^\s*\d+\.\s*/,'').trim():'పూజా విభాగం'}
+
+let sharedMantraIndexPromise=null;
+const sharedMantraPromises=new Map();
+function loadSharedMantraIndex(){
+ if(!sharedMantraIndexPromise){
+  sharedMantraIndexPromise=fetch('./data/mantras/index.json')
+   .then(response=>{if(!response.ok)throw new Error('Unable to load shared mantra index');return response.json();})
+   .catch(error=>{sharedMantraIndexPromise=null;throw error;});
+ }
+ return sharedMantraIndexPromise;
+}
+function loadSharedMantra(id,path){
+ if(!sharedMantraPromises.has(id)){
+  const request=fetch(path)
+   .then(response=>{if(!response.ok)throw new Error('Unable to load shared mantra: '+id);return response.text();})
+   .then(markup=>{
+    const template=document.createElement('template');template.innerHTML=markup;
+    const mantra=template.content.querySelector('pre.mantra');
+    if(!mantra)throw new Error('Shared mantra markup is invalid: '+id);
+    return mantra.cloneNode(true);
+   })
+   .catch(error=>{sharedMantraPromises.delete(id);throw error;});
+  sharedMantraPromises.set(id,request);
+ }
+ return sharedMantraPromises.get(id).then(node=>node.cloneNode(true));
+}
+async function hydrateSharedMantras(root){
+ const placeholders=Array.from(root.querySelectorAll('[data-shared-mantra]'));
+ if(!placeholders.length)return;
+ let entries=[];
+ try{
+  const index=await loadSharedMantraIndex();
+  entries=Array.isArray(index.mantras)?index.mantras:[];
+ }catch(_){
+  placeholders.forEach(node=>{node.innerHTML='<p class="page-note">మంత్రం ప్రస్తుతం అందుబాటులో లేదు.</p>';});
+  return;
+ }
+ await Promise.all(placeholders.map(async placeholder=>{
+  const id=placeholder.dataset.sharedMantra;
+  const entry=entries.find(item=>item.id===id);
+  if(!entry||typeof entry.path!=='string'){
+   placeholder.innerHTML='<p class="page-note">మంత్రం ప్రస్తుతం అందుబాటులో లేదు.</p>';
+   return;
+  }
+  try{placeholder.replaceWith(await loadSharedMantra(id,entry.path));}
+  catch(_){placeholder.innerHTML='<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';}
+ }));
+}
+
 function renderPoojaSectionList(target,indexData){
  const progress=getPoojaProgress();
  const note=indexData.noteHtml||'';
@@ -1522,7 +1571,7 @@ async function renderPoojaSection(id){
   reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"></path></svg></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>';
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
-  clone.classList.add('pooja-reader-content');applyContentLanguage(clone);
+  clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
