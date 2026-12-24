@@ -81,6 +81,7 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - [x] **Architecture approval:** User approved all seven recommended defaults on 24-Dec-2026; they are working defaults and may be revised if implementation or device testing warrants.
 - [x] **CONTENT-02C-1 — Baseline and data contract:** Captured source sizes, collection/chapter/passage/reference counts, route patterns, local-storage keys, shared Gita source, script load order, and Telugu/English/Hybrid language behavior in the proposal. Documentation only; no application code or devotional content changed.
 - [x] **CONTENT-02C-2 — Data extraction:** Created the five approved JSON data files for the Scripture index, shared library references, Gita selected passages, Gita Chapter 1, and Upanishad selected passages. All 10 structural comparisons against the original embedded source passed, including all 47 Chapter 1 verse records. The existing English Chapter 1 study material remains limited to 10 verses; no translations were invented. Runtime still uses the original embedded data; app loading and service-worker behavior are unchanged.
+- [x] **CONTENT-02C-3 — Collection data loading:** Added the cached Scripture JSON loader and migrated the existing reader to load index/reference, Gita selected passages, Gita Chapter 1, and Upanishad passages only when their routes need them. Home continue-reading, topics and bookmarks resolve only the required passage groups. Exact extraction comparisons and static loader/route/cache checks passed. Scripture runtime remains eager-loaded until CONTENT-02C-4.
 
 ## 5. Content integrity requirements
 
@@ -127,3 +128,11 @@ The workstream is complete when:
 - Corrected a mismatch where `index.html` referenced `app.js?v=20261224-2` while the service worker's core list still referenced `app.js?v=20261224-1`. The service-worker cache was advanced to `tattva-shell-v154` so the corrected app-shell resource is installed as a new version.
 - The targeted pilot's device regression verification is recorded as passed. No numeric cold-load/repeat-load measurements were collected in this review.
 - Remaining pilot follow-ups: evaluate whether the initial loading note is perceptible on cache hits; record quantitative timing if practical; validate deployment/cache refresh after the next deployment. The broader content cache policy remains outside this pilot's completed scope.
+
+
+### CONTENT-02C-3 close-out
+
+- `scriptures.js` reduced from 121,226 to 51,146 characters after removing embedded collection and verse data; rendering and UI localization remain in the reader module.
+- Added `data/scriptures/loader.js` with in-flight request reuse and retry after failures. Added the Scripture index and library-reference file to optional pre-cache; collection and chapter passage data are cached on first successful access through the `/data/scriptures/` cache-first route.
+- Service-worker cache is `tattva-shell-v159`; reader asset is `scriptures.js?v=20261224-3`.
+- Static syntax and loader behavior checks passed. Device regression, live performance measurement, deployment and offline-device checks remain pending.
