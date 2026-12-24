@@ -263,3 +263,29 @@ The current reader recognizes these route patterns and aliases; preserve them du
 ### CONTENT-02C-1 status
 
 Baseline capture and contract definition are complete. This stage changed documentation only; no application code, reader behavior, routes, or devotional content were modified. The next stage is CONTENT-02C-2: extract the approved data files and perform exact source-to-output comparisons before changing the reader.
+
+
+## 10. CONTENT-02C-2 — Data extraction (24-Dec-2026)
+
+The approved data boundaries have been extracted into five JSON files on `development` without changing the current reader or app loading behavior:
+
+| New file | Extracted content | Size |
+|---|---|---:|
+| `data/scriptures/index.json` | 6 collection records, 18 Gita chapter metadata records, and Telugu collection descriptions | 3,693 chars |
+| `data/scriptures/library-reference.json` | 8 topics, 8 glossary entries, 4 story summaries, and their Telugu descriptions | 5,946 chars |
+| `data/scriptures/bhagavad-gita/passages.json` | 4 selected Gita passage records (context-specific meanings/reflections; canonical verse text remains in shared source) | 3,448 chars |
+| `data/scriptures/bhagavad-gita/chapter-01.json` | All 47 Chapter 1 verses, labels, speakers, Sanskrit text, Telugu study material and existing English study material | 49,187 chars |
+| `data/scriptures/upanishads/passages.json` | Both selected Upanishad passage records, including their Telugu transliterations | 2,406 chars |
+
+### Extraction integrity checks
+
+- Parsed the existing JavaScript literal data declarations and generated the JSON files from those values; no explanatory text was rewritten or translated.
+- Re-fetched all five committed JSON files and compared their parsed structures against the original source declarations. All 10 comparisons passed: collection metadata, chapter metadata, collection descriptions, topics, glossary, stories, shared reference descriptions, Gita selected passages, all Chapter 1 verse records, and Upanishad selected passages.
+- Confirmed all 47 Chapter 1 records are aligned across verse numbers, labels, Sanskrit and Telugu study arrays.
+- Confirmed the existing English Chapter 1 study content is present for 10 verses only. The remaining entries are represented as missing/null data; no translations were invented.
+- Confirmed all four selected Gita passage IDs still match the canonical shared-passage IDs in `data/scriptures/shared-passages.js`.
+- The current `scriptures.js`, `app.js`, `index.html`, and `service-worker.js` loading paths remain unchanged. The new JSON files are not yet consumed by the application; runtime integration belongs to CONTENT-02C-3 and CONTENT-02C-4.
+
+### Scope and status
+
+CONTENT-02C-2 extraction and exact structural comparisons are complete. This stage adds data files only; it does not remove or modify the original embedded data, change routes, alter local storage, change language behavior, or change service-worker caching. The old embedded data remains the active runtime source until the collection loader is implemented and validated. No device testing or offline behavior is claimed at this stage.
