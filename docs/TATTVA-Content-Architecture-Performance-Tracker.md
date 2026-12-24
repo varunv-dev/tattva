@@ -73,6 +73,13 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - [x] Static source checks: all 15 IDs appear once in the grouped files, the original entry markup/text matches the source extraction, loader references resolve to the correct group, and service-worker/index asset versions align.
 - [ ] Device regression verification: pending user check of Daily Prayers, all nine Gayatri entries, both Hanuman stotrams, individual reader content, back navigation, and offline repeat access after deployment.
 
+
+## 4D. CONTENT-02C — Scripture architecture design
+
+- [x] **CONTENT-02C — Current-state audit and architecture proposal:** Documented the current combined Scripture runtime/data module, collection/chapter content boundaries, stable route and local-state contracts, proposed JSON file layout, explicit lazy-loading interface, service-worker/offline strategy, migration stages and risks in `docs/TATTVA-Scripture-Content-Architecture-Proposal.md`.
+- Design only: no application code, reader behavior or devotional content was changed.
+- [ ] **Architecture approval:** Awaiting user confirmation of the seven recommended defaults in the proposal before beginning CONTENT-02C implementation stages.
+
 ## 5. Content integrity requirements
 
 - Preserve existing devotional text, mantras, stanza order, punctuation, and authored line breaks during structural/performance refactors.
