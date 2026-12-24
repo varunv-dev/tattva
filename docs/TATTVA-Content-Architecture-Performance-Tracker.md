@@ -78,7 +78,9 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 
 - [x] **CONTENT-02C — Current-state audit and architecture proposal:** Documented the current combined Scripture runtime/data module, collection/chapter content boundaries, stable route and local-state contracts, proposed JSON file layout, explicit lazy-loading interface, service-worker/offline strategy, migration stages and risks in `docs/TATTVA-Scripture-Content-Architecture-Proposal.md`.
 - Design only: no application code, reader behavior or devotional content was changed.
-- [ ] **Architecture approval:** Awaiting user confirmation of the seven recommended defaults in the proposal before beginning CONTENT-02C implementation stages.
+- [x] **Architecture approval:** User approved all seven recommended defaults on 24-Dec-2026; they are working defaults and may be revised if implementation or device testing warrants.
+- [x] **CONTENT-02C-1 — Baseline and data contract:** Captured source sizes, collection/chapter/passage/reference counts, route patterns, local-storage keys, shared Gita source, script load order, and Telugu/English/Hybrid language behavior in the proposal. Documentation only; no application code or devotional content changed.
+- [ ] **CONTENT-02C-2 — Data extraction:** Pending exact source-to-output comparison for index, shared references, Gita selected passages, Gita Chapter 1, and Upanishad selected passages.
 
 ## 5. Content integrity requirements
 
