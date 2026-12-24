@@ -31,7 +31,7 @@ Do not split content into one file per tiny item by default. Avoid both giant ag
 | Area | Current structure | Observation |
 |---|---|---|
 | Ayyappa Pooja Vidhanam | `data/ayyappa-pooja-index.json` + `data/pooja-sections/` | Small index plus 15 independently retrievable section files. Shared Ashtottara text is referenced from the canonical `data/mantras/` library. |
-| Daily Mantras | `data/daily-mantras.html` | Related mantra entries are grouped in one source file. Retain grouping unless measurements or growth justify splitting. |
+| Daily Mantras | `data/daily-mantras/` | Three grouped files (daily prayers, Gayatri, Hanuman) are loaded independently by access pattern. |
 | Bhajans | `data/bhajans/` | Already organized as a directory of separate content modules. |
 | Scriptures | `scriptures.js` | Large combined scripture data/module; review for collection-level lazy loading before splitting. |
 | Service worker | `service-worker.js` | App shell and changing resources use network-first with cache fallback; the Pooja index, Pooja sections, and canonical shared mantras use cache-first with network fallback. |
