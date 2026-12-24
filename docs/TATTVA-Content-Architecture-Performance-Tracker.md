@@ -1,7 +1,7 @@
 # TATTVA Content Architecture & Performance Workstream
 
 **Branch:** `development`  
-**Status:** Architecture decision approved; implementation not started  
+**Status:** Hybrid architecture approved; Pooja section-level pilot implemented on development; device verification pending  
 **Decision:** Use a hybrid content-file strategy with lazy loading and content-aware caching.
 
 ## 1. Architecture decision
@@ -40,13 +40,13 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 
 ## 4. Implementation work items
 
-- [ ] **CONTENT-01A — Baseline measurement:** Record cold, repeat, and offline opening behavior for Pooja sections, Mantras, Bhajans, and Scriptures on representative mobile conditions.
-- [ ] **CONTENT-01B — Pooja pilot:** Introduce a small section index and independently retrievable Pooja section content, or another equally efficient structure. Avoid loading/parsing all 15 sections for a single section view.
-- [ ] **CONTENT-01C — Content cache policy:** Add content-aware caching for static devotional resources while retaining reliable update behavior and offline fallback.
+- [x] **CONTENT-01A — Source audit:** Confirmed the Pooja section reader fetched and parsed the full 64 KB source for every individual section. Runtime cold/repeat/offline timing remains pending device verification.
+- [x] **CONTENT-01B — Pooja pilot implementation:** Added a small JSON section index and 15 independently retrievable section files; individual section views now fetch only the selected section. Original section markup is preserved byte-for-byte within each extracted section.
+- [ ] **CONTENT-01C — Content cache policy:** Pooja index and section files now use cache-first delivery within the versioned app-shell cache. Broader content cache policy remains open.
 - [ ] **CONTENT-01D — Shared loading behavior:** Avoid unnecessary loading messages on cache hits and provide graceful loading/error states for actual network waits.
 - [ ] **CONTENT-01E — Extend selectively:** Review Mantras, Bhajans, and Scriptures using the same access-pattern criteria; split only where it improves loading, maintainability, or update isolation.
 - [ ] **CONTENT-01F — Content authoring and validation:** Document naming, metadata, file structure, markup validation, language fields, references, and review rules.
-- [ ] **CONTENT-01G — Regression and performance verification:** Verify navigation, language profiles, reader interactions, offline access, cache refresh, and load-time improvements.
+- [ ] **CONTENT-01G — Regression and performance verification:** Device verification is pending for navigation, language profiles, reader interactions, offline access, cache refresh, and measured load-time improvements.
 
 ## 5. Content integrity requirements
 
