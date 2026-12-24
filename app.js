@@ -1572,22 +1572,38 @@ async function renderPoojaSection(id){
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
-let dailyMantraSourcePromise = null;
-function loadDailyMantraSource() {
-  if (!dailyMantraSourcePromise) {
-    dailyMantraSourcePromise = fetch('./data/daily-mantras.html')
-      .then(response => { if (!response.ok) throw new Error('Unable to load mantras'); return response.text(); })
+const dailyMantraGroupFiles = {
+  daily:'./data/daily-mantras/daily.html',
+  gayatri:'./data/daily-mantras/gayatri.html',
+  hanuman:'./data/daily-mantras/hanuman.html'
+};
+const dailyMantraEntryGroups = {
+  annapurna:'daily','vishnu-theertham':'daily',achamanam:'daily','dwadasha-vishnu':'daily',
+  'sri-gayatri':'gayatri','krishna-gayatri':'gayatri','srinivasa-gayatri':'gayatri',
+  'ayyappa-gayatri':'gayatri','subramanya-gayatri':'gayatri','rama-gayatri':'gayatri',
+  'shiva-gayatri':'gayatri','hanuman-gayatri':'gayatri','ganesha-gayatri':'gayatri',
+  'hanuman-chalisa':'hanuman','anjaneya-dandakam':'hanuman'
+};
+const dailyMantraGroupCache = new Map();
+function loadDailyMantraGroup(group) {
+  const path = dailyMantraGroupFiles[group];
+  if (!path) return Promise.reject(new Error('Unknown mantra group'));
+  if (!dailyMantraGroupCache.has(group)) {
+    dailyMantraGroupCache.set(group, fetch(path)
+      .then(response => { if (!response.ok) throw new Error('Unable to load mantra group: ' + group); return response.text(); })
       .then(html => {
         const container = document.createElement('div');
         container.innerHTML = html;
         return container;
       })
-      .catch(error => { dailyMantraSourcePromise = null; throw error; });
+      .catch(error => { dailyMantraGroupCache.delete(group); throw error; }));
   }
-  return dailyMantraSourcePromise;
+  return dailyMantraGroupCache.get(group);
 }
 function mantraEntry(id) {
-  return loadDailyMantraSource().then(source => source.querySelector('[data-mantra-id="' + id + '"]'));
+  const group = dailyMantraEntryGroups[id];
+  if (!group) return Promise.resolve(null);
+  return loadDailyMantraGroup(group).then(source => source.querySelector('[data-mantra-id="' + id + '"]'));
 }
 function mantraPageShell(content, extraClass = '') {
   main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
@@ -1668,10 +1684,9 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   setNavigation('library');
   mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>'+localizedText('నిత్య ప్రార్థనలు & మంత్రాలు','Daily Prayers & Mantras','నిత్య ప్రార్థనలు & మంత్రాలు')+'</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
-    const source = await loadDailyMantraSource();
+    const source = await loadDailyMantraGroup('daily');
     if (currentRoute.type !== 'mantra-library') return;
-    const entries = Array.from(source.querySelectorAll('[data-mantra-id]'));
-    const daily = entries.filter(entry => entry.dataset.mantraGroup === 'daily');
+    const daily = Array.from(source.querySelectorAll('[data-mantra-id]'));
     const rows = daily.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Daily prayer')).join('');
     const menu = document.getElementById('mantraMenu');
     if (menu) {
@@ -1695,7 +1710,7 @@ async function renderMantraList(listId) {
     : {group:'gayatri',eyebrow:'MANTRAS &amp; STOTRAMS · GAYATRI',heading:'దేవతా గాయత్రీ మంత్రాలు'};
   mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + localizedText(listConfig.heading,listId === 'hanuman-stotrams' ? 'Hanuman Stotrams' : 'Devata Gayatri Mantras',listConfig.heading) + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
-    const source = await loadDailyMantraSource();
+    const source = await loadDailyMantraGroup(listConfig.group);
     if (currentRoute.type !== 'mantra-list' || currentRoute.listId !== listId) return;
     const entries = Array.from(source.querySelectorAll('[data-mantra-group="' + listConfig.group + '"]'));
     const list = document.getElementById('mantraList');
