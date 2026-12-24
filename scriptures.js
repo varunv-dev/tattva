@@ -16,6 +16,7 @@ async function ensureBaseData(){
  glossary=data.references.glossary||[];
  stories=data.references.stories||[];
  scriptureDescriptionsTe={collection:data.index.collectionDescriptionsTe||{},topic:data.references.descriptionsTe?.topic||{},glossary:data.references.descriptionsTe?.glossary||{},story:data.references.descriptionsTe?.story||{}};
+ if(categories?.scripture)categories.scripture.items=collections.map(c=>({id:c.id,title:c.title,subtitle:c.sub,symbol:c.symbol,status:c.id==='bhagavad-gita'?'18 chapters':'Selected content'}));
 }
 async function ensurePassageCollection(collectionId){
  if(loadedPassageCollections.has(collectionId))return;
@@ -241,7 +242,7 @@ async function renderRoute(hash){
  }
 }
  const originalNavigate=navigate;
-navigate=function(hash,push=true){originalNavigate(hash,push);if(hash==='#category/scripture'||hash.startsWith('#scripture-')||(hash.startsWith('#item/')&&collections.some(c=>c.id===hash.split('/')[1])))renderRoute(hash);};
+navigate=function(hash,push=true){originalNavigate(hash,push);if(hash==='#category/scripture'||hash.startsWith('#scripture-')||(hash.startsWith('#item/')&&['bhagavad-gita','upanishads','ramayana','mahabharata','puranas','vedas'].includes(hash.split('/')[1])))renderRoute(hash);};
 const originalCategory=renderCategory;
 renderCategory=function(key){if(key==='scripture')return renderHome();return originalCategory(key);};
 const originalItem=renderItem;
