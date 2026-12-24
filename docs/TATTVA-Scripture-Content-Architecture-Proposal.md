@@ -119,7 +119,7 @@ The reader runtime owns rendering, presentation, route interpretation, bookmark 
 ### C. Offline and service-worker behavior
 
 - Keep the reader runtime out of mandatory app-shell files; cache it after its first successful load.
-- Keep only the small Scripture index and shared canonical passage source as candidates for optional installation pre-cache.
+- Keep the small Scripture index, the small shared library-reference file, and the canonical shared-passage source as optional installation pre-cache resources. The reference file is required to render the Scripture landing page offline on first entry; selected collection and chapter passage files remain first-use cached.
 - Do not pre-cache all chapter and collection content at install, because that would undermine collection/chapter-level first-use loading.
 - Route `/data/scriptures/` content through the service worker's cache-first-with-network-fallback strategy. A collection/chapter file becomes available offline after it has been successfully fetched and cached.
 - Clearly distinguish “previously opened content works offline” from “every Scripture is available offline before first opening.”
@@ -289,3 +289,37 @@ The approved data boundaries have been extracted into five JSON files on `develo
 ### Scope and status
 
 CONTENT-02C-2 extraction and exact structural comparisons are complete. This stage adds data files only; it does not remove or modify the original embedded data, change routes, alter local storage, change language behavior, or change service-worker caching. The old embedded data remains the active runtime source until the collection loader is implemented and validated. No device testing or offline behavior is claimed at this stage.
+
+
+## 11. CONTENT-02C-3 — Collection data loading (24-Dec-2026)
+
+The Scripture reader now consumes the extracted JSON data through a dedicated loader while retaining its current visual renderer and route names.
+
+### Loader and data behavior
+
+- Added `data/scriptures/loader.js` with per-file Promise caching, in-flight request reuse, and cache-entry removal after a failed fetch so a later request can retry.
+- The reader loads `index.json` and `library-reference.json` when entering Scripture. The landing-critical index and reference file are optional service-worker pre-cache resources so the Scripture landing page can be opened offline after installation.
+- Bhagavad Gita selected passage data is fetched only for selected-verse, chapter, topic, bookmark, or individual-passage views that need it.
+- Bhagavad Gita Chapter 1 is fetched only when Chapter 1 or one of its individual verses is opened. No future chapter files are requested.
+- Upanishad selected passages are fetched only when the Upanishad collection, a linked topic, a bookmarked passage, or an individual Upanishad passage requires them.
+- Home “Continue reading”, topic and bookmark views load only the passage collection(s) needed to resolve their referenced IDs.
+- The four Gita verse/transliteration records are hydrated from the existing canonical shared-passage source; context-specific Telugu/English meanings and reflections remain in the collection passage records.
+- Existing collection IDs, passage IDs, route hashes, bookmark key, progress key and language-resolution code are preserved. The category catalogue is populated after the index loads so legacy collection deep links continue to resolve.
+
+### Cache and asset behavior
+
+- Added the small Scripture data loader to the app shell.
+- Added the Scripture index and shared library-reference JSON to optional install pre-cache resources. Passage and chapter files are not pre-cached.
+- Added `/data/scriptures/` to the service worker's cache-first content path, caching files on first successful access.
+- Updated the Scripture reader asset to `scriptures.js?v=20261224-3` and advanced the service-worker cache to `tattva-shell-v159`.
+
+### Static validation
+
+- JavaScript syntax checks passed for the Scripture reader, data loader and service worker.
+- Loader behavior checks passed: landing data requests only index/reference, repeated landing requests reuse cached data, a non-existent future chapter does not trigger a fetch, Gita and Upanishad passages load from their own files, and a failed request is retried successfully on the next call.
+- Confirmed the reader no longer embeds the original passage arrays or Chapter 1 verse/study arrays. `scriptures.js` decreased from 121,226 to 51,146 characters (about 58% smaller); the remaining file contains reader/rendering and UI localization logic.
+- Confirmed asset versions, script load order, service-worker cache version, landing-data pre-cache entries and cache-first content routing are aligned.
+
+### Scope and remaining work
+
+CONTENT-02C-3 is complete by static source validation. The Scripture runtime is still loaded eagerly at startup at this stage; lazy-loading the runtime itself is CONTENT-02C-4. No iPhone visual/device, live network timing, deployment, or offline-device test has been performed. The original embedded data was removed only after exact extraction comparisons passed; the extracted JSON files are now the reader's data source.
