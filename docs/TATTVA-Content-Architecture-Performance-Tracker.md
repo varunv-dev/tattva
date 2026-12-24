@@ -1,0 +1,85 @@
+# TATTVA Content Architecture & Performance Workstream
+
+**Branch:** `development`  
+**Status:** Hybrid architecture and reusable-content principle approved; Pooja section-level pilot and shared Ashtottara library implemented on development; user device verification passed  
+**Decision:** Use a hybrid content-file strategy with lazy loading and content-aware caching.
+
+## 1. Architecture decision
+
+TATTVA will keep devotional content separate from reader and application logic. Content is organized according to its access pattern:
+
+- **Individual files** for substantial content that is independently opened, independently maintained, or likely to grow.
+- **Grouped files** for small, closely related items that are normally loaded and maintained together.
+- **Indexes/manifests** for navigation metadata and references. Indexes should remain small and must not embed the full content bodies.
+- **Shared reader components** remain responsible for presentation, typography, language-aware surrounding UI, and interactions—not for owning the devotional content itself.
+
+Do not split content into one file per tiny item by default. Avoid both giant aggregate files and unnecessary fragmentation.
+
+## 2. Loading and caching principles
+
+1. Load only the content needed for the current screen.
+2. Do not fetch and parse an entire collection when the user opens one independent item.
+3. Cache relatively static, versioned devotional content using a cache-first or stale-while-revalidate strategy where appropriate.
+4. Keep application shell and frequently changing resources on a suitable revalidation/network-first strategy.
+5. Preserve offline access to previously cached content.
+6. Ensure content updates invalidate or replace stale cached versions deterministically.
+7. Avoid showing a blocking loading state when content is already available locally; use a brief transition or skeleton only when a real wait is necessary.
+8. Measure cold load, repeat load, and offline behavior before and after changes.
+
+## 3. Current baseline observed on development
+
+| Area | Current structure | Observation |
+|---|---|---|
+| Ayyappa Pooja Vidhanam | `data/ayyappa-pooja-index.json` + `data/pooja-sections/` | Small index plus 15 independently retrievable section files. Shared Ashtottara text is referenced from the canonical `data/mantras/` library. |
+| Daily Mantras | `data/daily-mantras.html` | Related mantra entries are grouped in one source file. Retain grouping unless measurements or growth justify splitting. |
+| Bhajans | `data/bhajans/` | Already organized as a directory of separate content modules. |
+| Scriptures | `scriptures.js` | Large combined scripture data/module; review for collection-level lazy loading before splitting. |
+| Service worker | `service-worker.js` | Same-origin resources currently use network-first with cache fallback. This can add repeat-visit latency for static content. |
+
+This is a source-structure audit, not a measured performance benchmark. No content has been moved or rewritten as part of this decision.
+
+## 4. Implementation work items
+
+- [x] **CONTENT-01A — Source audit:** Confirmed the Pooja section reader fetched and parsed the full 64 KB source for every individual section. Runtime cold/repeat/offline timing remains pending device verification.
+- [x] **CONTENT-01B — Pooja pilot implementation:** Added a small JSON section index and 15 independently retrievable section files; individual section views now fetch only the selected section. Original section markup is preserved byte-for-byte within each extracted section.
+- [ ] **CONTENT-01C — Content cache policy:** Pooja index and section files now use cache-first delivery within the versioned app-shell cache. Broader content cache policy remains open.
+- [ ] **CONTENT-01D — Shared loading behavior:** Avoid unnecessary loading messages on cache hits and provide graceful loading/error states for actual network waits.
+- [ ] **CONTENT-01E — Extend selectively:** Review Mantras, Bhajans, and Scriptures using the same access-pattern criteria; split only where it improves loading, maintainability, or update isolation.
+- [x] **CONTENT-01F — Content authoring and validation:** Canonical shared mantra IDs, manifest references, source-preservation rules, and Pooja-specific context ownership are documented below.
+- [x] **CONTENT-01G — Regression verification:** User confirmed the Pooja pilot and reader interactions look good on device. Quantitative cold/repeat load-time benchmarking remains unrecorded; broader cache refresh verification remains part of CONTENT-01C.
+
+## 5. Content integrity requirements
+
+- Preserve existing devotional text, mantras, stanza order, punctuation, and authored line breaks during structural/performance refactors.
+- In particular, Pooja Vidhanam source content must remain unchanged. Do not translate or rewrite protected puja text as part of multilingual or performance work.
+- Keep explanatory content and UI localization separate from protected source material.
+- Validate every extracted section against the existing source before replacing the current loading path.
+
+## 6. Reusable Content Principle
+
+Devotional content that appears in more than one reader or ritual context must have one canonical source file. Context-specific pages reference that source by a stable content ID rather than copying its text.
+
+- Canonical shared Ashtottara IDs: `ganesha-ashtottara` (referenced by the existing Vinayaka section), `subrahmanya-ashtottara`, and `ayyappa-ashtottara`.
+- Registry: `data/mantras/index.json`; canonical source markup: `data/mantras/<id>.html`.
+- Pooja sections keep their own headings, ritual instructions, offerings, completion notes, and Bhavam. Only the shared mantra body is externalized.
+- Shared mantra source markup retains its original `<pre class="mantra">` element and Telugu text. Do not localize or rewrite protected mantra text.
+- A reader resolves references through the manifest and caches the loaded canonical content for the current page session. The service worker pre-caches the shared files and serves them cache-first for offline repeat use.
+- New shared content must use a stable ID, one authoritative file, and explicit references from every consuming context. Never create a second copy just to customize the surrounding ritual instructions.
+
+## 7. Scope and constraints
+
+- Keep the current static PWA and Cloudflare hosting model for now.
+- Do not introduce a database or external CMS unless a future requirement justifies the operational cost.
+- Implement and test on `development` only. Do not merge into `main` without explicit approval.
+- Do not combine a content restructure with unrelated visual redesign.
+- Use measured results to decide whether additional splitting or prefetching is warranted.
+
+## 8. Completion criteria
+
+The workstream is complete when:
+- Individual content views load only the necessary payload.
+- Repeat visits to static content avoid unnecessary network waits.
+- Previously cached content remains usable offline.
+- Content updates reliably replace stale versions.
+- No devotional content changes are introduced by the refactor.
+- Representative mobile performance and regression checks are recorded.

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "mantras": [
+    {
+      "id": "ganesha-ashtottara",
+      "title": "శ్రీ గణేశ అష్టోత్తరం",
+      "path": "./data/mantras/ganesha-ashtottara.html"
+    },
+    {
+      "id": "subrahmanya-ashtottara",
+      "title": "శ్రీ సుబ్రహ్మణ్య అష్టోత్తరం",
+      "path": "./data/mantras/subrahmanya-ashtottara.html"
+    },
+    {
+      "id": "ayyappa-ashtottara",
+      "title": "శ్రీ అయ్యప్ప అష్టోత్తరం",
+      "path": "./data/mantras/ayyappa-ashtottara.html"
+    }
+  ]
+}

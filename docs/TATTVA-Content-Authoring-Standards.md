@@ -1,0 +1,35 @@
+# TATTVA Content Authoring Standards
+
+## Canonical content and references
+
+- Keep devotional source content separate from reader and application logic.
+- When the same mantra, stotram, or other devotional passage is used in multiple places, maintain one canonical source file and reference it by a stable content ID.
+- Register shared content in `data/mantras/index.json`; store canonical mantra markup in `data/mantras/<id>.html`.
+- Use lowercase kebab-case IDs. IDs are stable identifiers, not display labels.
+- Keep context-specific instructions, offerings, sequence numbers, completion notes, and explanatory Bhavam in the consuming Pooja section. Externalize only the reusable devotional passage.
+- Do not duplicate canonical mantra text in another Pooja section, reader, or collection.
+
+## Source integrity
+
+- Preserve original Telugu/Sanskrit text, spelling, punctuation, danda marks, order, and authored line breaks exactly.
+- Keep mantra markup in its original `<pre class="mantra">` structure unless a separately reviewed reader requirement demands otherwise.
+- Do not translate protected Pooja Vidhanam mantras or procedural text as part of multilingual work. Localize only surrounding interface and approved explanatory guidance.
+- Do not invent missing meanings or explanations.
+
+## Loading and offline behavior
+
+- Keep manifests small; they contain IDs, labels, and file references, not full devotional text.
+- Load referenced content only when its consuming reader is opened.
+- Cache static devotional content with the service worker's versioned cache-first policy where appropriate.
+- Add every new canonical file to the optional install resources and content cache routing.
+- Handle a missing reference or unavailable content gracefully without hiding unrelated Pooja instructions.
+
+## Validation checklist
+
+- [ ] Every shared ID resolves to exactly one canonical file.
+- [ ] Every reference in a consuming page resolves through the manifest.
+- [ ] No duplicate authoritative copy remains in consuming pages.
+- [ ] Source text and line order match the approved source.
+- [ ] The consuming page retains its own ritual guidance and Bhavam.
+- [ ] Online first-load, repeat-load, and offline behavior are checked on a device.
+- [ ] Service-worker cache version and app asset version are updated when required.
