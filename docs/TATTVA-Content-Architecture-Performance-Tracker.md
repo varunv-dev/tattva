@@ -80,7 +80,7 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - Design only: no application code, reader behavior or devotional content was changed.
 - [x] **Architecture approval:** User approved all seven recommended defaults on 24-Dec-2026; they are working defaults and may be revised if implementation or device testing warrants.
 - [x] **CONTENT-02C-1 — Baseline and data contract:** Captured source sizes, collection/chapter/passage/reference counts, route patterns, local-storage keys, shared Gita source, script load order, and Telugu/English/Hybrid language behavior in the proposal. Documentation only; no application code or devotional content changed.
-- [ ] **CONTENT-02C-2 — Data extraction:** Pending exact source-to-output comparison for index, shared references, Gita selected passages, Gita Chapter 1, and Upanishad selected passages.
+- [x] **CONTENT-02C-2 — Data extraction:** Created the five approved JSON data files for the Scripture index, shared library references, Gita selected passages, Gita Chapter 1, and Upanishad selected passages. All 10 structural comparisons against the original embedded source passed, including all 47 Chapter 1 verse records. The existing English Chapter 1 study material remains limited to 10 verses; no translations were invented. Runtime still uses the original embedded data; app loading and service-worker behavior are unchanged.
 
 ## 5. Content integrity requirements
 
