@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v152';
+const CACHE='tattva-shell-v153';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -22,6 +22,10 @@ const OPTIONAL_FILES=[
   './data/bhajans/ammavari.js',
   './data/bhajans/rama.js',
   './data/ayyappa-pooja-index.json',
+  './data/mantras/index.json',
+  './data/mantras/ganesha-ashtottara.html',
+  './data/mantras/subrahmanya-ashtottara.html',
+  './data/mantras/ayyappa-ashtottara.html',
   './data/pooja-sections/achamanam.html',
   './data/pooja-sections/sankalpam.html',
   './data/pooja-sections/vinayaka-anga.html',
@@ -114,7 +118,7 @@ self.addEventListener('fetch',event=>{
 
   // Pooja content is static within this app-shell version. Serve installed
   // copies immediately; fetch and cache a missing item for offline repeat use.
-  const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/');
+  const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/');
   if(isPoojaContent){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
