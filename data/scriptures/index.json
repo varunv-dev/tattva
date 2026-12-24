@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "bhagavad-gita",
+      "title": "Bhagavad Gita",
+      "sub": "18 chapters · Karma, Bhakti and Jnana",
+      "symbol": "📖",
+      "desc": "A dialogue between Sri Krishna and Arjuna on duty, discernment, devotion, meditation and self-knowledge."
+    },
+    {
+      "id": "upanishads",
+      "title": "Upanishads",
+      "sub": "Principal teachings on Atman and Brahman",
+      "symbol": "🕉",
+      "desc": "Philosophical teachings exploring the Self, ultimate reality, knowledge and liberation. Begin with selected principal Upanishads."
+    },
+    {
+      "id": "ramayana",
+      "title": "Ramayana",
+      "sub": "Dharma, devotion and ideal conduct",
+      "symbol": "🏹",
+      "desc": "The story of Sri Rama and the people whose choices illuminate duty, courage, loyalty, compassion and integrity."
+    },
+    {
+      "id": "mahabharata",
+      "title": "Mahabharata",
+      "sub": "Dharma and difficult choices",
+      "symbol": "⚔️",
+      "desc": "An epic of family, responsibility and moral complexity, containing teachings on discerning Dharma in challenging situations."
+    },
+    {
+      "id": "puranas",
+      "title": "Puranas",
+      "sub": "Stories, traditions and divine teachings",
+      "symbol": "🪔",
+      "desc": "A broad tradition of sacred narratives, cosmology, devotion and teachings associated with different forms of the Divine."
+    },
+    {
+      "id": "vedas",
+      "title": "Vedas",
+      "sub": "The four Vedic traditions",
+      "symbol": "📜",
+      "desc": "An introduction to the Rig, Yajur, Sama and Atharva Vedas, with selected mantras and explanations."
+    }
+  ],
+  "chapters": [
+    [
+      "Arjuna Vishada Yoga",
+      "అర్జున విషాద యోగం"
+    ],
+    [
+      "Sankhya Yoga",
+      "సాంఖ్య యోగం"
+    ],
+    [
+      "Karma Yoga",
+      "కర్మ యోగం"
+    ],
+    [
+      "Jnana Karma Sannyasa Yoga",
+      "జ్ఞాన కర్మ సన్యాస యోగం"
+    ],
+    [
+      "Karma Sannyasa Yoga",
+      "కర్మ సన్యాస యోగం"
+    ],
+    [
+      "Dhyana Yoga",
+      "ధ్యాన యోగం"
+    ],
+    [
+      "Jnana Vijnana Yoga",
+      "జ్ఞాన విజ్ఞాన యోగం"
+    ],
+    [
+      "Akshara Brahma Yoga",
+      "అక్షర బ్రహ్మ యోగం"
+    ],
+    [
+      "Raja Vidya Raja Guhya Yoga",
+      "రాజవిద్యా రాజగుహ్య యోగం"
+    ],
+    [
+      "Vibhuti Yoga",
+      "విభూతి యోగం"
+    ],
+    [
+      "Vishvarupa Darshana Yoga",
+      "విశ్వరూప దర్శన యోగం"
+    ],
+    [
+      "Bhakti Yoga",
+      "భక్తి యోగం"
+    ],
+    [
+      "Kshetra Kshetrajna Vibhaga Yoga",
+      "క్షేత్రక్షేత్రజ్ఞ విభాగ యోగం"
+    ],
+    [
+      "Gunatraya Vibhaga Yoga",
+      "గుణత్రయ విభాగ యోగం"
+    ],
+    [
+      "Purushottama Yoga",
+      "పురుషోత్తమ యోగం"
+    ],
+    [
+      "Daivasura Sampad Vibhaga Yoga",
+      "దైవాసుర సంపద్విభాగ యోగం"
+    ],
+    [
+      "Shraddhatraya Vibhaga Yoga",
+      "శ్రద్ధాత్రయ విభాగ యోగం"
+    ],
+    [
+      "Moksha Sannyasa Yoga",
+      "మోక్ష సన్యాస యోగం"
+    ]
+  ],
+  "collectionDescriptionsTe": {
+    "bhagavad-gita": "శ్రీకృష్ణుడు, అర్జునునికి కర్తవ్యం, వివేకం, భక్తి, ధ్యానం మరియు ఆత్మజ్ఞానం గురించి అందించిన ఉపదేశాల సంభాషణ.",
+    "upanishads": "ఆత్మ, పరమసత్యం, జ్ఞానం మరియు మోక్షాన్ని పరిశీలించే తాత్విక బోధనలు. ముఖ్య ఉపనిషత్తుల ఎంపికతో ప్రారంభించండి.",
+    "ramayana": "శ్రీరాముని జీవితం మరియు ధర్మం, ధైర్యం, నిబద్ధత, కరుణ, నిజాయితీని ప్రతిబింబించే పాత్రల కథ.",
+    "mahabharata": "కుటుంబం, బాధ్యత, నైతిక సంక్లిష్టతల మహాకావ్యం. క్లిష్ట పరిస్థితుల్లో ధర్మాన్ని వివేకంతో గుర్తించే బోధనలు ఇందులో ఉన్నాయి.",
+    "puranas": "దైవకథలు, సృష్టి విశేషాలు, భక్తి సంప్రదాయాలు మరియు వివిధ దైవ స్వరూపాలకు సంబంధించిన బోధనల విస్తృత సంప్రదాయం.",
+    "vedas": "ఋగ్వేదం, యజుర్వేదం, సామవేదం, అథర్వవేదం పరిచయం; ఎంపిక చేసిన మంత్రాలు మరియు వాటి వివరణలు."
+  }
+}
