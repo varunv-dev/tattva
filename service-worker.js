@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v151';
+const CACHE='tattva-shell-v152';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -7,7 +7,7 @@ const CORE_FILES=[
   './index.html',
   './styles.css?v=20261223-11',
   './language.js?v=20261222-7',
-  './app.js?v=20261223-11',
+  './app.js?v=20261224-1',
   './manifest.webmanifest'
 ];
 
@@ -21,7 +21,22 @@ const OPTIONAL_FILES=[
   './data/bhajans/subramanya.js',
   './data/bhajans/ammavari.js',
   './data/bhajans/rama.js',
-  './data/ayyappa-pooja.html',
+  './data/ayyappa-pooja-index.json',
+  './data/pooja-sections/achamanam.html',
+  './data/pooja-sections/sankalpam.html',
+  './data/pooja-sections/vinayaka-anga.html',
+  './data/pooja-sections/vinayaka-ashtottara.html',
+  './data/pooja-sections/subrahmanya-anga.html',
+  './data/pooja-sections/subrahmanya-ashtottara.html',
+  './data/pooja-sections/ayyappa-anga.html',
+  './data/pooja-sections/ayyappa-ashtottara.html',
+  './data/pooja-sections/sharanu.html',
+  './data/pooja-sections/shasta-stuti.html',
+  './data/pooja-sections/harathi.html',
+  './data/pooja-sections/mantrapushpam.html',
+  './data/pooja-sections/pradakshina.html',
+  './data/pooja-sections/kshamapana.html',
+  './data/pooja-sections/pavalimpu-seva.html',
   './data/daily-mantras.html',
   './data/festivals-2026-27.json',
   './assets/tattva-hero.jpeg',
@@ -97,8 +112,24 @@ self.addEventListener('fetch',event=>{
 
   if(url.origin!==self.location.origin)return;
 
-  // Network-first for every same-origin app resource. This includes changing
-  // JavaScript modules, JSON and HTML, not just the app shell.
+  // Pooja content is static within this app-shell version. Serve installed
+  // copies immediately; fetch and cache a missing item for offline repeat use.
+  const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/');
+  if(isPoojaContent){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      const cached=await cache.match(request);
+      if(cached)return cached;
+      try{
+        const response=await fetch(request);
+        if(response.ok)await cache.put(request,response.clone());
+        return response;
+      }catch(_){return Response.error();}
+    })());
+    return;
+  }
+
+  // Network-first for changing same-origin app resources, with cache fallback.
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     const isNavigation=request.mode==='navigate';
