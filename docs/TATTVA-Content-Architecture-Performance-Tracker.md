@@ -63,6 +63,16 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - [x] **Static source validation:** JavaScript syntax checked for the shared data, app, Scripture reader, and service worker. Confirmed all four IDs resolve, each Sanskrit/IAST/Telugu text has one source occurrence, script load order is correct, and index/service-worker asset versions match.
 - [ ] **Device regression verification:** Pending user check of Home Daily Wisdom rotation, all four Gita passage links, both Upanishad entries, Telugu/English/Hybrid profiles, and Scripture reader display/navigation. No live iPhone or offline test is claimed.
 
+
+## 4C. CONTENT-02B — Daily Mantras grouped sources
+
+- [x] **CONTENT-02B — Grouped source extraction:** Split the original 15 entries into three files: daily prayers (4 entries), Gayatri mantras (9 entries), and Hanuman stotrams (2 entries). Entry IDs, source markup, order within each group, and devotional text are preserved.
+- Replaced the single aggregate loader with a group-specific loader. Daily prayer menu opens only the daily file; Gayatri and Hanuman lists load only their own group; opening an individual entry fetches only its owning group.
+- Added per-group in-session promise caching and retry behavior after failed fetches. The three files are independently included in optional service-worker pre-cache resources and use the existing content cache-first route.
+- Removed the old aggregate source after updating all reader references. Advanced the app asset to app.js?v=20261224-4 and service-worker cache to tattva-shell-v156.
+- [x] Static source checks: all 15 IDs appear once in the grouped files, the original entry markup/text matches the source extraction, loader references resolve to the correct group, and service-worker/index asset versions align.
+- [ ] Device regression verification: pending user check of Daily Prayers, all nine Gayatri entries, both Hanuman stotrams, individual reader content, back navigation, and offline repeat access after deployment.
+
 ## 5. Content integrity requirements
 
 - Preserve existing devotional text, mantras, stanza order, punctuation, and authored line breaks during structural/performance refactors.
