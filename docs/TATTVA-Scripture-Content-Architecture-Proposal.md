@@ -323,3 +323,35 @@ The Scripture reader now consumes the extracted JSON data through a dedicated lo
 ### Scope and remaining work
 
 CONTENT-02C-3 is complete by static source validation. The Scripture runtime is still loaded eagerly at startup at this stage; lazy-loading the runtime itself is CONTENT-02C-4. No iPhone visual/device, live network timing, deployment, or offline-device test has been performed. The original embedded data was removed only after exact extraction comparisons passed; the extracted JSON files are now the reader's data source.
+
+
+## 12. CONTENT-02C-4 — Lazy-load the Scripture reader runtime (24-Dec-2026)
+
+The Scripture reader is no longer a parser-blocking script included in `index.html`. The app navigation layer now loads it the first time a Scripture route is requested.
+
+### Runtime loading behavior
+
+- Removed the eager `scriptures.js` script tag from `index.html`.
+- Added a small route detector in `app.js` for `#category/scripture`, all `#scripture-*` routes, and the six legacy `#item/{collectionId}` aliases.
+- On the first Scripture route, the app injects `scriptures.js?v=20261224-4` dynamically. Concurrent requests share one in-flight load promise; the most recent pending Scripture navigation is resumed after the runtime initializes.
+- After loading, the existing Scripture runtime wraps the existing app navigation and render functions as before. The runtime's collection data loading remains separate and lazy by route.
+- If the runtime request fails or the reader does not initialize, the pending route is cleared and a localized error message is shown. A later user navigation can retry the load.
+- Non-Scripture navigation cancels a pending Scripture route while the runtime is still loading.
+
+### Cache and shell behavior
+
+- The Scripture runtime was removed from service-worker install pre-cache. It is fetched on first Scripture entry and then stored by the existing network-first app-resource path for repeat/offline use.
+- The small Scripture data loader remains in the app shell; the index and shared library-reference files remain optional pre-cache resources. Passage/chapter JSON files remain first-use cached.
+- Updated `app.js` to `app.js?v=20261224-5` in both `index.html` and the service-worker core list. Advanced the service-worker cache to `tattva-shell-v160`.
+
+### Static validation
+
+- JavaScript syntax checks passed for `app.js`, `scriptures.js`, the Scripture data loader and `service-worker.js`.
+- Confirmed `index.html` no longer includes `scriptures.js`, the runtime is not in service-worker pre-cache, and the dynamic runtime path/version is present in `app.js`.
+- Exercised the runtime loader helper with a mocked script element: concurrent calls reused the same promise and the runtime was marked ready only after the load callback found the expected reader interface.
+- Confirmed the route detector recognizes Scripture landing, passage, and legacy collection routes without intercepting unrelated items such as the Ayyappa Pooja item.
+- Confirmed the app asset versions match between `index.html` and the service-worker core list.
+
+### Scope and remaining work
+
+CONTENT-02C-4 is complete by static and mocked-loader validation. The complete user journey still requires device regression: cold-start Scripture deep links, category entry, Home Daily Wisdom links, back/forward navigation, language switching, bookmarks, first-use online loading, and offline repeat access after the runtime and data have been cached. No deployment or iPhone visual test is claimed.
