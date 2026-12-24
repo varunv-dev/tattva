@@ -1,0 +1,205 @@
+# TATTVA Scripture Content Architecture — CONTENT-02C Proposal
+
+**Status:** Design proposal only; implementation not yet approved  
+**Branch reviewed:** `development`  
+**Scope:** Scripture reader runtime, collection metadata, passage data, chapter data, shared passage reuse, loading and offline behavior.
+
+## 1. Current-state findings
+
+The current `scriptures.js` is approximately 121,226 source characters across 544 lines (GitHub reports about 198 KB). It is included as a normal script by `index.html`, so it is downloaded and evaluated during application startup even when the user never opens Scriptures.
+
+The file combines:
+
+- Scripture reader rendering, route dispatch, event handling, bookmarks and reading-progress logic.
+- Metadata for six collections and the 18 Bhagavad Gita chapter titles.
+- Six selected passage records: four Bhagavad Gita passages and two Upanishad passages.
+- The complete currently authored Bhagavad Gita Chapter 1 content: 47 Sanskrit verses, speaker labels, Telugu study material, and English study material.
+- Topic links, glossary entries, story summaries, collection descriptions and Telugu descriptions.
+- Scripture-specific interface localization strings and transliteration helpers.
+
+The four Gita verses shared with Home Daily Wisdom have already been canonicalized in `data/scriptures/shared-passages.js`. The Scripture records currently keep their context-specific meanings and reflections, while verse text, IAST and Telugu transliteration resolve from that shared source.
+
+Existing user state is stored under these keys:
+
+- `tattva-scripture-progress`
+- `tattva-scripture-bookmarks`
+
+Existing route hashes include `#category/scripture`, `#scripture-text/<collection-id>`, `#scripture-chapter/<number>`, `#scripture-gita1/<verse-number>`, `#scripture-selected-verses/<number-or-all>`, `#scripture-passage/<passage-id>`, `#scripture-topic/<topic-id>`, `#scripture-story/<story-id>`, `#scripture-bookmarks`, and `#scripture-glossary`.
+
+These keys, IDs and routes should remain stable during the refactor.
+
+## 2. Goals
+
+1. Do not download or evaluate the Scripture reader when the user is using unrelated app sections.
+2. Load only the selected Scripture collection's content when that collection is opened.
+3. Keep substantial chapters independently retrievable, but group small related passages where that is simpler.
+4. Maintain one canonical source for shared verses.
+5. Preserve every authored Sanskrit/Telugu/English text, explanation, speaker attribution, source reference and line order.
+6. Preserve Telugu, English and Hybrid presentation, bookmarks, progress, route navigation and the existing reader design.
+7. Keep the current static PWA and Cloudflare hosting model; no database or CMS.
+
+## 3. Recommended target structure
+
+```text
+scriptures.js                         # small Scripture reader runtime; loaded on first Scripture visit
+data/scriptures/
+  index.json                          # small collection/chapter catalogue and data paths
+  library-reference.json              # topics, glossary and story summaries
+  shared-passages.js                  # existing canonical shared Gita verse source (retain for now)
+  bhagavad-gita/
+    passages.json                     # Gita-specific meaning/reflection/source records, keyed by stable passage ID
+    chapter-01.json                   # 47 full Chapter 1 verse/study records
+  upanishads/
+    passages.json                     # currently selected Isha and Katha passages
+```
+
+This is a proposed initial structure, not a commitment to create empty files for collections without content.
+
+### File responsibilities
+
+**`index.json`**
+- Collection ID, title, subtitle, symbol, description and availability state.
+- Bhagavad Gita's 18 chapter numbers and bilingual chapter titles.
+- Data paths for each collection's selected-passage file and any independently loaded chapters.
+- No verse text or long explanations.
+
+**`library-reference.json`**
+- Shared topic metadata and links to stable passage IDs.
+- Glossary entries.
+- Story summaries and source labels.
+- Telugu descriptions associated with this shared library metadata.
+- Loaded when the Scripture landing page needs these sections, not at general app startup.
+
+**`shared-passages.js`**
+- Retain the four canonical shared Gita verse records already used by Home Daily Wisdom.
+- Do not duplicate their Sanskrit, IAST or Telugu transliteration in collection files.
+- A future conversion to JSON may be considered separately, but it is not required for this architecture step.
+
+**`bhagavad-gita/passages.json`**
+- Keep the Scripture-specific Telugu/English meaning, reflection, reference and source fields for the four selected Gita passages.
+- Refer to the canonical verse record using the same stable ID.
+- Chapter/topic/bookmark views resolve the verse from the canonical source and the explanation from this collection record.
+
+**`bhagavad-gita/chapter-01.json`**
+- Store all 47 existing Chapter 1 verse records together because a user normally browses this chapter as a unit.
+- Each record includes stable chapter/verse identity, Sanskrit source, speaker, Telugu title/label, word meanings, simple meaning, detailed explanation, practical reflection and reviewed English equivalents where present.
+- Preserve the current state of incomplete English explanations; do not manufacture translations to fill missing fields.
+- Keep the existing Telugu transliteration helper as reader logic unless a separately reviewed source-quality decision requires authored transliterations.
+
+**`upanishads/passages.json`**
+- Group the two currently selected Upanishad passages because this is a small related set.
+- Retain their individual IDs, Sanskrit, IAST, Telugu transliteration, meaning, reflection and source reference.
+- If one Upanishad later grows into a substantial chapter collection, it can gain its own independently loaded files without changing the stable passage IDs.
+
+## 4. Runtime and loading model
+
+### A. Lazy-load the Scripture reader itself
+
+Remove the normal startup script inclusion for `scriptures.js`. Add an explicit loader owned by the app navigation layer:
+
+- First entry into the Scripture category, a Scripture deep link, or a Home Daily Wisdom “Read in Scriptures” link loads the reader runtime once.
+- Concurrent route requests share one in-flight promise.
+- A failed script load clears the promise so a later attempt can retry.
+- After the runtime loads, the original route is rendered; do not silently fall back to the Scripture landing page.
+- Language changes and browser back/forward navigation continue to resolve the current route through the loaded reader.
+- Use an explicit public interface such as `window.TattvaScriptures.init({ navigate, main, language })` rather than relying on the current implicit global-function wrapping and monkey-patching of `navigate`, `renderCategory` and `renderItem`.
+
+The reader runtime owns rendering, presentation, route interpretation, bookmark actions, progress updates and language-aware UI. It does not own the verse or chapter content.
+
+### B. Lazy-load data by access pattern
+
+- Opening the Scripture landing page loads the small collection index and shared library-reference data.
+- Opening Bhagavad Gita loads its small collection passage catalogue; Chapter 1 data is fetched only when Chapter 1 is opened.
+- Opening Upanishads loads its small grouped passage file.
+- Opening a selected passage loads only the owning collection data plus the shared canonical verse record when applicable.
+- Topic and bookmark views resolve only the passage records they need. If a bookmarked record belongs to a collection not yet loaded, load that collection on demand.
+- A per-file Promise cache prevents duplicate requests and allows retry after failure.
+- Do not fetch all 18 future Gita chapter files in advance.
+
+### C. Offline and service-worker behavior
+
+- Keep the reader runtime out of mandatory app-shell files; cache it after its first successful load.
+- Keep only the small Scripture index and shared canonical passage source as candidates for optional installation pre-cache.
+- Do not pre-cache all chapter and collection content at install, because that would undermine collection/chapter-level first-use loading.
+- Route `/data/scriptures/` content through the service worker's cache-first-with-network-fallback strategy. A collection/chapter file becomes available offline after it has been successfully fetched and cached.
+- Clearly distinguish “previously opened content works offline” from “every Scripture is available offline before first opening.”
+- Advance the service-worker cache version and update asset references when implementation is approved.
+
+## 5. Stable data contract
+
+Use stable IDs, not display titles, as keys. A collection passage record should conceptually follow this shape:
+
+```json
+{
+  "id": "gita-2-47",
+  "canonicalPassageId": "gita-2-47",
+  "reference": "Bhagavad Gita · 2.47",
+  "chapter": 2,
+  "meaning": {
+    "te": "Existing approved Telugu meaning",
+    "en": "Existing approved English meaning"
+  },
+  "reflection": {
+    "te": "Existing Scripture-specific Telugu reflection",
+    "en": "Existing Scripture-specific English reflection"
+  },
+  "source": "Existing source reference"
+}
+```
+
+This is an illustrative shape only. Actual migration must preserve existing content and can use the current field names if that reduces risk. Missing language fields remain explicitly missing rather than being filled with guessed translations.
+
+For Chapter 1, use a chapter-level object with a stable chapter ID and an ordered `verses` array. Each verse record must have a stable verse number and preserve all existing authored fields.
+
+## 6. Migration sequence
+
+**CONTENT-02C-1 — Contract and baseline**
+- Approve file boundaries, runtime interface, route behavior and offline policy.
+- Capture the current route list, localStorage keys, passage IDs, chapter-one verse count and language behavior.
+
+**CONTENT-02C-2 — Extract data without changing the reader**
+- Create the index, library-reference file, Gita selected-passage data, Chapter 1 data and Upanishad grouped data.
+- Compare every extracted record against the existing source.
+- Keep the old reader behavior in place during this stage; no visual redesign.
+
+**CONTENT-02C-3 — Introduce collection data loading**
+- Add the per-file loader/cache and migrate renderers to consume the new records.
+- Preserve shared passage resolution and context-specific reflections.
+- Validate topic, glossary, story, bookmark and continue-reading references.
+
+**CONTENT-02C-4 — Lazy-load the reader runtime**
+- Integrate the explicit Scripture runtime interface with app navigation.
+- Support category entry, direct deep links, Daily Wisdom links, language changes and browser back/forward.
+- Remove the eager `scriptures.js` startup inclusion only after all entry paths work.
+
+**CONTENT-02C-5 — Cache, regression and close-out**
+- Add the data directory to cache-first routing and only the approved small files to optional pre-cache.
+- Validate online first-load, repeat-load, offline access to previously opened content, cache update behavior and iPhone navigation.
+- Remove superseded embedded data only after source comparisons and device regression checks pass.
+
+## 7. Risks and safeguards
+
+| Risk | Safeguard |
+|---|---|
+| Direct Scripture links fail before the runtime loads | Centralize route interception and test cold-start deep links. |
+| Browser back/forward or language switching renders stale content | Keep one route resolver and re-render the current hash after data/runtime readiness. |
+| Bookmarks/progress are lost | Preserve both existing localStorage keys and all passage IDs. |
+| Shared Gita verses become duplicated again | Keep canonical verse text in the shared source; collection records carry only explanations and references. |
+| Telugu/English/Hybrid content changes accidentally | Structural extraction only; compare exact source fields and keep missing translations missing. |
+| Chapter 1 study material is incomplete in English | Preserve the current incompleteness and existing notice; do not generate unreviewed translations. |
+| Offline behavior is overstated | Promise offline access only for files already cached, unless an explicit pre-cache policy is approved. |
+| One large migration makes regression difficult | Migrate in the five stages above, with independent validation and commits. |
+
+## 8. Explicit decisions requested before implementation
+
+Recommended defaults:
+
+1. **Reader runtime:** Load `scriptures.js` on first Scripture visit, not app startup.
+2. **Data format:** JSON for collection/chapter data; retain the existing shared-passage JS file in the first migration.
+3. **Gita boundary:** One selected-passage file plus one Chapter 1 file; future chapters added as independent files when authored.
+4. **Upanishad boundary:** One grouped selected-passages file for the current two entries.
+5. **Reference material:** One small shared file for topics, glossary and stories.
+6. **Offline policy:** Cache small index/shared records during install; cache collection/chapter data on first successful access, not all at install.
+7. **Migration style:** Data extraction first, runtime integration later; preserve all current route hashes, IDs, UI and local state.
+
+No application code or devotional content was changed for this proposal.
