@@ -203,3 +203,63 @@ Recommended defaults:
 7. **Migration style:** Data extraction first, runtime integration later; preserve all current route hashes, IDs, UI and local state.
 
 No application code or devotional content was changed for this proposal.
+
+
+## 9. Approval and CONTENT-02C-1 baseline (24-Dec-2026)
+
+The seven recommended architecture defaults in section 8 were approved by the project owner. They are the working implementation baseline and may be revised later if implementation or device testing reveals a better approach. Work remains on the `development` branch; `main` is not to be changed without explicit approval.
+
+### Approved defaults
+
+1. Lazy-load the Scripture reader runtime on first Scripture entry, including direct Scripture deep links and Home Daily Wisdom passage links.
+2. Use JSON for collection and chapter content; retain `data/scriptures/shared-passages.js` as the canonical source for the four shared Gita passages in the first migration.
+3. Separate Bhagavad Gita selected passages from Chapter 1's 47-verse study content. Future chapter content should be added as independently loadable chapter files when authored.
+4. Keep the current two selected Upanishad passages together in one collection file.
+5. Keep the current topics, glossary and stories in one shared reference-data file.
+6. Cache the small Scripture index and canonical shared-passage source as approved install resources; cache collection/chapter files on first successful access rather than pre-caching every future chapter.
+7. Extract and validate data before changing reader runtime loading or navigation.
+
+### Captured source baseline
+
+| Baseline item | Observed value |
+|---|---|
+| Branch | `development` |
+| Scripture reader/data source | `scriptures.js` — 121,226 characters at baseline |
+| Main app source | `app.js` — 195,499 characters at baseline |
+| Collection records | 6 |
+| Bhagavad Gita chapter metadata records | 18 |
+| Selected Scripture passage records | 6 (4 Gita passages + 2 Upanishad passages) |
+| Bhagavad Gita Chapter 1 study verses | 47 |
+| Topic records | 8 |
+| Glossary records | 8 |
+| Story records | 4 |
+| Persistent Scripture state keys | `tattva-scripture-progress`, `tattva-scripture-bookmarks` |
+| Canonical shared passage source | `data/scriptures/shared-passages.js` (Gita 2.47, 2.48, 6.5, 2.14) |
+
+### Existing route contract
+
+The current reader recognizes these route patterns and aliases; preserve them during migration:
+
+- `#category/scripture` — Scripture landing page.
+- `#item/{collectionId}` — legacy collection-entry alias.
+- `#scripture-text/{collectionId}` — collection overview.
+- `#scripture-chapter/{chapterNumber}` — Gita chapter page.
+- `#scripture-gita1/{verseNumber}` — individual Chapter 1 verse.
+- `#scripture-selected-verses/{chapterNumber|all}` — selected Gita passages.
+- `#scripture-passage/{passageId}` — individual selected passage.
+- `#scripture-topic/{topicId}` — topic view.
+- `#scripture-story/{storyId}` — story view.
+- `#scripture-bookmarks` — saved passages.
+- `#scripture-glossary` — glossary.
+
+### Integration and language baseline
+
+- `index.html` currently loads `language.js`, then the canonical shared passage source, then `app.js`, then `scriptures.js`. The reader is therefore currently eager-loaded after the main app.
+- The Scripture module currently wraps/overrides app navigation and category/item renderers. CONTENT-02C-4 should replace this implicit integration with the approved explicit runtime interface only after data extraction and loader validation.
+- Existing language profiles are Telugu (`te`), English (`en`) and Hybrid (`hybrid`). Preserve the current content-language resolution, interface localization, and intentional gaps in English Chapter 1 commentary; do not invent translations during extraction.
+- The reader's progress and bookmark keys must remain unchanged, and existing passage IDs must remain stable.
+- Upanishad passage content appears in both the Scripture reader and Home Daily Wisdom with context-specific meanings/reflections. Keep those context-specific explanations distinct; do not collapse them merely because the passage ID or source verse is shared.
+
+### CONTENT-02C-1 status
+
+Baseline capture and contract definition are complete. This stage changed documentation only; no application code, reader behavior, routes, or devotional content were modified. The next stage is CONTENT-02C-2: extract the approved data files and perform exact source-to-output comparisons before changing the reader.
