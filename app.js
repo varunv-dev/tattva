@@ -1902,7 +1902,7 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'library') return '#home';
   if (parts[0] === 'devalayaalu') return parts[1] === 'prakhyata' ? '#devalayaalu' : '#library';
   if (parts[0] === 'temple-collection') return '#devalayaalu/prakhyata';
-  if (parts[0] === 'temple') { const c=window.TattvaTemples.collections.find(x=>x.templeIds.includes(parts[1])); return c?'#temple-collection/'+c.id:'#devalayaalu'; }
+  if (parts[0] === 'temple') { const c=window.TattvaTemples.collections.find(x=>x.templeIds.includes(parts[1])); return c?'#temple-collection/'+c.id:'#devalayaalu/prakhyata'; }
   if (parts[0] === 'category') return '#library';
   if (parts[0] === 'item') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
