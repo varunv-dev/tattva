@@ -160,3 +160,13 @@ The workstream is complete when:
 - No changes to Mantra/Stotram readers, Bhajan content, reader controls, or navigation.
 - Updated the stylesheet URL to `styles.css?v=20261225-1`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v161` to `tattva-shell-v162`.
 - **[x] Device verification:** User confirmed the individual Bhajan lyrics page now scrolls correctly after the fix. This closes the reported mobile scrolling regression.
+
+
+## 4H. Navigation flicker and Daily Wisdom Scripture link fix (25-Dec-2026)
+
+- [x] **Back-navigation flicker source correction:** Removed the shared `.inner-page` 240 ms fade/translate entrance animation. SPA navigation replaces the rendered page content, so the animation replayed on every return to a parent reader/list and appeared as a brief screen blink. The page layout, scroll reset, reader scrolling, and navigation history behavior are unchanged.
+- [x] **Daily Wisdom Scripture shortcut:** The always-loaded app now assigns the currently rendered Daily Wisdom passage ID to the shortcut and handles its click before the lazy Scripture module is loaded. It routes through the existing `navigate()` function, which loads the Scripture runtime on first use and then opens the selected passage. The handler stops later document click listeners for this button to avoid duplicate history entries once the Scripture module is active.
+- The Scripture module and devotional content were not modified. Existing Daily Wisdom rotation and Scripture lazy-loading behavior remain in place.
+- Updated `styles.css?v=20261225-2` and `app.js?v=20261225-1`; aligned the service-worker core resources and advanced the shell cache from `tattva-shell-v162` to `tattva-shell-v163`.
+- Static validation: app.js and service-worker.js parse successfully; the shared entrance animation is absent; the Daily Wisdom button receives the active passage ID and is handled by the eager app shell; index and service-worker asset versions match.
+- **Device verification pending:** Confirm the one-time back-navigation blink is gone across Bhajans, Pooja Vidhanam, and Scriptures, and confirm Daily Wisdom opens the correct current passage on first use and after the Scripture reader has already been opened.

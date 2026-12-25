@@ -243,6 +243,8 @@ function renderDailyContent(date = new Date()) {
   set('dailyWisdomVerse',passage?.verse||'');
   set('dailyWisdomMeaning',passage?.iast||'');
   set('dailyWisdomReflection',localizedText(wisdom.reflection,wisdom.reflectionEn||'',wisdom.reflection));
+  const dailyWisdomButton=document.getElementById('dailyWisdomOpenScripture');
+  if(dailyWisdomButton)dailyWisdomButton.dataset.dailyScripture=wisdom.id;
   set('dailyWisdomBhavamLabel',localizedText('భావం','Reflection','భావం'));
   set('dailyPracticeSymbol',practice.symbol);
   set('dailyPracticeTitle',localizedText(practice.titleTe||practice.title,practice.title,practice.title));
@@ -2026,6 +2028,13 @@ function renderSaved() {
 }
 
 document.addEventListener('click', event => {
+  const dailyWisdomOpen=event.target.closest('#dailyWisdomOpenScripture');
+  if(dailyWisdomOpen){
+    const passageId=dailyWisdomOpen.dataset.dailyScripture;
+    if(passageId)navigate('#scripture-passage/'+passageId);
+    event.stopImmediatePropagation();
+    return;
+  }
   if (event.target.closest('#menuToggle')) { openDrawer(); return; }
   if (event.target.closest('#drawerClose') || event.target.closest('#drawerBackdrop')) { closeDrawer(); return; }
   const drawerCategory = event.target.closest('[data-drawer-category]');
