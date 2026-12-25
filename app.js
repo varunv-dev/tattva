@@ -167,28 +167,24 @@ let currentRouteHash = window.location.hash || '#home';
 // Curated daily content. Selection is deterministic by the India calendar date.
 const dailyWisdomEntries = [
   {
-    reference:'BHAGAVAD GITA · 2.47',
-    verse:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
-    meaning:"karmaṇy-evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi.",
-    reflection:"ఈ శ్లోకం ఫలితాలపై అతిగా ఆసక్తి పెట్టకుండా, మన కర్తవ్యాన్ని శ్రద్ధతో మరియు వివేకంతో చేయమని బోధిస్తుంది. మన చేతిలో ఉన్నది నిజాయితీగా ప్రయత్నించడం; ఫలితం అనేక కారణాలపై ఆధారపడి ఉంటుంది. ప్రతిఫలమే లక్ష్యంగా పని చేయకూడదని, అలాగే ఫలితం గురించి ఆలోచిస్తూ కర్తవ్యాన్ని వదిలేయకూడదని ఈ బోధ గుర్తుచేస్తుంది. కాబట్టి ఫలితంపై మమకారం లేకుండా, మన వంతు కృషిని సంపూర్ణంగా చేయాలి.",reflectionEn:"This verse teaches us to fulfil our responsibilities with care and discernment, without becoming overly attached to the outcome. We can offer an honest effort, while recognising that results depend on many factors. We should neither work only for reward nor abandon our responsibilities out of worry about the result. The teaching invites us to give our best without clinging to the fruits of action."
+    id:'gita-2-47',
+    reflection:"ఈ శ్లోకం ఫలితాలపై అతిగా ఆసక్తి పెట్టకుండా, మన కర్తవ్యాన్ని శ్రద్ధతో మరియు వివేకంతో చేయమని బోధిస్తుంది. మన చేతిలో ఉన్నది నిజాయితీగా ప్రయత్నించడం; ఫలితం అనేక కారణాలపై ఆధారపడి ఉంటుంది. ప్రతిఫలమే లక్ష్యంగా పని చేయకూడదని, అలాగే ఫలితం గురించి ఆలోచిస్తూ కర్తవ్యాన్ని వదిలేయకూడదని ఈ బోధ గుర్తుచేస్తుంది. కాబట్టి ఫలితంపై మమకారం లేకుండా, మన వంతు కృషిని సంపూర్ణంగా చేయాలి.",
+    reflectionEn:"This verse teaches us to fulfil our responsibilities with care and discernment, without becoming overly attached to the outcome. We can offer an honest effort, while recognising that results depend on many factors. We should neither work only for reward nor abandon our responsibilities out of worry about the result. The teaching invites us to give our best without clinging to the fruits of action."
   },
   {
-    reference:'BHAGAVAD GITA · 2.48',
-    verse:'योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥',
-    meaning:'yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya, siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate.',
-    reflection:"ఆందోళన, గర్వం లేదా భయానికి లోనుకాకుండా అంతరంగ సమతతో కర్తవ్యాన్ని నిర్వహించమని శ్రీకృష్ణుడు అర్జునునికి ఉపదేశిస్తున్నాడు. విజయం, అపజయం రెండూ జీవితంలో సహజమే; వాటి వల్ల మన ధర్మబుద్ధి, స్పష్టత దెబ్బతినకూడదు. సమత్వం అంటే నిర్లక్ష్యం కాదు. ఫలితం ఏదైనా మన శక్తిమేరకు న్యాయంగా, నిబద్ధతతో పని చేస్తూ మనశ్శాంతిని నిలుపుకోవడం.",reflectionEn:"Krishna asks Arjuna to act with inner balance rather than being carried away by anxiety, pride or fear. Success and failure are both part of life; neither should unsettle our sense of responsibility or clarity. Equanimity is not indifference. It means doing what is right with sincerity and commitment, while preserving steadiness whatever the outcome."
+    id:'gita-2-48',
+    reflection:"ఆందోళన, గర్వం లేదా భయానికి లోనుకాకుండా అంతరంగ సమతతో కర్తవ్యాన్ని నిర్వహించమని శ్రీకృష్ణుడు అర్జునునికి ఉపదేశిస్తున్నాడు. విజయం, అపజయం రెండూ జీవితంలో సహజమే; వాటి వల్ల మన ధర్మబుద్ధి, స్పష్టత దెబ్బతినకూడదు. సమత్వం అంటే నిర్లక్ష్యం కాదు. ఫలితం ఏదైనా మన శక్తిమేరకు న్యాయంగా, నిబద్ధతతో పని చేస్తూ మనశ్శాంతిని నిలుపుకోవడం.",
+    reflectionEn:"Krishna asks Arjuna to act with inner balance rather than being carried away by anxiety, pride or fear. Success and failure are both part of life; neither should unsettle our sense of responsibility or clarity. Equanimity is not indifference. It means doing what is right with sincerity and commitment, while preserving steadiness whatever the outcome."
   },
   {
-    reference:'BHAGAVAD GITA · 6.5',
-    verse:'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
-    meaning:'uddhared ātmanātmānaṃ nātmānam avasādayet, ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ.',
-    reflection:"మనసును సరిగ్గా మార్గనిర్దేశం చేసుకుంటే అది మన ఎదుగుదలకు తోడ్పడుతుంది; అదుపు లేకుండా అల్లకల్లోలంగా ఉంటే మనకే అడ్డంకిగా మారుతుంది. ఆత్మోన్నతి కోసం మన ఆలోచనలు, అలవాట్లు, చర్యలపై అవగాహనతో బాధ్యత తీసుకోవాలి. మనల్ని మనం నిరుత్సాహపరచకుండా, నిజాయితీతో మరియు కరుణతో చూసుకుంటూ, మనలో స్పష్టతను పెంచే మార్గాన్ని ఎంచుకోవాలని ఈ శ్లోకం ప్రోత్సహిస్తుంది.",reflectionEn:"When we guide the mind wisely, it can support our growth; when it is left unsettled, it can become an obstacle. This verse encourages us to take responsibility for our thoughts, habits and actions. Rather than discouraging ourselves, we can respond with honesty and compassion and choose habits that bring greater clarity."
+    id:'gita-6-5',
+    reflection:"మనసును సరిగ్గా మార్గనిర్దేశం చేసుకుంటే అది మన ఎదుగుదలకు తోడ్పడుతుంది; అదుపు లేకుండా అల్లకల్లోలంగా ఉంటే మనకే అడ్డంకిగా మారుతుంది. ఆత్మోన్నతి కోసం మన ఆలోచనలు, అలవాట్లు, చర్యలపై అవగాహనతో బాధ్యత తీసుకోవాలి. మనల్ని మనం నిరుత్సాహపరచకుండా, నిజాయితీతో మరియు కరుణతో చూసుకుంటూ, మనలో స్పష్టతను పెంచే మార్గాన్ని ఎంచుకోవాలని ఈ శ్లోకం ప్రోత్సహిస్తుంది.",
+    reflectionEn:"When we guide the mind wisely, it can support our growth; when it is left unsettled, it can become an obstacle. This verse encourages us to take responsibility for our thoughts, habits and actions. Rather than discouraging ourselves, we can respond with honesty and compassion and choose habits that bring greater clarity."
   },
   {
-    reference:'BHAGAVAD GITA · 2.14',
-    verse:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
-    meaning:"mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ, āgamāpāyino 'nityās tāṃs titikṣasva bhārata.",
-    reflection:"ఇంద్రియాలు, బాహ్య ప్రపంచం కలిసినప్పుడు సుఖదుఃఖాలు, చలి వేడి వంటి అనుభవాలు కలుగుతాయి. అవి శాశ్వతం కావు; సుఖం ఎప్పటికీ ఉండదు, కష్టమూ అలాగే నిలవదు. తాత్కాలిక అనుభవాల వల్ల మన వివేకం, ధైర్యం, ధర్మబద్ధమైన నిర్ణయం దెబ్బతినకుండా సహనంతో వాటిని ఎదుర్కోవాలని శ్రీకృష్ణుడు బోధిస్తున్నాడు. ఇది బాధను అణచివేయడం కాదు; మార్పును అర్థం చేసుకుని స్థిరంగా నిలవడం.",reflectionEn:"Contact with the world brings changing experiences such as heat and cold, pleasure and pain. None of these lasts forever. Krishna teaches us to meet temporary experiences with patience so they do not take away our discernment, courage or ability to act rightly. This is not about suppressing pain; it is about understanding change and remaining steady."
+    id:'gita-2-14',
+    reflection:"ఇంద్రియాలు, బాహ్య ప్రపంచం కలిసినప్పుడు సుఖదుఃఖాలు, చలి వేడి వంటి అనుభవాలు కలుగుతాయి. అవి శాశ్వతం కావు; సుఖం ఎప్పటికీ ఉండదు, కష్టమూ అలాగే నిలవదు. తాత్కాలిక అనుభవాల వల్ల మన వివేకం, ధైర్యం, ధర్మబద్ధమైన నిర్ణయం దెబ్బతినకుండా సహనంతో వాటిని ఎదుర్కోవాలని శ్రీకృష్ణుడు బోధిస్తున్నాడు. ఇది బాధను అణచివేయడం కాదు; మార్పును అర్థం చేసుకుని స్థిరంగా నిలవడం.",
+    reflectionEn:"Contact with the world brings changing experiences such as heat and cold, pleasure and pain. None of these lasts forever. Krishna teaches us to meet temporary experiences with patience so they do not take away our discernment, courage or ability to act rightly. This is not about suppressing pain; it is about understanding change and remaining steady."
   }
 ];
 
@@ -242,9 +238,10 @@ function renderDailyContent(date = new Date()) {
     const node = document.getElementById(id);
     if (node) node.textContent = value;
   };
-  set('dailyWisdomReference',wisdom.reference);
-  set('dailyWisdomVerse',wisdom.verse);
-  set('dailyWisdomMeaning',wisdom.meaning);
+  const passage=window.TattvaSharedScripturePassages?.[wisdom.id];
+  set('dailyWisdomReference',passage?.reference||'');
+  set('dailyWisdomVerse',passage?.verse||'');
+  set('dailyWisdomMeaning',passage?.iast||'');
   set('dailyWisdomReflection',localizedText(wisdom.reflection,wisdom.reflectionEn||'',wisdom.reflection));
   set('dailyWisdomBhavamLabel',localizedText('భావం','Reflection','భావం'));
   set('dailyPracticeSymbol',practice.symbol);
@@ -1575,22 +1572,38 @@ async function renderPoojaSection(id){
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
-let dailyMantraSourcePromise = null;
-function loadDailyMantraSource() {
-  if (!dailyMantraSourcePromise) {
-    dailyMantraSourcePromise = fetch('./data/daily-mantras.html')
-      .then(response => { if (!response.ok) throw new Error('Unable to load mantras'); return response.text(); })
+const dailyMantraGroupFiles = {
+  daily:'./data/daily-mantras/daily.html',
+  gayatri:'./data/daily-mantras/gayatri.html',
+  hanuman:'./data/daily-mantras/hanuman.html'
+};
+const dailyMantraEntryGroups = {
+  annapurna:'daily','vishnu-theertham':'daily',achamanam:'daily','dwadasha-vishnu':'daily',
+  'sri-gayatri':'gayatri','krishna-gayatri':'gayatri','srinivasa-gayatri':'gayatri',
+  'ayyappa-gayatri':'gayatri','subramanya-gayatri':'gayatri','rama-gayatri':'gayatri',
+  'shiva-gayatri':'gayatri','hanuman-gayatri':'gayatri','ganesha-gayatri':'gayatri',
+  'hanuman-chalisa':'hanuman','anjaneya-dandakam':'hanuman'
+};
+const dailyMantraGroupCache = new Map();
+function loadDailyMantraGroup(group) {
+  const path = dailyMantraGroupFiles[group];
+  if (!path) return Promise.reject(new Error('Unknown mantra group'));
+  if (!dailyMantraGroupCache.has(group)) {
+    dailyMantraGroupCache.set(group, fetch(path)
+      .then(response => { if (!response.ok) throw new Error('Unable to load mantra group: ' + group); return response.text(); })
       .then(html => {
         const container = document.createElement('div');
         container.innerHTML = html;
         return container;
       })
-      .catch(error => { dailyMantraSourcePromise = null; throw error; });
+      .catch(error => { dailyMantraGroupCache.delete(group); throw error; }));
   }
-  return dailyMantraSourcePromise;
+  return dailyMantraGroupCache.get(group);
 }
 function mantraEntry(id) {
-  return loadDailyMantraSource().then(source => source.querySelector('[data-mantra-id="' + id + '"]'));
+  const group = dailyMantraEntryGroups[id];
+  if (!group) return Promise.resolve(null);
+  return loadDailyMantraGroup(group).then(source => source.querySelector('[data-mantra-id="' + id + '"]'));
 }
 function mantraPageShell(content, extraClass = '') {
   main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
@@ -1610,7 +1623,14 @@ function loadBhajanSource(collectionId) {
   const collection = bhajanCollections[collectionId];
   if (!collection) return Promise.reject(new Error('Unknown bhajan collection'));
   if (!bhajanDataCache.has(collectionId)) {
-    bhajanDataCache.set(collectionId, import('./data/bhajans/' + collection.module + '.js').then(module => module.default));
+    const request = import('./data/bhajans/' + collection.module + '.js')
+      .then(module => module.default)
+      .catch(error => {
+        // Keep successful imports cached, but allow a later route entry to retry failures.
+        if (bhajanDataCache.get(collectionId) === request) bhajanDataCache.delete(collectionId);
+        throw error;
+      });
+    bhajanDataCache.set(collectionId, request);
   }
   return bhajanDataCache.get(collectionId);
 }
@@ -1671,10 +1691,9 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   setNavigation('library');
   mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading"><span class="eyebrow">TATTVA · DAILY PRARTHANAS</span><h1>'+localizedText('నిత్య ప్రార్థనలు & మంత్రాలు','Daily Prayers & Mantras','నిత్య ప్రార్థనలు & మంత్రాలు')+'</h1></div><div id="mantraMenu" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
-    const source = await loadDailyMantraSource();
+    const source = await loadDailyMantraGroup('daily');
     if (currentRoute.type !== 'mantra-library') return;
-    const entries = Array.from(source.querySelectorAll('[data-mantra-id]'));
-    const daily = entries.filter(entry => entry.dataset.mantraGroup === 'daily');
+    const daily = Array.from(source.querySelectorAll('[data-mantra-id]'));
     const rows = daily.map(entry => mantraMenuRow(entry.dataset.mantraId, entry.dataset.menuTitle || entry.dataset.title, entry.dataset.purpose || 'Daily prayer')).join('');
     const menu = document.getElementById('mantraMenu');
     if (menu) {
@@ -1698,7 +1717,7 @@ async function renderMantraList(listId) {
     : {group:'gayatri',eyebrow:'MANTRAS &amp; STOTRAMS · GAYATRI',heading:'దేవతా గాయత్రీ మంత్రాలు'};
   mantraPageShell('<button class="back-link" type="button" data-go-category="mantra"><span>←</span> Mantras &amp; Stotrams</button><div class="mantra-page-heading compact"><span class="eyebrow">' + listConfig.eyebrow + '</span><h1>' + localizedText(listConfig.heading,listId === 'hanuman-stotrams' ? 'Hanuman Stotrams' : 'Devata Gayatri Mantras',listConfig.heading) + '</h1></div><div id="mantraList" class="mantra-menu"><p class="page-note">మంత్రాలు లోడ్ అవుతున్నాయి…</p></div>');
   try {
-    const source = await loadDailyMantraSource();
+    const source = await loadDailyMantraGroup(listConfig.group);
     if (currentRoute.type !== 'mantra-list' || currentRoute.listId !== listId) return;
     const entries = Array.from(source.querySelectorAll('[data-mantra-group="' + listConfig.group + '"]'));
     const list = document.getElementById('mantraList');
@@ -1875,7 +1894,60 @@ window.addEventListener('pageshow', () => {
   requestAnimationFrame(() => requestAnimationFrame(resetAppScrollPosition));
 });
 
+const scriptureCollectionRouteIds=new Set(['bhagavad-gita','upanishads','ramayana','mahabharata','puranas','vedas']);
+let scriptureRuntimeLoaded=false;
+let scriptureRuntimePromise=null;
+let pendingScriptureNavigation=null;
+function isScriptureRouteHash(hash){
+ const value=String(hash||'');
+ return value==='#category/scripture'||value.startsWith('#scripture-')||(value.startsWith('#item/')&&scriptureCollectionRouteIds.has(value.split('/')[1]));
+}
+function loadScriptureRuntime(){
+ if(scriptureRuntimeLoaded)return Promise.resolve();
+ if(scriptureRuntimePromise)return scriptureRuntimePromise;
+ scriptureRuntimePromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.id='tattvaScriptureRuntime';
+  script.src='./scriptures.js?v=20261224-4';
+  script.async=true;
+  script.onload=()=>{
+   if(typeof window.TattvaScriptureLocalizationAudit==='function'){
+    scriptureRuntimeLoaded=true;
+    resolve();
+   }else{
+    scriptureRuntimePromise=null;
+    script.remove();
+    reject(new Error('Scripture reader did not initialize'));
+   }
+  };
+  script.onerror=()=>{
+   scriptureRuntimePromise=null;
+   script.remove();
+   reject(new Error('Unable to load Scripture reader'));
+  };
+  document.body.appendChild(script);
+ });
+ return scriptureRuntimePromise;
+}
 function navigate(hash, push = true) {
+  if (isScriptureRouteHash(hash) && !scriptureRuntimeLoaded) {
+    pendingScriptureNavigation={hash,push};
+    if (!scriptureRuntimePromise) {
+      loadScriptureRuntime().then(()=>{
+        const pending=pendingScriptureNavigation;
+        pendingScriptureNavigation=null;
+        if(pending)navigate(pending.hash,pending.push);
+      }).catch(()=>{
+        const pending=pendingScriptureNavigation;
+        pendingScriptureNavigation=null;
+        if(!pending)return;
+        const language=getContentLanguage();
+        main.innerHTML='<section class="inner-page"><p class="page-note">'+(language==='te'?'గ్రంథాలు ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'Scriptures could not be loaded. Check your connection and try again.')+'</p></section>';
+      });
+    }
+    return;
+  }
+  if (!isScriptureRouteHash(hash)) pendingScriptureNavigation=null;
   if (push) {
     const state = history.state || {};
     const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack : [];

@@ -1,20 +1,23 @@
-const CACHE='tattva-shell-v153';
+const CACHE='tattva-shell-v162';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
 // installation fails safely and the currently active worker remains in control.
 const CORE_FILES=[
   './index.html',
-  './styles.css?v=20261223-11',
+  './styles.css?v=20261225-1',
   './language.js?v=20261222-7',
-  './app.js?v=20261224-1',
+  './data/scriptures/shared-passages.js?v=20261224-1',
+  './data/scriptures/loader.js?v=20261224-1',
+  './app.js?v=20261224-6',
   './manifest.webmanifest'
 ];
 
 // Content and media are optional during installation. Cache each independently
 // so one missing or temporarily unavailable file cannot block the new worker.
 const OPTIONAL_FILES=[
-  './scriptures.js?v=20261222-12',
+  './data/scriptures/index.json',
+  './data/scriptures/library-reference.json',
   './data/bhajans/ayyappa.js',
   './data/bhajans/shiva.js',
   './data/bhajans/ganesh.js',
@@ -41,7 +44,9 @@ const OPTIONAL_FILES=[
   './data/pooja-sections/pradakshina.html',
   './data/pooja-sections/kshamapana.html',
   './data/pooja-sections/pavalimpu-seva.html',
-  './data/daily-mantras.html',
+  './data/daily-mantras/daily.html',
+  './data/daily-mantras/gayatri.html',
+  './data/daily-mantras/hanuman.html',
   './data/festivals-2026-27.json',
   './assets/tattva-hero.jpeg',
   './assets/tattva-app-icon.png',
@@ -116,10 +121,9 @@ self.addEventListener('fetch',event=>{
 
   if(url.origin!==self.location.origin)return;
 
-  // Pooja sections and canonical shared mantras are static within this app-shell
-  // version. Serve installed copies immediately; cache a fetched item for offline repeat use.
-  const isPoojaContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/');
-  if(isPoojaContent){
+  // Versioned devotional data is served cache-first after optional pre-cache or first successful access.
+  const isStaticContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/')||url.pathname.includes('/data/daily-mantras/')||url.pathname.includes('/data/scriptures/');
+  if(isStaticContent){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
       const cached=await cache.match(request);

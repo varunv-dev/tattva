@@ -1288,6 +1288,13 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .bhajan-reading-mode{padding-bottom:0}
 .bhajan-reading-page{min-height:100vh}
 .bhajan-reading-page .mantra-reader-content{padding:30px 0 34px;text-align:center}
+/* The shared reader shell clips overflow; make the complete Bhajan page scrollable. */
+.bhajan-reading-page .mantra-reader-content{
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
 .bhajan-reader-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:start;gap:10px;margin:0 0 12px}
 .bhajan-reader-heading>div{min-width:0;text-align:center}
 .bhajan-reader-heading .eyebrow{margin:2px 0 5px}
