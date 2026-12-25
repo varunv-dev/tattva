@@ -2854,69 +2854,58 @@ body.dark .topbar{background:var(--bg)}
 .inner-page .temple-profile-heading>.temple-info>summary{width:28px;height:28px}
 
 
-/* TATTVA-wide back-button standard: 44px interaction target with a 34px visible control. */
+/* One shared back-button design. Style the existing control; never draw a second arrow. */
 .inner-page .back-link,
 .inner-page .pooja-reader-back,
 .inner-page .mantra-reader-back{
   box-sizing:border-box!important;
   display:inline-flex!important;
-  flex:0 0 44px!important;
+  flex:0 0 34px!important;
   align-items:center!important;
   justify-content:center!important;
-  width:44px!important;
-  min-width:44px!important;
-  max-width:44px!important;
-  height:44px!important;
-  min-height:44px!important;
-  max-height:44px!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
   margin:0 8px 0 0!important;
   padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+  border:1px solid var(--line)!important;
+  border-radius:9px!important;
+  background:var(--surface-2)!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.08)!important;
   color:var(--ink)!important;
-  font-size:0!important;
+  font-family:Georgia,serif!important;
+  font-size:29px!important;
+  font-weight:400!important;
   line-height:1!important;
   text-decoration:none!important;
   appearance:none!important;
   -webkit-appearance:none!important;
 }
-.inner-page .back-link::before,
-.inner-page .pooja-reader-back::before,
-.inner-page .mantra-reader-back::before{
-  content:"‹";
-  box-sizing:border-box;
-  display:grid;
-  place-items:center;
-  flex:none;
-  width:34px;
-  height:34px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:var(--surface-2);
-  box-shadow:0 1px 3px rgba(0,0,0,.08);
-  color:var(--ink);
-  font-family:Georgia,serif;
-  font-size:29px;
-  font-weight:400;
-  line-height:1;
-}
-.inner-page .back-link>span,
 .inner-page .pooja-reader-back>span,
+.inner-page .mantra-reader-back>span{
+  display:inline!important;
+  color:inherit!important;
+  font:inherit!important;
+  line-height:1!important;
+}
 .inner-page .pooja-reader-back>svg,
-.inner-page .mantra-reader-back>span,
 .inner-page .mantra-reader-back>svg{
-  display:none!important;
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
 }
 .inner-page .with-back-arrow{gap:0!important}
 .inner-page .pooja-reader-heading,
 .inner-page .mantra-reader-heading,
 .inner-page .scripture-reader-heading{gap:0!important}
-.inner-page .pooja-reader-heading>.pooja-reader-back,
-.inner-page .mantra-reader-heading>.mantra-reader-back,
-.inner-page .scripture-reader-heading>.pooja-reader-back{margin-right:8px!important}
-.inner-page .with-back-arrow>.back-link{margin-right:8px!important}
 .inner-page .back-link:focus-visible,
 .inner-page .pooja-reader-back:focus-visible,
 .inner-page .mantra-reader-back:focus-visible{outline:2px solid var(--gold)!important;outline-offset:2px!important}
