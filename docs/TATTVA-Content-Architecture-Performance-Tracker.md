@@ -155,3 +155,11 @@ The workstream is complete when:
 - Integration remains compatible with the existing reader wrappers around navigate, renderCategory, and renderItem; the explicit TattvaScriptures.init() interface described as a possible future boundary has not been introduced in this migration, to avoid a second integration rewrite during the data/loading migration.
 - **Not yet verified:** cold-start and in-app deep-link journeys on an actual iPhone, browser back/forward, language switching in the live PWA, bookmarks/progress persistence after the refactor, first-use online loading, repeat/offline access, deployment cache refresh, and visual behavior. These remain user-device regression checks; no live browser, iPhone, deployment, or offline test is claimed.
 - Main remains untouched. Current development HEAD before this documentation close-out: fcf46469cc60ea659e5afada99b13a9a041b7ca9.
+
+## 4E. CONTENT-02D — Bhajan architecture review
+
+- [x] **CONTENT-02D — Current-state review and architecture decision:** Re-audited the six deity-wise ES modules on development. Confirmed 19 song records, 19 unique existing IDs, title/lyrics template-literal structure, dynamic import by selected deity, and per-collection in-session promise caching.
+- **Decision:** Retain the six deity-wise modules. Do not split individual songs into separate files or combine the collections. Preserve Telugu lyrics, stanza spacing, current stable IDs, and the existing reader presentation.
+- The six modules remain optional service-worker install resources. This means the app imports only the selected collection at runtime, while successful service-worker installation can still download all six for offline availability. This trade-off is intentional and documented; no cache policy change was made.
+- **Follow-up observation:** `loadBhajanSource()` retains a rejected dynamic-import promise in its cache. The displayed retry state may therefore not recover within the same session after an import failure. Record a small cache-eviction-on-rejection fix as a separate loader-resilience task; it does not require a content architecture change.
+- No devotional content, application code, asset versions, service-worker behavior, or UI was changed for CONTENT-02D. Device-level loading/offline verification remains part of the broader content performance workstream.
