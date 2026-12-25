@@ -1582,8 +1582,10 @@ async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
  try{
-  const response=await fetch('./data/pooja-sections/'+encodeURIComponent(id)+'.html');if(!response.ok)throw new Error('Unable to load pooja section');
-  const html=await response.text();if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
+  const html=await window.TattvaLoading.track(fetch('./data/pooja-sections/'+encodeURIComponent(id)+'.html').then(response=>{
+   if(!response.ok)throw new Error('Unable to load pooja section');
+   return response.text();
+  }));if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
   const template=document.createElement('template');template.innerHTML=html;
   const section=template.content.querySelector('section.section#'+CSS.escape(id));
   const reader=document.getElementById('poojaSectionReader');if(!section||!reader)throw new Error('Pooja section not found');
