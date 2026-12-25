@@ -2869,7 +2869,7 @@ body.dark .topbar{background:var(--bg)}
   height:44px!important;
   min-height:44px!important;
   max-height:44px!important;
-  margin:0!important;
+  margin:0 8px 0 0!important;
   padding:0!important;
   border:0!important;
   border-radius:0!important;
