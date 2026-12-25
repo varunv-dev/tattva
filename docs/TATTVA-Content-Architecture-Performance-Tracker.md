@@ -203,3 +203,10 @@ The workstream is complete when:
 - Preserved the heading ID, localized title target, Telugu and English Sankalpam text, and their IDs. Only the heading/card structure and corresponding scoped styles changed.
 - Updated the stylesheet URL to `styles.css?v=20261225-5`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v166` to `tattva-shell-v167`.
 - Device verification pending: confirm the heading sits outside the card and aligns with neighboring section headings in Light and Dark Modes.
+
+## 4M. Panchangam monthly calendar default state (25-Dec-2026)
+
+- [x] Changed the monthly calendar's initial state to collapsed so the selected-date Panchangam details receive more visible space on first opening.
+- The existing expand/collapse control, month navigation, date selection, and Today action are preserved; expanding the calendar remains available whenever users need to change dates.
+- Updated the app script URL to `app.js?v=20261225-3`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v167` to `tattva-shell-v168`.
+- Static source verification pending; device verification pending: confirm the calendar starts closed, expands/collapses correctly, and date selection refreshes Panchangam details in Light and Dark Modes.
