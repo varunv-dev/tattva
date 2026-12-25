@@ -2238,9 +2238,9 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 
 
 /* Home page daily companion additions */
-.home-sankalpam,.home-sadhana-progress,.home-intentions{padding-top:12px;padding-bottom:18px}
+.home-sankalpam-wrap,.home-sadhana-progress,.home-intentions{padding-top:12px;padding-bottom:18px}
 .home-sankalpam{padding:17px 16px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
-.home-sankalpam .section-heading,.home-sadhana-progress .section-heading,.home-intentions .section-heading{margin-bottom:10px}
+.home-sankalpam-wrap>.section-heading,.home-sadhana-progress .section-heading,.home-intentions .section-heading{margin-bottom:10px}
 .home-sankalpam-symbol{font-size:23px;color:var(--gold)}
 .home-sankalpam-telugu{margin:8px 0 5px;color:var(--ink);font-size:16px;line-height:1.9;font-weight:500}
 .home-sankalpam-english{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
@@ -2729,7 +2729,7 @@ body.dark .tattva-loading-spinner{border-color:rgba(216,199,162,.22);border-top-
 
 /* Keep the five primary home section headings visually compact. */
 #home .daily-panchanga .section-heading h2,
-#home .home-sankalpam .section-heading h2,
+#home .home-sankalpam-wrap .section-heading h2,
 #home .home-sadhana-progress .section-heading h2,
 #home .home-intentions .section-heading h2,
 #home .library-teaser .section-heading h2{font-size:21px;line-height:1.2}
