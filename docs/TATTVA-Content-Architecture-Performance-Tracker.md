@@ -219,3 +219,11 @@ The workstream is complete when:
 - Added a startup-ready gate to the shared loading helper. The initial splash is dismissed after the first app navigation has had two animation frames to render, but remains visible if startup content requests are still active. The existing 140 ms threshold for later content loads is retained, including concurrent-task and failure cleanup behavior.
 - Updated `app.js?v=20261225-4`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v168` to `tattva-shell-v169`.
 - Static source checks: exact startup markup/helper integration and index/service-worker asset/cache alignment reviewed. Browser runtime parsing, cold-start timing, and Light/Dark Mode device verification remain pending; no numeric startup improvement is claimed.
+
+
+## 4O. Cold-start splash dismissal regression correction (25-Dec-2026)
+
+- [x] Corrected a CSS specificity regression in the critical startup styles: the ID-level splash display rule could override the existing stylesheet's lower-specificity `[hidden]` rule, leaving the branded splash visible after startup. Added an explicit `#tattvaLoadingScreen[hidden]{display:none}` rule at the same critical level.
+- The startup-ready and asynchronous-task coordination logic remains unchanged; this correction restores the intended dismissal behavior without adding a delay or changing content loading.
+- Advanced the service-worker shell cache from `tattva-shell-v169` to `tattva-shell-v170` so the corrected HTML is fetched as a new shell version.
+- Static verification: confirmed the critical hidden-state rule is present, the initial splash remains visible before startup, and the startup helper sets `hidden=true` after readiness when no content tasks remain. Device cold-start verification is still required.
