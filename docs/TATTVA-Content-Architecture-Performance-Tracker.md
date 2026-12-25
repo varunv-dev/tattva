@@ -43,7 +43,7 @@ This is a source-structure audit, not a measured performance benchmark. No conte
 - [x] **CONTENT-01A — Source audit:** Confirmed the Pooja section reader fetched and parsed the full 64 KB source for every individual section. Runtime cold/repeat/offline timing remains pending device verification.
 - [x] **CONTENT-01B — Pooja pilot implementation:** Added a small JSON section index and 15 independently retrievable section files; individual section views now fetch only the selected section. Original section markup is preserved byte-for-byte within each extracted section.
 - [ ] **CONTENT-01C — Content cache policy:** Pooja index and section files now use cache-first delivery within the versioned app-shell cache. Broader content cache policy remains open.
-- [ ] **CONTENT-01D — Shared loading behavior:** Avoid unnecessary loading messages on cache hits and provide graceful loading/error states for actual network waits.
+- [x] **CONTENT-01D — Shared loading behavior:** A shared branded full-screen loader now appears only for asynchronous waits that exceed 140 ms, covering the principal lazy content/runtime loaders. Cache hits avoid a brief flash; existing error messages remain available on failure. See implementation note 4I; device verification pending.
 - [ ] **CONTENT-01E — Extend selectively:** Review Mantras, Bhajans, and Scriptures using the same access-pattern criteria; split only where it improves loading, maintainability, or update isolation.
 - [x] **CONTENT-01F — Content authoring and validation:** Canonical shared mantra IDs, manifest references, source-preservation rules, and Pooja-specific context ownership are documented below.
 - [x] **CONTENT-01G — Regression verification:** User confirmed the Pooja pilot and the shared Ganesha, Subrahmanya, and Ayyappa Ashtottara reader checks on device. Quantitative cold/repeat load-time benchmarking remains unrecorded; broader cache refresh verification remains part of CONTENT-01C.
@@ -170,3 +170,14 @@ The workstream is complete when:
 - Updated `styles.css?v=20261225-2` and `app.js?v=20261225-1`; aligned the service-worker core resources and advanced the shell cache from `tattva-shell-v162` to `tattva-shell-v163`.
 - Static validation: app.js and service-worker.js parse successfully; the shared entrance animation is absent; the Daily Wisdom button receives the active passage ID and is handled by the eager app shell; index and service-worker asset versions match.
 - **Device verification pending:** Confirm the one-time back-navigation blink is gone across Bhajans, Pooja Vidhanam, and Scriptures, and confirm Daily Wisdom opens the correct current passage on first use and after the Scripture reader has already been opened.
+
+
+## 4I. Branded full-screen content loading state (25-Dec-2026)
+
+- [x] Added a shared full-screen loading surface for genuine asynchronous content waits. It uses the existing `assets/tattva-app-icon.png` directly; the source icon pixels, Om/lotus artwork, proportions, and asset are unchanged.
+- The loader uses a restrained breathing treatment around the original app icon, a small spinner, and a midnight-blue background in Dark Mode. Light Mode uses the existing TATTVA light surface. Reduced-motion preferences disable the animations.
+- A 140 ms reveal threshold prevents a loading-screen flash for in-memory and fast service-worker cache hits. A shared task counter keeps the screen visible until concurrent content requests finish and always dismisses it on success or failure.
+- Integrated tracking with first-use Scripture runtime and Scripture JSON loading, Pooja index loading, Daily Mantra groups, shared mantra files/index, and Bhajan module imports. Existing inline error/retry messages remain in place on failure; navigation targets and devotional content are unchanged.
+- Updated `app.js?v=20261225-2`, `styles.css?v=20261225-3`, and service-worker cache to `tattva-shell-v164`; aligned the service-worker core asset paths. The existing app icon was already in the service-worker optional resource list.
+- Static validation: JavaScript syntax, loader integration points, theme classes, and index/service-worker version alignment checked before device verification.
+- **Device verification pending:** Test cold first access and repeat cached access for Scriptures, Pooja, Bhajans, Daily Mantras, and shared mantra content; verify the homepage is never exposed beneath the loader, and confirm the loader dismisses on both successful and failed requests.
