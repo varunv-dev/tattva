@@ -2692,3 +2692,37 @@ body.dark .font-size-control-symbol{background:var(--surface);color:var(--gold)}
 @media(max-width:360px){
  .mantra-reader-controls.font-size-control button{min-width:64px;gap:6px;padding:0 7px}
 }
+
+
+/* Branded full-screen loader for genuine content and module waits. */
+.tattva-loading-screen{
+  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+  background:#EDF1F4;
+  animation:tattva-loading-appear .18s ease-out both;
+}
+.tattva-loading-screen[hidden]{display:none}
+.tattva-loading-content{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;
+  transform:translateY(-5px);
+}
+.tattva-loading-icon{
+  display:block;width:112px;height:112px;object-fit:cover;border-radius:24px;
+  box-shadow:0 0 0 1px rgba(183,153,95,.24),0 14px 42px rgba(16,28,24,.16);
+  animation:tattva-icon-breathe 2.8s ease-in-out infinite;
+}
+.tattva-loading-wordmark{
+  color:#536157;font-size:9px;font-weight:700;letter-spacing:2.8px;line-height:1;
+}
+.tattva-loading-spinner{
+  display:block;width:22px;height:22px;border:2px solid rgba(151,124,72,.22);
+  border-top-color:#a88a52;border-radius:50%;animation:tattva-loading-spin .85s linear infinite;
+}
+body.dark .tattva-loading-screen{background:#111b31}
+body.dark .tattva-loading-wordmark{color:#d8c7a2}
+body.dark .tattva-loading-spinner{border-color:rgba(216,199,162,.22);border-top-color:#d8c7a2}
+@keyframes tattva-loading-appear{from{opacity:0}to{opacity:1}}
+@keyframes tattva-icon-breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 1px rgba(183,153,95,.24),0 14px 42px rgba(16,28,24,.16)}50%{transform:scale(1.025);box-shadow:0 0 0 1px rgba(183,153,95,.36),0 16px 48px rgba(16,28,24,.22)}}
+@keyframes tattva-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .tattva-loading-screen,.tattva-loading-icon,.tattva-loading-spinner{animation:none}
+}
