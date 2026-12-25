@@ -195,4 +195,4 @@ The workstream is complete when:
 - [x] Reduced only the five primary home section headings—Today's Panchangam, Today's Sankalpam, Continue Your Sadhana, Explore by Intention, and Explore TATTVA—from 24px to 21px.
 - The change is scoped to those five home section headings. Other headings, body text, spacing, section content, and interactions are unchanged.
 - Updated the stylesheet URL to `styles.css?v=20261225-4`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v165` to `tattva-shell-v166`.
-- Static source verification pending completion below; device verification pending: confirm the five headings look balanced in Light and Dark Modes and that unrelated headings retain their previous size.
+- Static source checks passed: all five scoped selectors set 21px, the existing general home-heading rule remains 24px for other headings, and `index.html`/service-worker stylesheet paths plus shell cache version align. Device verification pending: confirm the five headings look balanced in Light and Dark Modes and that unrelated headings retain their previous size.
