@@ -2833,27 +2833,22 @@ body.dark .topbar{background:var(--bg)}
 @media(min-width:700px){.temple-profile-heading-copy h1{font-size:30px}.temple-profile-section>p{font-size:14px}.temple-reading-section p{font-size:14px}}
 
 
-/* Unified temple headers: keep Back at the left and the title beside it. */
-.temple-profile-heading,
-.temple-reading-heading{
-  display:flex;align-items:center;gap:10px;min-width:0;width:100%;
+/* Temple titles sit inside TATTVA's shared Puja Vidhanam reader header. */
+.inner-page .temple-profile-heading,
+.inner-page .temple-reading-heading{
+  display:flex;align-items:center;justify-content:flex-start;gap:0!important;
+  box-sizing:border-box;width:100%;min-width:0;margin:0 0 10px!important;padding:0;
 }
-.temple-profile-heading{padding:3px 0 14px;margin-bottom:2px}
-.temple-profile-heading>.back-link,
-.temple-reading-heading>.back-link{
-  display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;
-  flex:0 0 auto;align-self:center;white-space:nowrap;
-  margin:0;padding:5px 0;color:var(--green);font-size:10px;line-height:1.2;
+.inner-page .temple-profile-heading-copy,
+.inner-page .temple-reading-heading .temple-reading-title{
+  flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;
+  border:0!important;text-align:left;
 }
-.temple-profile-heading>.back-link span,
-.temple-reading-heading>.back-link span{font-size:18px;line-height:1}
-.temple-profile-heading-copy,
-.temple-reading-heading-copy{flex:1 1 0;min-width:0}
-.temple-profile-heading-copy h1,
-.temple-reading-heading-copy h1{overflow-wrap:anywhere;word-break:normal}
-.temple-profile-heading>.temple-info{flex:0 0 28px;align-self:center}
-.temple-profile-heading>.temple-info>summary{width:28px;height:28px}
-.temple-reading-heading{padding:3px 0 14px;margin-bottom:0}
-.temple-reading-heading-copy .eyebrow{font-size:9px;line-height:1.35;letter-spacing:.08em;color:var(--muted);margin:0 0 3px}
-.temple-reading-heading-copy h1{font-family:var(--font-display);font-size:clamp(21px,5.4vw,27px);font-weight:500;line-height:1.2;letter-spacing:-.25px;color:var(--ink);margin:0}
-@media(max-width:360px){.temple-profile-heading,.temple-reading-heading{gap:8px}.temple-profile-heading>.back-link,.temple-reading-heading>.back-link{font-size:9px;gap:4px}.temple-reading-heading-copy h1{font-size:21px}}
+.inner-page .temple-profile-heading-copy h1,
+.inner-page .temple-reading-heading .temple-reading-title h1{
+  margin:0!important;line-height:1.3;text-align:left;overflow-wrap:anywhere;
+}
+.inner-page .temple-profile-heading-copy p{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--muted)}
+.inner-page .temple-reading-heading .temple-reading-title .eyebrow{margin:0 0 2px;text-align:left}
+.inner-page .temple-profile-heading>.temple-info{flex:0 0 28px;margin-left:8px}
+.inner-page .temple-profile-heading>.temple-info>summary{width:28px;height:28px}
