@@ -2804,3 +2804,30 @@ body.dark .topbar{background:var(--bg)}
 .temple-sources li{font-size:12px;line-height:1.6}
 .temple-sources a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:700px){.temple-profile-hero img{max-height:390px}.temple-profile-hero-placeholder{max-height:390px}.temple-profile-title h1{font-size:32px}.temple-reading-section p,.temple-profile-section>p{font-size:15px}}
+
+/* Temple profile refinement: aligned heading, deity-first content and quiet bordered sections */
+.temple-profile-heading{display:flex;align-items:center;gap:11px;min-width:0;padding:3px 0 14px;margin-bottom:2px}
+.temple-profile-heading>.back-link{flex:0 0 auto;align-self:flex-start;margin:0;white-space:nowrap}
+.temple-profile-heading-copy{flex:1;min-width:0}
+.temple-profile-heading-copy h1{font-family:var(--font-display);font-size:clamp(20px,5.2vw,27px);font-weight:500;line-height:1.2;letter-spacing:-.3px;color:var(--ink);margin:0 0 4px}
+.temple-profile-heading-copy p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}
+.temple-profile-heading>.temple-info{flex:0 0 28px}
+.temple-profile-heading>.temple-info>summary{width:28px;height:28px}
+.temple-profile-hero{margin:0 0 13px;border:0;border-radius:14px;overflow:hidden;background:var(--surface)}
+.temple-profile-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.temple-profile-content{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:2px 0 24px}
+.temple-profile-section{padding:14px 15px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.025)}
+.temple-profile-section-heading{margin-bottom:8px}
+.temple-profile-section-heading h2{font-size:16px;font-weight:600;letter-spacing:.05px}
+.temple-profile-section>p{font-size:13px;line-height:1.75}
+.temple-profile-section .temple-deity-name{font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.45;color:var(--ink);margin:0}
+.temple-profile-section .temple-deity-detail{font-size:12px;line-height:1.6;color:var(--muted);margin:3px 0 0}
+.temple-reading-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);font-size:15px;font-weight:600}
+.temple-reading-card+.temple-reading-card{margin-top:0}
+.temple-reading-section{margin:10px 0 0;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.temple-reading-section h2{font-size:17px;font-weight:600;margin-bottom:9px}
+.temple-reading-section p{font-size:13px;line-height:1.85}
+.temple-reading-content{padding-bottom:24px}
+.temple-reading-title{padding:5px 0 14px;margin-bottom:0;border-bottom:0}
+.temple-sources{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+@media(min-width:700px){.temple-profile-heading-copy h1{font-size:30px}.temple-profile-section>p{font-size:14px}.temple-reading-section p{font-size:14px}}
