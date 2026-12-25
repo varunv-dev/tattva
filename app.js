@@ -79,13 +79,22 @@ function hideTattvaLoadingScreen(){
   if(screen)screen.hidden=true;
 }
 function finishTattvaStartup(){
-  // The main stylesheet is non-blocking so the branded splash can paint immediately.
-  // Keep it visible until the app styles and initial route are both ready.
+  // Keep the branded splash visible until the app styles, initial route and icon are ready.
   const finishAfterStyles=()=>{
-    window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
-      tattvaStartupReady=true;
-      if(!tattvaLoadingTasks)hideTattvaLoadingScreen();
-    }));
+    const icon=document.querySelector('#tattvaLoadingScreen .tattva-loading-icon');
+    const iconLoaded=icon
+      ? (icon.complete?Promise.resolve():new Promise(resolve=>{
+          icon.addEventListener('load',resolve,{once:true});
+          icon.addEventListener('error',resolve,{once:true});
+        }))
+      : Promise.resolve();
+    iconLoaded
+      .then(()=>icon?.decode?.().catch(()=>{}))
+      .then(()=>new Promise(resolve=>window.requestAnimationFrame(()=>window.requestAnimationFrame(resolve))))
+      .then(()=>{
+        tattvaStartupReady=true;
+        if(!tattvaLoadingTasks)hideTattvaLoadingScreen();
+      });
   };
   if(document.documentElement.classList.contains('tattva-styles-ready')){
     finishAfterStyles();
@@ -131,8 +140,13 @@ function setContentFontSize(value){
   localStorage.setItem(CONTENT_FONT_SIZE_KEY,safeValue);
   applyContentFontSize(document.body);
 }
+let contentFontSizeStylesReady=document.documentElement.classList.contains('tattva-styles-ready');
+document.addEventListener('tattva-styles-ready',()=>{
+  contentFontSizeStylesReady=true;
+  applyContentFontSize(document.body);
+},{once:true});
 function applyContentFontSize(root=document.body){
-  if(!root)return;
+  if(!root||!contentFontSizeStylesReady)return;
   const scale=CONTENT_FONT_SCALES[getContentFontSize()];
   const textNodes=Array.from(root.querySelectorAll('*')).filter(node=>
     !node.closest('h1') &&
@@ -2264,6 +2278,7 @@ document.addEventListener('change', event => {
 
 function applyTheme(theme) {
   const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
   document.body.classList.toggle('dark', isDark);
   const toggle = document.getElementById('themeToggle');
   const glyph = toggle?.querySelector('.theme-glyph');
