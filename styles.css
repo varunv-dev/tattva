@@ -2321,11 +2321,9 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
   font-weight:300!important;line-height:1!important;appearance:none;-webkit-appearance:none;
 }
 .inner-page .pooja-reader-heading>.pooja-reader-back span{font:inherit!important;color:inherit!important}
+/* Keep reader back controls inside the page's normal content inset. */
 .inner-page .mantra-reader-heading,
-.inner-page .pooja-reader-heading{margin-left:-21px!important;width:calc(100% + 21px)}
-@media(min-width:700px){
-  .inner-page .mantra-reader-heading,.inner-page .pooja-reader-heading{margin-left:-30px!important;width:calc(100% + 30px)}
-}
+.inner-page .pooja-reader-heading{margin-left:0!important;width:100%!important}
 .mantra-reader-controls{display:flex;flex:none;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;padding:2px 0}
 .mantra-reader-controls button{width:32px;height:30px}
 .mantra-reader-scroll,.pooja-section-page .pooja-reader-scroll{
@@ -2671,16 +2669,16 @@ body.dark .topbar{background:var(--bg)}
 .inner-page .pooja-reader-heading>.pooja-reader-back{
   box-sizing:border-box!important;
   display:inline-flex!important;
-  flex:0 0 28px!important;
+  flex:0 0 40px!important;
   align-items:center!important;
   justify-content:flex-start!important;
-  width:28px!important;
-  min-width:28px!important;
-  max-width:28px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
   height:44px!important;
   min-height:44px!important;
   max-height:44px!important;
-  margin:0 5px 0 0!important;
+  margin:0 6px 0 0!important;
   padding:0!important;
   border:0!important;
   border-radius:0!important;
@@ -2699,12 +2697,18 @@ body.dark .topbar{background:var(--bg)}
 }
 .pooja-reader-back>span,
 .mantra-reader-back>span{
-  display:inline!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
   margin:0!important;
   padding:0!important;
-  color:inherit!important;
-  font:inherit!important;
+  color:var(--gold)!important;
+  font-family:Georgia,serif!important;
+  font-size:32px!important;
+  font-weight:300!important;
   line-height:1!important;
+  visibility:visible!important;
+  opacity:1!important;
 }
 .pooja-reader-back>svg,
 .mantra-reader-back>svg{display:none!important}
