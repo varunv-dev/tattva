@@ -2669,16 +2669,16 @@ body.dark .topbar{background:var(--bg)}
 .inner-page .pooja-reader-heading>.pooja-reader-back{
   box-sizing:border-box!important;
   display:inline-flex!important;
-  flex:0 0 40px!important;
+  flex:0 0 28px!important;
   align-items:center!important;
   justify-content:flex-start!important;
-  width:40px!important;
-  min-width:40px!important;
-  max-width:40px!important;
+  width:28px!important;
+  min-width:28px!important;
+  max-width:28px!important;
   height:44px!important;
   min-height:44px!important;
   max-height:44px!important;
-  margin:0 6px 0 0!important;
+  margin:0 2px 0 0!important;
   padding:0!important;
   border:0!important;
   border-radius:0!important;
