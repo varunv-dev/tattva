@@ -2726,3 +2726,10 @@ body.dark .tattva-loading-spinner{border-color:rgba(216,199,162,.22);border-top-
 @media(prefers-reduced-motion:reduce){
   .tattva-loading-screen,.tattva-loading-icon,.tattva-loading-spinner{animation:none}
 }
+
+/* Keep the five primary home section headings visually compact. */
+#home .daily-panchanga .section-heading h2,
+#home .home-sankalpam .section-heading h2,
+#home .home-sadhana-progress .section-heading h2,
+#home .home-intentions .section-heading h2,
+#home .library-teaser .section-heading h2{font-size:21px;line-height:1.2}
