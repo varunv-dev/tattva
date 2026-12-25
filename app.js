@@ -1623,7 +1623,14 @@ function loadBhajanSource(collectionId) {
   const collection = bhajanCollections[collectionId];
   if (!collection) return Promise.reject(new Error('Unknown bhajan collection'));
   if (!bhajanDataCache.has(collectionId)) {
-    bhajanDataCache.set(collectionId, import('./data/bhajans/' + collection.module + '.js').then(module => module.default));
+    const request = import('./data/bhajans/' + collection.module + '.js')
+      .then(module => module.default)
+      .catch(error => {
+        // Keep successful imports cached, but allow a later route entry to retry failures.
+        if (bhajanDataCache.get(collectionId) === request) bhajanDataCache.delete(collectionId);
+        throw error;
+      });
+    bhajanDataCache.set(collectionId, request);
   }
   return bhajanDataCache.get(collectionId);
 }
