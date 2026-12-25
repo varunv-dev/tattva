@@ -2733,3 +2733,7 @@ body.dark .tattva-loading-spinner{border-color:rgba(216,199,162,.22);border-top-
 #home .home-sadhana-progress .section-heading h2,
 #home .home-intentions .section-heading h2,
 #home .library-teaser .section-heading h2{font-size:21px;line-height:1.2}
+
+
+/* Keep the dark-mode app header on the exact same canvas surface as the home screen. */
+body.dark .topbar{background:var(--bg)}

@@ -79,11 +79,19 @@ function hideTattvaLoadingScreen(){
   if(screen)screen.hidden=true;
 }
 function finishTattvaStartup(){
-  // Let the first real app view reach a paint before dismissing the cold-start splash.
-  window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
-    tattvaStartupReady=true;
-    if(!tattvaLoadingTasks)hideTattvaLoadingScreen();
-  }));
+  // The main stylesheet is non-blocking so the branded splash can paint immediately.
+  // Keep it visible until the app styles and initial route are both ready.
+  const finishAfterStyles=()=>{
+    window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
+      tattvaStartupReady=true;
+      if(!tattvaLoadingTasks)hideTattvaLoadingScreen();
+    }));
+  };
+  if(document.documentElement.classList.contains('tattva-styles-ready')){
+    finishAfterStyles();
+  }else{
+    document.addEventListener('tattva-styles-ready',finishAfterStyles,{once:true});
+  }
 }
 function trackTattvaLoading(task){
   const promise=Promise.resolve(task);

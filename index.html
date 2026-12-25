@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#EDF1F4">
   <style>
     html,body{min-height:100%;margin:0;background:#EDF1F4}
-    body.dark{background:#111b31}
+    body.dark{background:#151F2C}
     #tattvaLoadingScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#EDF1F4;color:#233047}
     #tattvaLoadingScreen[hidden]{display:none}
     body.dark #tattvaLoadingScreen{background:#111b31;color:#d8c28a}
@@ -29,10 +29,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261225-5">
+  <link rel="preload" href="styles.css?v=20261225-6" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
+  <noscript><link rel="stylesheet" href="styles.css?v=20261225-6"></noscript>
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
+  <div id="tattvaLoadingScreen" class="tattva-loading-screen" role="status" aria-label="Loading TATTVA">
+    <div class="tattva-loading-content">
+      <img class="tattva-loading-icon" fetchpriority="high" src="./assets/tattva-app-icon.png" alt="" aria-hidden="true">
+      <span class="tattva-loading-wordmark" aria-hidden="true">TATTVA</span>
+      <span class="tattva-loading-spinner" aria-hidden="true"></span>
+    </div>
+  </div>
   <script>
     try {
       const saved = localStorage.getItem('tattva-theme');
@@ -40,13 +48,6 @@
       if (saved ? saved === 'dark' : legacy === 'true') document.body.classList.add('dark');
     } catch (_) {}
   </script>
-  <div id="tattvaLoadingScreen" class="tattva-loading-screen" role="status" aria-label="Loading TATTVA">
-    <div class="tattva-loading-content">
-      <img class="tattva-loading-icon" src="./assets/tattva-app-icon.png" alt="" aria-hidden="true">
-      <span class="tattva-loading-wordmark" aria-hidden="true">TATTVA</span>
-      <span class="tattva-loading-spinner" aria-hidden="true"></span>
-    </div>
-  </div>
   <section class="language-onboarding" id="languageOnboarding" aria-labelledby="languageOnboardingTitle" hidden>
     <div class="language-onboarding-brand"><span class="language-onboarding-om" aria-hidden="true">ॐ</span><span>TATTVA</span></div>
     <div class="language-onboarding-content">
@@ -224,6 +225,6 @@
   <script src="language.js?v=20261222-7"></script>
   <script src="data/scriptures/shared-passages.js?v=20261224-1"></script>
   <script src="data/scriptures/loader.js?v=20261224-1"></script>
-  <script src="app.js?v=20261225-4"></script>
+  <script src="app.js?v=20261225-5"></script>
 </body>
 </html>
