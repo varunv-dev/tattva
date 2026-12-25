@@ -8,19 +8,31 @@
     try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
   </script>
   <meta name="theme-color" content="#EDF1F4">
+  <script>
+    // Apply the saved theme before the first document paint to avoid a light flash in dark mode.
+    try {
+      const savedTheme = localStorage.getItem('tattva-theme');
+      const legacyTheme = localStorage.getItem('tattva-dark');
+      if (savedTheme ? savedTheme === 'dark' : legacyTheme === 'true') {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#151F2C');
+      }
+    } catch (_) {}
+  </script>
+  <link rel="preload" as="image" href="./assets/tattva-app-icon.png" fetchpriority="high">
   <style>
-    html,body{min-height:100%;margin:0;background:#EDF1F4}
-    body.dark{background:#151F2C}
-    #tattvaLoadingScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#EDF1F4;color:#233047}
+    html,body{min-height:100%;margin:0;background:#f5f1e8}
+    html.dark,html.dark body,body.dark{background:#101c18}
+    #tattvaLoadingScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#f5f1e8;color:#24352e}
     #tattvaLoadingScreen[hidden]{display:none}
-    body.dark #tattvaLoadingScreen{background:#111b31;color:#d8c28a}
-    #tattvaLoadingScreen .tattva-loading-content{display:flex;flex-direction:column;align-items:center;gap:17px}
-    #tattvaLoadingScreen .tattva-loading-icon{display:block;width:112px;height:112px;object-fit:contain;animation:tattva-startup-breathe 2.8s ease-in-out infinite}
-    #tattvaLoadingScreen .tattva-loading-wordmark{font:600 13px/1.2 sans-serif;letter-spacing:5px;color:inherit}
-    #tattvaLoadingScreen .tattva-loading-spinner{width:17px;height:17px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:tattva-startup-spin .85s linear infinite}
-    @keyframes tattva-startup-spin{to{transform:rotate(360deg)}}
-    @keyframes tattva-startup-breathe{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.035);opacity:1}}
-    @media(prefers-reduced-motion:reduce){#tattvaLoadingScreen .tattva-loading-icon,#tattvaLoadingScreen .tattva-loading-spinner{animation:none}}
+    html.dark #tattvaLoadingScreen,body.dark #tattvaLoadingScreen{background:#101c18;color:#d8c28a}
+    #tattvaLoadingScreen .tattva-loading-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:15px}
+    #tattvaLoadingScreen .tattva-loading-content:before{content:"";position:absolute;z-index:0;top:50px;left:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(185,154,91,.22) 0%,rgba(185,154,91,.10) 38%,rgba(185,154,91,0) 72%);animation:tattva-startup-halo 3.2s ease-in-out infinite}
+    #tattvaLoadingScreen .tattva-loading-icon{position:relative;z-index:1;display:block;width:108px;height:108px;object-fit:contain;animation:tattva-startup-breathe 3.2s ease-in-out infinite}
+    #tattvaLoadingScreen .tattva-loading-wordmark{position:relative;z-index:1;font:600 12px/1.2 sans-serif;letter-spacing:5px;color:inherit}
+    @keyframes tattva-startup-breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.035);opacity:1}}
+    @keyframes tattva-startup-halo{0%,100%{opacity:.58;scale:.92}50%{opacity:1;scale:1.08}}
+    @media(prefers-reduced-motion:reduce){#tattvaLoadingScreen .tattva-loading-icon,#tattvaLoadingScreen .tattva-loading-content:before{animation:none}}
   </style>
   <meta name="description" content="TATTVA — a sacred space for devotion, prayer and spiritual wisdom.">
   <link rel="manifest" href="manifest.webmanifest">
@@ -36,9 +48,8 @@
 <body>
   <div id="tattvaLoadingScreen" class="tattva-loading-screen" role="status" aria-label="Loading TATTVA">
     <div class="tattva-loading-content">
-      <img class="tattva-loading-icon" fetchpriority="high" src="./assets/tattva-app-icon.png" alt="" aria-hidden="true">
+      <img class="tattva-loading-icon" fetchpriority="high" decoding="async" src="./assets/tattva-app-icon.png" alt="" aria-hidden="true">
       <span class="tattva-loading-wordmark" aria-hidden="true">TATTVA</span>
-      <span class="tattva-loading-spinner" aria-hidden="true"></span>
     </div>
   </div>
   <script>
@@ -225,6 +236,6 @@
   <script src="language.js?v=20261222-7"></script>
   <script src="data/scriptures/shared-passages.js?v=20261224-1"></script>
   <script src="data/scriptures/loader.js?v=20261224-1"></script>
-  <script src="app.js?v=20261225-5"></script>
+  <script src="app.js?v=20261225-6"></script>
 </body>
 </html>
