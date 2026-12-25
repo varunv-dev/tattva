@@ -67,6 +67,35 @@ function readSavedItems() {
 
 const saved = readSavedItems();
 const main = document.querySelector('main');
+
+// One shared loading screen for real asynchronous content waits. The short delay
+// prevents a flash when content is already in memory or the service-worker cache.
+let tattvaLoadingTasks=0;
+let tattvaLoadingTimer=null;
+function trackTattvaLoading(task){
+  const promise=Promise.resolve(task);
+  tattvaLoadingTasks++;
+  if(tattvaLoadingTasks===1){
+    tattvaLoadingTimer=window.setTimeout(()=>{
+      if(!tattvaLoadingTasks)return;
+      const screen=document.getElementById('tattvaLoadingScreen');
+      if(screen)screen.hidden=false;
+    },140);
+  }
+  let finished=false;
+  return promise.finally(()=>{
+    if(finished)return;
+    finished=true;
+    tattvaLoadingTasks=Math.max(0,tattvaLoadingTasks-1);
+    if(!tattvaLoadingTasks){
+      if(tattvaLoadingTimer!==null)window.clearTimeout(tattvaLoadingTimer);
+      tattvaLoadingTimer=null;
+      const screen=document.getElementById('tattvaLoadingScreen');
+      if(screen)screen.hidden=true;
+    }
+  });
+}
+window.TattvaLoading={track:trackTattvaLoading};
 const CONTENT_LANGUAGE_KEY = window.TattvaLanguage.STORAGE_KEY;
 function getContentLanguage(){return window.TattvaLanguage.getLanguage();}
 function setContentLanguage(language){return window.TattvaLanguage.setLanguage(language);}
@@ -1380,23 +1409,23 @@ let sharedMantraIndexPromise=null;
 const sharedMantraPromises=new Map();
 function loadSharedMantraIndex(){
  if(!sharedMantraIndexPromise){
-  sharedMantraIndexPromise=fetch('./data/mantras/index.json')
-   .then(response=>{if(!response.ok)throw new Error('Unable to load shared mantra index');return response.json();})
-   .catch(error=>{sharedMantraIndexPromise=null;throw error;});
+  sharedMantraIndexPromise=window.TattvaLoading.track(fetch('./data/mantras/index.json')
+    .then(response=>{if(!response.ok)throw new Error('Unable to load shared mantra index');return response.json();})
+    .catch(error=>{sharedMantraIndexPromise=null;throw error;}));
  }
  return sharedMantraIndexPromise;
 }
 function loadSharedMantra(id,path){
  if(!sharedMantraPromises.has(id)){
-  const request=fetch(path)
-   .then(response=>{if(!response.ok)throw new Error('Unable to load shared mantra: '+id);return response.text();})
-   .then(markup=>{
-    const template=document.createElement('template');template.innerHTML=markup;
-    const mantra=template.content.querySelector('pre.mantra');
-    if(!mantra)throw new Error('Shared mantra markup is invalid: '+id);
-    return mantra.cloneNode(true);
-   })
-   .catch(error=>{sharedMantraPromises.delete(id);throw error;});
+  const request=window.TattvaLoading.track(fetch(path)
+    .then(response=>{if(!response.ok)throw new Error('Unable to load shared mantra: '+id);return response.text();})
+    .then(markup=>{
+     const template=document.createElement('template');template.innerHTML=markup;
+     const mantra=template.content.querySelector('pre.mantra');
+     if(!mantra)throw new Error('Shared mantra markup is invalid: '+id);
+     return mantra.cloneNode(true);
+    })
+    .catch(error=>{sharedMantraPromises.delete(id);throw error;}));
   sharedMantraPromises.set(id,request);
  }
  return sharedMantraPromises.get(id).then(node=>node.cloneNode(true));
@@ -1553,8 +1582,10 @@ async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
  try{
-  const response=await fetch('./data/pooja-sections/'+encodeURIComponent(id)+'.html');if(!response.ok)throw new Error('Unable to load pooja section');
-  const html=await response.text();if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
+  const html=await window.TattvaLoading.track(fetch('./data/pooja-sections/'+encodeURIComponent(id)+'.html').then(response=>{
+   if(!response.ok)throw new Error('Unable to load pooja section');
+   return response.text();
+  }));if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;
   const template=document.createElement('template');template.innerHTML=html;
   const section=template.content.querySelector('section.section#'+CSS.escape(id));
   const reader=document.getElementById('poojaSectionReader');if(!section||!reader)throw new Error('Pooja section not found');
@@ -1591,14 +1622,14 @@ function loadDailyMantraGroup(group) {
   const path = dailyMantraGroupFiles[group];
   if (!path) return Promise.reject(new Error('Unknown mantra group'));
   if (!dailyMantraGroupCache.has(group)) {
-    dailyMantraGroupCache.set(group, fetch(path)
+    dailyMantraGroupCache.set(group, window.TattvaLoading.track(fetch(path)
       .then(response => { if (!response.ok) throw new Error('Unable to load mantra group: ' + group); return response.text(); })
       .then(html => {
         const container = document.createElement('div');
         container.innerHTML = html;
         return container;
       })
-      .catch(error => { dailyMantraGroupCache.delete(group); throw error; }));
+      .catch(error => { dailyMantraGroupCache.delete(group); throw error; })));
   }
   return dailyMantraGroupCache.get(group);
 }
@@ -1625,13 +1656,13 @@ function loadBhajanSource(collectionId) {
   const collection = bhajanCollections[collectionId];
   if (!collection) return Promise.reject(new Error('Unknown bhajan collection'));
   if (!bhajanDataCache.has(collectionId)) {
-    const request = import('./data/bhajans/' + collection.module + '.js')
+    const request = window.TattvaLoading.track(import('./data/bhajans/' + collection.module + '.js')
       .then(module => module.default)
       .catch(error => {
         // Keep successful imports cached, but allow a later route entry to retry failures.
         if (bhajanDataCache.get(collectionId) === request) bhajanDataCache.delete(collectionId);
         throw error;
-      });
+      }));
     bhajanDataCache.set(collectionId, request);
   }
   return bhajanDataCache.get(collectionId);
@@ -1810,7 +1841,7 @@ function renderItem(id, categoryKey) {
       <div id="poojaHandbook" class="pooja-handbook"><p class="page-note">పూజా విధానం లోడ్ అవుతోంది…</p></div>
     </section>`;
 
-  fetch('./data/ayyappa-pooja-index.json')
+  window.TattvaLoading.track(fetch('./data/ayyappa-pooja-index.json')
     .then(response => {
       if (!response.ok) throw new Error('Unable to load pooja index');
       return response.json();
@@ -1824,7 +1855,7 @@ function renderItem(id, categoryKey) {
     .catch(() => {
       const target = document.getElementById('poojaHandbook');
       if (target) target.innerHTML = '<p class="page-note">పూజా విధానం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
-    });
+    }));
 }
 function fallbackParentHash(hash) {
   const parts = (hash || '#home').replace(/^#/, '').split('/');
@@ -1929,7 +1960,7 @@ function loadScriptureRuntime(){
   };
   document.body.appendChild(script);
  });
- return scriptureRuntimePromise;
+ return window.TattvaLoading.track(scriptureRuntimePromise);
 }
 function navigate(hash, push = true) {
   if (isScriptureRouteHash(hash) && !scriptureRuntimeLoaded) {
