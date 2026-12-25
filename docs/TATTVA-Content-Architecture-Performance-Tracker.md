@@ -143,3 +143,12 @@ The workstream is complete when:
 - The six modules remain optional service-worker install resources. This means the app imports only the selected collection at runtime, while successful service-worker installation can still download all six for offline availability. This trade-off is intentional and documented; no cache policy change was made.
 - **Follow-up observation:** `loadBhajanSource()` retains a rejected dynamic-import promise in its cache. The displayed retry state may therefore not recover within the same session after an import failure. Record a small cache-eviction-on-rejection fix as a separate loader-resilience task; it does not require a content architecture change.
 - No devotional content, application code, asset versions, service-worker behavior, or UI was changed for CONTENT-02D. Device-level loading/offline verification remains part of the broader content performance workstream.
+
+## 4F. Bhajan loader resilience fix
+
+- [x] **Rejected-import cache eviction:** Updated `loadBhajanSource()` so a failed dynamic import removes its own cached promise from `bhajanDataCache`. Re-entering the Bhajan collection can therefore initiate a fresh import instead of receiving the same permanently rejected promise.
+- The rejection is still propagated to the existing reader error state. Successful imports remain cached for the current session.
+- Added an identity guard before deleting the cache entry, preventing an older failed request from clearing a newer request for the same collection.
+- No retry button, reader layout, lyrics, collection IDs, or devotional content was changed. The existing error message still invites the user to retry by leaving and reopening the collection.
+- Updated the app asset reference to `app.js?v=20261224-6` and aligned the service worker core resource. Advanced the shell cache from `tattva-shell-v160` to `tattva-shell-v161`.
+- Static source review confirms the failure path now evicts only its own promise and the success path retains the resolved promise. Device/network-failure simulation has not been performed; verify a failed collection load followed by a successful retry when practical.
