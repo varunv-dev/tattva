@@ -21,11 +21,11 @@
   </script>
   <link rel="preload" as="image" href="./assets/tattva-app-icon.png" fetchpriority="high">
   <style>
-    html,body{min-height:100%;margin:0;background:#f5f1e8}
-    html.dark,html.dark body,body.dark{background:#101c18}
-    #tattvaLoadingScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#f5f1e8;color:#24352e}
+    html,body{min-height:100%;margin:0;background:#EDF1F4}
+    html.dark,html.dark body,body.dark{background:#151F2C}
+    #tattvaLoadingScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#EDF1F4;color:#233047}
     #tattvaLoadingScreen[hidden]{display:none}
-    html.dark #tattvaLoadingScreen,body.dark #tattvaLoadingScreen{background:#101c18;color:#d8c28a}
+    html.dark #tattvaLoadingScreen,body.dark #tattvaLoadingScreen{background:#151F2C;color:#d8c28a}
     #tattvaLoadingScreen .tattva-loading-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:15px}
     #tattvaLoadingScreen .tattva-loading-content:before{content:"";position:absolute;z-index:0;top:50px;left:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(185,154,91,.22) 0%,rgba(185,154,91,.10) 38%,rgba(185,154,91,0) 72%);animation:tattva-startup-halo 3.2s ease-in-out infinite}
     #tattvaLoadingScreen .tattva-loading-icon{position:relative;z-index:1;display:block;width:108px;height:108px;object-fit:contain;animation:tattva-startup-breathe 3.2s ease-in-out infinite}
