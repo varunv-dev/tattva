@@ -181,3 +181,11 @@ The workstream is complete when:
 - Updated `app.js?v=20261225-2`, `styles.css?v=20261225-3`, and service-worker cache to `tattva-shell-v164`; aligned the service-worker core asset paths. The existing app icon was already in the service-worker optional resource list.
 - Static source checks: confirmed the shared helper, all targeted loader integrations, the exact manifest app-icon path, Light/Dark theme selectors, reduced-motion handling, and index/service-worker asset and cache-version alignment. Runtime JavaScript parsing and device behavior remain to be verified in the deployed PWA.
 - **Device verification pending:** Test cold first access and repeat cached access for Scriptures, Pooja, Bhajans, Daily Mantras, and shared mantra content; verify the homepage is never exposed beneath the loader, and confirm the loader dismisses on both successful and failed requests.
+
+
+## 4J. Home screen section order refinement (25-Dec-2026)
+
+- [x] Reordered the existing home sections after Today's Panchangam to: Today's Sankalpam → Continue Your Sadhana → Explore by Intention → Explore TATTVA.
+- Only the three existing section blocks were moved in `index.html`. Their markup, IDs, copy, controls, styles, and behavior were preserved.
+- Bumped the service-worker shell cache version so the updated home document is picked up on the next app update.
+- Device verification pending: confirm the visual order and that all three sections retain their existing interactions and responsive layout.
