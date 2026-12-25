@@ -355,3 +355,28 @@ The Scripture reader is no longer a parser-blocking script included in `index.ht
 ### Scope and remaining work
 
 CONTENT-02C-4 is complete by static and mocked-loader validation. The complete user journey still requires device regression: cold-start Scripture deep links, category entry, Home Daily Wisdom links, back/forward navigation, language switching, bookmarks, first-use online loading, and offline repeat access after the runtime and data have been cached. No deployment or iPhone visual test is claimed.
+
+## 13. CONTENT-02C-5 — Static regression and cache review (25-Dec-2026)
+
+The source-level close-out review passed. The review re-parsed the extracted JSON records, checked stable passage IDs and canonical Gita references, inspected the runtime/data loading paths, checked the service-worker pre-cache and cache-first boundaries, and ran JavaScript syntax checks for the app, Scripture runtime, Scripture data loader and service worker.
+
+### Confirmed source-level results
+
+- Six collection records and 18 Bhagavad Gita chapter-title records are present in the index.
+- Shared library references contain 8 topics, 8 glossary records and 4 story summaries.
+- Collection files contain 4 selected Gita passages, all 47 Chapter 1 verses and 2 selected Upanishad passages.
+- The Scripture runtime is not an eager script in index.html and is not part of the service-worker install pre-cache. The app loads it on the first matching Scripture route.
+- The small Scripture index and library-reference files are optional install resources. Collection and chapter files are not pre-cached and are cached on first successful access through the /data/scriptures/ cache-first route.
+- The data loader reuses in-flight/cached promises and clears failed requests to permit retry. Existing bookmark/progress storage keys and route-staleness protection remain in the reader source.
+- JavaScript syntax checks passed for app.js, scriptures.js, data/scriptures/loader.js and service-worker.js.
+- Reader source size is 51,146 characters against the 121,226-character pre-extraction baseline, approximately 58% smaller. This does not establish a measured startup-time improvement.
+
+### Integration note
+
+The current lazy-loaded reader retains the established compatibility wrappers around the app's navigation and rendering functions. The proposal's possible explicit TattvaScriptures.init() boundary was not added as part of this migration; replacing the wrappers would be a separate integration refactor and is not required to complete the data extraction and lazy-loading objective.
+
+### Remaining device verification
+
+The following still require the user's deployed PWA/device check: cold-start Scripture deep links, normal category entry, Home Daily Wisdom links, browser back/forward, Telugu/English/Hybrid switching, bookmark and progress persistence, first-use online fetches, repeat access, offline access to previously opened content, and service-worker update/cache refresh. No iPhone, live browser, deployment or offline-device test is claimed by this source review.
+
+**CONTENT-02C-5 status:** Source-level regression and cache review complete; real-device verification remains pending.
