@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261225-2">
+  <link rel="stylesheet" href="styles.css?v=20261225-3">
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -26,6 +26,13 @@
       if (saved ? saved === 'dark' : legacy === 'true') document.body.classList.add('dark');
     } catch (_) {}
   </script>
+  <div id="tattvaLoadingScreen" class="tattva-loading-screen" hidden role="status" aria-label="Loading TATTVA content">
+    <div class="tattva-loading-content">
+      <img class="tattva-loading-icon" src="./assets/tattva-app-icon.png" alt="" aria-hidden="true">
+      <span class="tattva-loading-wordmark" aria-hidden="true">TATTVA</span>
+      <span class="tattva-loading-spinner" aria-hidden="true"></span>
+    </div>
+  </div>
   <section class="language-onboarding" id="languageOnboarding" aria-labelledby="languageOnboardingTitle" hidden>
     <div class="language-onboarding-brand"><span class="language-onboarding-om" aria-hidden="true">ॐ</span><span>TATTVA</span></div>
     <div class="language-onboarding-content">
@@ -201,6 +208,6 @@
   <script src="language.js?v=20261222-7"></script>
   <script src="data/scriptures/shared-passages.js?v=20261224-1"></script>
   <script src="data/scriptures/loader.js?v=20261224-1"></script>
-  <script src="app.js?v=20261225-1"></script>
+  <script src="app.js?v=20261225-2"></script>
 </body>
 </html>
