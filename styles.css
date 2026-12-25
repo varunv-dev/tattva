@@ -2737,3 +2737,6 @@ body.dark .tattva-loading-spinner{border-color:rgba(216,199,162,.22);border-top-
 
 /* Keep the dark-mode app header on the exact same canvas surface as the home screen. */
 body.dark .topbar{background:var(--bg)}
+
+/* Devalayaalu */
+.temple-subheading{padding-top:8px;padding-bottom:10px}.temple-subheading h2,.temple-profile-section h2{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--ink);margin:0 0 6px}.temple-subheading p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.temple-collection-card{width:100%;text-align:left;color:var(--ink);cursor:pointer}.temple-profile-content{display:grid;gap:0}.temple-profile-section{padding:16px 0;border-bottom:1px solid var(--line)}.temple-profile-section h2{font-size:19px;margin-bottom:8px}.temple-profile-section p{font-size:14px;line-height:1.85;color:var(--ink);margin:0}.temple-location{font-size:12px!important;line-height:1.7!important;color:var(--muted)!important}.temple-editorial-note{font-size:11px;line-height:1.7;color:var(--muted);padding:14px 0 4px}

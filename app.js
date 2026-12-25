@@ -675,6 +675,9 @@ function renderHome() {
   initHomeDevotionalCarousel();
 }
 
+function renderDevalayaalu(){currentRoute={type:'temple-home'};setNavigation('library');const cs=window.TattvaTemples.collections;const rows=cs.map(c=>'<button class="library-category-card temple-collection-card" type="button" data-temple-collection="'+c.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+c.title+'</strong><small>'+c.subtitle+'</small><em>'+(c.templeIds.length?c.templeIds.length+' temples':'Collection being curated')+'</em></span><span class="entry-arrow">›</span></button>').join('');main.innerHTML='<section class="inner-page library-page temple-page"><div class="page-intro"><p class="eyebrow">LIBRARY · SACRED PLACES</p><h1>Devalayaalu</h1><p>Explore sacred temples, their histories, traditions and spiritual significance.</p></div><div class="page-intro temple-subheading"><h2>Prakhyata Devalayaalu</h2><p>Collections arranged by tradition and region.</p></div><div class="library-category-list">'+rows+'</div></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
+function renderTempleCollection(id){const c=window.TattvaTemples.collections.find(x=>x.id===id);if(!c)return renderDevalayaalu();currentRoute={type:'temple-collection',id};setNavigation('library');const rows=c.templeIds.map(id=>({id,t:window.TattvaTemples.temples[id]})).filter(x=>x.t).map(x=>'<button class="library-category-card temple-collection-card" type="button" data-temple-open="'+x.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+x.t.title+'</strong><small>'+x.t.location+'</small></span><span class="entry-arrow">›</span></button>').join('');main.innerHTML='<section class="inner-page library-page temple-page"><div class="page-intro"><p class="eyebrow">PRAKHYATA DEVALAYAALU</p><h1>'+c.title+'</h1><p>'+c.subtitle+'</p></div>'+(rows?'<div class="library-category-list">'+rows+'</div>':'<p class="page-note">This collection is being researched and curated. Entries will be added after names, regional groupings and references have been cross-checked.</p>')+'</section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
+function renderTempleProfile(id){const t=window.TattvaTemples.temples[id];if(!t)return renderDevalayaalu();currentRoute={type:'temple-profile',id};setNavigation('library');const sec=(h,p)=>'<section class="temple-profile-section"><h2>'+h+'</h2><p>'+p+'</p></section>';main.innerHTML='<article class="inner-page temple-page temple-profile"><header class="page-intro"><p class="eyebrow">PRAKHYATA DEVALAYAALU</p><h1>'+t.title+'</h1><p class="temple-location">⌖ '+t.location+'</p></header><div class="temple-profile-content">'+sec('Presiding Deity',t.deity)+sec('History & Origin',t.history)+sec('Sthala Purana · Traditional Account',t.legend)+sec('Spiritual Significance',t.significance)+'<p class="temple-editorial-note">Traditional accounts are presented as sacred traditions and kept distinct from historical statements. Temple information is curated for TATTVA and cross-checked against reliable references.</p></div></article>';window.TattvaLanguage.applyInterfaceTranslations(main);}
 function renderLibrary() {
   currentRoute = {type:'library'};
   const cards = Object.entries(categories).map(([key,category]) => `
@@ -694,7 +697,7 @@ function renderLibrary() {
           </details>
         </div>
       </div>
-      <div class="library-category-list">${cards}</div>
+      <div class="library-category-list"><button class="library-category-card" type="button" data-open-devalayaalu><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>Devalayaalu</strong><small>Sacred temples, histories and traditions.</small><em>Prakhyata Devalayaalu</em></span><span class="entry-arrow">›</span></button>${cards}</div>
     </section>`;
   setNavigation('library');
   window.TattvaLanguage.applyInterfaceTranslations(main);
@@ -1894,6 +1897,9 @@ function renderItem(id, categoryKey) {
 function fallbackParentHash(hash) {
   const parts = (hash || '#home').replace(/^#/, '').split('/');
   if (parts[0] === 'library') return '#home';
+  if (parts[0] === 'devalayaalu') return '#library';
+  if (parts[0] === 'temple-collection') return '#devalayaalu';
+  if (parts[0] === 'temple') { const c=window.TattvaTemples.collections.find(x=>x.templeIds.includes(parts[1])); return c?'#temple-collection/'+c.id:'#devalayaalu'; }
   if (parts[0] === 'category') return '#library';
   if (parts[0] === 'item') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
@@ -2040,6 +2046,9 @@ function navigate(hash, push = true) {
   if (parts[0] === 'mantra-read') return renderMantraReader(parts[1]);
   if (parts[0] === 'bhajan-list') return renderBhajanList(parts[1]);
   if (parts[0] === 'bhajan-read') return renderBhajanReader(parts[1], Number(parts[2]));
+  if (parts[0] === 'devalayaalu') return renderDevalayaalu();
+  if (parts[0] === 'temple-collection') return renderTempleCollection(parts[1]);
+  if (parts[0] === 'temple') return renderTempleProfile(parts[1]);
   if (parts[0] === 'category') return renderCategory(parts[1]);
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
@@ -2121,7 +2130,10 @@ document.addEventListener('click', event => {
   const sadhanaOpen=event.target.closest('[data-sadhana-open]');if(sadhanaOpen&&!event.target.closest('[data-sadhana-toggle]')){sadhanaManageMode=false;sadhanaManageSelected.clear();navigate('#sadhana-read/'+sadhanaOpen.dataset.sadhanaOpen);return;}
   const sadhanaToggle=event.target.closest('[data-sadhana-toggle]');if(sadhanaToggle){toggleSadhanaPractice(sadhanaToggle.dataset.sadhanaToggle);return;}
   const sadhanaDone=event.target.closest('[data-sadhana-done]');if(sadhanaDone){const state=getSadhanaProgress(),today=sadhanaTodayKey(),done=new Set(state.date===today?state.done||[]:[]);if(sadhanaDone.checked)done.add(sadhanaDone.dataset.sadhanaDone);else done.delete(sadhanaDone.dataset.sadhanaDone);localStorage.setItem(SADHANA_PROGRESS_KEY,JSON.stringify({date:today,done:[...done]}));renderMySadhana();return;}
-  const libraryCategory = event.target.closest('[data-library-category]');
+  if(event.target.closest('[data-open-devalayaalu]')){navigate('#devalayaalu');return;}
+   const templeCollection=event.target.closest('[data-temple-collection]');if(templeCollection){navigate('#temple-collection/'+templeCollection.dataset.templeCollection);return;}
+   const templeOpen=event.target.closest('[data-temple-open]');if(templeOpen){navigate('#temple/'+templeOpen.dataset.templeOpen);return;}
+   const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
   const poojaCheck=event.target.closest('[data-pooja-check]');
