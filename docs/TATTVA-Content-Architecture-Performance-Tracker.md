@@ -210,3 +210,12 @@ The workstream is complete when:
 - The existing expand/collapse control, month navigation, date selection, and Today action are preserved; expanding the calendar remains available whenever users need to change dates.
 - Updated the app script URL to `app.js?v=20261225-3`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v167` to `tattva-shell-v168`.
 - Static source verification pending; device verification pending: confirm the calendar starts closed, expands/collapses correctly, and date selection refreshes Panchangam details in Light and Dark Modes.
+
+
+## 4N. Cold-start branded splash and first-paint correction (25-Dec-2026)
+
+- [x] Made the existing TATTVA loading surface visible from the initial HTML rather than waiting for the external stylesheet and app JavaScript. Added minimal critical head styles for the light/dark page background and branded splash, so the browser has a non-white first-paint surface while the full stylesheet and app initialize.
+- Reused the existing app icon and wordmark treatment; no image asset or devotional content changed. The splash respects the saved Dark Mode preference through the existing early body-class script and honors reduced-motion preferences.
+- Added a startup-ready gate to the shared loading helper. The initial splash is dismissed after the first app navigation has had two animation frames to render, but remains visible if startup content requests are still active. The existing 140 ms threshold for later content loads is retained, including concurrent-task and failure cleanup behavior.
+- Updated `app.js?v=20261225-4`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v168` to `tattva-shell-v169`.
+- Static source checks: exact startup markup/helper integration and index/service-worker asset/cache alignment reviewed. Browser runtime parsing, cold-start timing, and Light/Dark Mode device verification remain pending; no numeric startup improvement is claimed.
