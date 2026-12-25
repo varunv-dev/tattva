@@ -189,3 +189,10 @@ The workstream is complete when:
 - Only the three existing section blocks were moved in `index.html`. Their markup, IDs, copy, controls, styles, and behavior were preserved.
 - Bumped the service-worker shell cache version so the updated home document is picked up on the next app update.
 - Device verification pending: confirm the visual order and that all three sections retain their existing interactions and responsive layout.
+
+## 4K. Home screen section heading size refinement (25-Dec-2026)
+
+- [x] Reduced only the five primary home section headings—Today's Panchangam, Today's Sankalpam, Continue Your Sadhana, Explore by Intention, and Explore TATTVA—from 24px to 21px.
+- The change is scoped to those five home section headings. Other headings, body text, spacing, section content, and interactions are unchanged.
+- Updated the stylesheet URL to `styles.css?v=20261225-4`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v165` to `tattva-shell-v166`.
+- Static source verification pending completion below; device verification pending: confirm the five headings look balanced in Light and Dark Modes and that unrelated headings retain their previous size.
