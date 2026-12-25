@@ -72,6 +72,19 @@ const main = document.querySelector('main');
 // prevents a flash when content is already in memory or the service-worker cache.
 let tattvaLoadingTasks=0;
 let tattvaLoadingTimer=null;
+let tattvaStartupReady=false;
+function hideTattvaLoadingScreen(){
+  if(tattvaLoadingTasks)return;
+  const screen=document.getElementById('tattvaLoadingScreen');
+  if(screen)screen.hidden=true;
+}
+function finishTattvaStartup(){
+  // Let the first real app view reach a paint before dismissing the cold-start splash.
+  window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
+    tattvaStartupReady=true;
+    if(!tattvaLoadingTasks)hideTattvaLoadingScreen();
+  }));
+}
 function trackTattvaLoading(task){
   const promise=Promise.resolve(task);
   tattvaLoadingTasks++;
@@ -90,8 +103,7 @@ function trackTattvaLoading(task){
     if(!tattvaLoadingTasks){
       if(tattvaLoadingTimer!==null)window.clearTimeout(tattvaLoadingTimer);
       tattvaLoadingTimer=null;
-      const screen=document.getElementById('tattvaLoadingScreen');
-      if(screen)screen.hidden=true;
+      if(tattvaStartupReady)hideTattvaLoadingScreen();
     }
   });
 }
@@ -2297,6 +2309,7 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('popstate', () => navigate(window.location.hash || '#home', false));
 navigate(window.location.hash || '#home', false);
+finishTattvaStartup();
 
 if ('serviceWorker' in navigator) {
   let refreshingForWorker = false;
