@@ -154,3 +154,37 @@ The comparison of full mantra blocks in the Daily Mantra source against the Pooj
 The next best implementation is **CONTENT-02A: canonicalize the four Bhagavad Gita passages shared by Home Daily Wisdom and the Scripture library**, followed by **CONTENT-02B: split Daily Mantras into three grouped sources**.
 
 The Scripture architecture redesign should be planned separately before coding. Bhajans and Pooja sections should remain in their current structures for now.
+
+## 7. CONTENT-02D — Bhajan architecture review (25-Dec-2026)
+
+### Current implementation verified
+
+The six existing deity-wise modules remain a suitable content boundary:
+
+| Module | Song records | Source characters |
+|---|---:|---:|
+| `data/bhajans/ayyappa.js` | 10 | 16,897 |
+| `data/bhajans/shiva.js` | 2 | 2,517 |
+| `data/bhajans/ganesh.js` | 2 | 2,566 |
+| `data/bhajans/subramanya.js` | 2 | 5,617 |
+| `data/bhajans/ammavari.js` | 2 | 2,828 |
+| `data/bhajans/rama.js` | 1 | 1,591 |
+
+Source checks confirmed 19 song records, 19 unique existing IDs, one title and one template-literal lyrics field per song, and a default export from each module. The existing authoring comments explicitly describe adding song objects to the group array and keeping stanza breaks in the template literal.
+
+The app maps each collection ID to one deity module and uses a dynamic `import()` when its list or reader is opened. A per-collection in-memory promise cache avoids repeated imports in the same app session. The reader uses the array index for its current route and renders lyrics with `textContent`, preserving literal lyric text and line breaks without treating it as HTML.
+
+### Architecture decision
+
+**Retain the six deity-wise modules. Do not split into one file per song and do not combine all deity collections into one bundle.** The current groups are small, have clear ownership, and match the way users browse them. Ayyappa is the largest group at ten songs and 16,897 source characters; this alone does not justify further fragmentation. Revisit only if the collection grows materially or real device measurements show a loading problem.
+
+Keep the current stable song IDs and Telugu lyrics exactly as authored. In particular, the existing Ayyappa ID `ayyapp10` is non-sequential in spelling but is already a stable identifier; do not silently rename it as part of a structural cleanup.
+
+### Two implementation observations (not blockers to retaining the architecture)
+
+1. **Install-time versus route-time loading:** The six deity files are listed in the service worker's optional install resources. Runtime JavaScript imports only the selected deity module, but a successful service-worker installation may still download all six files to provide offline availability. This is a deliberate offline-readiness trade-off, not full network-lazy delivery on installation. Keep this policy for now unless install data cost becomes a measured concern; do not remove offline support merely to claim lazy loading.
+2. **Rejected import promise is retained:** `loadBhajanSource()` stores the dynamic-import promise in `bhajanDataCache` but does not clear the entry if the import rejects. The UI displays a retry message, but a subsequent attempt in the same session can receive the same rejected promise. A small follow-up should evict the cached promise on rejection so retry genuinely works. This is a loader resilience fix, not a reason to change the content format or module boundaries.
+
+### CONTENT-02D conclusion
+
+Architecture review complete. Retain the six deity-wise ES modules, current song object/template-literal convention, stable IDs, and current reader presentation. No devotional lyrics, application code, asset versions, or service-worker behavior were changed in this review. The import-retry observation is recorded as a narrowly scoped follow-up; it can be fixed separately without restructuring the catalogue.
