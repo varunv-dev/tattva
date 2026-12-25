@@ -152,3 +152,11 @@ The workstream is complete when:
 - No retry button, reader layout, lyrics, collection IDs, or devotional content was changed. The existing error message still invites the user to retry by leaving and reopening the collection.
 - Updated the app asset reference to `app.js?v=20261224-6` and aligned the service worker core resource. Advanced the shell cache from `tattva-shell-v160` to `tattva-shell-v161`.
 - Static source review confirms the failure path now evicts only its own promise and the success path retains the resolved promise. Device/network-failure simulation has not been performed; verify a failed collection load followed by a successful retry when practical.
+
+## 4G. Bhajan lyrics scrolling regression fix
+
+- [x] **Individual lyrics reader vertical scrolling:** Source audit found that the Bhajan reader reuses the shared `.mantra-reading-page` shell, whose `height:100dvh` and `overflow:hidden` layout also constrains `.mantra-reader-content`. The Bhajan lyrics content had no dedicated scrollable region, so long lyrics were clipped on mobile.
+- Updated only the Bhajan reader content container to allow vertical scrolling with `overflow-y:auto`, preserve horizontal clipping, enable iOS momentum scrolling, and contain overscroll. The header, invocation, text-size controls, and lyrics scroll together as one page.
+- No changes to Mantra/Stotram readers, Bhajan content, reader controls, or navigation.
+- Updated the stylesheet URL to `styles.css?v=20261225-1`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v161` to `tattva-shell-v162`.
+- Source-level verification only; confirm on iPhone by opening a long Bhajan and scrolling from the top to the final stanza.
