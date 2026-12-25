@@ -196,3 +196,10 @@ The workstream is complete when:
 - The change is scoped to those five home section headings. Other headings, body text, spacing, section content, and interactions are unchanged.
 - Updated the stylesheet URL to `styles.css?v=20261225-4`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v165` to `tattva-shell-v166`.
 - Static source checks passed: all five scoped selectors set 21px, the existing general home-heading rule remains 24px for other headings, and `index.html`/service-worker stylesheet paths plus shell cache version align. Device verification pending: confirm the five headings look balanced in Light and Dark Modes and that unrelated headings retain their previous size.
+
+## 4L. Today's Sankalpam heading placement consistency (25-Dec-2026)
+
+- [x] Moved the existing Today's Sankalpam heading and Om symbol above the bordered Sankalpam content card, matching the visual hierarchy used by the other home sections.
+- Preserved the heading ID, localized title target, Telugu and English Sankalpam text, and their IDs. Only the heading/card structure and corresponding scoped styles changed.
+- Updated the stylesheet URL to `styles.css?v=20261225-5`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v166` to `tattva-shell-v167`.
+- Device verification pending: confirm the heading sits outside the card and aligns with neighboring section headings in Light and Dark Modes.
