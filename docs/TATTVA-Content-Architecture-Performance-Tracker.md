@@ -144,3 +144,14 @@ The workstream is complete when:
 - Scripture reader runtime is dynamically loaded only when a Scripture route is entered. Non-Scripture startup no longer downloads or evaluates `scriptures.js`.
 - The small loader and landing metadata remain in the shell/pre-cache; selected collection/chapter JSON and the reader runtime are cached after first successful access.
 - The project is ready for CONTENT-02C-5 regression, cache and close-out checks. No live deployment, iPhone test, or offline-device test has been performed by the assistant.
+
+### CONTENT-02C-5 — Static regression and cache review (25-Dec-2026)
+
+- [x] **Source-level regression review:** Re-checked the Scripture route detector and first-use runtime loader, collection/chapter data loader, route-staleness guard, retained bookmark/progress keys, language-change navigation hook, and the service-worker cache paths.
+- [x] **Data contract checks:** Parsed all five extracted JSON files. Confirmed 6 collection records, 18 Gita chapter titles, 8 topics, 8 glossary entries, 4 story records, 4 selected Gita passages, all 47 Chapter 1 verses, and 2 selected Upanishad passages. Selected passage IDs are unique, and all four selected Gita IDs resolve to the canonical shared-passage source.
+- [x] **Runtime/cache policy checks:** Confirmed the Scripture reader is absent from the eager index.html script list and service-worker install pre-cache; the dynamic runtime URL is present in the app loader. The small index/reference JSON files are optional install resources, while collection/chapter JSON remains first-use cached under the /data/scriptures/ cache-first route.
+- [x] **Loader and syntax checks:** Confirmed in-flight promise reuse and retry after failed JSON fetches. JavaScript syntax checks passed for app.js, scriptures.js, data/scriptures/loader.js, and service-worker.js.
+- The Scripture reader source remains 51,146 characters versus the 121,226-character baseline (approximately 58% smaller). This is a source-size comparison, not a measured startup-time benchmark.
+- Integration remains compatible with the existing reader wrappers around navigate, renderCategory, and renderItem; the explicit TattvaScriptures.init() interface described as a possible future boundary has not been introduced in this migration, to avoid a second integration rewrite during the data/loading migration.
+- **Not yet verified:** cold-start and in-app deep-link journeys on an actual iPhone, browser back/forward, language switching in the live PWA, bookmarks/progress persistence after the refactor, first-use online loading, repeat/offline access, deployment cache refresh, and visual behavior. These remain user-device regression checks; no live browser, iPhone, deployment, or offline test is claimed.
+- Main remains untouched. Current development HEAD before this documentation close-out: fcf46469cc60ea659e5afada99b13a9a041b7ca9.
