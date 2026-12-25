@@ -2740,3 +2740,34 @@ body.dark .topbar{background:var(--bg)}
 
 /* Devalayaalu */
 .temple-subheading{padding-top:8px;padding-bottom:10px}.temple-subheading h2,.temple-profile-section h2{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--ink);margin:0 0 6px}.temple-subheading p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.temple-collection-card{width:100%;text-align:left;color:var(--ink);cursor:pointer}.temple-profile-content{display:grid;gap:0}.temple-profile-section{padding:16px 0;border-bottom:1px solid var(--line)}.temple-profile-section h2{font-size:19px;margin-bottom:8px}.temple-profile-section p{font-size:14px;line-height:1.85;color:var(--ink);margin:0}.temple-location{font-size:12px!important;line-height:1.7!important;color:var(--muted)!important}.temple-editorial-note{font-size:11px;line-height:1.7;color:var(--muted);padding:14px 0 4px}
+
+/* Devalayaalu page hierarchy and compact temple information controls */
+.temple-page .page-intro{padding-top:8px;padding-bottom:12px}
+.temple-page .temple-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+.temple-page .temple-heading-copy{flex:1;min-width:0}
+.temple-page .temple-heading-copy .eyebrow{margin:0 0 5px;font-size:10px;letter-spacing:.11em}
+.temple-page .temple-heading-copy h1{font-size:clamp(23px,5.8vw,29px);line-height:1.2;letter-spacing:-.35px;margin:0 0 5px}
+.temple-page .temple-heading-copy>p:last-child{font-size:12px;line-height:1.55;color:var(--muted);margin:0;max-width:100%}
+.temple-info{position:relative;flex:0 0 30px;margin:0}
+.temple-info>summary{list-style:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;color:var(--muted);font-size:15px;cursor:pointer}
+.temple-info>summary::-webkit-details-marker{display:none}
+.temple-info[open]>summary{color:var(--gold);border-color:var(--gold)}
+.temple-info-content{position:absolute;z-index:5;right:0;top:36px;width:min(280px,78vw);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:12px;line-height:1.65;color:var(--ink)}
+.temple-collections-section{margin-top:8px}
+.temple-section-heading,.temple-profile-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.temple-section-heading{padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.temple-section-heading>div{min-width:0}
+.temple-section-heading h2{font-family:var(--font-display);font-size:20px;font-weight:500;line-height:1.3;margin:0 0 3px;color:var(--ink)}
+.temple-section-heading p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+.temple-section-heading .temple-info,.temple-profile-section-heading .temple-info{flex:0 0 28px}
+.temple-section-heading .temple-info>summary,.temple-profile-section-heading .temple-info>summary{width:28px;height:28px}
+.temple-profile-section{padding:14px 0;border-bottom:1px solid var(--line)}
+.temple-profile-section-heading{margin-bottom:7px}
+.temple-profile-section-heading h2{font-family:var(--font-display);font-size:16px;font-weight:500;line-height:1.35;color:var(--ink);margin:0}
+.temple-profile-section p{font-size:14px;line-height:1.8;color:var(--ink);margin:0}
+.temple-profile-content{display:grid;gap:0}
+.temple-empty-state{padding:18px 0;border-top:1px solid var(--line)}
+.temple-empty-state h2{font-family:var(--font-display);font-size:17px;font-weight:500;margin:0 0 6px}
+.temple-empty-state p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.temple-editorial-note{font-size:11px;line-height:1.7;color:var(--muted);padding:14px 0 4px}
+@media(min-width:700px){.temple-page .temple-heading-copy h1{font-size:29px}}
