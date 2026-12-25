@@ -27,7 +27,7 @@ temples:{
 'tirumala-venkateswara':{
 title:'Tirumala Venkateswara Temple',shortAddress:'Tirumala, Tirupati, Andhra Pradesh',location:'Sri Venkateswara Temple, Tirumala, Tirupati district, Andhra Pradesh, India. The shrine stands on Venkatadri, the seventh of the Seshachalam hills, beside Swami Pushkarini.',
 deity:'Lord Venkateswara — also revered as Srinivasa, Balaji and Venkatachalapati.',
-image:'https://upload.wikimedia.org/wikipedia/commons/d/d9/Tirumala_Venkateswara_temple_entrance_09062015.JPG',imageCredit:'Photograph: Nikhil B · Wikimedia Commons · CC BY-SA',imageLicense:S.imageLicense,
+image:'https://upload.wikimedia.org/wikipedia/commons/d/d9/Tirumala_Venkateswara_temple_entrance_09062015.JPG',imageCredit:'Photograph: Nikhil B · Wikimedia Commons · CC BY-SA 4.0',imageLicense:S.imageLicense,
 history:[
 {heading:'A long history, not a single foundation date',body:'The antiquity of worship at Venkatadri is deep, but the exact date when the present stone temple was first established is not known. The sacred hill appears in early Tamil literary memory as Vengadam, while the Alvar poet-saints later praise the Lord of the hill in their devotional hymns. These references establish the place’s early religious importance; they do not by themselves establish the date of every surviving temple structure.'},
 {heading:'The inscription of Samavai — 966 CE',body:'One of the clearest early records of organised temple worship is the inscription associated with the Pallava princess Samavai (also called Kadavan Perundevi), dated to 966 CE. It records her gift of a silver processional image, ornaments, land and endowments for offerings and festivals. This inscription provides concrete evidence for the temple’s ritual life, wealth, patronage and festival organisation in the tenth century.'},
@@ -46,7 +46,7 @@ sources:[['TTD — Temple History',S.ttd],['TTD — History of Tirupati (religio
 },
 'bhu-varaha-tirumala':{
 title:'Sri Bhu Varaha Swamy Temple',shortAddress:'Tirumala, beside Swami Pushkarini, Andhra Pradesh',location:'Sri Bhu Varaha Swamy Temple, on the north-western side of Swami Pushkarini, north of the Sri Venkateswara Temple, Tirumala, Tirupati district, Andhra Pradesh, India.',
-deity:'Sri Bhu Varaha Swamy — the Varaha form of Lord Vishnu, with Bhudevi.',
+deity:'Sri Bhu Varaha Swamy — the Varaha form of Lord Vishnu, with Bhudevi.',image:'https://upload.wikimedia.org/wikipedia/commons/3/32/VarahaSwamyTemple.JPG',imageCredit:'Photograph: Raji.srinivas · Wikimedia Commons · Public domain',imageLicense:'https://commons.wikimedia.org/wiki/File:VarahaSwamyTemple.JPG',
 history:[
 {heading:'The shrine beside Swami Pushkarini',body:'The Bhu Varaha shrine stands beside the sacred temple tank, Swami Pushkarini, to the north of the main Venkateswara shrine. Its location is integral to Tirumala’s sacred layout: the Varaha shrine and the Venkateswara temple are understood together in ritual practice and in the traditional account of the hill.'},
 {heading:'Historical evidence and its limits',body:'The temple is an established part of the Tirumala complex and is maintained within the TTD temple system. TTD historical material notes that inscriptions do not securely establish the shrine’s existence before 1380 CE. The shrine’s traditional antiquity is much greater in sacred memory, while surviving epigraphical evidence provides a more limited historical horizon.'},
@@ -62,7 +62,7 @@ sources:[['TTD — Bhu Varaha Temple Legend',S.varaha],['TTD — History of Tiru
 },
 'govindaraja-tirupati':{
 title:'Sri Govindaraja Swamy Temple',shortAddress:'Tirupati, Andhra Pradesh',location:'Sri Govindaraja Swamy Temple, central Tirupati, near Tirupati Railway Station, Tirupati district, Andhra Pradesh, India.',
-deity:'Lord Govindaraja Swamy — Lord Vishnu in the reclining Anantashayana form.',
+deity:'Lord Govindaraja Swamy — Lord Vishnu in the reclining Anantashayana form.',image:'https://upload.wikimedia.org/wikipedia/commons/8/85/Sri_Govinda_Raja_Swamy_Temple_in_Tirupati.jpg',imageCredit:'Photograph: eclicks_by_bunny · Wikimedia Commons · CC BY-SA 4.0',imageLicense:'https://commons.wikimedia.org/wiki/File:Sri_Govinda_Raja_Swamy_Temple_in_Tirupati.jpg',
 history:[
 {heading:'The temple and the growth of Tirupati town',body:'The Govindaraja Swamy Temple is among the oldest and largest temple complexes in Tirupati. The Tirupati District administration describes the present temple as a twelfth-century foundation, consecrated in 1130 CE by Sri Ramanujacharya. The settlement that grew around the shrine became a centre of worship, residence, trade and service for pilgrims travelling to the hill temple.'},
 {heading:'Ramanuja and Sri Vaishnava tradition',body:'The temple is closely associated with Ramanujacharya, whose influence shaped worship and religious organisation across the region. TTD historical publications describe his role in establishing the Govindaraja shrine and organising a settlement around it. The temple belongs to the history of Sri Vaishnava institutions and pilgrimage networks in the Tirupati region.'},
@@ -79,7 +79,7 @@ sources:[['Tirupati District — Religious Tourism',S.district],['TTD — Histor
 },
 'kalyana-venkateswara':{
 title:'Sri Kalyana Venkateswara Swamy Temple',shortAddress:'Srinivasa Mangapuram, near Tirupati, Andhra Pradesh',location:'Sri Kalyana Venkateswara Swamy Temple, Srinivasa Mangapuram, approximately 12 km west of Tirupati, Tirupati district, Andhra Pradesh, India.',
-deity:'Lord Kalyana Venkateswara Swamy — the auspicious form of Lord Venkateswara associated with the divine marriage.',
+deity:'Lord Kalyana Venkateswara Swamy — the auspicious form of Lord Venkateswara associated with the divine marriage.',image:'https://upload.wikimedia.org/wikipedia/commons/f/f5/Kalyana_Venkateshwara_Swamy_Temple_View.jpg',imageCredit:'Photograph: Ramya Srivastav · Wikimedia Commons · CC BY-SA 4.0',imageLicense:'https://commons.wikimedia.org/wiki/File:Kalyana_Venkateshwara_Swamy_Temple_View.jpg',
 history:[
 {heading:'An ancient shrine with a documented revival',body:'The temple at Srinivasa Mangapuram is recognised as an ancient shrine and is protected as a monument by the Archaeological Survey of India. TTD records that it has maintained the temple since 1967 and that regular utsavams and rituals under its administration began in 1981. These modern administrative dates should be distinguished from the older sacred history of the site.'},
 {heading:'The 1510 inscription',body:'TTD reports an inscription dated 22 March 1510 on the right door-jamb of the temple entrance. It records the renovation and restoration of worship (jeernoddharana) associated with Chinna Tirumalacharyulu, grandson of the saint-poet Tallapaka Annamacharya. This inscription provides a firm historical reference for the shrine’s restoration in the Vijayanagara period.'},
@@ -96,7 +96,7 @@ sources:[['TTD — Temples at Tirumala / Kalyana Venkateswara',S.kalyana],['TTD 
 },
 'prasanna-venkateswara':{
 title:'Sri Prasanna Venkateswara Swamy Temple',shortAddress:'Appalayagunta, Tirupati district, Andhra Pradesh',location:'Sri Prasanna Venkateswara Swamy Temple, Appalayagunta, near Puttur, Tirupati district, Andhra Pradesh, India; approximately 16 km from Tirupati.',
-deity:'Lord Prasanna Venkateswara — the gracious form of Venkateswara shown in Abhaya Hasta, the gesture of reassurance.',
+deity:'Lord Prasanna Venkateswara — the gracious form of Venkateswara shown in Abhaya Hasta, the gesture of reassurance.',image:'https://upload.wikimedia.org/wikipedia/commons/3/30/Appalayagunta_Tirupathi_2024.jpg',imageCredit:'Photograph: Muralikrishna m · Wikimedia Commons · CC0 1.0',imageLicense:'https://commons.wikimedia.org/wiki/File:Appalayagunta_Tirupathi_2024.jpg',
 history:[
 {heading:'A temple with a thirteenth-century record',body:'TTD’s temple account identifies the shrine as having been constructed in 1232 CE by Venkata Perumalaraju Brahmadeva Maharaj of Karvetinagaram. This dated construction reference is more useful historically than repeating broad claims of an unspecified age.'},
 {heading:'Patronage and temple complex',body:'The temple’s development is associated with the rulers of Karvetinagaram. The complex includes shrines for Goddess Padmavati and Andal (Goda Devi), while a shrine to Anjaneya stands outside. TTD records that the temple was brought under its administration in 1988 and that worship follows the Vaikhanasa Agama tradition.'},
@@ -112,7 +112,7 @@ sources:[['TTD — Sri Prasanna Venkateswara Swamy Temple',S.prasanna],['TTD —
 },
 'kapileswara':{
 title:'Sri Kapileswara Swamy Temple',shortAddress:'Kapila Theertham, Tirupati, Andhra Pradesh',location:'Sri Kapileswara Swamy Temple, Kapila Theertham, at the foothills of the Seshachalam range, Tirupati, Tirupati district, Andhra Pradesh, India.',
-deity:'Lord Shiva as Kapileswara — worshipped as a self-manifested (Svayambhu) Shiva Linga in the temple tradition.',
+deity:'Lord Shiva as Kapileswara — worshipped as a self-manifested (Svayambhu) Shiva Linga in the temple tradition.',image:'https://upload.wikimedia.org/wikipedia/commons/f/ff/Kapila_theertham.jpg',imageCredit:'Photograph: Srilakshmi1991 · Wikimedia Commons · CC BY 4.0',imageLicense:'https://commons.wikimedia.org/wiki/File:Kapila_theertham.jpg',
 history:[
 {heading:'A Shaiva shrine at the foot of the hills',body:'Kapileswara Swamy Temple stands where a mountain stream descends from the Seshachalam hills into the temple tank known as Kapila Theertham. The natural setting of rock face, waterfall, water body and shrine is central to the identity of this pilgrimage place. The Tirupati District administration identifies it as a prominent Shaiva temple and sacred water site.'},
 {heading:'Inscriptions and patronage',body:'TTD’s published account records references to the greatness of Kapileswara in inscriptions associated with the Chola ruler Kulothunga and identifies the earliest inscriptions at the temple as belonging to the tenth century. The shrine received development and patronage across different periods, including Pallava and Vijayanagara rule and the later administration of the Tirumala Mahants.'},
@@ -128,7 +128,7 @@ sources:[['TTD — Kapileswara Swamy Temple history',S.tirupati],['Tirupati Dist
 },
 'srikalahasti':{
 title:'Srikalahasti Temple',shortAddress:'Srikalahasti, Tirupati district, Andhra Pradesh',location:'Sri Kalahasteeswara Temple, Srikalahasti town, on the banks of the Swarnamukhi River, Tirupati district, Andhra Pradesh, India; approximately 36 km from Tirupati.',
-deity:'Lord Shiva as Sri Kalahasteeswara — worshipped as the Vayu Linga, representing the element of air.',
+deity:'Lord Shiva as Sri Kalahasteeswara — worshipped as the Vayu Linga, representing the element of air.',image:'https://upload.wikimedia.org/wikipedia/commons/d/da/SrikalahastiGaligopuram.jpg',imageCredit:'Photograph: Ravichandra · Wikimedia Commons · CC BY-SA 3.0',imageLicense:'https://commons.wikimedia.org/wiki/File:SrikalahastiGaligopuram.jpg',
 history:[
 {heading:'An ancient Shaiva centre',body:'Srikalahasti is an important Shaiva pilgrimage centre of Andhra Pradesh and is traditionally counted among the Pancha Bhoota Sthalams. Government of India tourism material describes an early inner shrine and later phases of construction, while the visible complex reflects several centuries of additions and renovation.'},
 {heading:'Chola contributions',body:'The main temple structure and its development are associated with Chola patronage. The eleventh-century Chola period is especially important in the temple’s architectural history, and inscriptions and sculptural features preserve traces of royal support and religious life.'},
@@ -145,7 +145,7 @@ sources:[['Incredible India — Srikalahasti Temple',S.srikalahasti],['Tirupati 
 },
 'varasiddhi-vinayaka':{
 title:'Sri Varasidhi Vinayaka Swamy Temple',shortAddress:'Kanipakam, Chittoor district, Andhra Pradesh',location:'Sri Varasiddhi Vinayaka Swamy Temple, Kanipakam village, Irala Mandal, Chittoor district, Andhra Pradesh, India; about 11 km from Chittoor and 68 km from Tirupati.',
-deity:'Lord Ganesha as Varasiddhi Vinayaka — the form worshipped as the giver of auspicious fulfilment and remover of obstacles.',
+deity:'Lord Ganesha as Varasiddhi Vinayaka — the form worshipped as the giver of auspicious fulfilment and remover of obstacles.',image:'https://upload.wikimedia.org/wikipedia/commons/0/00/Sri_Varasidhi_Vinayaka_Temple%2C_Kanipakam%2C_Andhra_Pradesh.jpg',imageCredit:'Photograph: K.Venkataramana · Wikimedia Commons · CC0 1.0',imageLicense:'https://commons.wikimedia.org/wiki/File:Sri_Varasidhi_Vinayaka_Temple,_Kanipakam,_Andhra_Pradesh.jpg',
 history:[
 {heading:'An eleventh-century Chola foundation',body:'The Government of India’s Incredible India portal records that the original temple was constructed in the early eleventh century CE by the Chola emperor Kulottunga Chola I. It also records later expansion under Vijayanagara patronage in 1336 CE. These dates give the shrine a clearer historical frame than the much older chronology found in its sacred origin story.'},
 {heading:'The sanctum and the water-filled well',body:'The defining feature of the temple is the image of Vinayaka worshipped within a well that remains filled with water. The deity is revered as Swayambhu, or self-manifested, in the temple tradition. The shrine’s architecture and facilities have expanded over time, while the well and image remain central to its identity.'},
