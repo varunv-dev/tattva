@@ -159,4 +159,4 @@ The workstream is complete when:
 - Updated only the Bhajan reader content container to allow vertical scrolling with `overflow-y:auto`, preserve horizontal clipping, enable iOS momentum scrolling, and contain overscroll. The header, invocation, text-size controls, and lyrics scroll together as one page.
 - No changes to Mantra/Stotram readers, Bhajan content, reader controls, or navigation.
 - Updated the stylesheet URL to `styles.css?v=20261225-1`, aligned the service-worker core asset, and advanced the shell cache from `tattva-shell-v161` to `tattva-shell-v162`.
-- Source-level verification only; confirm on iPhone by opening a long Bhajan and scrolling from the top to the final stanza.
+- **[x] Device verification:** User confirmed the individual Bhajan lyrics page now scrolls correctly after the fix. This closes the reported mobile scrolling regression.
