@@ -891,7 +891,6 @@ body.dark .pc-day.selected{background:var(--gold);color:#17231d}
 .mantra-reading-mode{padding-bottom:0}
 .mantra-reading-page{min-height:100vh;max-width:760px;margin:0 auto;padding:14px 20px 38px}
 .mantra-reader-top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1.2px}
-.mantra-reader-back{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--green);font-size:21px;line-height:1}
 .mantra-reader-content{max-width:620px;margin:0 auto;padding:clamp(36px,10vh,90px) 0 28px;text-align:center}
 .mantra-reader-content>.eyebrow{font-size:9px;letter-spacing:1px;margin:0 0 9px}
 .mantra-reader-content h1{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(19px,5vw,25px);font-weight:650;line-height:1.5;color:var(--green);margin:0 0 26px}
@@ -1074,13 +1073,6 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 
 /* Compact previous-screen arrow beside every inner-page heading */
 .inner-page .with-back-arrow{display:flex;align-items:flex-start;gap:12px}
-.inner-page .with-back-arrow>.back-link{
-  width:34px;height:34px;min-width:34px;flex:none;
-  display:grid;place-items:center;margin:0;padding:0;
-  border:1px solid var(--line);border-radius:50%;
-  background:var(--surface);color:var(--green);
-  font-size:22px;font-weight:500;line-height:1;
-}
 .inner-page .screen-heading-content{flex:1;min-width:0}
 .inner-page .with-back-arrow .page-symbol{margin-top:0}
 .inner-page .pc-page-heading.with-back-arrow{align-items:center}
@@ -1102,11 +1094,6 @@ body.dark .mantra-page-heading h1,body.dark .mantra-reader-content h1{color:#e5d
 .mantra-reader-heading>div{flex:1;min-width:0}
 .mantra-reader-heading .eyebrow{margin:2px 0 5px}
 .mantra-reader-heading h1{margin:0;font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;font-size:clamp(22px,6vw,28px);line-height:1.45}
-.mantra-reader-heading .mantra-reader-back{
-  width:34px;height:34px;min-width:34px;flex:none;margin:0;padding:0;
-  display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;
-  background:var(--surface);color:var(--green);font-size:22px;line-height:1;
-}
 
 
 /* Inner screens use a clean title row: arrow + heading, without decorative page icons */
