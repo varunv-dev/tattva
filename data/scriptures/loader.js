@@ -9,9 +9,11 @@ function loadJson(key,path){
  const request=fetch(base+path,{cache:'no-cache'}).then(response=>{
   if(!response.ok)throw new Error('Unable to load Scripture data: '+path+' ('+response.status+')');
   return response.json();
- }).catch(error=>{cache.delete(key);throw error;});
- cache.set(key,request);
- return request;
+ });
+ const tracked=window.TattvaLoading?.track?window.TattvaLoading.track(request):request;
+ const safe=tracked.catch(error=>{cache.delete(key);throw error;});
+ cache.set(key,safe);
+ return safe;
 }
 function loadIndex(){return loadJson('index',files.index);}
 function loadLibraryReference(){return loadJson('references',files.references);}
