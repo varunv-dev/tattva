@@ -238,7 +238,7 @@ async function renderRoute(hash){
  }catch(error){
   if(request!==scriptureRouteRequest)return;
   const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
-  main.innerHTML='<section class="inner-page scripture-page"><p class="page-note">'+(lang==='te'?'గ్రంథ సమాచారం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.':'Scripture content could not be loaded. Please try again.')+'</p><button class="text-button" type="button" onclick="location.reload()">'+(lang==='te'?'మళ్లీ ప్రయత్నించండి':'Try again')+'</button></section>';
+  main.innerHTML='<section class="inner-page scripture-page"><button class="back-link" type="button" data-go-back><span aria-hidden="true">‹</span> '+(lang==='te'?'వెనక్కి':'Back')+'</button><p class="page-note">'+(lang==='te'?'గ్రంథ సమాచారం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.':'Scripture content could not be loaded. Please try again.')+'</p><button class="text-button" type="button" onclick="location.reload()">'+(lang==='te'?'మళ్లీ ప్రయత్నించండి':'Try again')+'</button></section>';
  }
 }
  const originalNavigate=navigate;
@@ -258,7 +258,7 @@ renderDailyContent(new Date());
 document.addEventListener('click',function(e){
  const route=e.target.closest('[data-scripture-route]');
  if(route){e.preventDefault();const v=route.dataset.scriptureRoute.split('/');go(v[0]==='bookmarks'?'#scripture-bookmarks':v[0]==='glossary'?'#scripture-glossary':'#scripture-'+v[0]+'/'+v.slice(1).join('/'));return;}
- const back=e.target.closest('[data-scripture-back]');if(back){go(back.dataset.scriptureBack);return;}
+ const back=e.target.closest('[data-scripture-back]');if(back){navigateToParent(back.dataset.scriptureBack);return;}
  const daily=e.target.closest('[data-daily-scripture]');if(daily){go('#scripture-passage/'+daily.dataset.dailyScripture);return;}
  const mark=e.target.closest('[data-scripture-bookmark]');if(mark){const ids=bookmarks(),id=mark.dataset.scriptureBookmark;ids.has(id)?ids.delete(id):ids.add(id);localStorage.setItem(keyBookmarks,JSON.stringify([...ids]));renderRoute(location.hash);return;}
 });
