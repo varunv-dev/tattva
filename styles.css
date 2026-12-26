@@ -2770,3 +2770,35 @@ body.dark .topbar{background:var(--bg)}
 @media(min-width:700px){
   #home .home-ayyappa-frame{height:470px!important}
 }
+
+
+/* TATTVA temporary hero image tuning controls */
+#home .home-ayyappa-frame{
+  height:var(--hero-tune-height,380px)!important;
+}
+#home .home-ayyappa-frame img{
+  transform:scale(var(--hero-tune-scale,1));
+  transform-origin:center center;
+  object-position:center var(--hero-tune-position,50%);
+}
+#home .home-ayyappa-frame:before{
+  filter:blur(var(--hero-tune-blur,18px)) brightness(.48) saturate(.82);
+}
+.hero-image-tuner{display:flex;flex-direction:column;align-items:center;gap:8px;padding:3px 0 0}
+.hero-image-tuner-toggle{
+  border:1px solid var(--line);border-radius:18px;padding:6px 13px;
+  background:var(--surface);color:var(--muted);font-size:11px;font-weight:600;
+}
+.hero-image-tuner-panel{
+  width:min(100%,460px);padding:13px 14px;border:1px solid var(--line);
+  border-radius:13px;background:var(--surface);box-shadow:var(--shadow);
+  display:grid;gap:12px;text-align:left;
+}
+.hero-image-tuner-panel[hidden]{display:none}
+.hero-image-tuner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-image-tuner-heading strong{font-size:13px;color:var(--ink)}
+.hero-image-tuner-heading button{border:0;background:transparent;color:var(--gold);font-size:12px;font-weight:600;padding:5px}
+.hero-image-tuner-panel label{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:12px;color:var(--ink)}
+.hero-image-tuner-panel output{font-variant-numeric:tabular-nums;color:var(--muted)}
+.hero-image-tuner-panel input[type=range]{grid-column:1/-1;width:100%;margin:2px 0;accent-color:var(--gold)}
+.hero-image-tuner-panel p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
