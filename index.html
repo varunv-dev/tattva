@@ -8,6 +8,7 @@
     try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
   </script>
   <meta name="theme-color" content="#EDF1F4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <script>
     // Apply the saved theme before the first document paint to avoid a light flash in dark mode.
     try {
@@ -38,6 +39,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="/apple-touch-icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="./assets/ios-startup-1206x2622-light.svg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: light)">
+  <link rel="apple-touch-startup-image" href="./assets/ios-startup-1206x2622-dark.svg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
