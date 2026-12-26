@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v196';
+const CACHE='tattva-shell-v197';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -61,7 +61,9 @@ const OPTIONAL_FILES=[
   './assets/yoga/setu-bandhasana-photo.jpg',
   './assets/yoga/bhujangasana-photo.jpg',
   './assets/yoga/surya-namaskara-sequence.svg',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './assets/ios-startup-1206x2622-light.svg',
+  './assets/ios-startup-1206x2622-dark.svg'
 ];
 
 self.addEventListener('install',event=>{
