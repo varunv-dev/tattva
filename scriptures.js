@@ -239,7 +239,7 @@ async function renderRoute(hash){
   if(request!==scriptureRouteRequest)return;
   const lang=typeof getContentLanguage==='function'?getContentLanguage():'hybrid';
   const backHash=(history.state?.tattva&&history.state.parentHash)||fallbackParentHash(hash);
-  main.innerHTML='<section class="inner-page scripture-page"><button class="back-link" type="button" data-scripture-back="'+esc(backHash)+'"><span aria-hidden="true">‹</span> '+(lang==='te'?'వెనక్కి':'Back')+'</button><p class="page-note">'+(lang==='te'?'గ్రంథ సమాచారం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.':'Scripture content could not be loaded. Please try again.')+'</p><button class="text-button" type="button" onclick="location.reload()">'+(lang==='te'?'మళ్లీ ప్రయత్నించండి':'Try again')+'</button></section>';
+  main.innerHTML='<section class="inner-page scripture-page"><button class="pooja-reader-back" type="button" data-scripture-back="'+esc(backHash)+'"><span aria-hidden="true">‹</span> '+(lang==='te'?'వెనక్కి':'Back')+'</button><p class="page-note">'+(lang==='te'?'గ్రంథ సమాచారం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.':'Scripture content could not be loaded. Please try again.')+'</p><button class="text-button" type="button" onclick="location.reload()">'+(lang==='te'?'మళ్లీ ప్రయత్నించండి':'Try again')+'</button></section>';
  }
 }
  const originalNavigate=navigate;
