@@ -2729,7 +2729,7 @@ body.dark .topbar{background:var(--bg)}
    A softly blurred image fill extends the dark devotional palette into the
    side margins while the original artwork remains fully visible. */
 #home .home-ayyappa-frame{
-  height:clamp(380px,105vw,440px)!important;
+  height:clamp(165px,48vw,205px)!important;
   position:relative;
   isolation:isolate;
   overflow:hidden;
@@ -2752,8 +2752,8 @@ body.dark .topbar{background:var(--bg)}
   display:block;
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:center;
+  object-fit:cover;
+  object-position:center 38%;
   filter:none;
 }
 #home .home-ayyappa-frame:after{
@@ -2768,5 +2768,5 @@ body.dark .topbar{background:var(--bg)}
 }
 #home .home-ayyappa-caption{z-index:2}
 @media(min-width:700px){
-  #home .home-ayyappa-frame{height:440px!important}
+  #home .home-ayyappa-frame{height:235px!important}
 }
