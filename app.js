@@ -555,63 +555,6 @@ function initHomeDevotionalCarousel() {
   viewport.addEventListener('focusout',() => scheduleHomeDevotionalAdvance(10000));
   scheduleHomeDevotionalAdvance(4000);
 }
-function initHeroImageTuner(){
-  const toggle=document.getElementById('heroImageTunerToggle');
-  const panel=document.getElementById('heroImageTunerPanel');
-  const frame=document.querySelector('#home .home-ayyappa-frame');
-  if(!toggle||!panel||!frame)return;
-  const defaults={height:380,scale:100,offset:0,blur:18};
-  const keys=Object.keys(defaults);
-  const storageKey='tattva-hero-image-tuning';
-  let settings={...defaults};
-  try{
-    const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
-    if(saved&&typeof saved==='object')keys.forEach(key=>{
-      const value=Number(saved[key]);
-      if(Number.isFinite(value))settings[key]=Math.max(
-        key==='height'?240:key==='scale'?75:key==='offset'?-120:0,
-        Math.min(key==='height'?520:key==='scale'?125:key==='offset'?120:32,value)
-      );
-    });
-  }catch(_){}
-  const outputs={height:'heroHeightValue',scale:'heroScaleValue',offset:'heroPositionValue',blur:'heroBlurValue'};
-  function apply(){
-    frame.style.setProperty('--hero-tune-height',settings.height+'px');
-    frame.style.setProperty('--hero-tune-scale',(settings.scale/100).toFixed(2));
-    frame.style.setProperty('--hero-tune-offset',settings.offset+'px');
-    frame.style.setProperty('--hero-tune-blur',settings.blur+'px');
-    keys.forEach(key=>{
-      const input=panel.querySelector('[data-hero-setting="'+key+'"]');
-      const output=document.getElementById(outputs[key]);
-      if(input)input.value=String(settings[key]);
-      if(output)output.textContent=key==='height'||key==='blur'||key==='offset'?settings[key]+' px':settings[key]+'%';
-    });
-    try{localStorage.setItem(storageKey,JSON.stringify(settings));}catch(_){}
-    requestAnimationFrame(homeDevotionalSlideHeight);
-  }
-  toggle.addEventListener('click',()=>{
-    const opening=panel.hidden;
-    panel.hidden=!opening;
-    toggle.setAttribute('aria-expanded',String(opening));
-    if(opening)stopHomeDevotionalTimer();
-    else scheduleHomeDevotionalAdvance(9000);
-  });
-  panel.querySelectorAll('[data-hero-setting]').forEach(input=>{
-    input.addEventListener('input',()=>{
-      const key=input.dataset.heroSetting;
-      settings[key]=Number(input.value);
-      apply();
-    });
-  });
-  document.getElementById('heroImageTunerReset')?.addEventListener('click',()=>{
-    settings={...defaults};
-    apply();
-  });
-  apply();
-}
-
-initHeroImageTuner();
-
 document.addEventListener('click',event => {
   const dot = event.target.closest('[data-devotional-dot]');
   if (dot) setHomeDevotionalSlide(Number(dot.dataset.devotionalDot),true);
