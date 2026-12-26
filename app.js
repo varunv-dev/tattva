@@ -2055,7 +2055,7 @@ function navigate(hash, push = true) {
         pendingScriptureNavigation=null;
         if(!pending)return;
         const language=getContentLanguage();
-        main.innerHTML='<section class="inner-page"><button class="back-link" type="button" data-go-back><span aria-hidden="true">‹</span> '+(language==='te'?'వెనక్కి':'Back')+'</button><p class="page-note">'+(language==='te'?'గ్రంథాలు ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'Scriptures could not be loaded. Check your connection and try again.')+'</p></section>';
+        main.innerHTML='<section class="inner-page"><button class="back-link" type="button" data-go-category="scripture"><span aria-hidden="true">‹</span> '+(language==='te'?'వెనక్కి':'Back')+'</button><p class="page-note">'+(language==='te'?'గ్రంథాలు ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'Scriptures could not be loaded. Check your connection and try again.')+'</p></section>';
       });
     }
     return;
