@@ -30,7 +30,8 @@ const categories = {
       {id:'ganesh-bhajans',title:'Ganesh Bhajans',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
       {id:'subramanya-bhajans',title:'Subramanya Bhajans',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
       {id:'ammavari-bhajans',title:'Ammavari Bhajana',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
-      {id:'rama-bhajans',title:'Rama Bhajans',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'}
+      {id:'rama-bhajans',title:'Rama Bhajans',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
+      {id:'venkanna-bhajans',title:'Venkanna Bhajana',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
     ]
   },
   scripture: {
@@ -1720,7 +1721,8 @@ const bhajanCollections = {
   'ganesh-bhajans': {module:'ganesh',heading:'గణేశ భజనలు',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః'},
   'subramanya-bhajans': {module:'subramanya',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'},
   'ammavari-bhajans': {module:'ammavari',heading:'అమ్మవారి భజనలు',symbol:'🌺',invocation:'జై ఎల్లమ్మ తల్లి'},
-  'rama-bhajans': {module:'rama',heading:'రామ భజనలు',symbol:'🏹',invocation:'శ్రీరామ జయరామ జయ జయ రామ'}
+  'rama-bhajans': {module:'rama',heading:'రామ భజనలు',symbol:'🏹',invocation:'శ్రీరామ జయరామ జయ జయ రామ'},
+  'venkanna-bhajans': {module:'venkanna',heading:'వేంకన్న భజనలు',symbol:'🙏',invocation:'గోవిందా గోవిందా'}
 };
 const bhajanDataCache = new Map();
 function loadBhajanSource(collectionId) {
