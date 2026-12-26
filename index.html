@@ -46,8 +46,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" href="styles.css?v=20261226-1" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
-  <noscript><link rel="stylesheet" href="styles.css?v=20261226-1"></noscript>
+  <link rel="preload" href="styles.css?v=20261226-2" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
+  <noscript><link rel="stylesheet" href="styles.css?v=20261226-2"></noscript>
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -157,6 +157,17 @@
         <button type="button" data-devotional-dot="1" aria-label="Show Daily Wisdom" aria-current="false"></button>
         <button type="button" data-devotional-dot="2" aria-label="Show Today's Practice" aria-current="false"></button>
       </div>
+      <div class="hero-image-tuner">
+        <button type="button" class="hero-image-tuner-toggle" id="heroImageTunerToggle" aria-expanded="false" aria-controls="heroImageTunerPanel">Adjust image</button>
+        <section class="hero-image-tuner-panel" id="heroImageTunerPanel" aria-label="Temporary hero image adjustments" hidden>
+          <div class="hero-image-tuner-heading"><strong>Hero image preview</strong><button type="button" id="heroImageTunerReset">Reset</button></div>
+          <label>Frame height <output id="heroHeightValue">380 px</output><input type="range" min="240" max="520" step="5" value="380" data-hero-setting="height"></label>
+          <label>Image size <output id="heroScaleValue">100%</output><input type="range" min="75" max="125" step="1" value="100" data-hero-setting="scale"></label>
+          <label>Vertical position <output id="heroPositionValue">50%</output><input type="range" min="0" max="100" step="1" value="50" data-hero-setting="position"></label>
+          <label>Background softness <output id="heroBlurValue">18 px</output><input type="range" min="0" max="32" step="1" value="18" data-hero-setting="blur"></label>
+          <p>Changes preview instantly on this device. Use Reset to return to the starting values.</p>
+        </section>
+      </div>
     </section>
 
     <section class="home-hero section-wrap">
@@ -244,6 +255,6 @@
   <script src="data/scriptures/shared-passages.js?v=20261224-1"></script>
   <script src="data/scriptures/loader.js?v=20261224-1"></script>
   <script src="temple-data.js?v=20261225-4"></script>
-  <script src="app.js?v=20261226-3"></script>
+  <script src="app.js?v=20261226-4"></script>
 </body>
 </html>
