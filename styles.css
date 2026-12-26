@@ -2770,3 +2770,22 @@ body.dark .topbar{background:var(--bg)}
 @media(min-width:700px){
   #home .home-ayyappa-frame{height:235px!important}
 }
+
+/* Dark mode only: blend the hero frame into TATTVA's dark green canvas.
+   The uploaded artwork, its dimensions and the light-mode presentation stay unchanged. */
+body.dark #home .home-ayyappa-frame{
+  background:var(--bg)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.16);
+}
+body.dark #home .home-ayyappa-frame:before{
+  background:
+    radial-gradient(ellipse at center,rgba(39,62,49,.42) 0%,rgba(16,28,24,.96) 76%),
+    var(--bg)!important;
+  filter:none!important;
+  transform:none!important;
+}
+body.dark #home .home-ayyappa-frame:after{
+  background:
+    linear-gradient(90deg,rgba(16,28,24,.28),transparent 13%,transparent 87%,rgba(16,28,24,.28)),
+    linear-gradient(0deg,rgba(16,28,24,.22),transparent 24%)!important;
+}
