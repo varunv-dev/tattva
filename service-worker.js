@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v198';
+const CACHE='tattva-shell-v199';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -51,6 +51,7 @@ const OPTIONAL_FILES=[
   './data/daily-mantras/hanuman.html',
   './data/festivals-2026-27.json',
   './assets/tattva-hero.jpeg',
+  './assets/tattva-hero-new.jpeg',
   './assets/tattva-app-icon.png',
   './assets/yoga/tadasana.svg',
   './assets/yoga/vrikshasana.svg',
