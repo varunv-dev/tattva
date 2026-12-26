@@ -2723,3 +2723,50 @@ body.dark .topbar{background:var(--bg)}
 .inner-page .pooja-reader-heading,
 .inner-page .mantra-reader-heading,
 .inner-page .scripture-reader-heading{gap:0!important}
+
+
+/* Ayyappa hero: preserve the uploaded portrait artwork without cropping.
+   A softly blurred image fill extends the dark devotional palette into the
+   side margins while the original artwork remains fully visible. */
+#home .home-ayyappa-frame{
+  height:clamp(320px,112vw,470px)!important;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:15px;
+  background:#0b1d32;
+  box-shadow:0 7px 22px rgba(20,35,28,.12);
+}
+#home .home-ayyappa-frame:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-18px;
+  background:url("./assets/tattva-hero-new.jpeg") center 38%/cover no-repeat;
+  filter:blur(18px) brightness(.48) saturate(.82);
+  transform:scale(1.06);
+}
+#home .home-ayyappa-frame img{
+  position:relative;
+  z-index:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  filter:none;
+}
+#home .home-ayyappa-frame:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(5,16,31,.16),transparent 14%,transparent 86%,rgba(5,16,31,.16)),
+    linear-gradient(0deg,rgba(5,16,31,.32),transparent 24%);
+}
+#home .home-ayyappa-caption{z-index:2}
+@media(min-width:700px){
+  #home .home-ayyappa-frame{height:470px!important}
+}
