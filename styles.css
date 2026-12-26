@@ -2771,21 +2771,21 @@ body.dark .topbar{background:var(--bg)}
   #home .home-ayyappa-frame{height:235px!important}
 }
 
-/* Dark mode only: blend the hero frame into TATTVA's dark green canvas.
-   The uploaded artwork, its dimensions and the light-mode presentation stay unchanged. */
+/* Dark mode only: match the Ayyappa hero frame to the Midnight Blue & Champagne palette.
+   Keep the original artwork untouched and preserve the light-mode appearance. */
 body.dark #home .home-ayyappa-frame{
-  background:var(--bg)!important;
-  box-shadow:0 7px 22px rgba(0,0,0,.16);
+  background:#151F2C!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.2);
 }
 body.dark #home .home-ayyappa-frame:before{
   background:
-    radial-gradient(ellipse at center,rgba(39,62,49,.42) 0%,rgba(16,28,24,.96) 76%),
-    var(--bg)!important;
+    radial-gradient(ellipse at center,rgba(53,72,91,.42) 0%,rgba(21,31,44,.98) 78%),
+    #151F2C!important;
   filter:none!important;
   transform:none!important;
 }
 body.dark #home .home-ayyappa-frame:after{
   background:
-    linear-gradient(90deg,rgba(16,28,24,.28),transparent 13%,transparent 87%,rgba(16,28,24,.28)),
-    linear-gradient(0deg,rgba(16,28,24,.22),transparent 24%)!important;
+    linear-gradient(90deg,rgba(21,31,44,.24),transparent 13%,transparent 87%,rgba(21,31,44,.24)),
+    linear-gradient(0deg,rgba(21,31,44,.18),transparent 24%)!important;
 }
