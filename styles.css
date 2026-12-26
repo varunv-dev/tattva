@@ -2779,7 +2779,8 @@ body.dark .topbar{background:var(--bg)}
 #home .home-ayyappa-frame img{
   transform:scale(var(--hero-tune-scale,1));
   transform-origin:center center;
-  object-position:center var(--hero-tune-position,50%);
+  object-position:center center;
+  translate:0 var(--hero-tune-offset,0px);
 }
 #home .home-ayyappa-frame:before{
   filter:blur(var(--hero-tune-blur,18px)) brightness(.48) saturate(.82);
