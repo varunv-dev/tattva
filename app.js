@@ -1667,7 +1667,7 @@ async function renderPoojaSection(id){
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
   clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);
- }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
+ }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>పూజా విభాగం</h1></div><p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
 const dailyMantraGroupFiles = {
@@ -1702,6 +1702,12 @@ function mantraEntry(id) {
   const group = dailyMantraEntryGroups[id];
   if (!group) return Promise.resolve(null);
   return loadDailyMantraGroup(group).then(source => source.querySelector('[data-mantra-id="' + id + '"]'));
+}
+function mantraParentHash(id) {
+  const group = dailyMantraEntryGroups[id];
+  return group === 'gayatri' ? '#mantra-list/daily-gayatri'
+    : group === 'hanuman' ? '#mantra-list/hanuman-stotrams'
+    : '#item/daily-mantras';
 }
 function mantraPageShell(content, extraClass = '') {
   main.innerHTML = '<section class="inner-page mantra-page ' + extraClass + '">' + content + '</section>';
@@ -1780,7 +1786,7 @@ async function renderBhajanReader(collectionId, index) {
     }
   } catch (_) {
     const reader = document.getElementById('bhajanReaderContent');
-    if (reader) reader.innerHTML = '<p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><h1>భజన</h1></div></div><p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
   }
 }
 async function renderMantraLibrary(categoryKey = 'mantra') {
@@ -1854,7 +1860,7 @@ async function renderMantraReader(id) {
     if (reader) { applyContentLanguage(reader); window.TattvaLanguage.applyInterfaceTranslations(reader); }
   } catch (_) {
     const reader = document.getElementById('mantraReaderContent');
-    if (reader) reader.innerHTML = '<p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><h1>మంత్రం</h1></div></div><p class="page-note">మంత్రం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
   }
 }
 function renderItem(id, categoryKey) {
@@ -1940,12 +1946,17 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'sadhana-info') return '#sadhana-category/' + (parts[1] || 'pratah');
   if (parts[0] === 'sadhana-read') { const group=sadhanaGroups.find(g=>g.practices.some(p=>p.id===parts[1])); return group ? '#sadhana-category/'+group.id : '#sadhana'; }
   if (parts[0] === 'mantra-library' || parts[0] === 'mantra-list') return '#category/mantra';
-  if (parts[0] === 'mantra-read') return '#item/daily-mantras';
+  if (parts[0] === 'mantra-read') return mantraParentHash(parts[1]);
   if (parts[0] === 'bhajan-list') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
     return categoryKey ? '#category/' + categoryKey : '#category/bhajan';
   }
   if (parts[0] === 'bhajan-read') return '#bhajan-list/' + parts[1];
+  if (parts[0] === 'scripture-text') return '#category/scripture';
+  if (parts[0] === 'scripture-chapter') return '#item/bhagavad-gita';
+  if (parts[0] === 'scripture-gita1') return '#scripture-chapter/1';
+  if (parts[0] === 'scripture-selected-verses') return '#item/bhagavad-gita';
+  if (['scripture-passage','scripture-topic','scripture-story','scripture-bookmarks','scripture-glossary'].includes(parts[0])) return '#category/scripture';
   if (parts[0] === 'search') return '#library';
   if (parts[0] === 'saved' || parts[0] === 'panchangam') return '#home';
   if (parts[0] === 'settings') return '#home';
@@ -2010,7 +2021,7 @@ function loadScriptureRuntime(){
  scriptureRuntimePromise=new Promise((resolve,reject)=>{
   const script=document.createElement('script');
   script.id='tattvaScriptureRuntime';
-  script.src='./scriptures.js?v=20261224-4';
+  script.src='./scriptures.js?v=20261226-1';
   script.async=true;
   script.onload=()=>{
    if(typeof window.TattvaScriptureLocalizationAudit==='function'){
@@ -2044,7 +2055,7 @@ function navigate(hash, push = true) {
         pendingScriptureNavigation=null;
         if(!pending)return;
         const language=getContentLanguage();
-        main.innerHTML='<section class="inner-page"><p class="page-note">'+(language==='te'?'గ్రంథాలు ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'Scriptures could not be loaded. Check your connection and try again.')+'</p></section>';
+        main.innerHTML='<section class="inner-page"><button class="back-link" type="button" data-go-back><span aria-hidden="true">‹</span> '+(language==='te'?'వెనక్కి':'Back')+'</button><p class="page-note">'+(language==='te'?'గ్రంథాలు ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'Scriptures could not be loaded. Check your connection and try again.')+'</p></section>';
       });
     }
     return;
@@ -2213,13 +2224,12 @@ document.addEventListener('click', event => {
   if (mantraOpen) { navigate('#mantra-read/' + mantraOpen.dataset.mantraOpen); return; }
   const mantraList = event.target.closest('[data-mantra-list]');
   if (mantraList) { navigate('#mantra-list/' + mantraList.dataset.mantraList); return; }
-  if (event.target.closest('[data-mantra-return]')) {
-    const id = currentRoute.id;
-    const sourcePromise = mantraEntry(id);
-    sourcePromise.then(entry => {
-      const parentHash = entry?.dataset.mantraGroup === 'gayatri' ? '#mantra-list/daily-gayatri' : entry?.dataset.mantraGroup === 'hanuman' ? '#mantra-list/hanuman-stotrams' : '#item/daily-mantras';
-      navigateToParent(parentHash);
-    });
+  const mantraReturn = event.target.closest('[data-mantra-return]');
+  if (mantraReturn) {
+    if (mantraReturn.dataset.backPending === 'true') return;
+    mantraReturn.dataset.backPending = 'true';
+    mantraReturn.disabled = true;
+    navigateToParent(mantraParentHash(currentRoute.id));
     return;
   }
   const fontButton = event.target.closest('[data-mantra-font]');
