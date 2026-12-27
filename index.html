@@ -14,7 +14,9 @@
     try {
       const savedTheme = localStorage.getItem('tattva-theme');
       const legacyTheme = localStorage.getItem('tattva-dark');
-      if (savedTheme ? savedTheme === 'dark' : legacyTheme === 'true') {
+      const systemDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches === true;
+      const useDark = savedTheme ? savedTheme === 'dark' : legacyTheme === 'true' ? true : legacyTheme === 'false' ? false : systemDark;
+      if (useDark) {
         document.documentElement.classList.add('dark');
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#151F2C');
       }
@@ -44,8 +46,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" href="styles.css?v=20261225-18" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
-  <noscript><link rel="stylesheet" href="styles.css?v=20261225-16"></noscript>
+  <link rel="preload" href="styles.css?v=20261226-6" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
+  <noscript><link rel="stylesheet" href="styles.css?v=20261226-6"></noscript>
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
 <body>
@@ -59,7 +61,9 @@
     try {
       const saved = localStorage.getItem('tattva-theme');
       const legacy = localStorage.getItem('tattva-dark');
-      if (saved ? saved === 'dark' : legacy === 'true') document.body.classList.add('dark');
+      const systemDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches === true;
+      const useDark = saved ? saved === 'dark' : legacy === 'true' ? true : legacy === 'false' ? false : systemDark;
+      if (useDark) document.body.classList.add('dark');
     } catch (_) {}
   </script>
   <section class="language-onboarding" id="languageOnboarding" aria-labelledby="languageOnboardingTitle" hidden>
@@ -240,6 +244,6 @@
   <script src="data/scriptures/shared-passages.js?v=20261224-1"></script>
   <script src="data/scriptures/loader.js?v=20261224-1"></script>
   <script src="temple-data.js?v=20261225-4"></script>
-  <script src="app.js?v=20261226-2"></script>
+  <script src="app.js?v=20261226-3"></script>
 </body>
 </html>

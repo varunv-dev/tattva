@@ -2116,13 +2116,15 @@ function renderSettings(){
   currentRoute={type:'settings'};setNavigation('');
   const language=getContentLanguage();
   const fontSize=getContentFontSize();
-  const theme=document.body.classList.contains('dark')?'dark':'light';
+  const storedTheme=localStorage.getItem('tattva-theme');
+  const legacyTheme=localStorage.getItem('tattva-dark');
+  const theme=storedTheme|| (legacyTheme==='true'?'dark':legacyTheme==='false'?'light':'system');
   main.innerHTML=`<section class="inner-page settings-page">
     <div class="pooja-reader-heading settings-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="sadhana-heading compact"><p class="eyebrow">TATTVA · PREFERENCES</p><h1>Settings</h1><p>Personalise your reading experience.</p></header></div>
     <section class="settings-table" aria-label="App settings">
       <div class="settings-row"><label class="settings-row-label" for="contentLanguageSelect">Language</label><select class="settings-select" id="contentLanguageSelect"><option value="te" ${language==='te'?'selected':''}>తెలుగు</option><option value="en" ${language==='en'?'selected':''}>English</option><option value="hybrid" ${language==='hybrid'?'selected':''}>Hybrid</option></select></div>
       <div class="settings-row"><label class="settings-row-label" for="contentFontSizeSelect">Text size</label><select class="settings-select" id="contentFontSizeSelect"><option value="default" ${fontSize==='default'?'selected':''}>${localizedText('సాధారణం','Default','Default')}</option><option value="medium" ${fontSize==='medium'?'selected':''}>${localizedText('మధ్యస్థం','Medium','Medium')}</option><option value="large" ${fontSize==='large'?'selected':''}>${localizedText('పెద్దది','Large','Large')}</option></select></div>
-      <div class="settings-row"><label class="settings-row-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="light" ${theme==='light'?'selected':''}>${localizedText('లైట్','Light','Light')}</option><option value="dark" ${theme==='dark'?'selected':''}>${localizedText('డార్క్','Dark','Dark')}</option></select></div>
+      <div class="settings-row"><label class="settings-row-label" for="themeSelect">Theme</label><select class="settings-select" id="themeSelect"><option value="system" ${theme==='system'?'selected':''}>${localizedText('సిస్టమ్','System','System')}</option><option value="light" ${theme==='light'?'selected':''}>${localizedText('లైట్','Light','Light')}</option><option value="dark" ${theme==='dark'?'selected':''}>${localizedText('డార్క్','Dark','Dark')}</option></select></div>
     </section>
   </section>`;
   window.TattvaLanguage.applyInterfaceTranslations(main);
@@ -2342,9 +2344,13 @@ document.addEventListener('change', event => {
 });
 
 function applyTheme(theme) {
-  const isDark = theme === 'dark';
+  const preference = ['light','dark','system'].includes(theme) ? theme : 'system';
+  const isDark = preference === 'system'
+    ? window.matchMedia?.('(prefers-color-scheme: dark)').matches === true
+    : preference === 'dark';
   document.documentElement.classList.toggle('dark', isDark);
   document.body.classList.toggle('dark', isDark);
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   const toggle = document.getElementById('themeToggle');
   const glyph = toggle?.querySelector('.theme-glyph');
   if (glyph) glyph.textContent = isDark ? '☼' : '☾';
@@ -2382,8 +2388,13 @@ const interfaceTranslationObserver=new MutationObserver(records=>{
 interfaceTranslationObserver.observe(document.body,{childList:true,subtree:true});
 const savedTheme = localStorage.getItem('tattva-theme');
 const legacyTheme = localStorage.getItem('tattva-dark');
-const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : 'light');
+const initialTheme = savedTheme || (legacyTheme === 'true' ? 'dark' : legacyTheme === 'false' ? 'light' : 'system');
 applyTheme(initialTheme);
+const systemThemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+systemThemeQuery?.addEventListener?.('change', () => {
+  const preference = localStorage.getItem('tattva-theme') || (legacyTheme === 'true' ? 'dark' : legacyTheme === 'false' ? 'light' : 'system');
+  if (preference === 'system') applyTheme('system');
+});
 
 document.addEventListener('click', event => {
   if (!event.target.closest('#themeToggle')) return;
