@@ -1796,7 +1796,9 @@ async function renderBhajanReader(collectionId, index) {
       const eyebrow = isEnglishUi ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
       const invocation = escapeBhajanText(isEnglishUi ? collection.invocationEnglish : collection.invocation);
       const teluguScriptLabel = isEnglishUi ? 'Telugu' : 'తెలుగు';
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '"></div>';
+      const savedBhajanFont = Number(localStorage.getItem('tattva-bhajan-lyrics-font-size')) || 18;
+      const bhajanFontSize = Math.max(16, Math.min(24, savedBhajanFont));
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-reader-toolbar"><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size" ' + (bhajanFontSize <= 16 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size" ' + (bhajanFontSize >= 24 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '" style="font-size:' + bhajanFontSize + 'px"></div>';
       const lyricsNode = reader.querySelector('.bhajan-reader-lyrics');
       lyricsNode.textContent = defaultScript === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
       reader.querySelectorAll('[data-bhajan-script]').forEach(button => {
@@ -1873,7 +1875,11 @@ async function renderMantraReader(id) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) {
       reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      const savedMantraFont = Number(localStorage.getItem('tattva-mantra-reader-font-size')) || 22;
+      const mantraFontSize = Math.max(18, Math.min(30, savedMantraFont));
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      const mantraVerse = reader.querySelector('.mantra-reader-verse .sanskrit');
+      if (mantraVerse) mantraVerse.style.fontSize = mantraFontSize + 'px';
       const bhavam=createReaderBhavam(meanings);
       if(bhavam)reader.append(bhavam);
     }
@@ -2252,9 +2258,14 @@ document.addEventListener('click', event => {
   const bhajanFont = event.target.closest('[data-bhajan-font]');
   if (bhajanFont) {
     const lyrics = document.querySelector('.bhajan-reader-lyrics');
-    if (lyrics) {
-      const current = parseFloat(getComputedStyle(lyrics).fontSize) || 17;
-      lyrics.style.fontSize = Math.max(14, Math.min(30, current + (bhajanFont.dataset.bhajanFont === 'up' ? 2 : -2))) + 'px';
+    const controls = bhajanFont.closest('.font-size-control');
+    if (lyrics && controls) {
+      const current = parseFloat(lyrics.style.fontSize) || 18;
+      const next = Math.max(16, Math.min(24, current + (bhajanFont.dataset.bhajanFont === 'up' ? 1 : -1)));
+      lyrics.style.fontSize = next + 'px';
+      localStorage.setItem('tattva-bhajan-lyrics-font-size', String(next));
+      controls.querySelector('[data-bhajan-font="down"]').disabled = next <= 16;
+      controls.querySelector('[data-bhajan-font="up"]').disabled = next >= 24;
     }
     return;
   }
@@ -2288,9 +2299,14 @@ document.addEventListener('click', event => {
   const fontButton = event.target.closest('[data-mantra-font]');
   if (fontButton) {
     const verse = document.querySelector('.mantra-reader-verse .sanskrit');
-    if (verse) {
-      const current = parseFloat(getComputedStyle(verse).fontSize) || 22;
-      verse.style.fontSize = Math.max(18, Math.min(34, current + (fontButton.dataset.mantraFont === 'up' ? 2 : -2))) + 'px';
+    const controls = fontButton.closest('.font-size-control');
+    if (verse && controls) {
+      const current = parseFloat(verse.style.fontSize) || 22;
+      const next = Math.max(18, Math.min(30, current + (fontButton.dataset.mantraFont === 'up' ? 1 : -1)));
+      verse.style.fontSize = next + 'px';
+      localStorage.setItem('tattva-mantra-reader-font-size', String(next));
+      controls.querySelector('[data-mantra-font="down"]').disabled = next <= 18;
+      controls.querySelector('[data-mantra-font="up"]').disabled = next >= 30;
     }
     return;
   }
