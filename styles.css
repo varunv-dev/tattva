@@ -3127,3 +3127,21 @@ body.dark .topbar{background:var(--bg)}
 .collection-item-popover button{display:block;width:100%;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-size:12px}
 .collection-item-popover button:active{background:var(--surface-2)}
 .collection-item-popover button[data-collection-item-action="remove"]{color:var(--danger,var(--muted))}
+
+
+/* Collection row actions on Saved > My Collections */
+.collection-list-actions{position:relative;display:flex;flex:0 0 36px;align-items:center;justify-content:center}
+.collection-list-actions>summary{list-style:none;cursor:pointer}
+.collection-list-actions>summary::-webkit-details-marker{display:none}
+.collection-list-popover{position:absolute;z-index:35;top:calc(100% + 5px);right:0;min-width:174px;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.collection-list-popover button{display:block;width:100%;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-size:12px}
+.collection-list-popover button:active{background:var(--surface-2)}
+.collection-list-popover button[data-collection-list-action="delete"]{color:var(--danger,var(--muted))}
+
+/* Touch and mouse drag-and-drop in collection arrangement mode */
+.collection-items-list.is-arranging{display:flex;flex-direction:column;gap:7px}
+.collection-item-row.is-arranging{touch-action:pan-y}
+.collection-item-row.is-arranging .collection-item-open{pointer-events:none}
+.collection-drag-handle{display:grid;flex:0 0 40px;place-items:center;width:40px;min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:23px;cursor:grab;touch-action:none;user-select:none}
+.collection-drag-handle:active{color:var(--gold);cursor:grabbing}
+.collection-item-row.is-dragging{position:relative;z-index:5;opacity:.72;transform:scale(.99);border-radius:10px;background:var(--surface-2);box-shadow:0 8px 22px rgba(0,0,0,.12)}
