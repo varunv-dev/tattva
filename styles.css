@@ -2841,7 +2841,7 @@ body.dark .topbar{background:var(--bg)}
 }
 .pooja-detail .detail-heading{padding-bottom:12px!important}
 
-/* Match the reader's compact Bhavam / importance disclosure without a card. */
+/* Compact, unboxed usage disclosure with independent Reset and expand controls. */
 .pooja-handbook .pooja-use-note{
   margin:0 0 10px!important;
   padding:0!important;
@@ -2850,19 +2850,23 @@ body.dark .topbar{background:var(--bg)}
   background:transparent!important;
   box-shadow:none!important;
 }
-.pooja-handbook .pooja-use-note>summary{
-  min-height:36px;
-  padding:0 2px!important;
-  color:var(--muted)!important;
-  font-size:12px!important;
-  font-weight:600!important;
-  line-height:1.4!important;
+.pooja-handbook .pooja-use-header{
+  display:flex;align-items:center;gap:10px;min-height:36px;
 }
-.pooja-handbook .pooja-use-note>summary::after{
-  content:'+'!important;
-  color:var(--gold)!important;
-  font-size:18px!important;
+.pooja-handbook .pooja-use-toggle{
+  display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:10px;
+  min-width:0;min-height:36px;margin:0;padding:0 2px!important;border:0!important;
+  background:transparent!important;color:var(--muted)!important;
+  font:600 12px/1.4 inherit;text-align:left;cursor:pointer;
 }
-.pooja-handbook .pooja-use-note[open]>summary::after{content:'−'!important}
+.pooja-handbook .pooja-use-toggle>span:first-child{min-width:0}
+.pooja-handbook .pooja-use-plus{
+  flex:none;color:var(--gold);font:400 18px/1 inherit;
+}
+.pooja-handbook .pooja-reset-button{
+  flex:none;margin:0;padding:5px 2px;border:0;background:transparent;
+  color:var(--muted);font:600 11px/1.2 inherit;cursor:pointer;
+}
 .pooja-handbook .pooja-use-note-content{padding:2px 2px 0!important}
 .pooja-handbook .pooja-use-note-content p{font-size:13px;line-height:1.8}
+.pooja-handbook .pooja-use-note-content[hidden]{display:none!important}
