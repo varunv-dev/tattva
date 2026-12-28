@@ -1878,8 +1878,8 @@ async function renderMantraReader(id) {
       const savedMantraFont = Number(localStorage.getItem('tattva-mantra-reader-font-size')) || 22;
       const mantraFontSize = Math.max(18, Math.min(30, savedMantraFont));
       reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
-      const mantraVerse = reader.querySelector('.mantra-reader-verse .sanskrit');
-      if (mantraVerse) mantraVerse.style.fontSize = mantraFontSize + 'px';
+      const mantraVerse = reader.querySelector('.mantra-reader-verse');
+      if (mantraVerse) mantraVerse.style.setProperty('--mantra-reader-font-size', mantraFontSize + 'px');
       const bhavam=createReaderBhavam(meanings);
       if(bhavam)reader.append(bhavam);
     }
@@ -2298,12 +2298,12 @@ document.addEventListener('click', event => {
 
   const fontButton = event.target.closest('[data-mantra-font]');
   if (fontButton) {
-    const verse = document.querySelector('.mantra-reader-verse .sanskrit');
+    const verse = document.querySelector('.mantra-reader-verse');
     const controls = fontButton.closest('.font-size-control');
     if (verse && controls) {
-      const current = parseFloat(verse.style.fontSize) || 22;
+      const current = parseFloat(verse.style.getPropertyValue('--mantra-reader-font-size')) || 22;
       const next = Math.max(18, Math.min(30, current + (fontButton.dataset.mantraFont === 'up' ? 1 : -1)));
-      verse.style.fontSize = next + 'px';
+      verse.style.setProperty('--mantra-reader-font-size', next + 'px');
       localStorage.setItem('tattva-mantra-reader-font-size', String(next));
       controls.querySelector('[data-mantra-font="down"]').disabled = next <= 18;
       controls.querySelector('[data-mantra-font="up"]').disabled = next >= 30;
