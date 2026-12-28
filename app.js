@@ -2237,7 +2237,7 @@ document.addEventListener('click', event => {
       const song = data.songs?.[index];
       if (!lyrics || !song || !reader.contains(lyrics)) return;
       const script = bhajanScript.dataset.bhajanScript;
-      lyrics.textContent = script === 'en' ? (song.lyricsEnglish || transliterateTeluguBhajan(song.lyrics || '')) : (song.lyrics || '');
+      lyrics.textContent = script === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
       lyrics.dataset.script = script;
       reader.querySelectorAll('[data-bhajan-script]').forEach(button => button.setAttribute('aria-pressed', String(button === bhajanScript)));
     });
