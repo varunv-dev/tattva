@@ -2803,3 +2803,9 @@ body.dark .topbar{background:var(--bg)}
   .bhajan-reader-toolbar .bhajan-script-toggle button{min-width:66px;padding-left:7px;padding-right:7px}
   .bhajan-reader-toolbar .mantra-reader-controls.font-size-control button{min-width:43px;padding:0 3px}
 }
+
+
+/* Drive the mantra text from the reader's adjustable font-size setting. */
+.mantra-reader-content .mantra-reader-verse .sanskrit{
+  font-size:var(--mantra-reader-font-size,22px)!important;
+}
