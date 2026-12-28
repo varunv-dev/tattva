@@ -2892,3 +2892,41 @@ body.dark .topbar{background:var(--bg)}
 .reader-actions-popover .content-collection-action{display:flex;width:100%;justify-content:flex-start;padding:9px 10px;border-radius:7px;font-size:12px}
 .reader-actions-popover .content-collection-action:active{background:var(--surface-2)}
 .pooja-section-row>.content-collection-action{display:none}
+
+
+/* Bhajana invocation is a snug devotional label, not a full-width section. */
+.bhajan-reader-invocation{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  margin:0 auto 12px;
+  font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
+}
+.bhajan-reader-invocation>span{
+  display:inline-block;
+  width:fit-content;
+  max-width:100%;
+  padding:3px 9px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-2);
+  text-align:center;
+}
+.bhajan-reader-heading-spacer{display:block;width:36px;height:36px}
+.bhajan-reader-toolbar .bhajan-reader-actions{
+  flex:0 0 32px;
+  margin:0;
+}
+.bhajan-reader-toolbar .bhajan-reader-actions>summary{
+  width:32px;
+  height:38px;
+  border-radius:9px;
+}
+@media(max-width:360px){
+  .bhajan-reader-toolbar{gap:5px}
+  .bhajan-reader-toolbar .bhajan-script-toggle button{min-width:62px;padding-left:6px;padding-right:6px}
+  .bhajan-reader-toolbar .mantra-reader-controls.font-size-control button{min-width:40px;padding:0 2px}
+}
