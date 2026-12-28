@@ -25,13 +25,13 @@ const categories = {
     symbol: '🎶',
     intro: 'Find devotional songs by deity and language, with lyrics presented in a clear, readable format.',
     items: [
-      {id:'ayyappa-bhajans',title:'అయ్యప్ప భజనలు',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'Telugu lyrics'},
-      {id:'shiva-bhajans',title:'శివ భజనలు',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'Telugu lyrics'},
-      {id:'ganesh-bhajans',title:'గణేశ భజనలు',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
-      {id:'subramanya-bhajans',title:'సుబ్రహ్మణ్య భజనలు',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
-      {id:'ammavari-bhajans',title:'అమ్మవారి భజనలు',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
-      {id:'rama-bhajans',title:'రామ భజనలు',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
-      {id:'venkanna-bhajans',title:'వేంకన్న భజనలు',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
+      {id:'ayyappa-bhajans',title:'Ayyappa Bhajanalu',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'Telugu lyrics'},
+      {id:'shiva-bhajans',title:'Shiva Bhajanalu',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'Telugu lyrics'},
+      {id:'ganesh-bhajans',title:'Ganesha Bhajanalu',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
+      {id:'subramanya-bhajans',title:'Subramanya Bhajanalu',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
+      {id:'ammavari-bhajans',title:'Ammavari Bhajanalu',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
+      {id:'rama-bhajans',title:'Rama Bhajanalu',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
+      {id:'venkanna-bhajans',title:'Venkanna Bhajanalu',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
     ]
   },
   scripture: {
@@ -1750,10 +1750,10 @@ async function renderBhajanList(collectionId) {
   document.body.classList.remove('mantra-reading-mode','bhajan-reading-mode');
   setNavigation('library');
   const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === collectionId));
-  const isEnglish = getContentLanguage() === 'en';
-  const collectionHeading = escapeBhajanText(isEnglish ? collection.headingEnglish : collection.heading);
-  const loadingText = isEnglish ? 'Loading bhajans…' : 'భజనలు లోడ్ అవుతున్నాయి…';
-  const backLabel = isEnglish ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
+  const isEnglishUi = getContentLanguage() !== 'te';
+  const collectionHeading = escapeBhajanText(isEnglishUi ? collection.headingEnglish : collection.heading);
+  const loadingText = isEnglishUi ? 'Loading bhajans…' : 'భజనలు లోడ్ అవుతున్నాయి…';
+  const backLabel = isEnglishUi ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
   mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> ' + backLabel + '</button><div class="mantra-page-heading compact"><span class="eyebrow">TATTVA · BHAJANALU</span><h1>' + collectionHeading + '</h1></div><div id="bhajanMenu" class="mantra-menu"><p class="page-note">' + loadingText + '</p></div>');
   try {
     const data = await loadBhajanSource(collectionId);
@@ -1761,13 +1761,13 @@ async function renderBhajanList(collectionId) {
     const songs = Array.isArray(data.songs) ? data.songs : [];
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = songs.map((song,index) => {
-      const title = escapeBhajanText(isEnglish ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
+      const title = escapeBhajanText(isEnglishUi ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
       return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong><span class="bhajan-song-number">' + String(index + 1).padStart(2, '0') + '</span>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
-    }).join('') || '<p class="page-note">' + (isEnglish ? 'There are no bhajans in this collection yet.' : 'ఈ విభాగంలో ఇంకా భజనలు లేవు.') + '</p>';
+    }).join('') || '<p class="page-note">' + (isEnglishUi ? 'There are no bhajans in this collection yet.' : 'ఈ విభాగంలో ఇంకా భజనలు లేవు.') + '</p>';
     if(menu) window.TattvaLanguage.applyInterfaceTranslations(menu);
   } catch (_) {
     const menu = document.getElementById('bhajanMenu');
-    if (menu) menu.innerHTML = '<p class="page-note">' + (isEnglish ? 'Bhajans could not be loaded. Please try again.' : 'భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.') + '</p>';
+    if (menu) menu.innerHTML = '<p class="page-note">' + (isEnglishUi ? 'Bhajans could not be loaded. Please try again.' : 'భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.') + '</p>';
   }
 }
 async function renderBhajanReader(collectionId, index) {
@@ -1777,20 +1777,20 @@ async function renderBhajanReader(collectionId, index) {
   document.body.classList.add('bhajan-reading-mode');
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  const isEnglish = getContentLanguage() === 'en';
-  mantraPageShell('<div id="bhajanReaderContent" class="mantra-reader-content"><p class="page-note">' + (isEnglish ? 'Loading bhajan…' : 'భజన లోడ్ అవుతోంది…') + '</p></div>','mantra-reading-page bhajan-reading-page');
+  const isEnglishUi = getContentLanguage() !== 'te';
+  mantraPageShell('<div id="bhajanReaderContent" class="mantra-reader-content"><p class="page-note">' + (isEnglishUi ? 'Loading bhajan…' : 'భజన లోడ్ అవుతోంది…') + '</p></div>','mantra-reading-page bhajan-reading-page');
   try {
     const data = await loadBhajanSource(collectionId);
     if (currentRoute.type !== 'bhajan-read' || currentRoute.collectionId !== collectionId || currentRoute.index !== index) return;
     const song = Array.isArray(data.songs) ? data.songs[index] : null;
     if (!song) throw new Error('Bhajan not found');
-    const title = escapeBhajanText(isEnglish ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
+    const title = escapeBhajanText(isEnglishUi ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
     const reader = document.getElementById('bhajanReaderContent');
     if (reader) {
-      const defaultScript = isEnglish ? 'en' : 'te';
-      const eyebrow = isEnglish ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
-      const invocation = escapeBhajanText(isEnglish ? collection.invocationEnglish : collection.invocation);
-      const teluguScriptLabel = isEnglish ? 'Telugu' : 'తెలుగు';
+      const defaultScript = getContentLanguage() === 'en' ? 'en' : 'te';
+      const eyebrow = isEnglishUi ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
+      const invocation = escapeBhajanText(isEnglishUi ? collection.invocationEnglish : collection.invocation);
+      const teluguScriptLabel = isEnglishUi ? 'Telugu' : 'తెలుగు';
       reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '"></div>';
       const lyricsNode = reader.querySelector('.bhajan-reader-lyrics');
       lyricsNode.textContent = defaultScript === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
@@ -1801,7 +1801,7 @@ async function renderBhajanReader(collectionId, index) {
     }
   } catch (_) {
     const reader = document.getElementById('bhajanReaderContent');
-    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><h1>' + (isEnglish ? 'Bhajana' : 'భజన') + '</h1></div></div><p class="page-note">' + (isEnglish ? 'Bhajan could not be loaded. Please try again.' : 'భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.') + '</p>';
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><h1>' + (isEnglishUi ? 'Bhajana' : 'భజన') + '</h1></div></div><p class="page-note">' + (isEnglishUi ? 'Bhajan could not be loaded. Please try again.' : 'భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.') + '</p>';
   }
 }
 async function renderMantraLibrary(categoryKey = 'mantra') {
