@@ -3174,3 +3174,43 @@ body.dark .topbar{background:var(--bg)}
 .collection-drag-ghost .collection-drag-handle{color:var(--gold)}
 .collection-drag-placeholder{flex:none;box-sizing:border-box;border:1px dashed var(--gold);border-radius:10px;background:var(--surface-2);opacity:.8}
 @media(prefers-reduced-motion:reduce){.collection-item-row.is-arranging{transition:none}}
+
+
+/* Compact collection refresh: consistent minimal rows and contained controls. */
+.saved-page .collections-list,
+.saved-page .collection-list-row,
+.saved-page .collection-list-open,
+.collection-detail-page,
+.collection-detail-page .collection-detail-heading,
+.collection-detail-page .collection-items-list,
+.collection-detail-page .collection-item-row{box-sizing:border-box;min-width:0;max-width:100%}
+.saved-page .collection-list-row{gap:8px;padding:9px 0}
+.saved-page .collection-list-open{gap:10px}
+.saved-page .collection-list-open .collection-icon{flex:0 0 36px;width:36px;height:36px;border-radius:10px;font-size:20px}
+.saved-page .collection-list-copy{gap:2px}
+.saved-page .collection-list-copy strong{font-size:12px;line-height:1.35}
+.saved-page .collection-more{flex:0 0 32px;width:32px;height:36px}
+.saved-page .collection-selection-footer{box-sizing:border-box;width:100%;max-width:100%;min-width:0;gap:6px;padding:8px 0;margin:0 0 8px;overflow:hidden}
+.saved-page .collection-selection-copy{flex:1 1 auto;min-width:0;overflow:hidden}
+.saved-page .collection-selection-copy strong,.saved-page .collection-selection-copy span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved-page .collection-selection-footer button{flex:0 0 auto;min-width:0;min-height:34px;padding:6px 8px;font-size:11px;white-space:nowrap}
+.saved-page .collection-selection-footer .collection-delete-selected{padding-inline:10px}
+.collection-detail-page .collection-detail-heading{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:2px 0 18px}
+.collection-detail-page .collection-detail-toolbar{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;min-height:34px}
+.collection-detail-page .collection-detail-back{flex:0 0 28px;width:28px;min-width:28px;height:34px;font-size:30px}
+.collection-detail-page .collection-detail-menu{width:34px;min-width:34px;height:34px;flex:0 0 34px}
+.collection-detail-page .collection-detail-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.collection-detail-page .collection-cover{flex:0 0 38px;width:38px;height:38px;border-radius:10px;font-size:21px}
+.collection-detail-page .collection-detail-copy{flex:1 1 auto;min-width:0}
+.collection-detail-page .collection-detail-copy h1{font-size:clamp(17px,4.6vw,20px);line-height:1.25}
+.collection-detail-page .collection-detail-copy p{font-size:11px}
+.collection-detail-page .collection-detail-copy small{font-size:10px}
+.collection-detail-page .collection-items-heading{margin-bottom:0;padding:0 0 8px}
+.collection-detail-page .collection-items-list{display:flex;flex-direction:column;gap:0}
+.collection-detail-page .collection-item-row{gap:7px;padding:9px 0}
+.collection-detail-page .collection-item-open{gap:10px}
+.collection-detail-page .collection-item-open strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.collection-detail-page .collection-item-open small{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.collection-detail-page .collection-item-number{flex:0 0 20px;text-align:left;font-size:9px}
+.collection-detail-page .collection-item-more{flex:0 0 30px;width:30px;padding:0}
+@media(max-width:360px){.saved-page .collection-selection-footer{gap:4px}.saved-page .collection-selection-footer button{padding-inline:6px;font-size:10px}.saved-page .collection-selection-footer .collection-delete-selected{padding-inline:8px}}
