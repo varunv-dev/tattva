@@ -2380,11 +2380,18 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .pooja-section-page .pooja-reader-content .mantra{margin:7px 0;padding:10px 11px;line-height:1.9;font-size:var(--pooja-mantra-font-size,14px)}
 .pooja-section-page .pooja-reader-heading{gap:6px;margin:2px 0 5px}
 .pooja-section-page .pooja-reader-heading h1{flex:1;min-width:0;font-size:clamp(17px,4.6vw,21px)}
-.pooja-font-controls{display:flex;flex:none;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
-.pooja-font-controls button{display:grid;place-items:center;min-width:27px;height:24px;padding:0 4px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:600 10px/1 var(--font-body);letter-spacing:-.3px}
-.pooja-font-controls button:active:not(:disabled){background:var(--surface);color:var(--gold)}
-.pooja-font-controls button:disabled{opacity:.35}
-.pooja-section-page .pooja-reader-complete{gap:4px;font-size:10px}
+.pooja-section-page .mantra-reader-controls.font-size-control.pooja-font-controls{flex:0 0 auto;min-height:34px;margin:0 2px 0 0;padding:2px 4px;gap:0}
+.pooja-section-page .pooja-font-controls button{min-width:42px;height:28px;min-height:28px;gap:3px;padding:0 4px;font-size:12px}
+.pooja-section-page .pooja-font-controls .font-size-control-symbol{flex-basis:18px;width:18px;height:18px;font-size:14px}
+.pooja-section-page .pooja-font-controls .font-size-control-label{font-size:12px}
+.pooja-section-page .pooja-font-controls .font-size-control-divider{height:18px}
+.pooja-section-page .pooja-reader-complete{flex:0 0 auto;margin-left:0;padding:4px 0 4px 2px}
+.pooja-section-page .pooja-reader-complete input{width:18px;height:18px;margin:0;cursor:pointer}
+@media(max-width:380px){
+  .pooja-section-page .pooja-reader-heading{gap:0}
+  .pooja-section-page .pooja-font-controls button{min-width:38px;padding:0 2px}
+  .pooja-section-page .pooja-font-controls .font-size-control-symbol{flex-basis:16px;width:16px;height:16px;font-size:13px}
+}
 .pooja-section-page .reader-bhavam{margin:0 auto}
 .pooja-section-page .reader-bhavam>summary{min-height:34px}
 .pooja-section-page #poojaSectionReader{padding-bottom:0}
