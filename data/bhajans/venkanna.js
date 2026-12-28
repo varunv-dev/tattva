@@ -6,6 +6,7 @@ export default {
     {
       id: 'venkanna-01',
       title: "తిరుమల తిరుపతిలో",
+      titleEnglish: "thirumala thirupathiloo",
       lyrics: `తిరుమల తిరుపతిలో ఆ బంగారు కోవెలలో
 వెలసితివా ఆ శిఖరమున గుడి గంటల రవళులలో
 శిలగా వెలిసావే మా దేవుడివైనవే!!
@@ -26,11 +27,33 @@ export default {
 ఈ భక్తులు భోగవెలసితివయ్యా
 శిలగా వెలిసావే మా దేవుడివైనవే!!
 
-!! తిరుమల తిరుపతిలో !!`
+!! తిరుమల తిరుపతిలో !!`,
+      lyricsEnglish: `thirumala thirupathiloo aa bamgaaru koovelaloo
+velasithivaa aa shikharamuna gudi gamtala ravalulaloo
+shilagaa velisaavae maa daevudivainavae!!
+
+aakaasha raajuki alludavaithivi
+padmaavathiki priyanaathudavai
+shilagaa velisaavae maa daevudivainavae!!
+
+!! thirumala thirupathiloo !!
+
+shaeshashikharamae aedu komdalai
+alamaelu mamganu chemthana umchi
+shilagaa velisaavae maa daevudivainavae!!
+
+!! thirumala thirupathiloo !!
+
+thellaa thellani naamaalu pettukoni
+ee bhakthulu bhoogavelasithivayyaa
+shilagaa velisaavae maa daevudivainavae!!
+
+!! thirumala thirupathiloo !!`
     },
     {
       id: 'venkanna-02',
       title: "కొండలలో నెలకొన్న కోనేటి రాయడు వాడు",
+      titleEnglish: "komdalaloo nelakonna koonaeti raayadu vaadu",
       lyrics: `కొండలలో నెలకొన్న కోనేటి రాయడు వాడు 
 కొండలంత వరములు గుప్పెడువాడు ||
 
@@ -66,7 +89,43 @@ export default {
 మంచివాడై కరుణ బాలించినవాడు ||
 
 కొండలలో నెలకొన్న కోనేటి రాయడు వాడు 
-కొండలంత వరములు గుప్పెడువాడు ||`
+కొండలంత వరములు గుప్పెడువాడు ||`,
+      lyricsEnglish: `komdalaloo nelakonna koonaeti raayadu vaadu 
+komdalamtha varamulu guppeduvaadu ||
+
+komdalaloo nelakonna koonaeti raayadu vaadu 
+komdalamtha varamulu guppeduvaadu ||
+
+kummara daasudaina kuruvarathinambi 
+yimmanna varamulella nichchinavaadu ||2||
+dommulu saesinayatti thomdamaam chakkuravarthi ||2||
+rammanna chootiki vachchi namminavaadu
+
+dommulu saesinayatti thomdamaam chakkuravarthi 
+rammanna chootiki vachchi namminavaadu ||
+
+komdalaloo nelakonna koonaeti raayadu vaadu …
+
+achchapu vaedukathoo nanamthaaluvaariki 
+muchchili vettiki mannu moochinavaadu ||2||
+machchika dolaka dirumalanambi thoodutha ||2||
+nichchanichcha maatalaadi nochchinavaadu
+
+machchika dolaka dirumalanambi thoodutha 
+nichchanichcha maatalaadi nochchinavaadu ||
+
+komdalaloo nelakonna koonaeti raayadu vaadu ……
+
+kamchiloona numda dirukachchinambi meeda 
+karunimchi thanayedaku rappimchina vaadu ||2||
+emchi yekkudaina vaemkataeshudu manalaku ||2||
+mamchivaadai karuna baalimchinavaadu
+
+emchi yekkudaina vaemkataeshudu manalaku 
+mamchivaadai karuna baalimchinavaadu ||
+
+komdalaloo nelakonna koonaeti raayadu vaadu 
+komdalamtha varamulu guppeduvaadu ||`
     }
   ]
 };
