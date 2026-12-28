@@ -1750,7 +1750,7 @@ async function renderBhajanList(collectionId) {
   document.body.classList.remove('mantra-reading-mode','bhajan-reading-mode');
   setNavigation('library');
   const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === collectionId));
-  const isEnglishUi = getContentLanguage() !== 'te';
+  const isEnglishUi = getContentLanguage() === 'en';
   const collectionHeading = escapeBhajanText(isEnglishUi ? collection.headingEnglish : collection.heading);
   const loadingText = isEnglishUi ? 'Loading bhajans…' : 'భజనలు లోడ్ అవుతున్నాయి…';
   const backLabel = isEnglishUi ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
