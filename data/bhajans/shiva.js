@@ -6,6 +6,7 @@ export default {
     {
       id: 'shiva-01',
       title: "కైలాసమే కాపురమా",
+      titleEnglish: "kailaasamae kaapuramaa",
       lyrics: `కైలాసమే కాపురమా - శ్రీశైలం సింహద్వారమా
 వెండికొండపై నివాసముండే భోళా మల్లన్నా
 
@@ -54,11 +55,61 @@ export default {
 వెండికొండపై నివాసముండే భోళా మల్లన్నా
 
 భోళా మల్లన్నా శ్రీశైల మల్లన్నా
-మువ్వల మల్లన్నా మెడలో నాగుల మల్లన్నా`
+మువ్వల మల్లన్నా మెడలో నాగుల మల్లన్నా`,
+      lyricsEnglish: `kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
+vemdikomdapai nivaasamumdae bhoolaa mallannaa
+
+kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
+kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
+————
+vemdikomdapai nivaasamumdae bhoolaa mallannaa….
+
+bhoolaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medaloo naagula mallannaa
+
+oka prakka ganapayya maroopakka murugayya ||
+oka prakka ganapayya maroopakka murugayya ||
+———-
+iddaru kodukula muddula thamdrivi neevae mallanna
+
+bhoolaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medaloo naagula mallannaa
+
+thala paina gamgamma pakkanaemoo paarvathamma ||
+thala paina gamgamma pakkanaemoo paarvathamma ||
+———
+iddari bhaaryala ishta daevudavu neevae mallanna
+
+bhoolaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medaloo naagula mallannaa
+
+pulicharmamu dhariyimchibikshaatana chaesithivayyaa ||
+pulicharmamu dhariyimchibikshaatana chaesithivayyaa ||
+———
+vallakaatiloo nivaasamumdae vibhoothi mallannaa
+
+bhoolaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medaloo naagula mallannaa
+
+garalaanni gomthuloo daachina garalaa kamtudavu neevae ||
+garalaanni gomthuloo daachina garalaa kamtudavu neevae ||
+———
+aadi amthamula layakaarakudavu neevae mallanna
+
+bhoolaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medaloo naagula mallannaa
+
+kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
+———
+vemdikomdapai nivaasamumdae bhoolaa mallannaa
+
+bhoolaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medaloo naagula mallannaa`
     },
     {
       id: 'shiva-02',
       title: "సాంబశివా నీదు మహిమ",
+      titleEnglish: "saambashivaa needu mahima",
       lyrics: `సాంబశివా నీదు మహిమ
 ఎన్నటికీ… తెలియదాయె|
 సాంబశివా నీదు మహిమ
@@ -112,7 +163,61 @@ export default {
 హరా హరా… శివ శివ… ఆహా
 హరా హరా… ఓహో… శివ శివ
 హరా హరా… శివ శివ
-హరా హరా… శివ శివ`
+హరా హరా… శివ శివ`,
+      lyricsEnglish: `saambashivaa needu mahima
+ennatikee… theliyadaaye|
+saambashivaa needu mahima
+ennatikee… theliyadaaye||
+
+hara haraa.. shiva shivaa
+hara haraa.. shiva shivaa
+
+aa.. gamgaa jalamu thechchi neeku
+abhishaekamu saeththunamte ||
+mari gamga jalamuna saepakappala
+emgilamtunnaavu shambhoo.. ||
+
+hara haraa.. aaha..shiva shivaa
+
+aa..saambashivaa needu mahima
+ennatikee.. theliyadaaye ||
+hara haraa.. shiva shivaa
+
+aa.. aavupaalu thechchi neeku
+arpithamu saeththunamtae ||
+aavupaalana laegadoodala
+emgilamtunnaavu ..shambhoo ||
+
+hara haraa.. oohoo.. shiva shivaa
+
+saambashivaa needu mahima ennatikee.. theliyadaaye
+hara ....haraa..
+gattigaa..
+shiva .....shivaa
+
+thummi poolu thechchi neeku
+thushtuga poojimthunamtae ||
+kommaa kommana kooti thummedala
+emgilamtunnaavu shivaa ||
+
+hara haraa.. shiva shivaa.. arre
+hara haraa.. shiva shivaa
+
+saambashivaa needu mahima ennatikee.. theliyadaaye
+hara ....haraa..
+gattigaa..
+shiva .....shivaa
+
+narikalaemu thaechi neeku naivaedyamu saeththunamte ||
+narikalaemu thaechi neeku naivaedyamu saeththunamte
+
+appudu bahuyishtamu
+yaamteevi. shambhoo …saami…
+
+haraa haraa… shiva shiva… aahaa
+haraa haraa… oohoo… shiva shiva
+haraa haraa… shiva shiva
+haraa haraa… shiva shiva`
     }
   ]
 };
