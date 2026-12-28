@@ -6,6 +6,7 @@ export default {
     {
       id: 'ganesh-01',
       title: "మహా గణపతయే నమః",
+      titleEnglish: "mahaa ganapathayae namah",
       lyrics: `మహా గణపతయే నమః
 మహా గణపతయే నమః
 
@@ -57,12 +58,65 @@ _____
 
 శరణు గణేశ శరణాలయ్యా
 శరణు గణేశ శరణాలయ్యా
-శరణు గణేశ శరణాలయ్యా`
+శరణు గణేశ శరణాలయ్యా`,
+      lyricsEnglish: `mahaa ganapathayae namah
+mahaa ganapathayae namah
+
+bujji bujji ganapayya boojja ganapayya
+sharanu ganaesha sharanaalayyaa ||
+mujjagaalu aelae kanne moola ganapayya
+sharanu ganaesha sharanaalayyaa ||
+
+pambaa nadi theeraana veluguthunnaavayyaa
+sharanu ganaesha sharanaalayyaa ||
+pamchagiri vaasuniki thoodu unnaavayyaa
+sharanu ganaesha sharanaalayyaa ||
+_____
+makarajyoothi sambaraalla
+saevalu poojalu cheyyamgaa
+musimusi navvula moohini baaludu
+neethoo muchchatalaadamgaa |
+
+bujji bujji ganapayya boojja ganapayya
+sharanu ganaesha sharanaalayyaa ||
+mujjagaalu aelae kanne moola ganapayya
+sharanu ganaesha sharanaalayyaa ||
+
+kaanipaakaamamdu baaviloona pudithivayyaa
+sharanu ganaesha sharanaalayyaa
+svaami, shreeshaila komdalloona saakshivainaavayyaa
+sharanu ganaesha sharanaalayyaa
+——————
+aadi poojala naa svaami vamdanaalu ganapayya
+aapada mokkulavaada mooshika vaahanamekki raavayyaa
+
+mujjagaalu aelae kanne moola ganapayya
+sharanu ganaesha sharanaalayyaa ||
+bujji bujji ganapayya boojja ganapayya
+sharanu ganaesha sharanaalayyaa ||
+
+modati pooja jeyyakumtae neeku koopamayyaa
+sharanu ganaesha sharanaalayyaa ||
+svaami mupputhippaalennoo petti murisipoothaavayyaa
+sharanu ganaesha sharanaalayyaa ||
+————-
+aekaadamthaa gananaadhaa shivagauri thanaya raavayyaa
+siddhi buddhi vignaesha maa vignaalannee maapayya
+
+bujji bujji ganapayya boojja ganapayya
+sharanu ganaesha sharanaalayyaa ||
+mujjagaalu aelae kanne moola ganapayya
+sharanu ganaesha sharanaalayyaa ||
+
+sharanu ganaesha sharanaalayyaa
+sharanu ganaesha sharanaalayyaa
+sharanu ganaesha sharanaalayyaa`
     },
     {
   id: 'ganesh-02',
   title: "కానిపాక గణపతి వందనమయ్య",
-  lyrics: `కానిపాక గణపతి వందనమయ్య 
+      titleEnglish: "kaanipaaka ganapathi vamdanamayya",
+      lyrics: `కానిపాక గణపతి వందనమయ్య 
 కన్నెముల గణపతి శరణమయ్య 
 కానిపాక గణపతి వందనమయ్య 
 కన్నెముల గణపతి శరణమయ్య 
@@ -117,6 +171,62 @@ _____
 శరణం శరణం గజానన 
 శరణం శరణం గజానన 
 శరణం శరణం గజానన
+`,
+      lyricsEnglish: `kaanipaaka ganapathi vamdanamayya 
+kannemula ganapathi sharanamayya 
+kaanipaaka ganapathi vamdanamayya 
+kannemula ganapathi sharanamayya 
+gajaanana hae gajaanana 
+sharanam sharanam gajaanana 
+gajaanana hae gajaanana 
+sharanam sharanam gajaanana
+
+
+gam gam ganapathi vamdanamayya 
+gajamukha ganapathi sharanamayya 
+jai ganaeshaa.. jai ganaeshaa.. 
+bujji bujji ganapathi vamdanamayya 
+maa bojja ganapathi sharanamayya 
+kaanipaaka ganapathi vamdanamayya 
+kannemula ganapathi sharanamayya 
+gajaanana hae gajaanana 
+sharanam sharanam gajaanana
+
+
+varasiddhi ganapathi vamdanamayya 
+varaala ganapathi sharanamayya 
+jai ganaeshaa.. jai ganaeshaa.. 
+mallepoola ganapathi vamdanamayya 
+maa mamchi ganapathi sharanamayya 
+kaanipaaka ganapathi vamdanamayya 
+kannemula ganapathi sharanamayya 
+gajaanana hae gajaanana 
+sharanam sharanam gajaanana
+
+
+umdraalla ganapathi vamdanamayya 
+uchchishta ganapathi sharanamayya 
+jai ganaeshaa.. jai ganaeshaa.. 
+siddhi buddhi ganapathi vamdanamayya 
+chirunavvu ganapathi sharanamayya 
+kaanipaaka ganapathi vamdanamayya 
+kannemula ganapathi sharanamayya 
+gajaanana hae gajaanana 
+sharanam sharanam gajaanana
+
+
+amdaala ganapathi vamdanamayya 
+aanamda ganapathi sharanamayya 
+jai ganaeshaa.. jai ganaeshaa.. 
+oonamaala ganapathi vamdanamayya 
+oomkaara ganapathi sharanamayya 
+kaanipaaka ganapathi vamdanamayya 
+kannemula ganapathi sharanamayya 
+gajaanana hae gajaanana 
+sharanam sharanam gajaanana 
+sharanam sharanam gajaanana 
+sharanam sharanam gajaanana 
+sharanam sharanam gajaanana
 `
 }
   ]
