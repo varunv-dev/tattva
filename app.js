@@ -1646,6 +1646,14 @@ document.addEventListener('keydown',event=>{
 window.addEventListener('resize',sizeBhavamOverlay,{passive:true});
 window.visualViewport?.addEventListener('resize',sizeBhavamOverlay,{passive:true});
 
+function setPoojaMantraFontSize(reader,size){
+ if(!reader)return;
+ reader.style.setProperty('--pooja-mantra-font-size',size+'px');
+ reader.querySelectorAll('.pooja-reader-content .mantra, .pooja-reader-content .mantra *').forEach(node=>{
+  node.style.setProperty('font-size',size+'px','important');
+ });
+}
+ 
 async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
@@ -1668,11 +1676,11 @@ async function renderPoojaSection(id){
   const bhavam=createReaderBhavam(bhavamContents);
   const savedPoojaFont=Number(localStorage.getItem('tattva-pooja-mantra-font-size'))||14;
   const poojaFont=Math.max(12,Math.min(20,savedPoojaFont));
-  reader.style.setProperty('--pooja-mantra-font-size',poojaFont+'px');
+  setPoojaMantraFontSize(reader,poojaFont);
   reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><label class="pooja-reader-complete" aria-label="Mark section completed"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label></div><div class="pooja-reader-scroll"></div>';
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
-  clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);
+  clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);setPoojaMantraFontSize(reader,poojaFont);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>పూజా విభాగం</h1></div><p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
@@ -2288,7 +2296,7 @@ document.addEventListener('click', event => {
     if (reader) {
       const current = Number(reader.style.getPropertyValue('--pooja-mantra-font-size').replace('px','')) || 14;
       const next = Math.max(12, Math.min(20, current + (poojaFontButton.dataset.poojaFont === 'up' ? 1 : -1)));
-      reader.style.setProperty('--pooja-mantra-font-size', next + 'px');
+      setPoojaMantraFontSize(reader,next);
       localStorage.setItem('tattva-pooja-mantra-font-size', String(next));
       reader.querySelector('[data-pooja-font="down"]').disabled = next <= 12;
       reader.querySelector('[data-pooja-font="up"]').disabled = next >= 20;
