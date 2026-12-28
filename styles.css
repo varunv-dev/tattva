@@ -3145,3 +3145,32 @@ body.dark .topbar{background:var(--bg)}
 .collection-drag-handle{display:grid;flex:0 0 40px;place-items:center;width:40px;min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:23px;cursor:grab;touch-action:none;user-select:none}
 .collection-drag-handle:active{color:var(--gold);cursor:grabbing}
 .collection-item-row.is-dragging{position:relative;z-index:5;opacity:.72;transform:scale(.99);border-radius:10px;background:var(--surface-2);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+
+/* Collection actions: in-app dialogs, visible bulk controls and smooth sorting. */
+.collection-action-dialog-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+.collection-action-dialog-overlay[hidden]{display:none}
+.collection-action-dialog-backdrop{position:absolute;inset:0;border:0;background:rgba(0,0,0,.52)}
+.collection-action-dialog{position:relative;width:min(100%,380px);padding:21px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);box-shadow:0 18px 55px rgba(0,0,0,.25)}
+.collection-action-dialog h2{margin:0 0 9px;font-size:18px;line-height:1.35}
+.collection-action-dialog p{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.65}
+.collection-action-dialog label{display:grid;gap:7px;margin:0 0 18px;color:var(--muted);font-size:11px;font-weight:600}
+.collection-action-dialog input{width:100%;box-sizing:border-box;padding:11px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;outline:none}
+.collection-action-dialog input:focus{border-color:var(--gold)}
+.collection-action-dialog footer{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}
+.collection-action-dialog footer button{min-height:38px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:600}
+.collection-action-dialog footer .collection-dialog-primary{border-color:transparent;background:var(--gold);color:#241b0c}
+.saved-page .collection-selection-footer{position:sticky;top:0;z-index:24;display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:10px 0;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.collection-selection-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.collection-selection-copy strong{font-size:12px;color:var(--ink)}
+.collection-selection-copy span{font-size:10px;color:var(--muted)}
+.saved-page .collection-selection-footer button{flex:none;min-height:36px;padding:7px 11px}
+.saved-page .collection-selection-footer .collection-delete-selected{background:var(--gold);color:#241b0c}
+.saved-page .collection-selection-footer .collection-delete-selected:disabled{opacity:.42}
+.collection-items-list.is-arranging{gap:5px}
+.collection-item-row.is-arranging{touch-action:pan-y;transition:transform 150ms ease}
+.collection-drag-handle{touch-action:none;cursor:grab}
+.collection-drag-handle.is-active{color:var(--gold)}
+.collection-drag-ghost{position:fixed;z-index:1000;display:flex;align-items:center;gap:8px;box-sizing:border-box;padding:11px 8px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.22);opacity:.98;transform:scale(1.015);pointer-events:none}
+.collection-drag-ghost .collection-drag-handle{color:var(--gold)}
+.collection-drag-placeholder{flex:none;box-sizing:border-box;border:1px dashed var(--gold);border-radius:10px;background:var(--surface-2);opacity:.8}
+@media(prefers-reduced-motion:reduce){.collection-item-row.is-arranging{transition:none}}
