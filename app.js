@@ -1777,7 +1777,7 @@ async function renderBhajanReader(collectionId, index) {
   document.body.classList.add('bhajan-reading-mode');
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  const isEnglishUi = getContentLanguage() !== 'te';
+  const isEnglishUi = getContentLanguage() === 'en';
   mantraPageShell('<div id="bhajanReaderContent" class="mantra-reader-content"><p class="page-note">' + (isEnglishUi ? 'Loading bhajan…' : 'భజన లోడ్ అవుతోంది…') + '</p></div>','mantra-reading-page bhajan-reading-page');
   try {
     const data = await loadBhajanSource(collectionId);
