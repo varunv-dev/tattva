@@ -2857,15 +2857,15 @@ body.dark .topbar{background:var(--bg)}
   display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:10px;
   min-width:0;min-height:36px;margin:0;padding:0 2px!important;border:0!important;
   background:transparent!important;color:var(--muted)!important;
-  font:600 12px/1.4 inherit;text-align:left;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;text-align:left;cursor:pointer;
 }
 .pooja-handbook .pooja-use-toggle>span:first-child{min-width:0}
 .pooja-handbook .pooja-use-plus{
-  flex:none;color:var(--gold);font:400 18px/1 inherit;
+  flex:none;color:var(--gold);font-family:inherit;font-size:18px;font-weight:400;line-height:1;
 }
 .pooja-handbook .pooja-reset-button{
   flex:none;margin:0;padding:5px 2px;border:0;background:transparent;
-  color:var(--muted);font:600 11px/1.2 inherit;cursor:pointer;
+  color:var(--muted);font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;
 }
 .pooja-handbook .pooja-use-note-content{padding:2px 2px 0!important}
 .pooja-handbook .pooja-use-note-content p{font-size:13px;line-height:1.8}
