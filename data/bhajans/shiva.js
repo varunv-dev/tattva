@@ -56,11 +56,11 @@ export default {
 
 భోళా మల్లన్నా శ్రీశైల మల్లన్నా
 మువ్వల మల్లన్నా మెడలో నాగుల మల్లన్నా`,
-      lyricsEnglish: `kailaasame kaapuramaa - shreeshailam simhadvaaramaa
+      lyricsEnglish: `kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
 vendikondapai nivaasamunde bholaa mallannaa
 
-kailaasame kaapuramaa - shreeshailam simhadvaaramaa
-kailaasame kaapuramaa - shreeshailam simhadvaaramaa
+kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
+kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
 ————
 vendikondapai nivaasamunde bholaa mallannaa….
 
@@ -75,8 +75,8 @@ iddaru kodukula muddula tandrivi neeve mallanna
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
 
-tala paina ganggamma pakkanemo paarvatamma ||
-tala paina ganggamma pakkanemo paarvatamma ||
+tala paina gangamma pakkanemo paarvatamma ||
+tala paina gangamma pakkanemo paarvatamma ||
 ———
 iddari bhaaryala ishta devudavu neeve mallanna
 
@@ -99,7 +99,7 @@ aadi antamula layakaarakudavu neeve mallanna
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
 
-kailaasame kaapuramaa - shreeshailam simhadvaaramaa
+kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
 ———
 vendikondapai nivaasamunde bholaa mallannaa
 
@@ -172,10 +172,10 @@ ennatikee… teliyadaaye||
 hara haraa.. shiva shivaa
 hara haraa.. shiva shivaa
 
-aa.. ganggaa jalamu techchi neeku
+aa.. gangaa jalamu techchi neeku
 abhishekamu settunante ||
-mari gangga jalamuna sepakappala
-enggilantunnaavu shambho.. ||
+mari ganga jalamuna sepakappala
+engilantunnaavu shambho.. ||
 
 hara haraa.. aaha..shiva shivaa
 
@@ -186,7 +186,7 @@ hara haraa.. shiva shivaa
 aa.. aavupaalu techchi neeku
 arpitamu settunante ||
 aavupaalana legadoodala
-enggilantunnaavu ..shambho ||
+engilantunnaavu ..shambho ||
 
 hara haraa.. oho.. shiva shivaa
 
@@ -198,7 +198,7 @@ shiva .....shivaa
 tummi poolu techchi neeku
 tushtuga poojintunante ||
 kommaa kommana koti tummedala
-enggilantunnaavu shivaa ||
+engilantunnaavu shivaa ||
 
 hara haraa.. shiva shivaa.. arre
 hara haraa.. shiva shivaa
