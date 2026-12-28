@@ -1753,7 +1753,8 @@ async function renderBhajanList(collectionId) {
   const isEnglish = getContentLanguage() === 'en';
   const collectionHeading = escapeBhajanText(isEnglish ? collection.headingEnglish : collection.heading);
   const loadingText = isEnglish ? 'Loading bhajans…' : 'భజనలు లోడ్ అవుతున్నాయి…';
-  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Bhajana Lyrics</button><div class="mantra-page-heading compact"><span class="eyebrow">TATTVA · BHAJANS</span><h1>' + collectionHeading + '</h1></div><div id="bhajanMenu" class="mantra-menu"><p class="page-note">' + loadingText + '</p></div>');
+  const backLabel = isEnglish ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> ' + backLabel + '</button><div class="mantra-page-heading compact"><span class="eyebrow">TATTVA · BHAJANALU</span><h1>' + collectionHeading + '</h1></div><div id="bhajanMenu" class="mantra-menu"><p class="page-note">' + loadingText + '</p></div>');
   try {
     const data = await loadBhajanSource(collectionId);
     if (currentRoute.type !== 'bhajan-list' || currentRoute.collectionId !== collectionId) return;
