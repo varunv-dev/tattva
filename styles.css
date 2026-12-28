@@ -3195,11 +3195,11 @@ body.dark .topbar{background:var(--bg)}
 .saved-page .collection-selection-copy strong,.saved-page .collection-selection-copy span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saved-page .collection-selection-footer button{flex:0 0 auto;min-width:0;min-height:34px;padding:6px 8px;font-size:11px;white-space:nowrap}
 .saved-page .collection-selection-footer .collection-delete-selected{padding-inline:10px}
-.collection-detail-page .collection-detail-heading{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:2px 0 18px}
-.collection-detail-page .collection-detail-toolbar{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;min-height:34px}
-.collection-detail-page .collection-detail-back{flex:0 0 28px;width:28px;min-width:28px;height:34px;font-size:30px}
-.collection-detail-page .collection-detail-menu{width:34px;min-width:34px;height:34px;flex:0 0 34px}
-.collection-detail-page .collection-detail-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.collection-detail-page .collection-detail-heading{display:flex;flex-direction:row;align-items:center;gap:9px;margin:2px 0 18px;min-width:0}
+.collection-detail-page .collection-detail-back{flex:0 0 28px;width:28px;min-width:28px;height:38px;font-size:30px;display:grid;place-items:center;align-self:center}
+.collection-detail-page .collection-detail-identity{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.collection-detail-page .collection-detail-actions{position:relative;flex:0 0 34px;align-self:center}
+.collection-detail-page .collection-detail-menu{width:34px;min-width:34px;height:34px;display:grid;place-items:center}
 .collection-detail-page .collection-cover{flex:0 0 38px;width:38px;height:38px;border-radius:10px;font-size:21px}
 .collection-detail-page .collection-detail-copy{flex:1 1 auto;min-width:0}
 .collection-detail-page .collection-detail-copy h1{font-size:clamp(17px,4.6vw,20px);line-height:1.25}
