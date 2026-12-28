@@ -6,7 +6,7 @@ export default {
     {
       id: 'shiva-01',
       title: "కైలాసమే కాపురమా",
-      titleEnglish: "kailaasamae kaapuramaa",
+      titleEnglish: "kailaasame kaapuramaa",
       lyrics: `కైలాసమే కాపురమా - శ్రీశైలం సింహద్వారమా
 వెండికొండపై నివాసముండే భోళా మల్లన్నా
 
@@ -56,55 +56,55 @@ export default {
 
 భోళా మల్లన్నా శ్రీశైల మల్లన్నా
 మువ్వల మల్లన్నా మెడలో నాగుల మల్లన్నా`,
-      lyricsEnglish: `kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
-vemdikomdapai nivaasamumdae bhoolaa mallannaa
+      lyricsEnglish: `kailaasame kaapuramaa - shreeshailam simhadvaaramaa
+vendikondapai nivaasamunde bholaa mallannaa
 
-kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
-kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
+kailaasame kaapuramaa - shreeshailam simhadvaaramaa
+kailaasame kaapuramaa - shreeshailam simhadvaaramaa
 ————
-vemdikomdapai nivaasamumdae bhoolaa mallannaa….
+vendikondapai nivaasamunde bholaa mallannaa….
 
-bhoolaa mallannaa shreeshaila mallannaa
-muvvala mallannaa medaloo naagula mallannaa
+bholaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medalo naagula mallannaa
 
-oka prakka ganapayya maroopakka murugayya ||
-oka prakka ganapayya maroopakka murugayya ||
+oka prakka ganapayya maropakka murugayya ||
+oka prakka ganapayya maropakka murugayya ||
 ———-
-iddaru kodukula muddula thamdrivi neevae mallanna
+iddaru kodukula muddula thandrivi neeve mallanna
 
-bhoolaa mallannaa shreeshaila mallannaa
-muvvala mallannaa medaloo naagula mallannaa
+bholaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medalo naagula mallannaa
 
-thala paina gamgamma pakkanaemoo paarvathamma ||
-thala paina gamgamma pakkanaemoo paarvathamma ||
+thala paina ganggamma pakkanemo paarvathamma ||
+thala paina ganggamma pakkanemo paarvathamma ||
 ———
-iddari bhaaryala ishta daevudavu neevae mallanna
+iddari bhaaryala ishta devudavu neeve mallanna
 
-bhoolaa mallannaa shreeshaila mallannaa
-muvvala mallannaa medaloo naagula mallannaa
+bholaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medalo naagula mallannaa
 
-pulicharmamu dhariyimchibikshaatana chaesithivayyaa ||
-pulicharmamu dhariyimchibikshaatana chaesithivayyaa ||
+pulicharmamu dhariyinchibikshaatana chesithivayyaa ||
+pulicharmamu dhariyinchibikshaatana chesithivayyaa ||
 ———
-vallakaatiloo nivaasamumdae vibhoothi mallannaa
+vallakaatilo nivaasamunde vibhoothi mallannaa
 
-bhoolaa mallannaa shreeshaila mallannaa
-muvvala mallannaa medaloo naagula mallannaa
+bholaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medalo naagula mallannaa
 
-garalaanni gomthuloo daachina garalaa kamtudavu neevae ||
-garalaanni gomthuloo daachina garalaa kamtudavu neevae ||
+garalaanni gonthulo daachina garalaa kantudavu neeve ||
+garalaanni gonthulo daachina garalaa kantudavu neeve ||
 ———
-aadi amthamula layakaarakudavu neevae mallanna
+aadi anthamula layakaarakudavu neeve mallanna
 
-bhoolaa mallannaa shreeshaila mallannaa
-muvvala mallannaa medaloo naagula mallannaa
+bholaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medalo naagula mallannaa
 
-kailaasamae kaapuramaa - shreeshailam simhadvaaramaa
+kailaasame kaapuramaa - shreeshailam simhadvaaramaa
 ———
-vemdikomdapai nivaasamumdae bhoolaa mallannaa
+vendikondapai nivaasamunde bholaa mallannaa
 
-bhoolaa mallannaa shreeshaila mallannaa
-muvvala mallannaa medaloo naagula mallannaa`
+bholaa mallannaa shreeshaila mallannaa
+muvvala mallannaa medalo naagula mallannaa`
     },
     {
       id: 'shiva-02',
@@ -172,10 +172,10 @@ ennatikee… theliyadaaye||
 hara haraa.. shiva shivaa
 hara haraa.. shiva shivaa
 
-aa.. gamgaa jalamu thechchi neeku
-abhishaekamu saeththunamte ||
-mari gamga jalamuna saepakappala
-emgilamtunnaavu shambhoo.. ||
+aa.. ganggaa jalamu thechchi neeku
+abhishekamu seththunante ||
+mari gangga jalamuna sepakappala
+enggilantunnaavu shambho.. ||
 
 hara haraa.. aaha..shiva shivaa
 
@@ -184,11 +184,11 @@ ennatikee.. theliyadaaye ||
 hara haraa.. shiva shivaa
 
 aa.. aavupaalu thechchi neeku
-arpithamu saeththunamtae ||
-aavupaalana laegadoodala
-emgilamtunnaavu ..shambhoo ||
+arpithamu seththunante ||
+aavupaalana legadoodala
+enggilantunnaavu ..shambho ||
 
-hara haraa.. oohoo.. shiva shivaa
+hara haraa.. oho.. shiva shivaa
 
 saambashivaa needu mahima ennatikee.. theliyadaaye
 hara ....haraa..
@@ -196,9 +196,9 @@ gattigaa..
 shiva .....shivaa
 
 thummi poolu thechchi neeku
-thushtuga poojimthunamtae ||
-kommaa kommana kooti thummedala
-emgilamtunnaavu shivaa ||
+thushtuga poojinthunante ||
+kommaa kommana koti thummedala
+enggilantunnaavu shivaa ||
 
 hara haraa.. shiva shivaa.. arre
 hara haraa.. shiva shivaa
@@ -208,14 +208,14 @@ hara ....haraa..
 gattigaa..
 shiva .....shivaa
 
-narikalaemu thaechi neeku naivaedyamu saeththunamte ||
-narikalaemu thaechi neeku naivaedyamu saeththunamte
+narikalemu thechi neeku naivedyamu seththunante ||
+narikalemu thechi neeku naivedyamu seththunante
 
 appudu bahuyishtamu
-yaamteevi. shambhoo …saami…
+yaanteevi. shambho …saami…
 
 haraa haraa… shiva shiva… aahaa
-haraa haraa… oohoo… shiva shiva
+haraa haraa… oho… shiva shiva
 haraa haraa… shiva shiva
 haraa haraa… shiva shiva`
     }
