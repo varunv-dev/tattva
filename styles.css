@@ -3107,3 +3107,13 @@ body.dark .topbar{background:var(--bg)}
 .collection-item-order button{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:17px;line-height:1}
 .collection-item-order button:disabled{opacity:.28}
 .collection-item-row.is-arranging .collection-item-open{pointer-events:none}
+
+
+/* Collection detail actions menu */
+.collection-detail-actions{position:relative;flex:0 0 32px;margin-left:auto}
+.collection-detail-actions>summary{list-style:none;cursor:pointer}
+.collection-detail-actions>summary::-webkit-details-marker{display:none}
+.collection-detail-popover{position:absolute;z-index:30;top:calc(100% + 5px);right:0;min-width:168px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.collection-detail-popover button{display:block;width:100%;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-size:12px}
+.collection-detail-popover button:active{background:var(--surface-2)}
+.collection-detail-popover button[data-detail-collection-action="delete"]{color:var(--danger,var(--muted))}
