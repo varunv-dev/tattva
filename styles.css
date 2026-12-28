@@ -2368,7 +2368,7 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .reader-bhavam-content .mantra-meaning{margin:0 0 8px}
 .pooja-section-page{
   display:flex;flex-direction:column;height:calc(100dvh - 147px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  min-height:0;overflow:hidden;padding:8px 21px 8px;
+  min-height:0;overflow:hidden;padding:8px 21px 0;
 }
 .pooja-section-page #poojaSectionReader{
   display:flex;flex:1;flex-direction:column;min-height:0;width:100%;margin:0;
@@ -2377,7 +2377,17 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .pooja-section-page .pooja-reader-content{
   min-height:0;margin:0;padding:8px 10px 12px;overflow:visible;
 }
-.pooja-section-page .pooja-reader-content .mantra{margin:7px 0;padding:10px 11px;line-height:1.9}
+.pooja-section-page .pooja-reader-content .mantra{margin:7px 0;padding:10px 11px;line-height:1.9;font-size:var(--pooja-mantra-font-size,14px)}
+.pooja-section-page .pooja-reader-heading{gap:6px;margin:2px 0 5px}
+.pooja-section-page .pooja-reader-heading h1{flex:1;min-width:0;font-size:clamp(17px,4.6vw,21px)}
+.pooja-font-controls{display:flex;flex:none;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.pooja-font-controls button{display:grid;place-items:center;min-width:27px;height:24px;padding:0 4px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:600 10px/1 var(--font-body);letter-spacing:-.3px}
+.pooja-font-controls button:active:not(:disabled){background:var(--surface);color:var(--gold)}
+.pooja-font-controls button:disabled{opacity:.35}
+.pooja-section-page .pooja-reader-complete{gap:4px;font-size:10px}
+.pooja-section-page .reader-bhavam{margin:0 auto}
+.pooja-section-page .reader-bhavam>summary{min-height:34px}
+.pooja-section-page #poojaSectionReader{padding-bottom:0}
 .pooja-section-page .pooja-reader-content h2,
 .pooja-section-page .pooja-reader-content h3{margin-top:7px;margin-bottom:6px;line-height:1.35}
 @media(max-height:650px){
