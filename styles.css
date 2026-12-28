@@ -2842,7 +2842,7 @@ body.dark .topbar{background:var(--bg)}
 .pooja-detail .detail-heading{padding-bottom:12px!important}
 
 /* Match the reader's compact Bhavam / importance disclosure without a card. */
-.pooja-use-note{
+.pooja-handbook .pooja-use-note{
   margin:0 0 10px!important;
   padding:0!important;
   border:0!important;
@@ -2850,7 +2850,7 @@ body.dark .topbar{background:var(--bg)}
   background:transparent!important;
   box-shadow:none!important;
 }
-.pooja-use-note>summary{
+.pooja-handbook .pooja-use-note>summary{
   min-height:36px;
   padding:0 2px!important;
   color:var(--muted)!important;
@@ -2858,11 +2858,11 @@ body.dark .topbar{background:var(--bg)}
   font-weight:600!important;
   line-height:1.4!important;
 }
-.pooja-use-note>summary::after{
+.pooja-handbook .pooja-use-note>summary::after{
   content:'+'!important;
   color:var(--gold)!important;
   font-size:18px!important;
 }
-.pooja-use-note[open]>summary::after{content:'−'!important}
-.pooja-use-note-content{padding:2px 2px 0!important}
-.pooja-use-note-content p{font-size:13px;line-height:1.8}
+.pooja-handbook .pooja-use-note[open]>summary::after{content:'−'!important}
+.pooja-handbook .pooja-use-note-content{padding:2px 2px 0!important}
+.pooja-handbook .pooja-use-note-content p{font-size:13px;line-height:1.8}
