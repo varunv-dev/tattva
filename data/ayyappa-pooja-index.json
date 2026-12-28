@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "noteHtml": "<details class=\"note pooja-use-note\">\n<summary>ఈ పుస్తకాన్ని ఎలా ఉపయోగించాలి</summary>\n<div class=\"pooja-use-note-content\">\n<p>క్రింది క్రమం 15 విభాగాలుగా అమర్చబడింది. ప్రతి విభాగం పూర్తయ్యాక చెక్ పెట్టవచ్చు. పూజలో మీ కుటుంబ గురుస్వామి లేదా ఆచార్యులు సూచించిన పాఠాంతరానికి ప్రాధాన్యత ఇవ్వండి. ప్రాంతానుసారం అష్టోత్తరాలు, అంగపూజా నామాలు, సంకల్ప వాక్యాలలో స్వల్ప భేదాలు ఉంటాయి.</p>\n<p class=\"small\">మంత్రాల ఉచ్చారణ, పాఠాంతరాల విషయంలో మీ కుటుంబ ఆచారం లేదా గురుస్వామి సూచనను అనుసరించండి.</p>\n</div>\n</details>",
+  "noteHtml": "<section class=\"pooja-use-note\">\n<div class=\"pooja-use-header\">\n<button type=\"button\" class=\"pooja-use-toggle\" data-pooja-use-toggle aria-expanded=\"false\" aria-controls=\"poojaUseNoteContent\"><span>ఈ పుస్తకాన్ని ఎలా ఉపయోగించాలి</span><span class=\"pooja-use-plus\" aria-hidden=\"true\">+</span></button>\n<button type=\"button\" class=\"pooja-reset-button\" data-pooja-reset aria-label=\"పూర్తయిన విభాగాలను రీసెట్ చేయండి\">Reset</button>\n</div>\n<div id=\"poojaUseNoteContent\" class=\"pooja-use-note-content\" hidden>\n<p>క్రింది క్రమం 15 విభాగాలుగా అమర్చబడింది. ప్రతి విభాగం పూర్తయ్యాక చెక్ పెట్టవచ్చు. పూజలో మీ కుటుంబ గురుస్వామి లేదా ఆచార్యులు సూచించిన పాఠాంతరానికి ప్రాధాన్యత ఇవ్వండి. ప్రాంతానుసారం అష్టోత్తరాలు, అంగపూజా నామాలు, సంకల్ప వాక్యాలలో స్వల్ప భేదాలు ఉంటాయి.</p>\n<p class=\"small\">మంత్రాల ఉచ్చారణ, పాఠాంతరాల విషయంలో మీ కుటుంబ ఆచారం లేదా గురుస్వామి సూచనను అనుసరించండి.</p>\n</div>\n</section>",
   "sections": [
     {
       "id": "achamanam",
