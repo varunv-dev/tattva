@@ -2727,6 +2727,6 @@ body.dark .topbar{background:var(--bg)}
 
 /* Bhajana lyrics script switch: compact, accessible and consistent with the reader controls. */
 .bhajan-script-toggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0 auto 14px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
-.bhajan-script-toggle button{min-width:82px;min-height:34px;padding:6px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 12px/1.2 inherit;cursor:pointer}
+.bhajan-script-toggle button{min-width:82px;min-height:34px;padding:6px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}
 .bhajan-script-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.10)}
 .bhajan-reader-lyrics[data-script="en"]{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.9}
