@@ -6,7 +6,7 @@ export default {
     {
       id: 'venkanna-01',
       title: "తిరుమల తిరుపతిలో",
-      titleEnglish: "thirumala thirupathiloo",
+      titleEnglish: "thirumala thirupathilo",
       lyrics: `తిరుమల తిరుపతిలో ఆ బంగారు కోవెలలో
 వెలసితివా ఆ శిఖరమున గుడి గంటల రవళులలో
 శిలగా వెలిసావే మా దేవుడివైనవే!!
@@ -28,32 +28,32 @@ export default {
 శిలగా వెలిసావే మా దేవుడివైనవే!!
 
 !! తిరుమల తిరుపతిలో !!`,
-      lyricsEnglish: `thirumala thirupathiloo aa bamgaaru koovelaloo
-velasithivaa aa shikharamuna gudi gamtala ravalulaloo
-shilagaa velisaavae maa daevudivainavae!!
+      lyricsEnglish: `thirumala thirupathilo aa banggaaru kovelalo
+velasithivaa aa shikharamuna gudi gantala ravalulalo
+shilagaa velisaave maa devudivainave!!
 
 aakaasha raajuki alludavaithivi
 padmaavathiki priyanaathudavai
-shilagaa velisaavae maa daevudivainavae!!
+shilagaa velisaave maa devudivainave!!
 
-!! thirumala thirupathiloo !!
+!! thirumala thirupathilo !!
 
-shaeshashikharamae aedu komdalai
-alamaelu mamganu chemthana umchi
-shilagaa velisaavae maa daevudivainavae!!
+sheshashikharame edu kondalai
+alamelu mangganu chenthana unchi
+shilagaa velisaave maa devudivainave!!
 
-!! thirumala thirupathiloo !!
+!! thirumala thirupathilo !!
 
 thellaa thellani naamaalu pettukoni
-ee bhakthulu bhoogavelasithivayyaa
-shilagaa velisaavae maa daevudivainavae!!
+ee bhakthulu bhogavelasithivayyaa
+shilagaa velisaave maa devudivainave!!
 
-!! thirumala thirupathiloo !!`
+!! thirumala thirupathilo !!`
     },
     {
       id: 'venkanna-02',
       title: "కొండలలో నెలకొన్న కోనేటి రాయడు వాడు",
-      titleEnglish: "komdalaloo nelakonna koonaeti raayadu vaadu",
+      titleEnglish: "kondalalo nelakonna koneti raayadu vaadu",
       lyrics: `కొండలలో నెలకొన్న కోనేటి రాయడు వాడు 
 కొండలంత వరములు గుప్పెడువాడు ||
 
@@ -90,42 +90,42 @@ shilagaa velisaavae maa daevudivainavae!!
 
 కొండలలో నెలకొన్న కోనేటి రాయడు వాడు 
 కొండలంత వరములు గుప్పెడువాడు ||`,
-      lyricsEnglish: `komdalaloo nelakonna koonaeti raayadu vaadu 
-komdalamtha varamulu guppeduvaadu ||
+      lyricsEnglish: `kondalalo nelakonna koneti raayadu vaadu 
+kondalantha varamulu guppeduvaadu ||
 
-komdalaloo nelakonna koonaeti raayadu vaadu 
-komdalamtha varamulu guppeduvaadu ||
+kondalalo nelakonna koneti raayadu vaadu 
+kondalantha varamulu guppeduvaadu ||
 
 kummara daasudaina kuruvarathinambi 
 yimmanna varamulella nichchinavaadu ||2||
-dommulu saesinayatti thomdamaam chakkuravarthi ||2||
-rammanna chootiki vachchi namminavaadu
+dommulu sesinayatti thondamaam chakkuravarthi ||2||
+rammanna chotiki vachchi namminavaadu
 
-dommulu saesinayatti thomdamaam chakkuravarthi 
-rammanna chootiki vachchi namminavaadu ||
+dommulu sesinayatti thondamaam chakkuravarthi 
+rammanna chotiki vachchi namminavaadu ||
 
-komdalaloo nelakonna koonaeti raayadu vaadu …
+kondalalo nelakonna koneti raayadu vaadu …
 
-achchapu vaedukathoo nanamthaaluvaariki 
-muchchili vettiki mannu moochinavaadu ||2||
-machchika dolaka dirumalanambi thoodutha ||2||
+achchapu vedukatho nananthaaluvaariki 
+muchchili vettiki mannu mochinavaadu ||2||
+machchika dolaka dirumalanambi thodutha ||2||
 nichchanichcha maatalaadi nochchinavaadu
 
-machchika dolaka dirumalanambi thoodutha 
+machchika dolaka dirumalanambi thodutha 
 nichchanichcha maatalaadi nochchinavaadu ||
 
-komdalaloo nelakonna koonaeti raayadu vaadu ……
+kondalalo nelakonna koneti raayadu vaadu ……
 
-kamchiloona numda dirukachchinambi meeda 
-karunimchi thanayedaku rappimchina vaadu ||2||
-emchi yekkudaina vaemkataeshudu manalaku ||2||
-mamchivaadai karuna baalimchinavaadu
+kanchilona nunda dirukachchinambi meeda 
+karuninchi thanayedaku rappinchina vaadu ||2||
+enchi yekkudaina vengkateshudu manalaku ||2||
+manchivaadai karuna baalinchinavaadu
 
-emchi yekkudaina vaemkataeshudu manalaku 
-mamchivaadai karuna baalimchinavaadu ||
+enchi yekkudaina vengkateshudu manalaku 
+manchivaadai karuna baalinchinavaadu ||
 
-komdalaloo nelakonna koonaeti raayadu vaadu 
-komdalamtha varamulu guppeduvaadu ||`
+kondalalo nelakonna koneti raayadu vaadu 
+kondalantha varamulu guppeduvaadu ||`
     }
   ]
 };
