@@ -66,6 +66,19 @@ function readSavedItems() {
   }
 }
 
+
+const COLLECTIONS_KEY='tattva-user-collections-v1',COLLECTION_TAB_KEY='tattva-saved-tab';
+function readUserCollections(){try{const x=JSON.parse(localStorage.getItem(COLLECTIONS_KEY)||'[]');return Array.isArray(x)?x:[]}catch(_){return []}}
+let userCollections=readUserCollections(),collectionSheetItem=null,activeCollectionId=null;
+function persistUserCollections(){localStorage.setItem(COLLECTIONS_KEY,JSON.stringify(userCollections))}
+function cEsc(v){return String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+function cKey(x){return [x.type,x.source,x.id,x.index??''].join(':')}
+function addCollectionAction(x){return '<button type="button" class="content-collection-action" data-add-collection="'+cEsc(JSON.stringify(x))+'" aria-label="Add to Collection">＋ <span>Add to Collection</span></button>'}
+function ensureCollectionSheet(){let e=document.getElementById('tattvaCollectionSheet');if(e)return e;e=document.createElement('div');e.id='tattvaCollectionSheet';e.className='collection-sheet-overlay';e.hidden=true;e.innerHTML='<button class="collection-sheet-backdrop" data-collection-close aria-label="Close"></button><section class="collection-sheet" role="dialog" aria-modal="true"><header><h2>Add to Collection</h2><button type="button" data-collection-close>×</button></header><div id="collectionSheetList"></div><button type="button" class="collection-create-inline" data-collection-create-from-sheet>＋ Create New Collection</button><button type="button" class="collection-primary" data-collection-confirm>Add to Selected</button></section>';document.body.append(e);return e}
+function showCollectionSheet(item){collectionSheetItem=item;const e=ensureCollectionSheet(),list=e.querySelector('#collectionSheetList');list.innerHTML=userCollections.map(x=>'<label class="collection-select-row"><input type="checkbox" value="'+cEsc(x.id)+'" '+(x.items.some(y=>cKey(y)===cKey(item))?'checked':'')+'><span>▣</span><span><strong>'+cEsc(x.name)+'</strong><small>'+x.items.length+' items</small></span></label>').join('')||'<p class="page-note">Create a collection to save this item.</p>';e.hidden=false;e.classList.add('is-open')}
+function createUserCollection(name,description,icon){if(!String(name||'').trim())return null;const x={id:'c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),name:String(name).trim(),description:String(description||'').trim(),icon:icon||'sunrise',items:[],createdAt:Date.now()};userCollections.push(x);persistUserCollections();return x}
+function renderSaved(){currentRoute={type:'saved'};setNavigation('saved');const tab=localStorage.getItem(COLLECTION_TAB_KEY)==='favorites'?'favorites':'collections';const fav=allItems.filter(x=>saved.has(x.id));const icons={sunrise:'☼',om:'ॐ','book-open':'▤',music:'♫',heart:'♡','flower-2':'✿'};main.innerHTML='<section class="inner-page saved-page"><header class="saved-heading"><h1>Saved</h1><button class="icon-menu-button" data-saved-menu aria-label="Saved options">⋯</button></header><div class="saved-tabs" role="tablist"><button data-saved-tab="collections" class="'+(tab==='collections'?'active':'')+'">My Collections</button><button data-saved-tab="favorites" class="'+(tab==='favorites'?'active':'')+'">Favorites</button></div>'+(tab==='collections'?'<div class="saved-section-heading"><strong>Your collections</strong><small>'+userCollections.length+' collections</small></div><div class="collections-grid">'+(userCollections.map(x=>'<button class="collection-grid-item" data-open-collection="'+cEsc(x.id)+'"><span class="collection-grid-top"><span class="collection-icon">'+(icons[x.icon]||'▣')+'</span><span class="collection-more" data-collection-menu="'+cEsc(x.id)+'">⋯</span></span><strong>'+cEsc(x.name)+'</strong><small>'+x.items.length+' items</small></button>').join('')||'<p class="page-note collection-empty">No collections yet. Tap ⋯ to create your first collection.</p>')+'</div>':'<div class="page-entry-list">'+fav.map(x=>{const k=Object.keys(categories).find(z=>categories[z].items.some(y=>y.id===x.id));return itemCard(x,k)}).join('')+'</div>'+(fav.length?'':'<p class="page-note">Items you mark as Favorites will appear here.</p>'))+'</section>';window.TattvaLanguage.applyInterfaceTranslations(main)}
+function renderCollectionDetail(id){const x=userCollections.find(y=>y.id===id);if(!x)return renderSaved();activeCollectionId=id;currentRoute={type:'collection-detail',id};setNavigation('saved');const icons={sunrise:'☼',om:'ॐ','book-open':'▤',music:'♫',heart:'♡','flower-2':'✿'};main.innerHTML='<section class="inner-page collection-detail-page"><header class="collection-detail-top"><button class="back-link" data-collection-back>‹</button><button class="icon-menu-button" data-detail-collection-menu="'+cEsc(id)+'">⋯</button></header><div class="collection-detail-heading"><span class="collection-cover">'+(icons[x.icon]||'▣')+'</span><div><h1>'+cEsc(x.name)+'</h1>'+(x.description?'<p>'+cEsc(x.description)+'</p>':'')+'<small>'+x.items.length+' items</small></div></div><div class="collection-items-heading"><strong>Items</strong><small>Stage 2 · Guided reading</small></div><div class="collection-items-list">'+x.items.map((y,i)=>'<div class="collection-item-row"><button class="collection-item-open" data-collection-item="'+i+'"><span class="collection-item-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+cEsc(y.title)+'</strong><small>'+cEsc(y.subtitle||y.type)+'</small></span></button><button class="collection-item-more" data-collection-item-menu="'+i+'">⋯</button></div>').join('')+'</div>'+(x.items.length?'':'<p class="page-note">Add individual mantras, bhajans and Pooja Vidhanam items from their libraries.</p>')+'</section>'}
 const saved = readSavedItems();
 const main = document.querySelector('main');
 
@@ -1527,7 +1540,7 @@ function renderPoojaSectionList(target,indexData){
  const sections=Array.isArray(indexData.sections)?indexData.sections:[];
  target.innerHTML=note+'<div class="pooja-section-list">'+sections.map((section,index)=>{
   const id=section.id,title=section.title;
-  return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
+  return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button>'+addCollectionAction({type:'pooja',source:'ayyappa-pooja',id,title,subtitle:'Pooja Vidhanam'})+'</div>';
  }).join('')+'</div>';
 }
 let activeBhavamOverlay=null;
@@ -1677,7 +1690,7 @@ async function renderPoojaSection(id){
   const savedPoojaFont=Number(localStorage.getItem('tattva-pooja-mantra-font-size'))||14;
   const poojaFont=Math.max(12,Math.min(20,savedPoojaFont));
   setPoojaMantraFontSize(reader,poojaFont);
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><label class="pooja-reader-complete" aria-label="Mark section completed"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label></div><div class="pooja-reader-scroll"></div>';
+  reader.innerHTML=addCollectionAction({type:'pooja',source:'ayyappa-pooja',id,title,subtitle:'Pooja Vidhanam'})+'<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><label class="pooja-reader-complete" aria-label="Mark section completed"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label></div><div class="pooja-reader-scroll"></div>';
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
   clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);setPoojaMantraFontSize(reader,poojaFont);
@@ -1775,6 +1788,7 @@ async function renderBhajanList(collectionId) {
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = songs.map((song,index) => {
       const title = escapeBhajanText(isEnglishUi ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
+    const collectionAddAction=addCollectionAction({type:'bhajan',source:collectionId,index,title:song.title||title,subtitle:collection.headingEnglish||collection.heading});
       return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong><span class="bhajan-song-number">' + String(index + 1).padStart(2, '0') + '</span>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
     }).join('') || '<p class="page-note">' + (isEnglishUi ? 'There are no bhajans in this collection yet.' : 'ఈ విభాగంలో ఇంకా భజనలు లేవు.') + '</p>';
     if(menu) window.TattvaLanguage.applyInterfaceTranslations(menu);
@@ -1806,7 +1820,7 @@ async function renderBhajanReader(collectionId, index) {
       const teluguScriptLabel = isEnglishUi ? 'Telugu' : 'తెలుగు';
       const savedBhajanFont = Number(localStorage.getItem('tattva-bhajan-lyrics-font-size')) || 18;
       const bhajanFontSize = Math.max(16, Math.min(24, savedBhajanFont));
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-reader-toolbar"><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size" ' + (bhajanFontSize <= 16 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size" ' + (bhajanFontSize >= 24 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '" style="font-size:' + bhajanFontSize + 'px"></div>';
+      reader.innerHTML = collectionAddAction+'<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-reader-toolbar"><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size" ' + (bhajanFontSize <= 16 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size" ' + (bhajanFontSize >= 24 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '" style="font-size:' + bhajanFontSize + 'px"></div>';
       const lyricsNode = reader.querySelector('.bhajan-reader-lyrics');
       lyricsNode.textContent = defaultScript === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
       reader.querySelectorAll('[data-bhajan-script]').forEach(button => {
@@ -1840,7 +1854,8 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   }
 }
 function mantraMenuRow(id, title, purpose) {
-  return '<button class="mantra-menu-row" type="button" data-mantra-open="' + id + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>' + purpose + '</small></span><span class="entry-arrow">›</span></button>';
+  const item={type:'mantra',source:dailyMantraEntryGroups[id]||'daily',id,title,subtitle:purpose};
+  return '<div class="collection-source-row"><button class="mantra-menu-row" type="button" data-mantra-open="' + id + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>' + purpose + '</small></span><span class="entry-arrow">›</span></button>'+addCollectionAction(item)+'</div>';
 }
 async function renderMantraList(listId) {
   currentRoute = {type:'mantra-list',listId};
@@ -1873,6 +1888,7 @@ async function renderMantraReader(id) {
     const entry = await mantraEntry(id);
     if (!entry || currentRoute.type !== 'mantra-read' || currentRoute.id !== id) return;
     const title = entry.dataset.title || entry.dataset.menuTitle || 'Mantra';
+    const collectionAddAction=addCollectionAction({type:'mantra',source:dailyMantraEntryGroups[id]||'daily',id,title,subtitle:entry.dataset.purpose||'Mantra'});
     const purpose = entry.dataset.purpose || '';
     let verse = entry.querySelector('.sanskrit')?.outerHTML || '';
     // Hanuman Chalisa couplets are composed of two readable lines; preserve their danda while separating the lines.
@@ -1885,7 +1901,7 @@ async function renderMantraReader(id) {
       reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
       const savedMantraFont = Number(localStorage.getItem('tattva-mantra-reader-font-size')) || 22;
       const mantraFontSize = Math.max(18, Math.min(30, savedMantraFont));
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      reader.innerHTML = collectionAddAction+'<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
       const mantraText = reader.querySelector('.mantra-reader-verse .sanskrit');
       if (mantraText) mantraText.style.setProperty('font-size', mantraFontSize + 'px', 'important');
       const bhavam=createReaderBhavam(meanings);
@@ -2141,6 +2157,7 @@ function navigate(hash, push = true) {
     return renderItem(parts[1], categoryKey);
   }
   if (parts[0] === 'saved') return renderSaved();
+  if (parts[0] === 'collection') return renderCollectionDetail(parts[1]);
   renderHome();
 }
 
@@ -2162,22 +2179,6 @@ function renderSettings(){
   window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
-function renderSaved() {
-  currentRoute = {type:'saved'};
-  const entries = allItems.filter(item => saved.has(item.id));
-  main.innerHTML = `
-    <section class="inner-page">
-      <button class="back-link" type="button" data-go-back><span>←</span> Back to TATTVA</button>
-      <div class="page-intro"><span class="page-symbol">♡</span><p class="eyebrow">YOUR PERSONAL LIBRARY</p><h1>My Favourites</h1><p>Keep the prayers and teachings you return to.</p></div>
-      <div class="page-entry-list">${entries.map(item => {
-        const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
-        return itemCard(item, key);
-      }).join('')}</div>
-      ${entries.length ? '' : '<p class="page-note">Your saved collections will appear here. Tap the heart on any collection to save it.</p>'}
-    </section>`;
-  setNavigation('saved');
-  window.TattvaLanguage.applyInterfaceTranslations(main);
-}
 
 document.addEventListener('click', event => {
   const infoPopoverSelector='details.library-info, details.category-info, details.sadhana-info, details.temple-info';
@@ -2322,6 +2323,19 @@ document.addEventListener('click', event => {
     return;
   }
 
+
+  const addCollection=event.target.closest('[data-add-collection]');
+  if(addCollection){event.stopPropagation();try{showCollectionSheet(JSON.parse(addCollection.dataset.addCollection))}catch(_){}return}
+  if(event.target.closest('[data-collection-close]')){const e=document.getElementById('tattvaCollectionSheet');if(e){e.hidden=true;e.classList.remove('is-open')}return}
+  if(event.target.closest('[data-saved-tab]')){localStorage.setItem(COLLECTION_TAB_KEY,event.target.closest('[data-saved-tab]').dataset.savedTab);renderSaved();return}
+  if(event.target.closest('[data-saved-menu]')){const choice=window.prompt('Create a collection. Enter its name:');if(choice){const x=createUserCollection(choice,'','sunrise');if(x)renderSaved()}return}
+  if(event.target.closest('[data-collection-create-from-sheet]')){const name=window.prompt('Collection name');if(name){const x=createUserCollection(name,'','sunrise');if(x){const e=document.getElementById('tattvaCollectionSheet');if(e){e.hidden=true;e.classList.remove('is-open')}renderSaved()}}return}
+  if(event.target.closest('[data-collection-confirm]')){const e=document.getElementById('tattvaCollectionSheet');const selected=[...(e?.querySelectorAll('input[type=checkbox]:checked')||[])].map(x=>x.value);selected.forEach(id=>{const c=userCollections.find(x=>x.id===id);if(c&&!c.items.some(y=>cKey(y)===cKey(collectionSheetItem)))c.items.push(collectionSheetItem)});persistUserCollections();if(e){e.hidden=true;e.classList.remove('is-open')}if(currentRoute.type==='collection-detail')renderCollectionDetail(currentRoute.id);return}
+  const openCollection=event.target.closest('[data-open-collection]');if(openCollection){navigate('#collection/'+openCollection.dataset.openCollection);return}
+  if(event.target.closest('[data-collection-back]')){navigate('#saved');return}
+  const openCollectionItem=event.target.closest('[data-collection-item]');if(openCollectionItem){const c=userCollections.find(x=>x.id===activeCollectionId),item=c?.items[Number(openCollectionItem.dataset.collectionItem)];if(item){if(item.type==='bhajan')navigate('#bhajan-read/'+item.source+'/'+item.index);else if(item.type==='pooja')navigate('#pooja-section/'+item.id);else navigate('#mantra-read/'+item.id)}return}
+  const collectionMenu=event.target.closest('[data-collection-menu],[data-detail-collection-menu]');if(collectionMenu){event.stopPropagation();const id=collectionMenu.dataset.collectionMenu||collectionMenu.dataset.detailCollectionMenu,c=userCollections.find(x=>x.id===id);if(!c)return;const action=window.prompt('Collection: '+c.name+'\nType rename or delete');if(action==='rename'){const name=window.prompt('New collection name',c.name);if(name?.trim())c.name=name.trim()}else if(action==='delete'&&window.confirm('Delete this collection? Original library content will remain unchanged.'))userCollections=userCollections.filter(x=>x.id!==id);persistUserCollections();currentRoute.type==='collection-detail'?navigate('#saved'):renderSaved();return}
+  const itemMenu=event.target.closest('[data-collection-item-menu]');if(itemMenu){const c=userCollections.find(x=>x.id===activeCollectionId),i=Number(itemMenu.dataset.collectionItemMenu);if(c&&window.confirm('Remove this item from the collection?')){c.items.splice(i,1);persistUserCollections();renderCollectionDetail(c.id)}return}
   const saveButton = event.target.closest('[data-save-item]');
   if (saveButton) {
     const id = saveButton.dataset.saveItem;
