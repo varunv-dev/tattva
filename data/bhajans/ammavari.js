@@ -68,12 +68,12 @@ kalagannaane ellamma nenu kalagannaane ellamma
 naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
 
 chilukavanti palukulatoni ellamma
-hamsa vanti nadakalatonee ellamma
+hansa vanti nadakalatonee ellamma
 chinni chinni adugulestoo ellamma
-chinnaari paapa roopamlo ellamma
+chinnaari paapa roopanlo ellamma
 
 illantaa tirugutu aadukuntunnattu
-ingko roju ninnu kalalochooshaanammaa
+inko roju ninnu kalalochooshaanammaa
 
 kalagannaane ellamma nenu kalagannaane ellamma
 naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
@@ -92,7 +92,7 @@ naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
 ne nadiche daarilonamo ellamma
 chepatti nadipistunnatlu ellamma
 gaali dhooli naaku sokite ellamma
-kongguto dishti teesinattu ellamma
+konguto dishti teesinattu ellamma
 
 ammalaagaa nannu aadarinchina neeve
 biddavai malli naa kadupuna puttinattu
@@ -170,13 +170,13 @@ meenaakshivai neevu nilachina tallee - daya choopaga raavammaa
 
 amma maayamma bhavaani durgamma ...2...
 
-amma ongkaara roopini neevammaa talli shakti svaroopini neevammaa
+amma onkaara roopini neevammaa talli shakti swaroopini neevammaa
 jagamulanele tallivi neve jaganmaatavuneevammaa
 
 amma maayamma bhavaani durgama ||2||
 
-kalakattaapurilo velasitivaa - neevu mahangkaalivai nilichitivaa
-mahangkaalivai nilichina talli neevu varamu livvagaraavammaa
+kalakattaapurilo velasitivaa - neevu mahankaalivai nilichitivaa
+mahankaalivai nilichina talli neevu varamu livvagaraavammaa
 
 amma maayamma bhavaani durgama ||2||
 
