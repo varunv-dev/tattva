@@ -6,7 +6,7 @@ export default {
     {
       id: 'ammavari-01',
       title: "కలగన్నానే ఎల్లమ్మో",
-      titleEnglish: "kalagannaane ellammo",
+      titleEnglish: "Kalagannaane Ellammo",
       lyrics: `కలగన్నానే ఎల్లమ్మో నేను కలగన్నానే ఎల్లమ్మ
 నా కంటికి కనిపించినట్టు ఇంటికి నువ్వు వచ్చినట్టు కలగన్నానే ఎల్లమ్మ
 
@@ -58,41 +58,41 @@ naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
 
 pattu cheera kattukoni ellamma
 pattaa golusulu vesukoni ellamma
-pedda muththeduvu theeru ellamma
+pedda mutteduvu teeru ellamma
 pedda bottu pettukoni ellamma
 
-erakala buttethukoni ellamma
-eraka chebuthaanantoo naa thalape kottinattu
+erakala buttetukoni ellamma
+eraka chebutaanantoo naa talape kottinattu
 
 kalagannaane ellamma nenu kalagannaane ellamma
 naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
 
-chilukavanti palukulathoni ellamma
-hamsa vanti nadakalathonee ellamma
-chinni chinni adugulesthoo ellamma
+chilukavanti palukulatoni ellamma
+hamsa vanti nadakalatonee ellamma
+chinni chinni adugulestoo ellamma
 chinnaari paapa roopamlo ellamma
 
-illanthaa thiruguthu aadukuntunnattu
+illantaa tirugutu aadukuntunnattu
 ingko roju ninnu kalalochooshaanammaa
 
 kalagannaane ellamma nenu kalagannaane ellamma
 naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
 
-gadde nenu vaallakaabothe ellamma
-paamu donthulu poojisthoote ellamma
-donthula meeda unna paamu ellamma
-prathyakshamayyaadinnattu ellamma
+gadde nenu vaallakaabote ellamma
+paamu dontulu poojistoote ellamma
+dontula meeda unna paamu ellamma
+pratyakshamayyaadinnattu ellamma
 
-padageththi deevisthoonnattu ellamma
+padagetti deevistoonnattu ellamma
 mallo roju nee mahimalu kalaganti
 
 kalagannaane ellamma nenu kalagannaane ellamma
 naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma
 
 ne nadiche daarilonamo ellamma
-chepatti nadipisthunnatlu ellamma
-gaali dhooli naaku sokithe ellamma
-konggutho dishti theesinattu ellamma
+chepatti nadipistunnatlu ellamma
+gaali dhooli naaku sokite ellamma
+kongguto dishti teesinattu ellamma
 
 ammalaagaa nannu aadarinchina neeve
 biddavai malli naa kadupuna puttinattu
@@ -103,7 +103,7 @@ naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma`
     {
       id: 'ammavari-02',
       title: "దండాలమ్మ దండాలు తల్లి భవాని మాతా",
-      titleEnglish: "dandaalamma dandaalu thalli bhavaani maathaa",
+      titleEnglish: "Dandaalamma Dandaalu Talli Bhavaani Maataa",
       lyrics: `దండాలమ్మ దండాలు తల్లి భవాని మాతా దండాలు ||
 దండాలమ్మ దండాలు తల్లి భవాని మాతా దండాలు ||
 
@@ -144,44 +144,44 @@ naa kantiki kanipinchinattu intiki nuvvu vachchinattu kalagannaane ellamma`
 విజయదుర్గవై వెలసిన తల్లి విజయము చేకూర్చగ రావమ్మా.
 
 అమ్మ మాయమ్మ భవాని దుర్గమ్మ ||2||`,
-      lyricsEnglish: `dandaalamma dandaalu thalli bhavaani maathaa dandaalu ||
-dandaalamma dandaalu thalli bhavaani maathaa dandaalu ||
+      lyricsEnglish: `dandaalamma dandaalu talli bhavaani maataa dandaalu ||
+dandaalamma dandaalu talli bhavaani maataa dandaalu ||
 
 ammalaganna maayamma moolaputammavu neevamma
 amma maayamma bhavaani durgamma ||2||
 
-orugallulo velasithivaa - neevu bhadrakaalivai nilichithivaa
-bhadrakaalivai neevu velasina thalli - bhayamunu tholagincha raavammaa
+orugallulo velasitivaa - neevu bhadrakaalivai nilichitivaa
+bhadrakaalivai neevu velasina talli - bhayamunu tolagincha raavammaa
 
 amma maayamma bhavaani durgamma ...2...
 
-vaadavaadalo velisithivaa - neevu vijayavaadalo nalachathivaa ||2||
-vijayavaadalo nilichina thalli vijayamu chekoorchagaa raavammaa
+vaadavaadalo velisitivaa - neevu vijayavaadalo nalachativaa ||2||
+vijayavaadalo nilichina talli vijayamu chekoorchagaa raavammaa
 
 amma maayamma bhavaani durgamma ||2||
 
-kaanchipuramulo velasithivaa - kaamaakshivai neevu nilichithivaa
-kaamaakshivai neevu nilichina thallee - neevu karuninchaga raavammaa.
+kaanchipuramulo velasitivaa - kaamaakshivai neevu nilichitivaa
+kaamaakshivai neevu nilichina tallee - neevu karuninchaga raavammaa.
 
 amma maayamma bhavaani durgamma ...2...
 
-madhura purilo velasithivaa - neevu meenaakshivai nilachithivaa
-meenaakshivai neevu nilachina thallee - daya choopaga raavammaa
+madhura purilo velasitivaa - neevu meenaakshivai nilachitivaa
+meenaakshivai neevu nilachina tallee - daya choopaga raavammaa
 
 amma maayamma bhavaani durgamma ...2...
 
-amma ongkaara roopini neevammaa thalli shakthi svaroopini neevammaa
-jagamulanele thallivi neve jaganmaathavuneevammaa
+amma ongkaara roopini neevammaa talli shakti svaroopini neevammaa
+jagamulanele tallivi neve jaganmaatavuneevammaa
 
 amma maayamma bhavaani durgama ||2||
 
-kalakaththaapurilo velasithivaa - neevu mahangkaalivai nilichithivaa
-mahangkaalivai nilichina thalli neevu varamu livvagaraavammaa
+kalakattaapurilo velasitivaa - neevu mahangkaalivai nilichitivaa
+mahangkaalivai nilichina talli neevu varamu livvagaraavammaa
 
 amma maayamma bhavaani durgama ||2||
 
-paalamoorulo velasithivaa neevu vijayadurgavai nilachithivaa
-vijayadurgavai velasina thalli vijayamu chekoorchaga raavammaa.
+paalamoorulo velasitivaa neevu vijayadurgavai nilachitivaa
+vijayadurgavai velasina talli vijayamu chekoorchaga raavammaa.
 
 amma maayamma bhavaani durgamma ||2||`
     }
