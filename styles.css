@@ -3102,28 +3102,26 @@ body.dark .topbar{background:var(--bg)}
 
 
 /* Guided collection reading */
-.collection-detail-page .guided-start-button{
-  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;
-  margin:-5px 0 22px;padding:11px 16px;border:0;border-radius:11px;
-  background:var(--gold);color:#241b0c;font:600 13px/1.3 var(--font-body,system-ui,sans-serif);
-}
-.guided-start-button span{font-size:18px;line-height:1}
-.guided-reading-bar{
-  position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:8;
-  width:100%;box-sizing:border-box;margin:24px 0 12px;padding:12px 13px 9px;
-  border:1px solid var(--line);border-radius:13px;background:var(--surface);
-  box-shadow:0 5px 20px rgba(0,0,0,.08);
-}
+.collection-detail-page .collection-items-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.collection-items-heading-actions{display:flex;align-items:center;gap:9px}
+.collection-detail-page .guided-start-button{display:grid;place-items:center;flex:none;width:34px;height:34px;min-height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold);font-size:13px;line-height:1}
+.collection-detail-page .guided-start-button:active{background:var(--surface-2)}
+.collection-arrange-done{border:0;background:transparent;color:var(--gold);font:600 11px/1.2 inherit;padding:7px 4px}
+.collection-item-order{display:flex;align-items:center;gap:4px;flex:none}
+.collection-item-order button{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:17px;line-height:1}
+.collection-item-order button:disabled{opacity:.28}
+.guided-reading-bar{position:relative;z-index:auto;width:100%;box-sizing:border-box;margin:12px 0 20px;padding:10px 0 9px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
 .guided-reading-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}
 .guided-reading-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guided-reading-meta strong{flex:none;color:var(--ink);font-size:11px;font-variant-numeric:tabular-nums}
-.guided-reading-track{height:4px;margin:9px 0 11px;overflow:hidden;border-radius:8px;background:var(--surface-2)}
+.guided-reading-track{height:3px;margin:7px 0 8px;overflow:hidden;border-radius:8px;background:var(--surface-2)}
 .guided-reading-track i{display:block;height:100%;border-radius:inherit;background:var(--gold);transition:width .2s ease}
-.guided-reading-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.guided-reading-actions button,.guided-reading-exit{min-height:35px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-family:inherit;font-size:12px;font-weight:600;line-height:1.2}
+.guided-reading-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.guided-reading-actions button{min-height:32px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink);font-family:inherit;font-size:11px;font-weight:600;line-height:1.2}
 .guided-reading-actions button:disabled{opacity:.35}
-.guided-reading-actions .guided-next{border-color:var(--gold);background:var(--gold);color:#241b0c}
-.guided-reading-exit{display:block;width:100%;min-height:30px;margin-top:6px;padding:5px;border:0;color:var(--muted);font-size:10px;font-weight:500}
+.guided-reading-actions .guided-next{margin-left:auto;border-color:var(--gold);background:var(--gold);color:#241b0c}
+.guided-reading-actions .guided-reading-exit{margin-left:0;border:0;color:var(--muted);font-size:10px;font-weight:500}
+.collection-detail-page .collection-item-row.is-arranging .collection-item-open{pointer-events:none}
 .guided-prompt-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px}
 .guided-prompt-overlay[hidden]{display:none}
 .guided-prompt-backdrop{position:absolute;inset:0;border:0;background:rgba(0,0,0,.48)}
