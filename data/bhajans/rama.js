@@ -74,73 +74,73 @@ export default {
 కోసల రామా రార కౌసల్య రామ రారా
 
 కోసల రామా రార కౌసల్య రామ రారా`,
-      lyricsEnglish: `raghukula thilakaa raara ninneththi mudduladaedara
+      lyricsEnglish: `raghukula thilakaa raara ninneththi mudduladedara
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-nuditina kasthoori thilakam chirunavvulu chimdae adaram
+nuditina kasthoori thilakam chirunavvulu chinde adaram
 
-nuditina kasthoori thilakam chirunavvulu chimdae adaram
+nuditina kasthoori thilakam chirunavvulu chinde adaram
 
-mallelu maalalu katti nee medaloo vaeseda raaraa
+mallelu maalalu katti nee medalo veseda raaraa
 
-mallelu maalalu katti nee medaloo vaeseda raaraa
+mallelu maalalu katti nee medalo veseda raaraa
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-vemdi ginneloo paalu avi neekai umchithi raara
+vendi ginnelo paalu avi neekai unchithi raara
 
-vemdi ginneloo paalu avi neekai umchithi raara
+vendi ginnelo paalu avi neekai unchithi raara
 
-allari chaeyagaa maani nuv aragimchaga raaraa
+allari cheyagaa maani nuv araginchaga raaraa
 
-allari chaeyagaa maani nuv aragimchaga raaraa
+allari cheyagaa maani nuv araginchaga raaraa
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-koosala raamaa raara kausalya raama raaraa
-
-buggana chukka pettee nee kanulaku kaatuka pettee
+kosala raamaa raara kausalya raama raaraa
 
 buggana chukka pettee nee kanulaku kaatuka pettee
 
-manasunu maalanu chaesi nee medaloo vaesaeda raara
+buggana chukka pettee nee kanulaku kaatuka pettee
 
-manasunu maalanu chaesi nee medaloo vaesaeda raara
+manasunu maalanu chesi nee medalo veseda raara
 
-raghukula thilakaa raara ninneththi mudduladaedara
+manasunu maalanu chesi nee medalo veseda raara
 
-raghukula thilakaa raara ninneththi mudduladaedara
+raghukula thilakaa raara ninneththi mudduladedara
 
-koosala raamaa raara kausalya raama raaraa
+raghukula thilakaa raara ninneththi mudduladedara
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-koosala raamaa raara kausalya raama raaraa
+kosala raamaa raara kausalya raama raaraa
 
-koosala raamaa raara kausalya raama raaraa`
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa`
     }
   ]
 };
