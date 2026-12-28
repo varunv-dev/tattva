@@ -6,6 +6,7 @@ export default {
     {
       id: 'rama-01',
       title: "రఘుకుల తిలకా రార",
+      titleEnglish: "raghukula thilakaa raara",
       lyrics: `రఘుకుల తిలకా రార నిన్నెత్తి ముద్దులడేదర
 
 రఘుకుల తిలకా రార నిన్నెత్తి ముద్దులడేదర
@@ -72,7 +73,74 @@ export default {
 
 కోసల రామా రార కౌసల్య రామ రారా
 
-కోసల రామా రార కౌసల్య రామ రారా`
+కోసల రామా రార కౌసల్య రామ రారా`,
+      lyricsEnglish: `raghukula thilakaa raara ninneththi mudduladaedara
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa
+
+nuditina kasthoori thilakam chirunavvulu chimdae adaram
+
+nuditina kasthoori thilakam chirunavvulu chimdae adaram
+
+mallelu maalalu katti nee medaloo vaeseda raaraa
+
+mallelu maalalu katti nee medaloo vaeseda raaraa
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa
+
+vemdi ginneloo paalu avi neekai umchithi raara
+
+vemdi ginneloo paalu avi neekai umchithi raara
+
+allari chaeyagaa maani nuv aragimchaga raaraa
+
+allari chaeyagaa maani nuv aragimchaga raaraa
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa
+
+buggana chukka pettee nee kanulaku kaatuka pettee
+
+buggana chukka pettee nee kanulaku kaatuka pettee
+
+manasunu maalanu chaesi nee medaloo vaesaeda raara
+
+manasunu maalanu chaesi nee medaloo vaesaeda raara
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+raghukula thilakaa raara ninneththi mudduladaedara
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa
+
+koosala raamaa raara kausalya raama raaraa`
     }
   ]
 };
