@@ -2816,3 +2816,53 @@ body.dark .topbar{background:var(--bg)}
 .mantra-reader-content .mantra-reader-verse .sanskrit{
   font-size:var(--mantra-reader-font-size,22px)!important;
 }
+
+
+/* Ayyappa Pooja overview: invocation is a quiet subtitle, not a separate pill. */
+.pooja-detail .detail-heading .pooja-invocation{
+  display:block!important;
+  grid-column:2!important;
+  grid-row:auto!important;
+  justify-self:start!important;
+  align-self:start!important;
+  margin:3px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--muted)!important;
+  font-family:inherit;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+}
+.pooja-detail .detail-heading{padding-bottom:12px!important}
+
+/* Match the reader's compact Bhavam / importance disclosure without a card. */
+.pooja-use-note{
+  margin:0 0 10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.pooja-use-note>summary{
+  min-height:36px;
+  padding:0 2px!important;
+  color:var(--muted)!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+}
+.pooja-use-note>summary::after{
+  content:'+'!important;
+  color:var(--gold)!important;
+  font-size:18px!important;
+}
+.pooja-use-note[open]>summary::after{content:'−'!important}
+.pooja-use-note-content{padding:2px 2px 0!important}
+.pooja-use-note-content p{font-size:13px;line-height:1.8}
