@@ -3073,3 +3073,12 @@ body.dark .topbar{background:var(--bg)}
 .saved-actions-popover{position:absolute;z-index:20;top:calc(100% + 5px);right:0;min-width:174px;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .saved-actions-popover button{display:flex;width:100%;align-items:center;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:12px;text-align:left}
 .saved-actions-popover button:active{background:var(--surface-2)}
+
+/* Saved collections bulk-selection mode */
+.saved-page .collection-select-checkbox{display:flex;flex:0 0 24px;align-items:center;justify-content:center;width:24px;min-height:44px;cursor:pointer}
+.saved-page .collection-select-checkbox input{width:17px;height:17px;margin:0;accent-color:var(--gold)}
+.saved-page .collection-list-static{cursor:default}
+.collection-selection-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.collection-selection-footer>span{flex:1;color:var(--muted);font-size:11px}
+.collection-selection-footer button{min-height:34px;padding:7px 11px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px}
+.collection-selection-footer .collection-delete-selected{background:var(--surface-2);color:var(--gold);font-weight:600}
