@@ -6,6 +6,7 @@ export default {
     {
       id: 'rama-01',
       title: "రఘుకుల తిలకా రార",
+      titleEnglish: "Raghukula Tilakaa Raara",
       lyrics: `రఘుకుల తిలకా రార నిన్నెత్తి ముద్దులడేదర
 
 రఘుకుల తిలకా రార నిన్నెత్తి ముద్దులడేదర
@@ -72,7 +73,74 @@ export default {
 
 కోసల రామా రార కౌసల్య రామ రారా
 
-కోసల రామా రార కౌసల్య రామ రారా`
+కోసల రామా రార కౌసల్య రామ రారా`,
+      lyricsEnglish: `raghukula tilakaa raara ninnetti mudduladedara
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa
+
+nuditina kastoori tilakam chirunavvulu chinde adaram
+
+nuditina kastoori tilakam chirunavvulu chinde adaram
+
+mallelu maalalu katti nee medalo veseda raaraa
+
+mallelu maalalu katti nee medalo veseda raaraa
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa
+
+vendi ginnelo paalu avi neekai unchiti raara
+
+vendi ginnelo paalu avi neekai unchiti raara
+
+allari cheyagaa maani nuv araginchaga raaraa
+
+allari cheyagaa maani nuv araginchaga raaraa
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa
+
+buggana chukka pettee nee kanulaku kaatuka pettee
+
+buggana chukka pettee nee kanulaku kaatuka pettee
+
+manasunu maalanu chesi nee medalo veseda raara
+
+manasunu maalanu chesi nee medalo veseda raara
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+raghukula tilakaa raara ninnetti mudduladedara
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa
+
+kosala raamaa raara kausalya raama raaraa`
     }
   ]
 };

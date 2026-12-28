@@ -2368,7 +2368,7 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .reader-bhavam-content .mantra-meaning{margin:0 0 8px}
 .pooja-section-page{
   display:flex;flex-direction:column;height:calc(100dvh - 147px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  min-height:0;overflow:hidden;padding:8px 21px 8px;
+  min-height:0;overflow:hidden;padding:8px 21px 0;
 }
 .pooja-section-page #poojaSectionReader{
   display:flex;flex:1;flex-direction:column;min-height:0;width:100%;margin:0;
@@ -2377,7 +2377,24 @@ body.dark .bhojana-vidhi-details>summary{color:#e5d4ad}
 .pooja-section-page .pooja-reader-content{
   min-height:0;margin:0;padding:8px 10px 12px;overflow:visible;
 }
-.pooja-section-page .pooja-reader-content .mantra{margin:7px 0;padding:10px 11px;line-height:1.9}
+.pooja-section-page .pooja-reader-content .mantra{margin:7px 0;padding:10px 11px;line-height:1.9;font-size:var(--pooja-mantra-font-size,14px)}
+.pooja-section-page .pooja-reader-heading{gap:6px;margin:2px 0 5px}
+.pooja-section-page .pooja-reader-heading h1{flex:1;min-width:0;font-size:clamp(17px,4.6vw,21px)}
+.pooja-section-page .mantra-reader-controls.font-size-control.pooja-font-controls{flex:0 0 auto;min-height:34px;margin:0 2px 0 0;padding:2px 4px;gap:0}
+.pooja-section-page .pooja-font-controls button{min-width:42px;height:28px;min-height:28px;gap:3px;padding:0 4px;font-size:12px}
+.pooja-section-page .pooja-font-controls .font-size-control-symbol{flex-basis:18px;width:18px;height:18px;font-size:14px}
+.pooja-section-page .pooja-font-controls .font-size-control-label{font-size:12px}
+.pooja-section-page .pooja-font-controls .font-size-control-divider{height:18px}
+.pooja-section-page .pooja-reader-complete{flex:0 0 auto;margin-left:0;padding:4px 0 4px 2px}
+.pooja-section-page .pooja-reader-complete input{width:18px;height:18px;margin:0;cursor:pointer}
+@media(max-width:380px){
+  .pooja-section-page .pooja-reader-heading{gap:0}
+  .pooja-section-page .pooja-font-controls button{min-width:38px;padding:0 2px}
+  .pooja-section-page .pooja-font-controls .font-size-control-symbol{flex-basis:16px;width:16px;height:16px;font-size:13px}
+}
+.pooja-section-page .reader-bhavam{margin:0 auto}
+.pooja-section-page .reader-bhavam>summary{min-height:34px}
+.pooja-section-page #poojaSectionReader{padding-bottom:0}
 .pooja-section-page .pooja-reader-content h2,
 .pooja-section-page .pooja-reader-content h3{margin-top:7px;margin-bottom:6px;line-height:1.35}
 @media(max-height:650px){
@@ -2723,3 +2740,140 @@ body.dark .topbar{background:var(--bg)}
 .inner-page .pooja-reader-heading,
 .inner-page .mantra-reader-heading,
 .inner-page .scripture-reader-heading{gap:0!important}
+
+
+/* Bhajana lyrics script switch: compact, accessible and consistent with the reader controls. */
+.bhajan-script-toggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0 auto 14px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.bhajan-script-toggle button{min-width:82px;min-height:34px;padding:6px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}
+.bhajan-script-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.10)}
+.bhajan-reader-lyrics[data-script="en"]{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.9}
+
+
+/* Shared font-size controls: clear disabled state at each reader's limits. */
+.mantra-reader-controls.font-size-control button:disabled{
+  opacity:.32;
+  cursor:not-allowed;
+}
+.mantra-reader-controls.font-size-control button:disabled .font-size-control-symbol{
+  opacity:.55;
+}
+.mantra-reader-controls.font-size-control button:active:not(:disabled){background:var(--surface)}
+
+/* Bhajana language and font controls share one compact row to preserve lyric space. */
+.bhajan-reader-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:9px;
+  width:100%;
+  max-width:100%;
+  margin:0 auto 12px;
+}
+.bhajan-reader-toolbar .bhajan-script-toggle{
+  flex:0 1 auto;
+  margin:0;
+  padding:3px;
+  gap:3px;
+}
+.bhajan-reader-toolbar .bhajan-script-toggle button{
+  min-width:72px;
+  min-height:32px;
+  padding:5px 9px;
+  white-space:nowrap;
+}
+.bhajan-reader-toolbar .mantra-reader-controls.font-size-control{
+  flex:0 0 auto;
+  min-height:38px;
+  margin:0;
+  padding:3px 5px;
+}
+.bhajan-reader-toolbar .mantra-reader-controls.font-size-control button{
+  min-width:48px;
+  height:30px;
+  min-height:30px;
+  gap:4px;
+  padding:0 5px;
+}
+.bhajan-reader-toolbar .font-size-control-symbol{
+  flex-basis:20px;
+  width:20px;
+  height:20px;
+  font-size:16px;
+}
+.bhajan-reader-toolbar .font-size-control-label{font-size:12px}
+.bhajan-reader-toolbar .font-size-control-divider{height:19px}
+.pooja-section-page .pooja-font-controls{margin-right:6px}
+.pooja-section-page .pooja-reader-complete{margin-left:0}
+@media(max-width:360px){
+  .bhajan-reader-toolbar{gap:6px}
+  .bhajan-reader-toolbar .bhajan-script-toggle button{min-width:66px;padding-left:7px;padding-right:7px}
+  .bhajan-reader-toolbar .mantra-reader-controls.font-size-control button{min-width:43px;padding:0 3px}
+}
+
+
+/* Drive the mantra text from the reader's adjustable font-size setting. */
+.mantra-reader-content .mantra-reader-verse .sanskrit{
+  font-size:var(--mantra-reader-font-size,22px)!important;
+}
+
+
+/* Ayyappa Pooja overview: invocation is a quiet subtitle, not a separate pill. */
+.pooja-detail .detail-heading .pooja-invocation{
+  display:block!important;
+  grid-column:2!important;
+  grid-row:auto!important;
+  justify-self:start!important;
+  align-self:start!important;
+  margin:3px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--muted)!important;
+  font-family:inherit;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+}
+.pooja-detail .detail-heading{padding-bottom:12px!important}
+
+/* Use the plus-sign accent consistently for the invocation, usage heading and Reset. */
+.pooja-detail .detail-heading .pooja-invocation,
+.pooja-handbook .pooja-use-toggle,
+.pooja-handbook .pooja-reset-button{
+  color:var(--gold)!important;
+}
+
+/* Compact, unboxed usage disclosure with independent Reset and expand controls. */
+.pooja-handbook .pooja-use-note{
+  margin:0 0 10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.pooja-handbook .pooja-use-header{
+  display:flex;align-items:center;gap:10px;min-height:36px;
+}
+.pooja-handbook .pooja-use-toggle{
+  display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:10px;
+  min-width:0;min-height:36px;margin:0;padding:0 2px!important;border:0!important;
+  background:transparent!important;color:var(--muted)!important;
+  font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;text-align:left;cursor:pointer;
+}
+.pooja-handbook .pooja-use-toggle>span:first-child{min-width:0}
+.pooja-handbook .pooja-use-plus{
+  flex:none;color:var(--gold);font-family:inherit;font-size:18px;font-weight:400;line-height:1;
+}
+.pooja-handbook .pooja-reset-button{
+  flex:none;margin:0;padding:5px 2px;border:0;background:transparent;
+  color:var(--muted);font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;
+}
+.pooja-handbook .pooja-use-note-content{padding:2px 2px 0!important}
+.pooja-handbook .pooja-use-note-content p{font-size:13px;line-height:1.8}
+.pooja-handbook .pooja-use-note-content[hidden]{display:none!important}

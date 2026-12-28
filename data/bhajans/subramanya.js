@@ -6,6 +6,7 @@ export default {
     {
       id: 'subramanya-01',
       title: "చిన్ని చిన్ని కావడి బంగారు కావడి",
+      titleEnglish: "Chinni Chinni Kaavadi Bangaaru Kaavadi",
       lyrics: `చిన్ని చిన్ని కావడి బంగారు కావడి
 పలనిమలై మురుగానుకు పాలా కావడి
 వేల్ మురుగా వేల్ మురుగా వేల్ మురుగా వెల్ -2 !! చిన్ని చిన్ని !!
@@ -131,11 +132,138 @@ export default {
 పళనివేల్ బాల మురుగనకి.. హరోం హర
 స్కందనకి.. హరోం హర
 వేలనకి.. హరోం హర
-ఓం స్వామియే.. శరణమయ్యప్ప`
+ఓం స్వామియే.. శరణమయ్యప్ప`,
+      lyricsEnglish: `chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugaanuku paalaa kaavadi
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
+
+irumuga kaavadi tiruvadi kaavadi
+palanimalai murugunaki poola kaavadi
+irumuga kaavadi tiruvadi kaavadi
+palanimalai murugunaki poola kaavadi
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
+
+ratnaala kaavadi mutyaala kaavadi
+palanimalai swaamiki paalaa kaavadi
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
+
+kunkumapu kaavadi cheddavaapoo kaavadi
+palanimalai swaamiki paalaa kaavadi
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
+
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+
+irumuga kaavadi tiruvadi kaavadi
+palanimalai murugunaki poola kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+irumuga kaavadi tiruvadi kaavadi
+palanimalai murugunaki poola kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+
+panchamukha kaavadi panneeru kaavadi
+palanimalai murugunaki bhasma kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+panchamukha kaavadi panneeru kaavadi
+palanimalai murugunaki bhasma kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+
+aarmuga kaavadi aarat kaavadi
+palanimalai murugunaki chandana kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+aarmuga kaavadi aarat kaavadi
+palanimalai murugunaki chandana kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+
+pachchamail kaavadi pallikattu kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+pachchamail murugunaki paala kaavadi
+pachchamal kaavadi pallikattu kaavadi
+palanimalai murugunaki paala kaavadi
+chinni chinni kaavadi bangaaru kaavadi
+palanimalai murugunaki paala kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel.. vel muruga vel
+vel muruga vel.. vel muruga vel
+vel muruga vel.. vel muruga vel
+vel muruga vel.. vel muruga vel
+palanivel baala muruganaki.. harom hara
+skandanaki.. harom hara
+velanaki.. harom hara
+om swaamiye.. sharanamayyappa`
     },
     {
       id: 'subramanya-02',
       title: "దిగు దిగు దిగు నాగ నాగన్న",
+      titleEnglish: "Digu Digu Digu Naaga Naaganna",
       lyrics: `దిగు దిగు దిగు నాగ నాగన్న
 దివ్యా సుందర నాగో నాగన్న ||
 దిగు దిగు నాగ నాగన్న
@@ -192,11 +320,69 @@ export default {
 దిగు దిగు దిగు నాగ నాగన్న
 దివ్యా సుందర నాగో నాగన్న ||
 దిగు దిగు దిగు నాగ నాగన్న
-దివ్యా సుందర నాగో నాగన్న ||`
+దివ్యా సుందర నాగో నాగన్న ||`,
+      lyricsEnglish: `digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+||2 times||
+
+illalliki muggu petti naaganna
+intaa mallelu jalli naaganna
+mallela vaasana to naaganna
+kolaata maadi poraa naaganna ||
+
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+
+bhaamaa lanta cheri naaganna
+baavee neella kelite naaganna
+baavilo vunnaava naaganna
+baalaa naagu vayyo naaganna ||
+
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+
+pillaalanta cheri naaganna
+pullaalera bote naaganna
+pullalo vunnaava naaganna
+pillaa naagu vayyo naaganna ||
+
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+
+swaamoolanta cheri naaganna
+revu neella kelite naaganna
+revulo vunnaava naaganna
+baalaa naagu vayyo naaganna ||
+
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+
+atu konda itu konda naaganna
+naduma naagula konda naaganna
+kondalo vunnaava naaganna
+kode naagu vayyo naaganna ||
+
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||`
     },
     {
       id: 'subramanya-03',
       title: "ఉమామహేశ్వర కుమారగురవే",
+      titleEnglish: "Umaamaheshwara Kumaaragurave",
       lyrics: `ఉమామహేశ్వర కుమారగురవే వుడిపి సుబ్రమణ్యం 
 భక్తజనప్రియ పంకజ లోచన బాలసుబ్రమణ్యం
 
@@ -223,7 +409,34 @@ export default {
 గణపతి సోదర సుబ్రహ్మణ్యం 
 అయ్యప్ప సోదర సుబ్రహ్మణ్యం 
 శూలాయుధ నే సుబ్రహ్మణ్యం 
-వేలా యుదనే సుబ్రహ్మణ్యం`
+వేలా యుదనే సుబ్రహ్మణ్యం`,
+      lyricsEnglish: `umaamaheshwara kumaaragurave vudipi subramanyam 
+bhaktajanapriya pankaja lochana baalasubramanyam
+
+subrahmanyam subrahmanyam 
+shanmukha naatha subrahmanyam 
+phalannivaasa subrahmanyam 
+paarvati putraa subrahmanyam
+
+hara hara hara hara subrahmanyam 
+shiva shiva shiva shiva subrahmanyam 
+om gurunaadhaa subrahmanyam 
+sadguru naatha subrahmanyam
+
+gajamukha sodara subramanyam 
+guru van guruve subramanyam 
+valli malaala subrahmanyam 
+velaayudhane subrahmanyam
+
+sharavana bhavane subrahmanyam 
+shambhuvani bhavane subrahmanyam 
+shiva guru naatha subrahmanyam 
+shambhu kumaara subrahmanyam
+
+ganapati sodara subrahmanyam 
+ayyappa sodara subrahmanyam 
+shoolaayudha ne subrahmanyam 
+velaa yudane subrahmanyam`
     }
   ]
 };

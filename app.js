@@ -25,13 +25,13 @@ const categories = {
     symbol: '🎶',
     intro: 'Find devotional songs by deity and language, with lyrics presented in a clear, readable format.',
     items: [
-      {id:'ayyappa-bhajans',title:'Ayyappa Bhajans',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'Telugu lyrics'},
-      {id:'shiva-bhajans',title:'Shiva Bhajans',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'Telugu lyrics'},
-      {id:'ganesh-bhajans',title:'Ganesh Bhajans',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
-      {id:'subramanya-bhajans',title:'Subramanya Bhajans',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
-      {id:'ammavari-bhajans',title:'Ammavari Bhajana',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
-      {id:'rama-bhajans',title:'Rama Bhajans',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
-      {id:'venkanna-bhajans',title:'Venkanna Bhajana',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
+      {id:'ayyappa-bhajans',title:'Ayyappa Bhajanalu',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'Telugu lyrics'},
+      {id:'shiva-bhajans',title:'Shiva Bhajanalu',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'Telugu lyrics'},
+      {id:'ganesh-bhajans',title:'Ganesha Bhajanalu',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
+      {id:'subramanya-bhajans',title:'Subramanya Bhajanalu',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
+      {id:'ammavari-bhajans',title:'Ammavari Bhajanalu',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
+      {id:'rama-bhajans',title:'Rama Bhajanalu',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
+      {id:'venkanna-bhajans',title:'Venkanna Bhajanalu',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
     ]
   },
   scripture: {
@@ -676,35 +676,37 @@ function renderHome() {
   initHomeDevotionalCarousel();
 }
 
+function templeLang(){return window.TattvaLanguage.getLanguage()==='te'?'te':'en';}
+function templeCollectionData(c){if(templeLang()!=='te')return c;const x=window.TattvaTempleTranslationsTe.collections[c.id];return x?{...c,title:x[0],subtitle:x[1]}:c;}
+function templeRecord(id){const t=window.TattvaTemples.temples[id];if(!t)return null;if(templeLang()!=='te')return t;const x=window.TattvaTempleTranslationsTe.temples[id];if(!x)return t;return {...t,...{history:x.history.map(([heading,body])=>({heading,body})),sthalaPurana:x.sthala.map(([heading,body])=>({heading,body}))},title:x.title,shortAddress:x.shortAddress,fullAddress:x.fullAddress,deity:x.deity,significance:x.significance};}
 function templeInfo(label,description){return '<details class="temple-info"><summary aria-label="'+label+'" title="'+label+'">ⓘ</summary><div class="temple-info-content">'+description+'</div></details>';}
 function templePageHeading(eyebrow,title,description,label,info){return '<div class="temple-heading-row"><div class="temple-heading-copy"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1>'+(description?'<p>'+description+'</p>':'')+'</div>'+templeInfo(label,info)+'</div>';}
-function renderDevalayaalu(){currentRoute={type:'temple-home'};setNavigation('library');const heading='<div class="pooja-reader-heading temple-profile-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="temple-profile-heading-copy"><p class="eyebrow">LIBRARY · SACRED PLACES</p><h1>Devalayaalu</h1></header>'+templeInfo('About Devalayaalu','Explore sacred temples through their locations, presiding deities, histories, traditional accounts and spiritual significance. Learn not only where a temple is, but why it is revered and how its traditions continue through worship and pilgrimage.')+'</div>';main.innerHTML='<section class="inner-page library-page temple-page">'+heading+'<section class="temple-collections-section"><div class="library-category-list"><button class="library-category-card temple-collection-card" type="button" data-open-prakhyata><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>Prakhyata Devalayaalu</strong><small>Important temples and celebrated sacred traditions</small><em>Explore subsection</em></span><span class="entry-arrow">›</span></button></div></section></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
-function renderPrakhyataDevalayaalu(){currentRoute={type:'temple-prakhyata'};setNavigation('library');const cs=window.TattvaTemples.collections;const rows=cs.map(c=>'<button class="library-category-card temple-collection-card" type="button" data-temple-collection="'+c.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+c.title+'</strong><small>'+c.subtitle+'</small><em>'+(c.templeIds.length?c.templeIds.length+' temples':'Explore collection')+'</em></span><span class="entry-arrow">›</span></button>').join('');main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> Back</button><header class="page-intro">'+templePageHeading('DEVALAYAALU','Prakhyata Devalayaalu','Collections of celebrated temples arranged by tradition and region.','About Prakhyata Devalayaalu','This subsection groups important temple traditions and curated temple collections. Additional subsections can be added alongside it under Devalayaalu.')+'</header><div class="library-category-list">'+rows+'</div></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
-function renderTempleCollection(id){const c=window.TattvaTemples.collections.find(x=>x.id===id);if(!c)return renderPrakhyataDevalayaalu();currentRoute={type:'temple-collection',id};setNavigation('library');const rows=c.templeIds.map(id=>({id,t:window.TattvaTemples.temples[id]})).filter(x=>x.t).map(x=>'<button class="library-category-card temple-collection-card" type="button" data-temple-open="'+x.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+x.t.title+'</strong></span><span class="entry-arrow">›</span></button>').join('');const empty='<section class="temple-empty-state"><h2>Temple entries are being curated</h2><p>Names, regional groupings and individual temple details will be added after their references have been cross-checked.</p></section>';main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> Back</button><header class="page-intro">'+templePageHeading('PRAKHYATA DEVALAYAALU',c.title,c.subtitle,'About '+c.title,'This collection brings together temples associated with this sacred tradition. Individual entries will include verified location details, presiding deities, historical context and traditional accounts.')+'</header>'+(rows?'<div class="library-category-list">'+rows+'</div>':empty)+'</section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
+function renderDevalayaalu(){const te=templeLang()==='te';currentRoute={type:'temple-home'};setNavigation('library');const title=te?'దేవాలయాలు':'Devalayaalu',sub=te?'ప్రసిద్ధ దేవాలయాలు మరియు విశిష్ట పవిత్ర సంప్రదాయాలు':'Important temples and celebrated sacred traditions',explore=te?'ఉపవిభాగాన్ని చూడండి':'Explore subsection',about=te?'దేవాలయాల గురించి':'About Devalayaalu',info=te?'దేవాలయాల స్థానం, ప్రధాన దైవం, చరిత్ర, స్థలపురాణం, ఆధ్యాత్మిక ప్రాముఖ్యతను తెలుసుకోండి. ఆలయం ఎక్కడ ఉందో మాత్రమే కాకుండా, అది ఎందుకు పవిత్రంగా భావించబడుతుందో, పూజలు మరియు యాత్రల ద్వారా సంప్రదాయాలు ఎలా కొనసాగుతున్నాయో అన్వేషించండి.':'Explore sacred temples through their locations, presiding deities, histories, traditional accounts and spiritual significance. Learn not only where a temple is, but why it is revered and how its traditions continue through worship and pilgrimage.';const heading='<div class="pooja-reader-heading temple-profile-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="'+(te?'వెనక్కి వెళ్లండి':'Go back')+'"><span aria-hidden="true">‹</span></button><header class="temple-profile-heading-copy"><p class="eyebrow">'+(te?'గ్రంథాలయం · పవిత్ర స్థలాలు':'LIBRARY · SACRED PLACES')+'</p><h1>'+title+'</h1></header>'+templeInfo(about,info)+'</div>';main.innerHTML='<section class="inner-page library-page temple-page">'+heading+'<section class="temple-collections-section"><div class="library-category-list"><button class="library-category-card temple-collection-card" type="button" data-open-prakhyata><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+(te?'ప్రఖ్యాత దేవాలయాలు':'Prakhyata Devalayaalu')+'</strong><small>'+sub+'</small><em>'+explore+'</em></span><span class="entry-arrow">›</span></button></div></section></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
+function renderPrakhyataDevalayaalu(){const te=templeLang()==='te';currentRoute={type:'temple-prakhyata'};setNavigation('library');const cs=window.TattvaTemples.collections.map(templeCollectionData);const rows=cs.map(c=>'<button class="library-category-card temple-collection-card" type="button" data-temple-collection="'+c.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+c.title+'</strong><small>'+c.subtitle+'</small><em>'+(c.templeIds.length?(te?c.templeIds.length+' దేవాలయాలు':c.templeIds.length+' temples'):(te?'విభాగాన్ని చూడండి':'Explore collection'))+'</em></span><span class="entry-arrow">›</span></button>').join('');const title=te?'ప్రఖ్యాత దేవాలయాలు':'Prakhyata Devalayaalu',desc=te?'సంప్రదాయం మరియు ప్రాంతం ఆధారంగా ప్రసిద్ధ దేవాలయాల విభాగాలు.':'Collections of celebrated temples arranged by tradition and region.',about=te?'ప్రఖ్యాత దేవాలయాల గురించి':'About Prakhyata Devalayaalu',info=te?'ఈ ఉపవిభాగంలో ముఖ్యమైన దేవాలయ సంప్రదాయాలు మరియు ఎంపిక చేసిన దేవాలయాల సమాహారాలు ఉన్నాయి. దేవాలయాల విభాగంలో వీటితో పాటు మరిన్ని ఉపవిభాగాలను చేర్చవచ్చు.':'This subsection groups important temple traditions and curated temple collections. Additional subsections can be added alongside it under Devalayaalu.';main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'దేవాలయాలు':'DEVALAYAALU',title,desc,about,info)+'</header><div class="library-category-list">'+rows+'</div></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
+function renderTempleCollection(id){const raw=window.TattvaTemples.collections.find(x=>x.id===id);if(!raw)return renderPrakhyataDevalayaalu();const te=templeLang()==='te',c=templeCollectionData(raw);currentRoute={type:'temple-collection',id};setNavigation('library');const rows=c.templeIds.map(id=>({id,t:templeRecord(id)})).filter(x=>x.t).map(x=>'<button class="library-category-card temple-collection-card" type="button" data-temple-open="'+x.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+x.t.title+'</strong></span><span class="entry-arrow">›</span></button>').join('');const empty='<section class="temple-empty-state"><h2>'+(te?'దేవాలయ వివరాలు సేకరణలో ఉన్నాయి':'Temple entries are being curated')+'</h2><p>'+(te?'పేర్లు, ప్రాంతాల వర్గీకరణ, ప్రతి దేవాలయ వివరాలను ఆధారాలతో సరిపోల్చిన తర్వాత చేర్చుతాము.':'Names, regional groupings and individual temple details will be added after their references have been cross-checked.')+'</p></section>';const info=te?'ఈ సంపుటిలో ఈ పవిత్ర సంప్రదాయానికి సంబంధించిన దేవాలయాలు ఉన్నాయి. ప్రతి దేవాలయ వివరాల్లో స్థానం, ప్రధాన దైవం, చారిత్రక నేపథ్యం, స్థలపురాణం ఉంటాయి.':'This collection brings together temples associated with this sacred tradition. Individual entries include location details, presiding deities, historical context and traditional accounts.';main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'ప్రఖ్యాత దేవాలయాలు':'PRAKHYATA DEVALAYAALU',c.title,c.subtitle,(te?'ఈ సంపుటి గురించి':'About '+c.title),info)+'</header>'+(rows?'<div class="library-category-list">'+rows+'</div>':empty)+'</section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
 function templeText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function renderTempleProfile(id){
- const t=window.TattvaTemples.temples[id];if(!t)return renderPrakhyataDevalayaalu();
+ const t=templeRecord(id),te=templeLang()==='te';if(!t)return renderPrakhyataDevalayaalu();
  currentRoute={type:'temple-profile',id};setNavigation('library');
- const image=t.image?'<figure class="temple-profile-hero"><img src="'+templeText(t.image)+'" alt="'+templeText(t.title)+' temple" loading="eager"></figure>':'<div class="temple-profile-hero temple-profile-hero-placeholder" aria-hidden="true"><span>ॐ</span></div>';
- const deityParts=String(t.deity||'').split(' — ');
- const deityName=deityParts.shift()||'';
- const deityDetail=deityParts.join(' — ');
- const section=(title,body,info='')=>'<section class="temple-profile-section"><div class="temple-profile-section-heading"><h2>'+title+'</h2>'+(info?templeInfo('About '+title,info):'')+'</div><p>'+templeText(body)+'</p></section>';
- const deitySection='<section class="temple-profile-section temple-deity-section"><div class="temple-profile-section-heading"><h2>Presiding Deity</h2>'+templeInfo('About Presiding Deity','The principal form of the deity worshipped at this shrine and the names by which the deity is revered.')+'</div><p class="temple-deity-name">'+templeText(deityName)+'</p>'+(deityDetail?'<p class="temple-deity-detail">'+templeText(deityDetail)+'</p>':'')+'</section>';
+ const image=t.image?'<figure class="temple-profile-hero"><img src="'+templeText(t.image)+'" alt="'+templeText(t.title)+(te?' దేవాలయం':' temple')+'" loading="eager"></figure>':'<div class="temple-profile-hero temple-profile-hero-placeholder" aria-hidden="true"><span>ॐ</span></div>';
+ const deityParts=String(t.deity||'').split(' — '),deityName=deityParts.shift()||'',deityDetail=deityParts.join(' — ');
+ const labels=te?{deity:'ప్రధాన దైవం',aboutDeity:'ప్రధాన దైవం గురించి',deityInfo:'ఈ ఆలయంలో ప్రధానంగా పూజలందుకునే దైవ స్వరూపం మరియు ఆ దైవాన్ని భక్తులు కొలిచే నామాలు.',location:'స్థానం',locationInfo:'ఆలయం ఉన్న ప్రాంతం, పట్టణం, జిల్లా, రాష్ట్రం మరియు చిరునామా వివరాలు.',history:'చరిత్ర మరియు ఆవిర్భావం',sthala:'స్థలపురాణం',significance:'ఆధ్యాత్మిక ప్రాముఖ్యత',sigInfo:'ఆరాధన, యాత్రా సంప్రదాయాల్లో ఈ క్షేత్ర స్థానం మరియు దాని ఆధ్యాత్మిక భావాలు.',about:'ఈ దేవాలయం గురించి',profileInfo:'ఈ పరిచయంలో ఆలయ స్థానం, ప్రధాన దైవం, ఆధారాలతో తెలిసిన చరిత్ర, సంప్రదాయ స్థలపురాణం, ఆధ్యాత్మిక ప్రాముఖ్యత పొందుపరచబడ్డాయి. చారిత్రక ఆధారాలు మరియు పవిత్ర సంప్రదాయాలు వేర్వేరుగా వివరించబడ్డాయి.'}:{deity:'Presiding Deity',aboutDeity:'About Presiding Deity',deityInfo:'The principal form of the deity worshipped at this shrine and the names by which the deity is revered.',location:'Location',locationInfo:'The postal address and geographical location of the shrine, including its locality, district and state.',history:'History & Origin',sthala:'Sthala Purana',significance:'Spiritual Significance',sigInfo:'The place of this shrine in worship and pilgrimage, together with the spiritual ideas associated with its traditions.',about:'About '+t.title,profileInfo:'This profile brings together the temple’s location, presiding deity, documented history, traditional sthala account and spiritual significance. Historical evidence and sacred tradition are identified separately.'};
+ const section=(title,body,info='')=>'<section class="temple-profile-section"><div class="temple-profile-section-heading"><h2>'+title+'</h2>'+(info?templeInfo((te?'దీని గురించి: ':'About ')+title,info):'')+'</div><p>'+templeText(body)+'</p></section>';
+ const deitySection='<section class="temple-profile-section temple-deity-section"><div class="temple-profile-section-heading"><h2>'+labels.deity+'</h2>'+templeInfo(labels.aboutDeity,labels.deityInfo)+'</div><p class="temple-deity-name">'+templeText(deityName)+'</p>'+(deityDetail?'<p class="temple-deity-detail">'+templeText(deityDetail)+'</p>':'')+'</section>';
  const reading=(sectionId,title)=>'<button class="temple-reading-card" type="button" data-temple-reading="'+sectionId+'"><span>'+title+'</span><span class="temple-reading-arrow" aria-hidden="true">›</span></button>';
- const heading='<div class="pooja-reader-heading temple-profile-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="temple-profile-heading-copy"><h1>'+templeText(t.title)+'</h1><p>'+templeText(t.shortAddress||'')+'</p></header>'+templeInfo('About '+t.title,'This profile brings together the temple’s location, presiding deity, documented history, traditional sthala account and spiritual significance. Historical evidence and sacred tradition are identified separately.')+'</div>';
- main.innerHTML='<article class="inner-page temple-page temple-profile">'+heading+image+'<div class="temple-profile-content">'+deitySection+section('Location',t.fullAddress||t.location,'The postal address and geographical location of the shrine, including its locality, district and state.')+reading('history','History & Origin')+reading('sthala','Sthala Purana')+section('Spiritual Significance',t.significance,'The place of this shrine in worship and pilgrimage, together with the spiritual ideas associated with its traditions.')+'</div></article>';
+ const heading='<div class="pooja-reader-heading temple-profile-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="'+(te?'వెనక్కి వెళ్లండి':'Go back')+'"><span aria-hidden="true">‹</span></button><header class="temple-profile-heading-copy"><h1>'+templeText(t.title)+'</h1><p>'+templeText(t.shortAddress||'')+'</p></header>'+templeInfo(labels.about,labels.profileInfo)+'</div>';
+ main.innerHTML='<article class="inner-page temple-page temple-profile">'+heading+image+'<div class="temple-profile-content">'+deitySection+section(labels.location,t.fullAddress||t.location,labels.locationInfo)+reading('history',labels.history)+reading('sthala',labels.sthala)+section(labels.significance,t.significance,labels.sigInfo)+'</div></article>';
  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 function renderTempleReading(id,sectionId){
- const t=window.TattvaTemples.temples[id];if(!t)return renderPrakhyataDevalayaalu();
- const isHistory=sectionId==='history',title=isHistory?'History & Origin':'Sthala Purana',entries=isHistory?t.history:t.sthalaPurana;
+ const t=templeRecord(id),te=templeLang()==='te';if(!t)return renderPrakhyataDevalayaalu();
+ const isHistory=sectionId==='history',title=isHistory?(te?'చరిత్ర మరియు ఆవిర్భావం':'History & Origin'):(te?'స్థలపురాణం':'Sthala Purana'),entries=isHistory?t.history:t.sthalaPurana;
  if(!Array.isArray(entries)||!entries.length)return renderTempleProfile(id);
  currentRoute={type:'temple-reading',id,section:sectionId};setNavigation('library');
  const paragraphs=entries.map(entry=>'<section class="temple-reading-section"><h2>'+templeText(entry.heading)+'</h2><p>'+templeText(entry.body)+'</p></section>').join('');
- const sources=Array.isArray(t.sources)&&t.sources.length?'<section class="temple-sources"><h2>Sources & Further Reading</h2><ul>'+t.sources.map(source=>'<li><a href="'+templeText(source[1])+'" target="_blank" rel="noopener">'+templeText(source[0])+' ↗</a></li>').join('')+'</ul></section>':'';
- const editorial=isHistory?'<p class="temple-editorial-note">This section distinguishes dated records and documented developments from claims that cannot be established through the available historical evidence.</p>':'<p class="temple-editorial-note">This account presents the temple’s sacred tradition. It is not offered as an independently verified historical chronology.</p>';
- main.innerHTML='<article class="inner-page temple-page temple-reading-page"><div class="pooja-reader-heading temple-reading-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="Go back"><span aria-hidden="true">‹</span></button><header class="temple-reading-title"><p class="eyebrow">'+templeText(t.title)+'</p><h1>'+title+'</h1></header></div><div class="temple-reading-content">'+paragraphs+editorial+sources+'</div></article>';
+ const sources=Array.isArray(t.sources)&&t.sources.length?'<section class="temple-sources"><h2>'+(te?'ఆధారాలు మరియు మరింత సమాచారం':'Sources & Further Reading')+'</h2><ul>'+t.sources.map(source=>'<li><a href="'+templeText(source[1])+'" target="_blank" rel="noopener">'+templeText(source[0])+' ↗</a></li>').join('')+'</ul></section>':'';
+ const editorial=isHistory?(te?'<p class="temple-editorial-note">ఈ విభాగంలో తేదీలతో కూడిన శాసనాలు, ఆధారాలతో తెలిసిన పరిణామాలను చారిత్రకంగా నిర్ధారించలేని సంప్రదాయ వాదనల నుంచి వేరుగా వివరించాము.</p>':'<p class="temple-editorial-note">This section distinguishes dated records and documented developments from claims that cannot be established through the available historical evidence.</p>'):(te?'<p class="temple-editorial-note">ఈ వివరణ ఆలయ పవిత్ర సంప్రదాయాన్ని తెలియజేస్తుంది. దీనిని స్వతంత్రంగా నిర్ధారించిన చారిత్రక కాలక్రమంగా పరిగణించరాదు.</p>':'<p class="temple-editorial-note">This account presents the temple’s sacred tradition. It is not offered as an independently verified historical chronology.</p>');
+ main.innerHTML='<article class="inner-page temple-page temple-reading-page"><div class="pooja-reader-heading temple-reading-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="'+(te?'వెనక్కి వెళ్లండి':'Go back')+'"><span aria-hidden="true">‹</span></button><header class="temple-reading-title"><p class="eyebrow">'+templeText(t.title)+'</p><h1>'+title+'</h1></header></div><div class="temple-reading-content">'+paragraphs+editorial+sources+'</div></article>';
  window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 function renderLibrary() {
@@ -1523,7 +1525,7 @@ function renderPoojaSectionList(target,indexData){
  const progress=getPoojaProgress();
  const note=indexData.noteHtml||'';
  const sections=Array.isArray(indexData.sections)?indexData.sections:[];
- target.innerHTML=note+'<div class="pooja-list-toolbar"><span>'+localizedText('పూజా క్రమం','Pooja sequence','పూజా క్రమం')+'</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="'+localizedText('పూర్తయిన విభాగాలను రీసెట్ చేయండి','Reset all completed sections','పూర్తయిన విభాగాలను రీసెట్ చేయండి')+'">'+localizedText('Reset','Reset','Reset')+'</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
+ target.innerHTML=note+'<div class="pooja-section-list">'+sections.map((section,index)=>{
   const id=section.id,title=section.title;
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
@@ -1644,6 +1646,14 @@ document.addEventListener('keydown',event=>{
 window.addEventListener('resize',sizeBhavamOverlay,{passive:true});
 window.visualViewport?.addEventListener('resize',sizeBhavamOverlay,{passive:true});
 
+function setPoojaMantraFontSize(reader,size){
+ if(!reader)return;
+ reader.style.setProperty('--pooja-mantra-font-size',size+'px');
+ reader.querySelectorAll('.pooja-reader-content .mantra, .pooja-reader-content .mantra *').forEach(node=>{
+  node.style.setProperty('font-size',size+'px','important');
+ });
+}
+ 
 async function renderPoojaSection(id){
  currentRoute={type:'pooja-section',id,categoryKey:'mantra'};setNavigation('library');
  main.innerHTML='<section class="inner-page detail-page pooja-detail pooja-section-page"><div id="poojaSectionReader" class="pooja-handbook"><p class="page-note">విభాగం లోడ్ అవుతోంది…</p></div></section>';
@@ -1664,10 +1674,13 @@ async function renderPoojaSection(id){
   const bhavamContents=bhavamSections.map(section=>section.querySelector('.meaning-content')).filter(Boolean);
   bhavamSections.forEach(section=>section.remove());
   const bhavam=createReaderBhavam(bhavamContents);
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>';
+  const savedPoojaFont=Number(localStorage.getItem('tattva-pooja-mantra-font-size'))||14;
+  const poojaFont=Math.max(12,Math.min(20,savedPoojaFont));
+  setPoojaMantraFontSize(reader,poojaFont);
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><label class="pooja-reader-complete" aria-label="Mark section completed"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label></div><div class="pooja-reader-scroll"></div>';
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
-  clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);
+  clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);setPoojaMantraFontSize(reader,poojaFont);
  }catch(_){const reader=document.getElementById('poojaSectionReader');if(reader)reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>పూజా విభాగం</h1></div><p class="page-note">విభాగం ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>'}
 }
 
@@ -1716,13 +1729,13 @@ function mantraPageShell(content, extraClass = '') {
 }
 
 const bhajanCollections = {
-  'ayyappa-bhajans': {module:'ayyappa',heading:'అయ్యప్ప భజనలు',symbol:'🙏',invocation:'స్వామియే శరణం అయ్యప్ప'},
-  'shiva-bhajans': {module:'shiva',heading:'శివ భజనలు',symbol:'🔱',invocation:'ఓం నమః శివాయ'},
-  'ganesh-bhajans': {module:'ganesh',heading:'గణేశ భజనలు',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః'},
-  'subramanya-bhajans': {module:'subramanya',heading:'సుబ్రహ్మణ్య భజనలు',symbol:'🦚',invocation:'ఓం శరవణభవ'},
-  'ammavari-bhajans': {module:'ammavari',heading:'అమ్మవారి భజనలు',symbol:'🌺',invocation:'జై ఎల్లమ్మ తల్లి'},
-  'rama-bhajans': {module:'rama',heading:'రామ భజనలు',symbol:'🏹',invocation:'శ్రీరామ జయరామ జయ జయ రామ'},
-  'venkanna-bhajans': {module:'venkanna',heading:'వేంకన్న భజనలు',symbol:'🙏',invocation:'గోవిందా గోవిందా'}
+  'ayyappa-bhajans': {module:'ayyappa',heading:'అయ్యప్ప భజనలు',headingEnglish:'Ayyappa Bhajanalu',symbol:'🙏',invocation:'స్వామియే శరణం అయ్యప్ప',invocationEnglish:'Swamiye Sharanam Ayyappa'},
+  'shiva-bhajans': {module:'shiva',heading:'శివ భజనలు',headingEnglish:'Shiva Bhajanalu',symbol:'🔱',invocation:'ఓం నమః శివాయ',invocationEnglish:'Om Namah Shivaya'},
+  'ganesh-bhajans': {module:'ganesh',heading:'గణేశ భజనలు',headingEnglish:'Ganesha Bhajanalu',symbol:'🐘',invocation:'ఓం శ్రీ గణేశాయ నమః',invocationEnglish:'Om Sri Ganeshaya Namaha'},
+  'subramanya-bhajans': {module:'subramanya',heading:'సుబ్రహ్మణ్య భజనలు',headingEnglish:'Subramanya Bhajanalu',symbol:'🦚',invocation:'ఓం శరవణభవ',invocationEnglish:'Om Sharavanabhava'},
+  'ammavari-bhajans': {module:'ammavari',heading:'అమ్మవారి భజనలు',headingEnglish:'Ammavari Bhajanalu',symbol:'🌺',invocation:'జై ఎల్లమ్మ తల్లి',invocationEnglish:'Jai Yellamma Thalli'},
+  'rama-bhajans': {module:'rama',heading:'రామ భజనలు',headingEnglish:'Rama Bhajanalu',symbol:'🏹',invocation:'శ్రీరామ జయరామ జయ జయ రామ',invocationEnglish:'Sri Rama Jayarama Jaya Jaya Rama'},
+  'venkanna-bhajans': {module:'venkanna',heading:'వేంకన్న భజనలు',headingEnglish:'Venkanna Bhajanalu',symbol:'🙏',invocation:'గోవిందా గోవిందా',invocationEnglish:'Govinda Govinda'}
 };
 const bhajanDataCache = new Map();
 function loadBhajanSource(collectionId) {
@@ -1750,20 +1763,24 @@ async function renderBhajanList(collectionId) {
   document.body.classList.remove('mantra-reading-mode','bhajan-reading-mode');
   setNavigation('library');
   const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === collectionId));
-  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> Bhajana Lyrics</button><div class="mantra-page-heading compact"><span class="eyebrow">TATTVA · BHAJANS</span><h1>' + collection.heading + '</h1></div><div id="bhajanMenu" class="mantra-menu"><p class="page-note">భజనలు లోడ్ అవుతున్నాయి…</p></div>');
+  const isEnglishUi = getContentLanguage() === 'en';
+  const collectionHeading = escapeBhajanText(isEnglishUi ? collection.headingEnglish : collection.heading);
+  const loadingText = isEnglishUi ? 'Loading bhajans…' : 'భజనలు లోడ్ అవుతున్నాయి…';
+  const backLabel = isEnglishUi ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
+  mantraPageShell('<button class="back-link" type="button" data-go-category="' + categoryKey + '"><span>←</span> ' + backLabel + '</button><div class="mantra-page-heading compact"><span class="eyebrow">TATTVA · BHAJANALU</span><h1>' + collectionHeading + '</h1></div><div id="bhajanMenu" class="mantra-menu"><p class="page-note">' + loadingText + '</p></div>');
   try {
     const data = await loadBhajanSource(collectionId);
     if (currentRoute.type !== 'bhajan-list' || currentRoute.collectionId !== collectionId) return;
     const songs = Array.isArray(data.songs) ? data.songs : [];
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = songs.map((song,index) => {
-      const title = escapeBhajanText(song.title || 'భజన');
+      const title = escapeBhajanText(isEnglishUi ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
       return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong><span class="bhajan-song-number">' + String(index + 1).padStart(2, '0') + '</span>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
-    }).join('') || '<p class="page-note">ఈ విభాగంలో ఇంకా భజనలు లేవు.</p>';
+    }).join('') || '<p class="page-note">' + (isEnglishUi ? 'There are no bhajans in this collection yet.' : 'ఈ విభాగంలో ఇంకా భజనలు లేవు.') + '</p>';
     if(menu) window.TattvaLanguage.applyInterfaceTranslations(menu);
   } catch (_) {
     const menu = document.getElementById('bhajanMenu');
-    if (menu) menu.innerHTML = '<p class="page-note">భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+    if (menu) menu.innerHTML = '<p class="page-note">' + (isEnglishUi ? 'Bhajans could not be loaded. Please try again.' : 'భజనలు ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.') + '</p>';
   }
 }
 async function renderBhajanReader(collectionId, index) {
@@ -1773,22 +1790,33 @@ async function renderBhajanReader(collectionId, index) {
   document.body.classList.add('bhajan-reading-mode');
   document.body.classList.remove('mantra-reading-mode');
   setNavigation('library');
-  mantraPageShell('<div id="bhajanReaderContent" class="mantra-reader-content"><p class="page-note">భజన లోడ్ అవుతోంది…</p></div>','mantra-reading-page bhajan-reading-page');
+  const isEnglishUi = getContentLanguage() === 'en';
+  mantraPageShell('<div id="bhajanReaderContent" class="mantra-reader-content"><p class="page-note">' + (isEnglishUi ? 'Loading bhajan…' : 'భజన లోడ్ అవుతోంది…') + '</p></div>','mantra-reading-page bhajan-reading-page');
   try {
     const data = await loadBhajanSource(collectionId);
     if (currentRoute.type !== 'bhajan-read' || currentRoute.collectionId !== collectionId || currentRoute.index !== index) return;
     const song = Array.isArray(data.songs) ? data.songs[index] : null;
     if (!song) throw new Error('Bhajan not found');
-    const title = escapeBhajanText(song.title || 'భజన');
+    const title = escapeBhajanText(isEnglishUi ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
     const reader = document.getElementById('bhajanReaderContent');
     if (reader) {
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">భజన సాహిత్యం · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + collection.invocation + '</p><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><div class="bhajan-reader-lyrics"></div>';
-      reader.querySelector('.bhajan-reader-lyrics').textContent = song.lyrics || '';
+      const defaultScript = getContentLanguage() === 'en' ? 'en' : 'te';
+      const eyebrow = isEnglishUi ? 'Bhajana Sahityam' : 'భజన సాహిత్యం';
+      const invocation = escapeBhajanText(isEnglishUi ? collection.invocationEnglish : collection.invocation);
+      const teluguScriptLabel = isEnglishUi ? 'Telugu' : 'తెలుగు';
+      const savedBhajanFont = Number(localStorage.getItem('tattva-bhajan-lyrics-font-size')) || 18;
+      const bhajanFontSize = Math.max(16, Math.min(24, savedBhajanFont));
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-reader-toolbar"><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size" ' + (bhajanFontSize <= 16 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size" ' + (bhajanFontSize >= 24 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '" style="font-size:' + bhajanFontSize + 'px"></div>';
+      const lyricsNode = reader.querySelector('.bhajan-reader-lyrics');
+      lyricsNode.textContent = defaultScript === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
+      reader.querySelectorAll('[data-bhajan-script]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.bhajanScript === defaultScript));
+      });
       window.TattvaLanguage.applyInterfaceTranslations(reader);
     }
   } catch (_) {
     const reader = document.getElementById('bhajanReaderContent');
-    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><h1>భజన</h1></div></div><p class="page-note">భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</p>';
+    if (reader) reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><h1>' + (isEnglishUi ? 'Bhajana' : 'భజన') + '</h1></div></div><p class="page-note">' + (isEnglishUi ? 'Bhajan could not be loaded. Please try again.' : 'భజన ప్రస్తుతం లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.') + '</p>';
   }
 }
 async function renderMantraLibrary(categoryKey = 'mantra') {
@@ -1855,7 +1883,11 @@ async function renderMantraReader(id) {
     const reader = document.getElementById('mantraReaderContent');
     if (reader) {
       reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size"><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size"><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      const savedMantraFont = Number(localStorage.getItem('tattva-mantra-reader-font-size')) || 22;
+      const mantraFontSize = Math.max(18, Math.min(30, savedMantraFont));
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      const mantraText = reader.querySelector('.mantra-reader-verse .sanskrit');
+      if (mantraText) mantraText.style.setProperty('font-size', mantraFontSize + 'px', 'important');
       const bhavam=createReaderBhavam(meanings);
       if(bhavam)reader.append(bhavam);
     }
@@ -2186,6 +2218,8 @@ document.addEventListener('click', event => {
    const templeReading=event.target.closest('[data-temple-reading]');if(templeReading){const id=currentRoute.id;const route=templeReading.dataset.templeReading==='history'?'temple-history':'temple-sthala';navigate('#'+route+'/'+id);return;}
    const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  const poojaUseToggle=event.target.closest('[data-pooja-use-toggle]');
+  if(poojaUseToggle){const panel=document.getElementById('poojaUseNoteContent');const expanded=poojaUseToggle.getAttribute('aria-expanded')==='true';poojaUseToggle.setAttribute('aria-expanded',String(!expanded));poojaUseToggle.querySelector('.pooja-use-plus').textContent=expanded?'+':'−';if(panel)panel.hidden=expanded;return;}
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
   const poojaCheck=event.target.closest('[data-pooja-check]');
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
@@ -2214,12 +2248,34 @@ document.addEventListener('click', event => {
     navigateToParent('#bhajan-list/' + bhajanReturn.dataset.bhajanReturn);
     return;
   }
+  const bhajanScript = event.target.closest('[data-bhajan-script]');
+  if (bhajanScript) {
+    const reader = document.getElementById('bhajanReaderContent');
+    const lyrics = reader?.querySelector('.bhajan-reader-lyrics');
+    const collectionId = currentRoute.collectionId;
+    const index = currentRoute.index;
+    const songPromise = loadBhajanSource(collectionId);
+    songPromise.then(data => {
+      const song = data.songs?.[index];
+      if (!lyrics || !song || !reader.contains(lyrics)) return;
+      const script = bhajanScript.dataset.bhajanScript;
+      lyrics.textContent = script === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
+      lyrics.dataset.script = script;
+      reader.querySelectorAll('[data-bhajan-script]').forEach(button => button.setAttribute('aria-pressed', String(button === bhajanScript)));
+    });
+    return;
+  }
   const bhajanFont = event.target.closest('[data-bhajan-font]');
   if (bhajanFont) {
     const lyrics = document.querySelector('.bhajan-reader-lyrics');
-    if (lyrics) {
-      const current = parseFloat(getComputedStyle(lyrics).fontSize) || 17;
-      lyrics.style.fontSize = Math.max(14, Math.min(30, current + (bhajanFont.dataset.bhajanFont === 'up' ? 2 : -2))) + 'px';
+    const controls = bhajanFont.closest('.font-size-control');
+    if (lyrics && controls) {
+      const current = parseFloat(lyrics.style.fontSize) || 18;
+      const next = Math.max(16, Math.min(24, current + (bhajanFont.dataset.bhajanFont === 'up' ? 1 : -1)));
+      lyrics.style.fontSize = next + 'px';
+      localStorage.setItem('tattva-bhajan-lyrics-font-size', String(next));
+      controls.querySelector('[data-bhajan-font="down"]').disabled = next <= 16;
+      controls.querySelector('[data-bhajan-font="up"]').disabled = next >= 24;
     }
     return;
   }
@@ -2236,12 +2292,32 @@ document.addEventListener('click', event => {
     navigateToParent(mantraParentHash(currentRoute.id));
     return;
   }
+  const poojaFontButton = event.target.closest('[data-pooja-font]');
+  if (poojaFontButton) {
+    const reader = document.getElementById('poojaSectionReader');
+    if (reader) {
+      const current = Number(reader.style.getPropertyValue('--pooja-mantra-font-size').replace('px','')) || 14;
+      const next = Math.max(12, Math.min(20, current + (poojaFontButton.dataset.poojaFont === 'up' ? 1 : -1)));
+      setPoojaMantraFontSize(reader,next);
+      localStorage.setItem('tattva-pooja-mantra-font-size', String(next));
+      reader.querySelector('[data-pooja-font="down"]').disabled = next <= 12;
+      reader.querySelector('[data-pooja-font="up"]').disabled = next >= 20;
+    }
+    return;
+  }
+
   const fontButton = event.target.closest('[data-mantra-font]');
   if (fontButton) {
-    const verse = document.querySelector('.mantra-reader-verse .sanskrit');
-    if (verse) {
-      const current = parseFloat(getComputedStyle(verse).fontSize) || 22;
-      verse.style.fontSize = Math.max(18, Math.min(34, current + (fontButton.dataset.mantraFont === 'up' ? 2 : -2))) + 'px';
+    const reader = fontButton.closest('.mantra-reader-content');
+    const mantraText = reader?.querySelector('.mantra-reader-verse .sanskrit');
+    const controls = fontButton.closest('.font-size-control');
+    if (mantraText && controls) {
+      const current = parseFloat(mantraText.style.getPropertyValue('font-size')) || 22;
+      const next = Math.max(18, Math.min(30, current + (fontButton.dataset.mantraFont === 'up' ? 1 : -1)));
+      mantraText.style.setProperty('font-size', next + 'px', 'important');
+      localStorage.setItem('tattva-mantra-reader-font-size', String(next));
+      controls.querySelector('[data-mantra-font="down"]').disabled = next <= 18;
+      controls.querySelector('[data-mantra-font="up"]').disabled = next >= 30;
     }
     return;
   }

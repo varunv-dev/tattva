@@ -6,6 +6,7 @@ export default {
     {
       id: 'venkanna-01',
       title: "తిరుమల తిరుపతిలో",
+      titleEnglish: "Tirumala Tirupatilo",
       lyrics: `తిరుమల తిరుపతిలో ఆ బంగారు కోవెలలో
 వెలసితివా ఆ శిఖరమున గుడి గంటల రవళులలో
 శిలగా వెలిసావే మా దేవుడివైనవే!!
@@ -26,11 +27,33 @@ export default {
 ఈ భక్తులు భోగవెలసితివయ్యా
 శిలగా వెలిసావే మా దేవుడివైనవే!!
 
-!! తిరుమల తిరుపతిలో !!`
+!! తిరుమల తిరుపతిలో !!`,
+      lyricsEnglish: `tirumala tirupatilo aa bangaaru kovelalo
+velasitivaa aa shikharamuna gudi gantala ravalulalo
+shilagaa velisaave maa devudivainave!!
+
+aakaasha raajuki alludavaitivi
+padmaavatiki priyanaathudavai
+shilagaa velisaave maa devudivainave!!
+
+!! tirumala tirupatilo !!
+
+sheshashikharame edu kondalai
+alamelu manganu chentana unchi
+shilagaa velisaave maa devudivainave!!
+
+!! tirumala tirupatilo !!
+
+tellaa tellani naamaalu pettukoni
+ee bhaktulu bhogavelasitivayyaa
+shilagaa velisaave maa devudivainave!!
+
+!! tirumala tirupatilo !!`
     },
     {
       id: 'venkanna-02',
       title: "కొండలలో నెలకొన్న కోనేటి రాయడు వాడు",
+      titleEnglish: "Kondalalo Nelakonna Koneti Raayadu Vaadu",
       lyrics: `కొండలలో నెలకొన్న కోనేటి రాయడు వాడు 
 కొండలంత వరములు గుప్పెడువాడు ||
 
@@ -66,7 +89,43 @@ export default {
 మంచివాడై కరుణ బాలించినవాడు ||
 
 కొండలలో నెలకొన్న కోనేటి రాయడు వాడు 
-కొండలంత వరములు గుప్పెడువాడు ||`
+కొండలంత వరములు గుప్పెడువాడు ||`,
+      lyricsEnglish: `kondalalo nelakonna koneti raayadu vaadu 
+kondalanta varamulu guppeduvaadu ||
+
+kondalalo nelakonna koneti raayadu vaadu 
+kondalanta varamulu guppeduvaadu ||
+
+kummara daasudaina kuruvaratinambi 
+yimmanna varamulella nichchinavaadu ||2||
+dommulu sesinayatti tondamaam chakkuravarti ||2||
+rammanna chotiki vachchi namminavaadu
+
+dommulu sesinayatti tondamaam chakkuravarti 
+rammanna chotiki vachchi namminavaadu ||
+
+kondalalo nelakonna koneti raayadu vaadu …
+
+achchapu vedukato nanantaaluvaariki 
+muchchili vettiki mannu mochinavaadu ||2||
+machchika dolaka dirumalanambi toduta ||2||
+nichchanichcha maatalaadi nochchinavaadu
+
+machchika dolaka dirumalanambi toduta 
+nichchanichcha maatalaadi nochchinavaadu ||
+
+kondalalo nelakonna koneti raayadu vaadu ……
+
+kanchilona nunda dirukachchinambi meeda 
+karuninchi tanayedaku rappinchina vaadu ||2||
+enchi yekkudaina venkateshudu manalaku ||2||
+manchivaadai karuna baalinchinavaadu
+
+enchi yekkudaina venkateshudu manalaku 
+manchivaadai karuna baalinchinavaadu ||
+
+kondalalo nelakonna koneti raayadu vaadu 
+kondalanta varamulu guppeduvaadu ||`
     }
   ]
 };
