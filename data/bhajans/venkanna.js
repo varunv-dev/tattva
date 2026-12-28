@@ -28,7 +28,7 @@ export default {
 శిలగా వెలిసావే మా దేవుడివైనవే!!
 
 !! తిరుమల తిరుపతిలో !!`,
-      lyricsEnglish: `tirumala tirupatilo aa banggaaru kovelalo
+      lyricsEnglish: `tirumala tirupatilo aa bangaaru kovelalo
 velasitivaa aa shikharamuna gudi gantala ravalulalo
 shilagaa velisaave maa devudivainave!!
 
@@ -39,7 +39,7 @@ shilagaa velisaave maa devudivainave!!
 !! tirumala tirupatilo !!
 
 sheshashikharame edu kondalai
-alamelu mangganu chentana unchi
+alamelu manganu chentana unchi
 shilagaa velisaave maa devudivainave!!
 
 !! tirumala tirupatilo !!
@@ -98,10 +98,10 @@ kondalanta varamulu guppeduvaadu ||
 
 kummara daasudaina kuruvaratinambi 
 yimmanna varamulella nichchinavaadu ||2||
-dommulu sesinayatti tondamaam chakkuravarti ||2||
+dommulu sesinayatti tondamaan chakkuravarti ||2||
 rammanna chotiki vachchi namminavaadu
 
-dommulu sesinayatti tondamaam chakkuravarti 
+dommulu sesinayatti tondamaan chakkuravarti 
 rammanna chotiki vachchi namminavaadu ||
 
 kondalalo nelakonna koneti raayadu vaadu …
@@ -118,10 +118,10 @@ kondalalo nelakonna koneti raayadu vaadu ……
 
 kanchilona nunda dirukachchinambi meeda 
 karuninchi tanayedaku rappinchina vaadu ||2||
-enchi yekkudaina vengkateshudu manalaku ||2||
+enchi yekkudaina venkateshudu manalaku ||2||
 manchivaadai karuna baalinchinavaadu
 
-enchi yekkudaina vengkateshudu manalaku 
+enchi yekkudaina venkateshudu manalaku 
 manchivaadai karuna baalinchinavaadu ||
 
 kondalalo nelakonna koneti raayadu vaadu 
