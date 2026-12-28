@@ -2796,7 +2796,8 @@ body.dark .topbar{background:var(--bg)}
 }
 .bhajan-reader-toolbar .font-size-control-label{font-size:12px}
 .bhajan-reader-toolbar .font-size-control-divider{height:19px}
-.pooja-section-page .pooja-font-controls{margin-right:8px}
+.pooja-section-page .pooja-font-controls{margin-right:6px}
+.pooja-section-page .pooja-reader-complete{margin-left:0}
 @media(max-width:360px){
   .bhajan-reader-toolbar{gap:6px}
   .bhajan-reader-toolbar .bhajan-script-toggle button{min-width:66px;padding-left:7px;padding-right:7px}
