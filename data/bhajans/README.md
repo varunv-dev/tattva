@@ -1,5 +1,7 @@
 # Maintaining TATTVA Bhajana lyrics
 
+> **Language behaviour:** Follow [TATTVA Library Rules](../../docs/TATTVA-Library-Rules.md#22-bhajana) for Telugu, English and Hybrid presentation. If the approved Bhajana rules change, update the canonical rules document in the same development task/commit.
+
 Each deity has one JavaScript file: `ayyappa.js`, `shiva.js`, `ganesh.js`, `subramanya.js`, `ammavari.js`, `rama.js`, and `venkanna.js`.
 
 ## Add a song
