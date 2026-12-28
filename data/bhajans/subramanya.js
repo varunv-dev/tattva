@@ -6,7 +6,7 @@ export default {
     {
       id: 'subramanya-01',
       title: "చిన్ని చిన్ని కావడి బంగారు కావడి",
-      titleEnglish: "chinni chinni kaavadi bamgaaru kaavadi",
+      titleEnglish: "chinni chinni kaavadi banggaaru kaavadi",
       lyrics: `చిన్ని చిన్ని కావడి బంగారు కావడి
 పలనిమలై మురుగానుకు పాలా కావడి
 వేల్ మురుగా వేల్ మురుగా వేల్ మురుగా వెల్ -2 !! చిన్ని చిన్ని !!
@@ -133,132 +133,132 @@ export default {
 స్కందనకి.. హరోం హర
 వేలనకి.. హరోం హర
 ఓం స్వామియే.. శరణమయ్యప్ప`,
-      lyricsEnglish: `chinni chinni kaavadi bamgaaru kaavadi
+      lyricsEnglish: `chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugaanuku paalaa kaavadi
-vael murugaa vael murugaa vael murugaa vel -2 !! chinni chinni !!
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
 irumuga kaavadi thiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
 irumuga kaavadi thiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
-vael murugaa vael murugaa vael murugaa vel -2 !! chinni chinni !!
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
 rathnaala kaavadi muthyaala kaavadi
 palanimalai svaamiki paalaa kaavadi
-vael murugaa vael murugaa vael murugaa vel -2 !! chinni chinni !!
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
-kumkumapu kaavadi chaeddavaapoo kaavadi
+kungkumapu kaavadi cheddavaapoo kaavadi
 palanimalai svaamiki paalaa kaavadi
-vael murugaa vael murugaa vael murugaa vel -2 !! chinni chinni !!
+vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-chinni chinni kaavadi bamgaaru kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 
 irumuga kaavadi thiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 irumuga kaavadi thiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-chinni chinni kaavadi bamgaaru kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 
-pamchamukha kaavadi panneeru kaavadi
+panchamukha kaavadi panneeru kaavadi
 palanimalai murugunaki bhasma kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-pamchamukha kaavadi panneeru kaavadi
+panchamukha kaavadi panneeru kaavadi
 palanimalai murugunaki bhasma kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-chinni chinni kaavadi bamgaaru kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 
 aarmuga kaavadi aarat kaavadi
-palanimalai murugunaki chamdana kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+palanimalai murugunaki chandana kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 aarmuga kaavadi aarat kaavadi
-palanimalai murugunaki chamdana kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+palanimalai murugunaki chandana kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-chinni chinni kaavadi bamgaaru kaavadi
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 
 pachchamail kaavadi pallikattu kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 pachchamail murugunaki paala kaavadi
 pachchamal kaavadi pallikattu kaavadi
 palanimalai murugunaki paala kaavadi
-chinni chinni kaavadi bamgaaru kaavadi
+chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael muruga vael muruga vael
-vael muruga vael.. vael muruga vael
-vael muruga vael.. vael muruga vael
-vael muruga vael.. vael muruga vael
-vael muruga vael.. vael muruga vael
-palanivael baala muruganaki.. haroom hara
-skamdanaki.. haroom hara
-vaelanaki.. haroom hara
-oom svaamiyae.. sharanamayyappa`
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel muruga vel muruga vel
+vel muruga vel.. vel muruga vel
+vel muruga vel.. vel muruga vel
+vel muruga vel.. vel muruga vel
+vel muruga vel.. vel muruga vel
+palanivel baala muruganaki.. harom hara
+skandanaki.. harom hara
+velanaki.. harom hara
+om svaamiye.. sharanamayyappa`
     },
     {
       id: 'subramanya-02',
@@ -322,67 +322,67 @@ oom svaamiyae.. sharanamayyappa`
 దిగు దిగు దిగు నాగ నాగన్న
 దివ్యా సుందర నాగో నాగన్న ||`,
       lyricsEnglish: `digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 ||2 times||
 
 illalliki muggu petti naaganna
-imtaa mallelu jalli naaganna
+intaa mallelu jalli naaganna
 mallela vaasana tho naaganna
-koolaata maadi pooraa naaganna ||
+kolaata maadi poraa naaganna ||
 
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 
-bhaamaa lamtha chaeri naaganna
-baavee neella kelithae naaganna
+bhaamaa lantha cheri naaganna
+baavee neella kelithe naaganna
 baavilo vunnaava naaganna
-baalaa naagu vayyoo naaganna ||
+baalaa naagu vayyo naaganna ||
 
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 
-pillaalamtha chaeri naaganna
-pullaalaera boothe naaganna
+pillaalantha cheri naaganna
+pullaalera bothe naaganna
 pullalo vunnaava naaganna
-pillaa naagu vayyoo naaganna ||
+pillaa naagu vayyo naaganna ||
 
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 
-svaamoolamtha chaeri naaganna
-raevu neella kelithae naaganna
-raevulo vunnaava naaganna
-baalaa naagu vayyoo naaganna ||
-
-digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
-digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
-
-atu komda itu komda naaganna
-naduma naagula komda naaganna
-komdaloo vunnaava naaganna
-koode naagu vayyoo naaganna ||
+svaamoolantha cheri naaganna
+revu neella kelithe naaganna
+revulo vunnaava naaganna
+baalaa naagu vayyo naaganna ||
 
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||
+divyaa sundara naago naaganna ||
+
+atu konda itu konda naaganna
+naduma naagula konda naaganna
+kondalo vunnaava naaganna
+kode naagu vayyo naaganna ||
+
 digu digu digu naaga naaganna
-divyaa sumdara naagoo naaganna ||`
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||
+digu digu digu naaga naaganna
+divyaa sundara naago naaganna ||`
     },
     {
       id: 'subramanya-03',
       title: "ఉమామహేశ్వర కుమారగురవే",
-      titleEnglish: "umaamahaeshvara kumaaraguravae",
+      titleEnglish: "umaamaheshvara kumaaragurave",
       lyrics: `ఉమామహేశ్వర కుమారగురవే వుడిపి సుబ్రమణ్యం 
 భక్తజనప్రియ పంకజ లోచన బాలసుబ్రమణ్యం
 
@@ -410,8 +410,8 @@ divyaa sumdara naagoo naaganna ||`
 అయ్యప్ప సోదర సుబ్రహ్మణ్యం 
 శూలాయుధ నే సుబ్రహ్మణ్యం 
 వేలా యుదనే సుబ్రహ్మణ్యం`,
-      lyricsEnglish: `umaamahaeshvara kumaaraguravae vudipi subramanyam 
-bhakthajanapriya pamkaja loochana baalasubramanyam
+      lyricsEnglish: `umaamaheshvara kumaaragurave vudipi subramanyam 
+bhakthajanapriya pangkaja lochana baalasubramanyam
 
 subrahmanyam subrahmanyam 
 shanmukha naatha subrahmanyam 
@@ -420,23 +420,23 @@ paarvathi puthraa subrahmanyam
 
 hara hara hara hara subrahmanyam 
 shiva shiva shiva shiva subrahmanyam 
-oom gurunaadhaa subrahmanyam 
+om gurunaadhaa subrahmanyam 
 sadguru naatha subrahmanyam
 
-gajamukha soodara subramanyam 
-guru van guruvae subramanyam 
+gajamukha sodara subramanyam 
+guru van guruve subramanyam 
 valli malaala subrahmanyam 
-vaelaayudhanae subrahmanyam
+velaayudhane subrahmanyam
 
-sharavana bhavanae subrahmanyam 
-shambhuvani bhavanae subrahmanyam 
+sharavana bhavane subrahmanyam 
+shambhuvani bhavane subrahmanyam 
 shiva guru naatha subrahmanyam 
 shambhu kumaara subrahmanyam
 
-ganapathi soodara subrahmanyam 
-ayyappa soodara subrahmanyam 
-shoolaayudha nae subrahmanyam 
-vaelaa yudanae subrahmanyam`
+ganapathi sodara subrahmanyam 
+ayyappa sodara subrahmanyam 
+shoolaayudha ne subrahmanyam 
+velaa yudane subrahmanyang`
     }
   ]
 };
