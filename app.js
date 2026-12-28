@@ -2182,6 +2182,8 @@ function renderSettings(){
 
 document.addEventListener('click', event => {
   // Dismiss any open three-dot action menu when a tap lands outside it.
+  const clickedSavedMenu=event.target.closest('.saved-actions-menu');
+  document.querySelectorAll('.saved-actions-menu[open]').forEach(menu=>{if(menu!==clickedSavedMenu)menu.removeAttribute('open')});
   const clickedActionMenu=event.target.closest('.reader-actions-menu');
   document.querySelectorAll('.reader-actions-menu[open]').forEach(menu=>{
     if(menu!==clickedActionMenu)menu.removeAttribute('open');
