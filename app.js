@@ -1690,7 +1690,8 @@ async function renderPoojaSection(id){
   const savedPoojaFont=Number(localStorage.getItem('tattva-pooja-mantra-font-size'))||14;
   const poojaFont=Math.max(12,Math.min(20,savedPoojaFont));
   setPoojaMantraFontSize(reader,poojaFont);
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><label class="pooja-reader-complete" aria-label="Mark section completed"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><details class="reader-actions-menu"><summary aria-label="More actions" title="More actions">⋯</summary><div class="reader-actions-popover">'+addCollectionAction({type:'pooja',source:'ayyappa-pooja',id,title,subtitle:'Pooja Vidhanam'})+'</div></details></div><div class="pooja-reader-scroll"></div>';
+  const markReadLabel=progress[id]?'Mark as Unread':'Mark as Read';
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><details class="reader-actions-menu"><summary aria-label="More actions" title="More actions">⋯</summary><div class="reader-actions-popover"><button type="button" class="content-collection-action" data-pooja-mark-read="'+cEsc(id)+'" aria-label="'+markReadLabel+'">✓ <span>'+markReadLabel+'</span></button>'+addCollectionAction({type:'pooja',source:'ayyappa-pooja',id,title,subtitle:'Pooja Vidhanam'})+'</div></details></div><div class="pooja-reader-scroll"></div>'
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
   clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);setPoojaMantraFontSize(reader,poojaFont);
@@ -2222,6 +2223,16 @@ document.addEventListener('click', event => {
   const poojaUseToggle=event.target.closest('[data-pooja-use-toggle]');
   if(poojaUseToggle){const panel=document.getElementById('poojaUseNoteContent');const expanded=poojaUseToggle.getAttribute('aria-expanded')==='true';poojaUseToggle.setAttribute('aria-expanded',String(!expanded));poojaUseToggle.querySelector('.pooja-use-plus').textContent=expanded?'+':'−';if(panel)panel.hidden=expanded;return;}
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
+  const poojaMarkRead=event.target.closest('[data-pooja-mark-read]');
+  if(poojaMarkRead){
+    const id=poojaMarkRead.dataset.poojaMarkRead,next=!Boolean(getPoojaProgress()[id]),label=next?'Mark as Unread':'Mark as Read';
+    savePoojaProgress(id,next);
+    document.querySelectorAll('[data-pooja-check="'+id+'"]').forEach(input=>{input.checked=next});
+    poojaMarkRead.querySelector('span').textContent=label;
+    poojaMarkRead.setAttribute('aria-label',label);
+    poojaMarkRead.closest('details')?.removeAttribute('open');
+    return;
+  }
   const poojaCheck=event.target.closest('[data-pooja-check]');
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
   const poojaOpen=event.target.closest('[data-pooja-section]');
