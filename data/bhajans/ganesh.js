@@ -73,9 +73,9 @@ panchagiri vaasuniki todu unnaavayyaa
 sharanu ganesha sharanaalayyaa ||
 _____
 makarajyoti sambaraalla
-sevalu poojalu cheyyanggaa
+sevalu poojalu cheyyangaa
 musimusi navvula mohini baaludu
-neeto muchchatalaadanggaa |
+neeto muchchatalaadangaa |
 
 bujji bujji ganapayya bojja ganapayya
 sharanu ganesha sharanaalayyaa ||
@@ -84,10 +84,10 @@ sharanu ganesha sharanaalayyaa ||
 
 kaanipaakaamandu baavilona puditivayyaa
 sharanu ganesha sharanaalayyaa
-svaami, shreeshaila kondallona saakshivainaavayyaa
+swaami, shreeshaila kondallona saakshivainaavayyaa
 sharanu ganesha sharanaalayyaa
 ——————
-aadi poojala naa svaami vandanaalu ganapayya
+aadi poojala naa swaami vandanaalu ganapayya
 aapada mokkulavaada mooshika vaahanamekki raavayyaa
 
 mujjagaalu ele kanne moola ganapayya
@@ -97,7 +97,7 @@ sharanu ganesha sharanaalayyaa ||
 
 modati pooja jeyyakunte neeku kopamayyaa
 sharanu ganesha sharanaalayyaa ||
-svaami mupputippaalenno petti murisipotaavayyaa
+swaami mupputippaalenno petti murisipotaavayyaa
 sharanu ganesha sharanaalayyaa ||
 ————-
 ekaadantaa gananaadhaa shivagauri tanaya raavayyaa
@@ -177,12 +177,12 @@ kannemula ganapati sharanamayya
 kaanipaaka ganapati vandanamayya 
 kannemula ganapati sharanamayya 
 gajaanana he gajaanana 
-sharanam sharanam gajaanana 
+sharanan sharanan gajaanana 
 gajaanana he gajaanana 
-sharanam sharanam gajaanana
+sharanan sharanan gajaanana
 
 
-gam gam ganapati vandanamayya 
+gan gan ganapati vandanamayya 
 gajamukha ganapati sharanamayya 
 jai ganeshaa.. jai ganeshaa.. 
 bujji bujji ganapati vandanamayya 
@@ -190,7 +190,7 @@ maa bojja ganapati sharanamayya
 kaanipaaka ganapati vandanamayya 
 kannemula ganapati sharanamayya 
 gajaanana he gajaanana 
-sharanam sharanam gajaanana
+sharanan sharanan gajaanana
 
 
 varasiddhi ganapati vandanamayya 
@@ -201,7 +201,7 @@ maa manchi ganapati sharanamayya
 kaanipaaka ganapati vandanamayya 
 kannemula ganapati sharanamayya 
 gajaanana he gajaanana 
-sharanam sharanam gajaanana
+sharanan sharanan gajaanana
 
 
 undraalla ganapati vandanamayya 
@@ -212,21 +212,21 @@ chirunavvu ganapati sharanamayya
 kaanipaaka ganapati vandanamayya 
 kannemula ganapati sharanamayya 
 gajaanana he gajaanana 
-sharanam sharanam gajaanana
+sharanan sharanan gajaanana
 
 
 andaala ganapati vandanamayya 
 aananda ganapati sharanamayya 
 jai ganeshaa.. jai ganeshaa.. 
 onamaala ganapati vandanamayya 
-ongkaara ganapati sharanamayya 
+onkaara ganapati sharanamayya 
 kaanipaaka ganapati vandanamayya 
 kannemula ganapati sharanamayya 
 gajaanana he gajaanana 
-sharanam sharanam gajaanana 
-sharanam sharanam gajaanana 
-sharanam sharanam gajaanana 
-sharanam sharanam gajaanana
+sharanan sharanan gajaanana 
+sharanan sharanan gajaanana 
+sharanan sharanan gajaanana 
+sharanan sharanan gajaanana
 `
 }
   ]
