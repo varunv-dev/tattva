@@ -1789,7 +1789,6 @@ async function renderBhajanList(collectionId) {
     const menu = document.getElementById('bhajanMenu');
     if (menu) menu.innerHTML = songs.map((song,index) => {
       const title = escapeBhajanText(isEnglishUi ? (song.titleEnglish || song.title || 'Bhajana') : (song.title || 'భజన'));
-    const collectionAddAction=addCollectionAction({type:'bhajan',source:collectionId,index,title:song.title||title,subtitle:collection.headingEnglish||collection.heading});
       return '<button class="mantra-menu-row bhajan-menu-row" type="button" data-bhajan-open="' + collectionId + '" data-bhajan-index="' + index + '"><span class="mantra-row-copy"><strong><span class="bhajan-song-number">' + String(index + 1).padStart(2, '0') + '</span>' + title + '</strong></span><span class="entry-arrow">›</span></button>';
     }).join('') || '<p class="page-note">' + (isEnglishUi ? 'There are no bhajans in this collection yet.' : 'ఈ విభాగంలో ఇంకా భజనలు లేవు.') + '</p>';
     if(menu) window.TattvaLanguage.applyInterfaceTranslations(menu);
