@@ -63,6 +63,8 @@ See `data/bhajans/README.md` for the song data format and authoring example.
 - Localize surrounding interface labels, instructions and approved explanatory content according to the applicable Library's language specification.
 - Bhavam, significance and explanatory material may be localized; keep it distinct from the immutable source mantra.
 - Reuse canonical shared mantra content rather than maintaining duplicate authoritative copies.
+- Every Pooja Vidhanam must follow the shared overview-page template documented in `docs/TATTVA-Content-Authoring-Standards.md` (section **Pooja Vidhanam overview-page template**). Future Pooja Vidhanam additions must use that template rather than introducing a separate page layout.
+- The overview-page invocation, usage-guidance disclosure, Reset control, ordered section list and completion checkboxes are part of the reusable presentation standard. Reset must clear only that Pooja's completion progress and must not toggle the usage-guidance disclosure.
 
 ### 2.4 Other Libraries and future Libraries
 
