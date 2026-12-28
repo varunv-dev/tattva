@@ -98,10 +98,10 @@ kondalanta varamulu guppeduvaadu ||
 
 kummara daasudaina kuruvaratinambi 
 yimmanna varamulella nichchinavaadu ||2||
-dommulu sesinayatti tondamaan chakkuravarti ||2||
+dommulu sesinayatti tondamaam chakkuravarti ||2||
 rammanna chotiki vachchi namminavaadu
 
-dommulu sesinayatti tondamaan chakkuravarti 
+dommulu sesinayatti tondamaam chakkuravarti 
 rammanna chotiki vachchi namminavaadu ||
 
 kondalalo nelakonna koneti raayadu vaadu …
