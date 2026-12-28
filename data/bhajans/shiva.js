@@ -6,7 +6,7 @@ export default {
     {
       id: 'shiva-01',
       title: "కైలాసమే కాపురమా",
-      titleEnglish: "kailaasame kaapuramaa",
+      titleEnglish: "Kailaasame Kaapuramaa",
       lyrics: `కైలాసమే కాపురమా - శ్రీశైలం సింహద్వారమా
 వెండికొండపై నివాసముండే భోళా మల్లన్నా
 
@@ -70,31 +70,31 @@ muvvala mallannaa medalo naagula mallannaa
 oka prakka ganapayya maropakka murugayya ||
 oka prakka ganapayya maropakka murugayya ||
 ———-
-iddaru kodukula muddula thandrivi neeve mallanna
+iddaru kodukula muddula tandrivi neeve mallanna
 
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
 
-thala paina ganggamma pakkanemo paarvathamma ||
-thala paina ganggamma pakkanemo paarvathamma ||
+tala paina ganggamma pakkanemo paarvatamma ||
+tala paina ganggamma pakkanemo paarvatamma ||
 ———
 iddari bhaaryala ishta devudavu neeve mallanna
 
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
 
-pulicharmamu dhariyinchibikshaatana chesithivayyaa ||
-pulicharmamu dhariyinchibikshaatana chesithivayyaa ||
+pulicharmamu dhariyinchibikshaatana chesitivayyaa ||
+pulicharmamu dhariyinchibikshaatana chesitivayyaa ||
 ———
-vallakaatilo nivaasamunde vibhoothi mallannaa
+vallakaatilo nivaasamunde vibhooti mallannaa
 
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
 
-garalaanni gonthulo daachina garalaa kantudavu neeve ||
-garalaanni gonthulo daachina garalaa kantudavu neeve ||
+garalaanni gontulo daachina garalaa kantudavu neeve ||
+garalaanni gontulo daachina garalaa kantudavu neeve ||
 ———
-aadi anthamula layakaarakudavu neeve mallanna
+aadi antamula layakaarakudavu neeve mallanna
 
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
@@ -109,7 +109,7 @@ muvvala mallannaa medalo naagula mallannaa`
     {
       id: 'shiva-02',
       title: "సాంబశివా నీదు మహిమ",
-      titleEnglish: "saambashivaa needu mahima",
+      titleEnglish: "Saambashivaa Needu Mahima",
       lyrics: `సాంబశివా నీదు మహిమ
 ఎన్నటికీ… తెలియదాయె|
 సాంబశివా నీదు మహిమ
@@ -165,51 +165,51 @@ muvvala mallannaa medalo naagula mallannaa`
 హరా హరా… శివ శివ
 హరా హరా… శివ శివ`,
       lyricsEnglish: `saambashivaa needu mahima
-ennatikee… theliyadaaye|
+ennatikee… teliyadaaye|
 saambashivaa needu mahima
-ennatikee… theliyadaaye||
+ennatikee… teliyadaaye||
 
 hara haraa.. shiva shivaa
 hara haraa.. shiva shivaa
 
-aa.. ganggaa jalamu thechchi neeku
-abhishekamu seththunante ||
+aa.. ganggaa jalamu techchi neeku
+abhishekamu settunante ||
 mari gangga jalamuna sepakappala
 enggilantunnaavu shambho.. ||
 
 hara haraa.. aaha..shiva shivaa
 
 aa..saambashivaa needu mahima
-ennatikee.. theliyadaaye ||
+ennatikee.. teliyadaaye ||
 hara haraa.. shiva shivaa
 
-aa.. aavupaalu thechchi neeku
-arpithamu seththunante ||
+aa.. aavupaalu techchi neeku
+arpitamu settunante ||
 aavupaalana legadoodala
 enggilantunnaavu ..shambho ||
 
 hara haraa.. oho.. shiva shivaa
 
-saambashivaa needu mahima ennatikee.. theliyadaaye
+saambashivaa needu mahima ennatikee.. teliyadaaye
 hara ....haraa..
 gattigaa..
 shiva .....shivaa
 
-thummi poolu thechchi neeku
-thushtuga poojinthunante ||
-kommaa kommana koti thummedala
+tummi poolu techchi neeku
+tushtuga poojintunante ||
+kommaa kommana koti tummedala
 enggilantunnaavu shivaa ||
 
 hara haraa.. shiva shivaa.. arre
 hara haraa.. shiva shivaa
 
-saambashivaa needu mahima ennatikee.. theliyadaaye
+saambashivaa needu mahima ennatikee.. teliyadaaye
 hara ....haraa..
 gattigaa..
 shiva .....shivaa
 
-narikalemu thechi neeku naivedyamu seththunante ||
-narikalemu thechi neeku naivedyamu seththunante
+narikalemu techi neeku naivedyamu settunante ||
+narikalemu techi neeku naivedyamu settunante
 
 appudu bahuyishtamu
 yaanteevi. shambho …saami…
