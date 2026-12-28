@@ -26,7 +26,7 @@ Example:
   lyricsEnglish: `Challandi Bantipoolu Ayyappa Pai
 Challandi Sannajaajulu
 
-Swamiye Sharanam Ayyappa`
+swaamiye sharanam ayyappa`
 }
 ```
 
