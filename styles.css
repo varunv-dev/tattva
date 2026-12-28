@@ -3117,3 +3117,13 @@ body.dark .topbar{background:var(--bg)}
 .collection-detail-popover button{display:block;width:100%;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-size:12px}
 .collection-detail-popover button:active{background:var(--surface-2)}
 .collection-detail-popover button[data-detail-collection-action="delete"]{color:var(--danger,var(--muted))}
+
+
+/* Collection item three-dot actions */
+.collection-item-actions{position:relative;flex:0 0 32px}
+.collection-item-actions>summary{list-style:none;cursor:pointer}
+.collection-item-actions>summary::-webkit-details-marker{display:none}
+.collection-item-popover{position:absolute;z-index:25;top:calc(100% + 4px);right:0;min-width:174px;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 8px 22px rgba(0,0,0,.13)}
+.collection-item-popover button{display:block;width:100%;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-size:12px}
+.collection-item-popover button:active{background:var(--surface-2)}
+.collection-item-popover button[data-collection-item-action="remove"]{color:var(--danger,var(--muted))}
