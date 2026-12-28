@@ -6,7 +6,7 @@ export default {
     {
       id: 'subramanya-01',
       title: "చిన్ని చిన్ని కావడి బంగారు కావడి",
-      titleEnglish: "chinni chinni kaavadi banggaaru kaavadi",
+      titleEnglish: "Chinni Chinni Kaavadi Banggaaru Kaavadi",
       lyrics: `చిన్ని చిన్ని కావడి బంగారు కావడి
 పలనిమలై మురుగానుకు పాలా కావడి
 వేల్ మురుగా వేల్ మురుగా వేల్ మురుగా వెల్ -2 !! చిన్ని చిన్ని !!
@@ -137,13 +137,13 @@ export default {
 palanimalai murugaanuku paalaa kaavadi
 vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
-irumuga kaavadi thiruvadi kaavadi
+irumuga kaavadi tiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
-irumuga kaavadi thiruvadi kaavadi
+irumuga kaavadi tiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
 vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
-rathnaala kaavadi muthyaala kaavadi
+ratnaala kaavadi mutyaala kaavadi
 palanimalai svaamiki paalaa kaavadi
 vel murugaa vel murugaa vel murugaa vel -2 !! chinni chinni !!
 
@@ -172,11 +172,11 @@ palanimalai murugunaki paala kaavadi
 chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
 
-irumuga kaavadi thiruvadi kaavadi
+irumuga kaavadi tiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
 chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
-irumuga kaavadi thiruvadi kaavadi
+irumuga kaavadi tiruvadi kaavadi
 palanimalai murugunaki poola kaavadi
 chinni chinni kaavadi banggaaru kaavadi
 palanimalai murugunaki paala kaavadi
@@ -263,7 +263,7 @@ om svaamiye.. sharanamayyappa`
     {
       id: 'subramanya-02',
       title: "దిగు దిగు దిగు నాగ నాగన్న",
-      titleEnglish: "digu digu digu naaga naaganna",
+      titleEnglish: "Digu Digu Digu Naaga Naaganna",
       lyrics: `దిగు దిగు దిగు నాగ నాగన్న
 దివ్యా సుందర నాగో నాగన్న ||
 దిగు దిగు నాగ నాగన్న
@@ -329,7 +329,7 @@ divyaa sundara naago naaganna ||
 
 illalliki muggu petti naaganna
 intaa mallelu jalli naaganna
-mallela vaasana tho naaganna
+mallela vaasana to naaganna
 kolaata maadi poraa naaganna ||
 
 digu digu digu naaga naaganna
@@ -337,8 +337,8 @@ divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
 divyaa sundara naago naaganna ||
 
-bhaamaa lantha cheri naaganna
-baavee neella kelithe naaganna
+bhaamaa lanta cheri naaganna
+baavee neella kelite naaganna
 baavilo vunnaava naaganna
 baalaa naagu vayyo naaganna ||
 
@@ -347,8 +347,8 @@ divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
 divyaa sundara naago naaganna ||
 
-pillaalantha cheri naaganna
-pullaalera bothe naaganna
+pillaalanta cheri naaganna
+pullaalera bote naaganna
 pullalo vunnaava naaganna
 pillaa naagu vayyo naaganna ||
 
@@ -357,8 +357,8 @@ divyaa sundara naago naaganna ||
 digu digu digu naaga naaganna
 divyaa sundara naago naaganna ||
 
-svaamoolantha cheri naaganna
-revu neella kelithe naaganna
+svaamoolanta cheri naaganna
+revu neella kelite naaganna
 revulo vunnaava naaganna
 baalaa naagu vayyo naaganna ||
 
@@ -382,7 +382,7 @@ divyaa sundara naago naaganna ||`
     {
       id: 'subramanya-03',
       title: "ఉమామహేశ్వర కుమారగురవే",
-      titleEnglish: "umaamaheshvara kumaaragurave",
+      titleEnglish: "Umaamaheshvara Kumaaragurave",
       lyrics: `ఉమామహేశ్వర కుమారగురవే వుడిపి సుబ్రమణ్యం 
 భక్తజనప్రియ పంకజ లోచన బాలసుబ్రమణ్యం
 
@@ -411,12 +411,12 @@ divyaa sundara naago naaganna ||`
 శూలాయుధ నే సుబ్రహ్మణ్యం 
 వేలా యుదనే సుబ్రహ్మణ్యం`,
       lyricsEnglish: `umaamaheshvara kumaaragurave vudipi subramanyam 
-bhakthajanapriya pangkaja lochana baalasubramanyam
+bhaktajanapriya pangkaja lochana baalasubramanyam
 
 subrahmanyam subrahmanyam 
 shanmukha naatha subrahmanyam 
 phalannivaasa subrahmanyam 
-paarvathi puthraa subrahmanyam
+paarvati putraa subrahmanyam
 
 hara hara hara hara subrahmanyam 
 shiva shiva shiva shiva subrahmanyam 
@@ -433,7 +433,7 @@ shambhuvani bhavane subrahmanyam
 shiva guru naatha subrahmanyam 
 shambhu kumaara subrahmanyam
 
-ganapathi sodara subrahmanyam 
+ganapati sodara subrahmanyam 
 ayyappa sodara subrahmanyam 
 shoolaayudha ne subrahmanyam 
 velaa yudane subrahmanyang`
