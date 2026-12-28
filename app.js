@@ -1666,7 +1666,10 @@ async function renderPoojaSection(id){
   const bhavamContents=bhavamSections.map(section=>section.querySelector('.meaning-content')).filter(Boolean);
   bhavamSections.forEach(section=>section.remove());
   const bhavam=createReaderBhavam(bhavamContents);
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>';
+  const savedPoojaFont=Number(localStorage.getItem('tattva-pooja-mantra-font-size'))||14;
+  const poojaFont=Math.max(12,Math.min(20,savedPoojaFont));
+  reader.style.setProperty('--pooja-mantra-font-size',poojaFont+'px');
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="pooja-font-controls" role="group" aria-label="మంత్ర అక్షరాల పరిమాణం"><button type="button" data-pooja-font="down" aria-label="మంత్ర అక్షరాలను చిన్నగా చేయండి" '+(poojaFont<=12?'disabled':'')+'>A−</button><button type="button" data-pooja-font="up" aria-label="మంత్ర అక్షరాలను పెద్దగా చేయండి" '+(poojaFont>=20?'disabled':'')+'>A+</button></div><label class="pooja-reader-complete"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'> '+localizedText('పూర్తయింది','Completed','పూర్తయింది')+'</label></div><div class="pooja-reader-scroll"></div>';
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
   clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);
@@ -2268,6 +2271,20 @@ document.addEventListener('click', event => {
     navigateToParent(mantraParentHash(currentRoute.id));
     return;
   }
+  const poojaFontButton = event.target.closest('[data-pooja-font]');
+  if (poojaFontButton) {
+    const reader = document.getElementById('poojaSectionReader');
+    if (reader) {
+      const current = Number(reader.style.getPropertyValue('--pooja-mantra-font-size').replace('px','')) || 14;
+      const next = Math.max(12, Math.min(20, current + (poojaFontButton.dataset.poojaFont === 'up' ? 1 : -1)));
+      reader.style.setProperty('--pooja-mantra-font-size', next + 'px');
+      localStorage.setItem('tattva-pooja-mantra-font-size', String(next));
+      reader.querySelector('[data-pooja-font="down"]').disabled = next <= 12;
+      reader.querySelector('[data-pooja-font="up"]').disabled = next >= 20;
+    }
+    return;
+  }
+
   const fontButton = event.target.closest('[data-mantra-font]');
   if (fontButton) {
     const verse = document.querySelector('.mantra-reader-verse .sanskrit');
