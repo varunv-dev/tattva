@@ -3214,3 +3214,53 @@ body.dark .topbar{background:var(--bg)}
 .collection-detail-page .collection-item-number{flex:0 0 20px;text-align:left;font-size:9px}
 .collection-detail-page .collection-item-more{flex:0 0 30px;width:30px;padding:0}
 @media(max-width:360px){.saved-page .collection-selection-footer{gap:4px}.saved-page .collection-selection-footer button{padding-inline:6px;font-size:10px}.saved-page .collection-selection-footer .collection-delete-selected{padding-inline:8px}}
+
+
+/* Match the Items count badge to the My Collections circular count. */
+.collection-detail-page .collection-items-heading>strong{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.collection-detail-page .collection-items-heading .saved-tab-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:18px;
+  height:18px;
+  box-sizing:border-box;
+  margin:0;
+  padding:0 5px;
+  border-radius:50%;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  line-height:1;
+  vertical-align:middle;
+}
+
+/* Keep the collection title, back control and actions on one shared centre line. */
+.collection-detail-page .collection-detail-heading{
+  display:grid;
+  grid-template-columns:28px minmax(0,1fr) 34px;
+  align-items:center;
+  column-gap:9px;
+}
+.collection-detail-page .collection-detail-back{
+  display:grid;
+  place-items:center;
+  align-self:center;
+  width:28px;
+  min-width:28px;
+  height:38px;
+  margin:0;
+  padding:0;
+  line-height:1;
+  text-align:center;
+}
+.collection-detail-page .collection-detail-identity,
+.collection-detail-page .collection-detail-actions{
+  align-self:center;
+  min-width:0;
+}
