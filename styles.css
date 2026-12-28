@@ -2841,6 +2841,13 @@ body.dark .topbar{background:var(--bg)}
 }
 .pooja-detail .detail-heading{padding-bottom:12px!important}
 
+/* Use the plus-sign accent consistently for the invocation, usage heading and Reset. */
+.pooja-detail .detail-heading .pooja-invocation,
+.pooja-handbook .pooja-use-toggle,
+.pooja-handbook .pooja-reset-button{
+  color:var(--gold)!important;
+}
+
 /* Compact, unboxed usage disclosure with independent Reset and expand controls. */
 .pooja-handbook .pooja-use-note{
   margin:0 0 10px!important;
