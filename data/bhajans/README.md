@@ -1,30 +1,37 @@
 # Maintaining TATTVA Bhajana lyrics
 
-Each deity has one JavaScript file: `ayyappa.js`, `shiva.js`, `ganesh.js`, `subramanya.js`, `ammavari.js`, and `rama.js.
+Each deity has one JavaScript file: `ayyappa.js`, `shiva.js`, `ganesh.js`, `subramanya.js`, `ammavari.js`, `rama.js`, and `venkanna.js`.
 
 ## Add a song
 
 1. Open the matching category file.
 2. Add a new song object inside the `songs` array, separated from the previous object by a comma.
-3. Give it a unique `id` within that category and a `title`.
-4. Copy the complete lyrics from Notes and paste them directly between the backticks after `lyrics:`.
-5. Keep blank lines between stanzas exactly where you want them to appear.
-6. Save and commit the file to the `development` branch.
+3. Give it a unique `id` within that category and the original Telugu `title`.
+4. Add `titleEnglish` with a simple English-script transliteration of the title (do not translate the title's meaning).
+5. Paste the original Telugu lyrics between the backticks after `lyrics:`.
+6. Add `lyricsEnglish` with the complete English-script transliteration of those lyrics. Preserve the same line breaks and blank lines.
+7. Save and commit the file to the `development` branch.
+
+Example:
 
 ```js
 {
   id: 'ayyappa-10',
-  title: 'భజన పేరు',
-  lyrics: `మొదటి పంక్తి
-రెండవ పంక్తి
+  title: 'చల్లండి బంతిపూలు అయ్యప్ప పై',
+  titleEnglish: 'Challandi Bantipoolu Ayyappa Pai',
+  lyrics: `చల్లండి బంతిపూలు అయ్యప్ప పై
+చల్లండి సన్నజాజులు
 
-కొత్త చరణం మొదటి పంక్తి
-కొత్త చరణం రెండవ పంక్తి`
+స్వామియే శరణం అయ్యప్ప`,
+  lyricsEnglish: `Challandi Bantipoolu Ayyappa Pai
+Challandi Sannajaajulu
+
+Swamiye Sharanam Ayyappa`
 }
 ```
 
-The lyrics are JavaScript template literals, so paste real multiline text without writing `\n` or adding HTML tags. The app preserves line breaks, blank lines and spaces when displaying the song.
+The English fields are stored in the source data and loaded directly by the app. The app does not generate transliteration at runtime. Keep both Telugu fields unchanged; transliteration is not a replacement for the original lyrics.
 
-Avoid using a backtick character inside lyrics. If one is needed, escape it as `\``. If the text contains `${`, escape the opening as `\${` to prevent JavaScript interpolation.
+The lyrics are JavaScript template literals, so paste real multiline text without writing `\\n` or adding HTML tags. The app preserves line breaks, blank lines and spaces when displaying the song.
 
-The collection cards use a generic “Telugu lyrics” label, so adding songs does not require updating a separate song count.
+Avoid using a backtick character inside lyrics. If one is needed, escape it as `\\``. If the text contains `${`, escape the opening as `\\${` to prevent JavaScript interpolation.
