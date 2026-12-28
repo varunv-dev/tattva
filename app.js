@@ -2182,6 +2182,11 @@ function renderSettings(){
 
 
 document.addEventListener('click', event => {
+  // Dismiss any open three-dot action menu when a tap lands outside it.
+  const clickedActionMenu=event.target.closest('.reader-actions-menu');
+  document.querySelectorAll('.reader-actions-menu[open]').forEach(menu=>{
+    if(menu!==clickedActionMenu)menu.removeAttribute('open');
+  });
   const infoPopoverSelector='details.library-info, details.category-info, details.sadhana-info, details.temple-info';
   const clickedInfoPopover=event.target.closest(infoPopoverSelector);
   document.querySelectorAll(infoPopoverSelector+'[open]').forEach(openPopover=>{if(openPopover!==clickedInfoPopover)openPopover.removeAttribute('open');});
