@@ -2325,7 +2325,7 @@ document.addEventListener('click', event => {
 
 
   const addCollection=event.target.closest('[data-add-collection]');
-  if(addCollection){event.stopPropagation();try{showCollectionSheet(JSON.parse(addCollection.dataset.addCollection))}catch(_){}return}
+  if(addCollection){event.stopPropagation();addCollection.closest('details')?.removeAttribute('open');try{showCollectionSheet(JSON.parse(addCollection.dataset.addCollection))}catch(_){}return}
   if(event.target.closest('[data-collection-close]')){const e=document.getElementById('tattvaCollectionSheet');if(e){e.hidden=true;e.classList.remove('is-open')}return}
   if(event.target.closest('[data-saved-tab]')){localStorage.setItem(COLLECTION_TAB_KEY,event.target.closest('[data-saved-tab]').dataset.savedTab);renderSaved();return}
   if(event.target.closest('[data-saved-menu]')){const e=ensureCollectionSheet();collectionSheetItem=null;e.querySelector('#collectionSheetTitle').textContent='Create Collection';e.querySelector('#collectionSheetList').hidden=true;e.querySelector('[data-collection-confirm]').hidden=true;e.querySelector('[data-collection-create-from-sheet]').hidden=true;e.querySelector('#collectionCreateForm').hidden=false;e.hidden=false;e.classList.add('is-open');return}
