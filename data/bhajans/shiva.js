@@ -56,11 +56,11 @@ export default {
 
 భోళా మల్లన్నా శ్రీశైల మల్లన్నా
 మువ్వల మల్లన్నా మెడలో నాగుల మల్లన్నా`,
-      lyricsEnglish: `kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
+      lyricsEnglish: `kailaasame kaapuramaa - shreeshailam sinhadvaaramaa
 vendikondapai nivaasamunde bholaa mallannaa
 
-kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
-kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
+kailaasame kaapuramaa - shreeshailam sinhadvaaramaa
+kailaasame kaapuramaa - shreeshailam sinhadvaaramaa
 ————
 vendikondapai nivaasamunde bholaa mallannaa….
 
@@ -99,7 +99,7 @@ aadi antamula layakaarakudavu neeve mallanna
 bholaa mallannaa shreeshaila mallannaa
 muvvala mallannaa medalo naagula mallannaa
 
-kailaasame kaapuramaa - shreeshailan sinhadvaaramaa
+kailaasame kaapuramaa - shreeshailam sinhadvaaramaa
 ———
 vendikondapai nivaasamunde bholaa mallannaa
 
