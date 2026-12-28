@@ -2243,7 +2243,7 @@ document.addEventListener('click', event => {
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
   const poojaOpen=event.target.closest('[data-pooja-section]');
   if(poojaOpen){navigate('#pooja-section/'+poojaOpen.dataset.poojaSection);return;}
-  if(event.target.closest('[data-pooja-list]')){navigateToParent('#item/ayyappa-pooja');return;}
+  if(event.target.closest('[data-pooja-list]')){navigateToParent();return;}
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
   if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML='<span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';toggle.setAttribute('aria-label',pcCalendarExpanded?'Collapse calendar':'Expand calendar');}return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
@@ -2263,7 +2263,7 @@ document.addEventListener('click', event => {
   if (bhajanOpen) { navigate('#bhajan-read/' + bhajanOpen.dataset.bhajanOpen + '/' + bhajanOpen.dataset.bhajanIndex); return; }
   const bhajanReturn = event.target.closest('[data-bhajan-return]');
   if (bhajanReturn) {
-    navigateToParent('#bhajan-list/' + bhajanReturn.dataset.bhajanReturn);
+    navigateToParent();
     return;
   }
   const bhajanScript = event.target.closest('[data-bhajan-script]');
@@ -2307,7 +2307,7 @@ document.addEventListener('click', event => {
     if (mantraReturn.dataset.backPending === 'true') return;
     mantraReturn.dataset.backPending = 'true';
     mantraReturn.disabled = true;
-    navigateToParent(mantraParentHash(currentRoute.id));
+    navigateToParent();
     return;
   }
   const poojaFontButton = event.target.closest('[data-pooja-font]');
