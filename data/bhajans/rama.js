@@ -90,9 +90,9 @@ kosala raamaa raara kausalya raama raaraa
 
 kosala raamaa raara kausalya raama raaraa
 
-nuditina kastoori tilakan chirunavvulu chinde adaran
+nuditina kastoori tilakam chirunavvulu chinde adaram
 
-nuditina kastoori tilakan chirunavvulu chinde adaran
+nuditina kastoori tilakam chirunavvulu chinde adaram
 
 mallelu maalalu katti nee medalo veseda raaraa
 
