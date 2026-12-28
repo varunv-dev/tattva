@@ -82,68 +82,68 @@ export default {
 స్వామియన్ పుంగవనమే.. 
 శరణమయ్యప్పపూజా కొనండి చూడు
 `,
-      lyricsEnglish: `challandi banthipoolu ayyappa pai 
+      lyricsEnglish: `challandi bantipoolu ayyappa pai 
 challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
-challandi sannajaajulu 
-
-svaamulu… 
-
-challandi banthipoolu ayyappa pai 
-challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
-challandi sannajaajulu
-
-ganapayya svaamipainaa …. challandi banthipoolu 
-subrahmanya svaamipainaa … challandi banthipoolu 
-mana saambayya svaamipainaa …challandi banthipoolu 
-engkanna svaamipainaa … challandi banthipoolu 
-
-challandi banthipoolu ayyappa pai 
-challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
-challandi sannajaajulu
-
-kanna thallipainaa …. challandi banthipoolu 
-kanna thandripainaa ….challandi banthipoolu 
-intikochchina athidheepainaa …challandi banthipoolu 
-vidyaanerpu guruvupaina ….challandi banthipoolu 
-
-challandee.. challandee.. 
-challandi banthipoolu ayyappa pai 
-challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
-challandi sannajaajulu
-
-
-kanne svaamulapainaa …challandi banthipoolu 
-kaththi svaamulapainaa ….challandi banthipoolu 
-manikantha svaamulapainaa …challandi banthipoolu 
-mana guru svaamipainaa …challandi banthipoolu 
-
-challandee.. challandee.. 
-challandi banthipoolu ayyappa pai 
-challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
-challandi sannajaajulu
-
-
-ariyanggaavu ayyapainaa …challandi banthipoolu 
-achchan kovel svaamipainaa …challandi banthipoolu 
-kulathpulai baalunipaina … challandi banthipoolu 
-shabarigiri vaasunipaina …challandi banthipoolu 
-
-challandee.. challandee.. 
-challandi banthipoolu ayyappa pai 
-challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
+challandi bantipoolu ayyappa painaa 
 challandi sannajaajulu 
 
 svaamulu… 
 
-challandi banthipoolu ayyappa pai 
+challandi bantipoolu ayyappa pai 
 challandi sannajaajulu 
-challandi banthipoolu ayyappa painaa 
+challandi bantipoolu ayyappa painaa 
+challandi sannajaajulu
+
+ganapayya svaamipainaa …. challandi bantipoolu 
+subrahmanya svaamipainaa … challandi bantipoolu 
+mana saambayya svaamipainaa …challandi bantipoolu 
+engkanna svaamipainaa … challandi bantipoolu 
+
+challandi bantipoolu ayyappa pai 
+challandi sannajaajulu 
+challandi bantipoolu ayyappa painaa 
+challandi sannajaajulu
+
+kanna tallipainaa …. challandi bantipoolu 
+kanna tandripainaa ….challandi bantipoolu 
+intikochchina atidheepainaa …challandi bantipoolu 
+vidyaanerpu guruvupaina ….challandi bantipoolu 
+
+challandee.. challandee.. 
+challandi bantipoolu ayyappa pai 
+challandi sannajaajulu 
+challandi bantipoolu ayyappa painaa 
+challandi sannajaajulu
+
+
+kanne svaamulapainaa …challandi bantipoolu 
+katti svaamulapainaa ….challandi bantipoolu 
+manikantha svaamulapainaa …challandi bantipoolu 
+mana guru svaamipainaa …challandi bantipoolu 
+
+challandee.. challandee.. 
+challandi bantipoolu ayyappa pai 
+challandi sannajaajulu 
+challandi bantipoolu ayyappa painaa 
+challandi sannajaajulu
+
+
+ariyanggaavu ayyapainaa …challandi bantipoolu 
+achchan kovel svaamipainaa …challandi bantipoolu 
+kulatpulai baalunipaina … challandi bantipoolu 
+shabarigiri vaasunipaina …challandi bantipoolu 
+
+challandee.. challandee.. 
+challandi bantipoolu ayyappa pai 
+challandi sannajaajulu 
+challandi bantipoolu ayyappa painaa 
+challandi sannajaajulu 
+
+svaamulu… 
+
+challandi bantipoolu ayyappa pai 
+challandi sannajaajulu 
+challandi bantipoolu ayyappa painaa 
 challandi sannajaajulu 
 ayyappa pai 
 challandi sannajaajulu 
@@ -161,7 +161,7 @@ sharanamayyappapoojaa konandi choodu
     {
       id: 'ayyappa-02',
       title: "శబరిమల అయ్యా నీకు పులివాహనం",
-      titleEnglish: "shabarimala ayyaa neeku pulivaahanang",
+      titleEnglish: "Shabarimala Ayyaa Neeku Pulivaahanang",
       lyrics: `శబరిమల అయ్యా నీకు పులివాహనం
 పళనిమల అయ్యా నీకు నెమలి వాహనం ||
 శబరిమల అయ్యా నీకు పులివాహనం
@@ -231,10 +231,10 @@ shabarimala ayyaa neeku pulivaahanam
 palanimala ayyaa neeku nemali vaahanam ||
  
 hari harom hara… hara harom hara |
-svaami dinthakathom… ayyappa dinthakathom |
+svaami dintakathom… ayyappa dintakathom |
  
-svaami dinthakathom thom… ayyappa dinthakathom thom |
-ayyappa dinthakathom thom… svaami dinthakathom thom |
+svaami dintakathom thom… ayyappa dintakathom thom |
+ayyappa dintakathom thom… svaami dintakathom thom |
  
 shabarimala ayyaa neeku irumudi pooja
 palanimala ayyaa neeku kaavadi pooja ||
@@ -243,10 +243,10 @@ shabarimala ayyaa neeku irumudi pooja
 palanimala ayyaa neeku kaavadi pooja ||
  
 hari harom hara… hara harom hara |
-svaami dinthakathom… ayyappa dinthakathom |
+svaami dintakathom… ayyappa dintakathom |
  
-svaami dinthakathom thom… ayyappa dinthakathom thom |
-ayyappa dinthakathom thom… svaami dinthakathom thom |
+svaami dintakathom thom… ayyappa dintakathom thom |
+ayyappa dintakathom thom… svaami dintakathom thom |
  
 shabarimala ayyaa neeku neyyaabhishekam
 palanimala ayyaa neeku paalaabhishekam ||
@@ -255,10 +255,10 @@ shabarimala ayyaa neeku neyyaabhishekam
 palanimala ayyaa neeku paalaabhishekam ||
  
 hari harom hara… hara harom hara |
-svaami dinthakathom… ayyappa dinthakathom |
+svaami dintakathom… ayyappa dintakathom |
  
-svaami dinthakathom thom… ayyappa dinthakathom thom |
-ayyappa dinthakathom thom… svaami dinthakathom thom |
+svaami dintakathom thom… ayyappa dintakathom thom |
+ayyappa dintakathom thom… svaami dintakathom thom |
  
 shabarimala ayyaa neeku baanaayudham
 palanimala ayyaa neeku velaayudham ||
@@ -267,10 +267,10 @@ shabarimala ayyaa neeku baanaayudham
 palanimala ayyaa neeku velaayudham ||
  
 hari harom hara… hara harom hara |
-svaami dinthakathom… ayyappa dinthakathom |
+svaami dintakathom… ayyappa dintakathom |
  
-svaami dinthakathom thom… ayyappa dinthakathom thom |
-ayyappa dinthakathom thom… svaami dinthakathom thom |
+svaami dintakathom thom… ayyappa dintakathom thom |
+ayyappa dintakathom thom… svaami dintakathom thom |
  
  
 shabarimala ayyaa neeku ayidu kondalu
@@ -280,19 +280,19 @@ shabarimala ayyaa neeku ayidu kondalu
 palanimala ayya neeku aaru kondalu ||
  
 hari harom hara… hara harom hara |
-svaami dinthakathom… ayyappa dinthakathom |
+svaami dintakathom… ayyappa dintakathom |
  
-svaami dinthakathom thom… ayyappa dinthakathom thom |
-ayyappa dinthakathom thom… svaami dinthakathom thom |
+svaami dintakathom thom… ayyappa dintakathom thom |
+ayyappa dintakathom thom… svaami dintakathom thom |
  
-svaami dinthakathom thom… ayyappa dinthakathom thom |
-ayyappa dinthakathom thom… svaami dinthakathom thom |
+svaami dintakathom thom… ayyappa dintakathom thom |
+ayyappa dintakathom thom… svaami dintakathom thom |
 `
     },
     {
       id: 'ayyappa-03',
       title: "రావా అయ్యప్ప స్వామి రవ్వల పందిళ్లలోకి",
-      titleEnglish: "raavaa ayyappa svaami ravvala pandillaloki",
+      titleEnglish: "Raavaa Ayyappa Svaami Ravvala Pandillaloki",
       lyrics: `రావా అయ్యప్ప స్వామి రవ్వల పందిళ్లలోకి
 రావా అయ్యప్ప స్వామి రవ్వల పందిళ్లలోకి
 
@@ -348,45 +348,45 @@ ayyappa dinthakathom thom… svaami dinthakathom thom |
       lyricsEnglish: `raavaa ayyappa svaami ravvala pandillaloki
 raavaa ayyappa svaami ravvala pandillaloki
 
-ravvala pandillalona muthyaala muggulesi
-muthyaala muggulona rathanaala raasiposi
-rathanaala raasipaina peetale vesinaamu
+ravvala pandillalona mutyaala muggulesi
+mutyaala muggulona ratanaala raasiposi
+ratanaala raasipaina peetale vesinaamu
 
 raavaa.. raavaa.. raavaa.. raavaa.. raavaa.. raavaa..
 
 raavaa ayyappa svaami ravvala pandillaloki
 raavaa ayyappa svaami ravvala pandillaloki
 
-aratichetlu thechchinaamu mandapaalu kattinaamu
-mallepoolu thechinaamu maalale kattinaamu
-kobbari aakulu thechinaamu thoranaalu kattinaamu
+aratichetlu techchinaamu mandapaalu kattinaamu
+mallepoolu techinaamu maalale kattinaamu
+kobbari aakulu techinaamu toranaalu kattinaamu
 
 raavaa.. raavaa.. raavaa.. raavaa.. raavaa.. raavaa..
 
 raavaa ayyappa svaami ravvala pandillaloki
 raavaa ayyappa svaami ravvala pandillaloki
 
-melathaalaala thoti bhajanale chesinaamu
-aavuneyyi thoti memu deepaalu pettinaamu
-panchaamruthamula thoti abhishekam chesinaamu
+melataalaala toti bhajanale chesinaamu
+aavuneyyi toti memu deepaalu pettinaamu
+panchaamrutamula toti abhishekam chesinaamu
 
 raavaa.. raavaa.. raavaa.. raavaa.. raavaa.. raavaa..
 
 raavaa ayyappa svaami ravvala pandillaloki
 raavaa ayyappa svaami ravvala pandillaloki
 
-manthrathanthraala thoti poojale chesthaamu
-paalu pandlu thechinaamu naivedyam pettinaamu
-karpooram veliginchi haarathule ishtamu
+mantratantraala toti poojale chestaamu
+paalu pandlu techinaamu naivedyam pettinaamu
+karpooram veliginchi haaratule ishtamu
 
 raavaa.. raavaa.. raavaa.. raavaa.. raavaa.. raavaa..
 
 raavaa ayyappa svaami ravvala pandillaloki
 raavaa ayyappa svaami ravvala pandillaloki
 
-ravvala pandillalona muthyaala muggulesi
-muthyaala muggulona rathanaala raasiposi
-rathanaala raasipaina peetale vesinaamu
+ravvala pandillalona mutyaala muggulesi
+mutyaala muggulona ratanaala raasiposi
+ratanaala raasipaina peetale vesinaamu
 
 raavaa.. raavaa.. raavaa.. raavaa.. raavaa.. raavaa..
 
@@ -401,7 +401,7 @@ om svaamee… sharanamayyappa`
     {
       id: 'ayyappa-04',
       title: "మల్లెపూల పల్లకీ బంగారు పల్లకీ",
-      titleEnglish: "mallepoola pallakee banggaaru pallakee",
+      titleEnglish: "Mallepoola Pallakee Banggaaru Pallakee",
       lyrics: `హే.. మల్లెపూల పల్లకీ బంగారు పల్లకీ
 మణికంఠుడెక్కినాడు అందాల పల్లకి ||
 హే.. మల్లెపూల పల్లకీ బంగారు పల్లకీ
@@ -463,16 +463,16 @@ villaali veerudu… yekkinaadu pallaki
 veera manikanthudu… yekkinaadu pallaki
 
 haa... pandala baaludu pamba vaasudu
-harihara thanayudu yekkinaadu pallaki
+harihara tanayudu yekkinaadu pallaki
 ||mallepoola pallakee banggaaru pallakee||
 
-ganapathi sodarudu… yekkinaadu pallaki
+ganapati sodarudu… yekkinaadu pallaki
 shanmukha sodarudu.. yekkinaadu pallaki ||
-ganapathi sodarudu… yekkinaadu pallaki
+ganapati sodarudu… yekkinaadu pallaki
 shanmukha sodarudu.. yekkinaadu pallaki ||
 
-haa... erumeli vaasudu ekaantha vaasudu
-harihara thanayudu yekkinaadu pallaki
+haa... erumeli vaasudu ekaanta vaasudu
+harihara tanayudu yekkinaadu pallaki
 ||mallepoola pallakee banggaaru pallakee||
 
 mahishi mardhanudu.. yekkinaadu pallaki
@@ -481,16 +481,16 @@ mahishi mardhanudu.. yekkinaadu pallaki
 madagaja vaahanudu… yekkinaadu pallaki ||
 
 haa... karimala vaasudu neelimala vaasudu
-harihara thanayudu yekkinaadu pallaki
+harihara tanayudu yekkinaadu pallaki
 ||mallepoola pallakee banggaaru pallakee||
 
-kaanthamala vaasudu… yekkinaadu pallaki
-jyothi svaroopudu… yekkinaadu pallaki ||
-kaanthamala vaasudu… yekkinaadu pallaki
-jyothi svaroopudu… yekkinaadu pallaki ||
+kaantamala vaasudu… yekkinaadu pallaki
+jyoti svaroopudu… yekkinaadu pallaki ||
+kaantamala vaasudu… yekkinaadu pallaki
+jyoti svaroopudu… yekkinaadu pallaki ||
 
-haa.. bhakthula broche banggaaru svaami
-harihara thanayudu yekkinaadu pallaki
+haa.. bhaktula broche banggaaru svaami
+harihara tanayudu yekkinaadu pallaki
 
 mallepoola pallakee banggaaru pallakee
 manikanthudekkinaadu andaala pallaki
@@ -506,7 +506,7 @@ om svaamiye.............. sharanamayyappa`
     {
       id: 'ayyappa-05',
       title: "అయ్యప్ప అని పిలిచిన పలుకవు",
-      titleEnglish: "ayyappa ani pilichina palukavu",
+      titleEnglish: "Ayyappa Ani Pilichina Palukavu",
       lyrics: `అయ్యప్ప అని పిలిచిన పలుకవు
 ఎవరేమన్నారు స్వామి
 నిన్ను ఎవరేమన్నారు స్వామి |||
@@ -638,9 +638,9 @@ ninnu evaremannaaru svaami |||
 ayyappa ani pilichina palukavu
 evaremannaaru svaami ninnu evaremannaaru svaami |||
 
-pantham veedayya svaami
+pantam veedayya svaami
 nenu piluvagaa raavayya svaami ||
-pantham vidaya svaami
+pantam vidaya svaami
 nenu piluvagaa raavayya svaami ||
 
 ayyappa ani pilichina palukavu
@@ -652,17 +652,17 @@ sharanam sharanam ayyappa ||
 svaamiye sharanam ayyappa
 sharanam sharanam ayyappa ||
 
-nallani battatho nee maala vesukoni
-mandala dinamuna kathina deekshatho ||
-nallani battatho nee maala vesukoni
-mandala dinamuna kathina deekshatho ||
+nallani battato nee maala vesukoni
+mandala dinamuna kathina deekshato ||
+nallani battato nee maala vesukoni
+mandala dinamuna kathina deekshato ||
 
 ayya nee naamasmarane svaami
 memu bhajinchi naamayya svaami
 ayya nee naamasmarane svaami
 memu bhajinchi naamayya svaami
 
-pantham vidaya svaami
+pantam vidaya svaami
 nenu piluvagaa raavayya svaami ||
 ayyappa ani pilichina palukavu
 evaremannaaru svaami
@@ -671,9 +671,9 @@ ayyappa ani pilichina palukavu
 evaremannaaru svaami
 ninnu evaremannaaru svaami |||
 
-neththina irumudi eththukoni memanthaa
+nettina irumudi ettukoni memantaa
 andaala kondaku bayaluderi naamayya |||
-neththina irumudi eththukoni memanthaa
+nettina irumudi ettukoni memantaa
 nee shabari kondaku bayaluderi naamayya |||
 
 nee naamasmarane svaami
@@ -695,10 +695,10 @@ sharanam sharanam ayyappa ||
 svaamiye sharanam ayyappa
 sharanam sharanam ayyappa ||
 
-erimeli cherukoni petathulli aadukoni
-aaludaa medekkee anthele anukoni ||
-erimeli cherukoni petathulli aadukoni
-anthele anukoni alisi poyinaamayya ||
+erimeli cherukoni petatulli aadukoni
+aaludaa medekkee antele anukoni ||
+erimeli cherukoni petatulli aadukoni
+antele anukoni alisi poyinaamayya ||
 
 guru svaamini choochinamu vandanaalu chesinamu
 guru svaamini choochinamu vandanaalu chesinamu ||
@@ -716,14 +716,14 @@ ninnu evare mannaaru svaami |||
 
 ayyappa..
 pambaaku cherinaamu pambalona snaanamaadi
-nishchala manasutho kondanekki naamayya ||
+nishchala manasuto kondanekki naamayya ||
 pambaaku cherinaamu pambalona snaanamaadi
-nirmala manasutho kondanekki naamayya ||
+nirmala manasuto kondanekki naamayya ||
 
 dagadaga meriseti devaa
-maa kannemoola ganapathi devaa ||
+maa kannemoola ganapati devaa ||
 dagadaga meriseti devaa
-maa kannemoola ganapathi devaa ||
+maa kannemoola ganapati devaa ||
 roopam chooshaamu svaami
 maa vente undaya svaami ||
 
@@ -747,7 +747,7 @@ ayidu kondallo koluvudeeri naavayya ||
 neyyaabhishekam neekayya
 nee divya darshanam maakayya ||
 paalaabhishekam neekayya
-nee jyothi darshanam maakayya ||
+nee jyoti darshanam maakayya ||
 
 mammu karuninchavayyaa svaami
 maa janme dhanyamu svaami ||
@@ -761,7 +761,7 @@ maa janme dhanyamu svaami ||`
     {
       id: 'ayyappa-06',
       title: "ఆయ్యా దర్శనం స్వామి",
-      titleEnglish: "aayyaa darshanam svaami",
+      titleEnglish: "Aayyaa Darshanam Svaami",
       lyrics: `ఆయ్యా దర్శనం స్వామి అయ్యా దర్శనం
 బంగరు కొండ పైన అయ్యా దర్శనం ||
 ఆయ్యా దర్శనం స్వామి అయ్యా దర్శనం
@@ -889,15 +889,15 @@ sharanam sharanam ayyappaa
 **************************
 **************************
 
-divyamaina nee vrathantho maalavesi
-mokkubadi mootaneththi vasthunnaamayyaa |
-divyamaina nee vrathantho maalavesi
-mokkubadi mootaneththi vasthunnaamayyaa |
+divyamaina nee vratanto maalavesi
+mokkubadi mootanetti vastunnaamayyaa |
+divyamaina nee vratanto maalavesi
+mokkubadi mootanetti vastunnaamayyaa |
 
 pambalo snaanam chesi paapaalu vadali
-seva chesthoo, paatalu paadi vasthunnaamayyaa |
+seva chestoo, paatalu paadi vastunnaamayyaa |
 pambalo snaanam chesi paapaalu vadali
-seva chesthoo, paatalu paadi vasthunnaamayyaa |
+seva chestoo, paatalu paadi vastunnaamayyaa |
 
 ekkuta kashtamu konda ekkuta kashtamu
 nee cheyi chaachi karimala neelimala ekkinchaalayyaa ||
@@ -929,10 +929,10 @@ paddenimidi metlu kantiki addukoni
 sannidhaanamlo ninne pilichemayyappaa |
 
 dosham pogotti svaami moksham eevayyaa
-svaami kannula vennela jallulatho
+svaami kannula vennela jallulato
 kaavagaraavayyaa |
 dosham pogotti svaami moksham eevayyaa
-svaami kannula vennela jallulatho
+svaami kannula vennela jallulato
 kaavagaraavayyaa |
 
 aayyaa darshanam svaami ayyaa darshanam
@@ -968,7 +968,7 @@ svaami sharanam ayyappaa`
     {
       id: 'ayyappa-07',
       title: "పడి పాట",
-      titleEnglish: "padi paata",
+      titleEnglish: "Padi Paata",
       lyrics: `స్వామియే శరణం శరణం పొన్నయ్యప్ప
 హరి హర సుతనే శరణం పొన్నయ్యప్ప
 ఎరుమేలి శాస్త శరణం పొన్నయ్యప్ప
@@ -1017,9 +1017,9 @@ svaami sharanam ayyappaa`
 
 సశేషం….`,
       lyricsEnglish: `svaamiye sharanam sharanam ponnayyappa
-hari hara suthane sharanam ponnayyappa
-erumeli shaastha sharanam ponnayyappa
-pettaithulli sharanam ponnayyappa
+hari hara sutane sharanam ponnayyappa
+erumeli shaasta sharanam ponnayyappa
+pettaitulli sharanam ponnayyappa
 
 vaavaru svaamiye sharanam ponnayyappa
 kaalaikatti aashramame sharanam ponnayyappa
@@ -1027,7 +1027,7 @@ kaalaikatti aashramame sharanam ponnayyappa
 aluda nadiye sharanam ponnayyappa
 aludai snaaname sharanam ponnayyappa
 
-karimala thode sharanam ponnayyappa
+karimala tode sharanam ponnayyappa
 karimala etrame sharanam ponnayyappa
 
 karimala garbha svaami sharanam ponnayyappa
@@ -1037,16 +1037,16 @@ pambai snaaname sharanam ponnayyappa
 neeli malai etrame sharanam ponnayyappa
 
 appaachchi mede sharanam ponnayyappa
-kaanthi malai jyothiye sharanam ponnayyappa
+kaanti malai jyotiye sharanam ponnayyappa
 
-shabari pee tha me sharanam ponnayyappa
-shabariki mukthi sharanam ponnayyappa
+shabari pee ta me sharanam ponnayyappa
+shabariki mukti sharanam ponnayyappa
 
 agni gundame sharanam ponnayyappa
-makara jyothiye sharanam ponnayyappa
+makara jyotiye sharanam ponnayyappa
 
 svaamiye sharanam sharanam ponnayyappa
-hari hara suthane sharanam ponnayyappa
+hari hara sutane sharanam ponnayyappa
 
 svaami sharanam ayyana sharanam ayyappa sharanam sharanam ponnayyappa
 
@@ -1067,7 +1067,7 @@ sashesham….`
     {
       id: 'ayyappa-08',
       title: "రావనా సంధనాలో వెన్నెల",
-      titleEnglish: "raavanaa sandhanaalo vennela",
+      titleEnglish: "Raavanaa Sandhanaalo Vennela",
       lyrics: `రావనా సంధనాలో వెన్నెల అయ్యప్ప కు వందనాలో వెన్నెల
 రావనా సంధనాలో వెన్నెల అయ్యప్ప కు వందనాలో వెన్నెల
 
@@ -1150,57 +1150,57 @@ vennelo vennela shabari konda vennela
 raavanaa sandhanaalo vennela ayyappa ku vandanaalo vennela
 raavanaa sandhanaalo vennela manikantha ku vandanaalo vennela
 
-shiva keshava thanuyudanta…vennelo vennela
+shiva keshava tanuyudanta…vennelo vennela
 sirulichche devudanta…vennelo vennela
-pamba nadi theeramuna…vennelo vennela
+pamba nadi teeramuna…vennelo vennela
 janminchina devudanta…vennelo vennela
-medalo mani haaramutho…vennelo vennela
+medalo mani haaramuto…vennelo vennela
 pandala raaju ku doriki…vennelo vennela
 manikantu daayenamma…vennelo vennela
 mahima galla devudamma…vennelo vennela
 pandala yuvaraajamma vennela
-thanu paavanaa roopudamma vennela… vennela
+tanu paavanaa roopudamma vennela… vennela
 
 raavanaa sandhanaalo vennela ayyappa ku vandanaalo vennela
 ravanaa sandhanaalo vennela manikantha ku vandanaalo vennela
 
 shivuni vanti medhassu…vennelo vennela
-vishnu vanti thejassu…vennelo vennela
+vishnu vanti tejassu…vennelo vennela
 kalagalasina baaludamma…vennelo vennela
 kaliyugaa purushudamma…vennelo vennela
 maataraani vaari nota…vennelo vennela
-maatane palikisthadanta…vennelo vennela
+maatane palikistadanta…vennelo vennela
 nadavaleni vaarinainaa…vennelo vennela
-adavulu daatisthadamma…vennelo vennela
+adavulu daatistadamma…vennelo vennela
 sharanam ante chaalu vennela
-sharaalanni tholagisthadu vennela…வெnnela
+sharaalanni tolagistadu vennela…வெnnela
 
 raavanaa sandhanaalo vennela ayyappa ku vandanaalo vennela
 raavanaa sandanaalo vennela manikantha ku vandanaalo vennela
 
-mahimaanvitha maala vesi…vennelo vennela
+mahimaanvita maala vesi…vennelo vennela
 mandala deeksha chesi…vennelo vennela
 illu vaakili idichi petti…vennelo vennela
-irumudini eththukoni…vennelo vennela
-kaalle pullaithunnaa…vennelo vennela
-thanuvu sommasilluthunnaa…vennelo vennela
-raallu mullu thagili ollu…vennelo vennela
-rakthale kaaruthunna…vennelo vennela
-thananu nammi nadichi vasthe vennela
-mana paapaale kadigesthaadu vennela… vennela
+irumudini ettukoni…vennelo vennela
+kaalle pullaitunnaa…vennelo vennela
+tanuvu sommasillutunnaa…vennelo vennela
+raallu mullu tagili ollu…vennelo vennela
+raktale kaarutunna…vennelo vennela
+tananu nammi nadichi vaste vennela
+mana paapaale kadigestaadu vennela… vennela
 
 raavanaa sandhanaalo vennela ayyappa ku vandanaalo vennela
 raavanaa sandanaalo vennela manikantha ku vandanaalo vennela
 
-makara sangkraanthi roju…vennelo vennela
-kaantha malai kondapaina…vennelo vennela
-makara jyothigaa velige…vennelo vennela
-vegu chukka thanammaa…vennelo vennela
+makara sangkraanti roju…vennelo vennela
+kaanta malai kondapaina…vennelo vennela
+makara jyotigaa velige…vennelo vennela
+vegu chukka tanammaa…vennelo vennela
 janmalo okkasaarainaa…vennelo vennela
-makara jyothi darshisthe…vennelo vennela
+makara jyoti darshiste…vennelo vennela
 dhanyamanta mana janma…vennelo vennela
 undadanta maru janma…vennelo vennela
-aapadalanu anthamu jese vennela
+aapadalanu antamu jese vennela
 mana aapadbhaandhavudantaa vennela… vennala
 
 raavanaa sandhanaalo vennela ayyappa ku vandanaalo vennela
@@ -1216,7 +1216,7 @@ sharanam sharanam ayyappaa`
     {
       id: 'ayyappa-09',
       title: "నల్లని మేఘం చినుకుగ మారి",
-      titleEnglish: "nallani megham chinukuga maari",
+      titleEnglish: "Nallani Megham Chinukuga Maari",
       lyrics: `నల్లని మేఘం చినుకుగ మారి పంబా నదిలో నీరుగ మారి
 అభిషేకం చేస్తానంది అయ్యప్పా
 నీకు కలశాభిషేకమంది అయ్యప్పా
@@ -1242,26 +1242,26 @@ sharanam sharanam ayyappaa`
 నీకు పడి పూజలు చేయగ వచ్చారయ్యప్పా
 శరణం శరణం స్వామి - శరణం శరణం అయ్యప్ప ॥2॥`,
       lyricsEnglish: `nallani megham chinukuga maari pambaa nadilo neeruga maari
-abhishekam chesthaanandi ayyappaa
+abhishekam chestaanandi ayyappaa
 neeku kalashaabhishekamandi ayyappaa
 sharanam sharanam svaami - sharanam sharanam ayyappa ...2...
 
 punggaavaname puvvuga maari challani nee! chirunavvuga maari
-pushpaanjali chesthaanandi ayyappaa
+pushpaanjali chestaanandi ayyappaa
 neeku pushpaabhishekamandi ayyappaa
 sharanam sharanam svaami - sharanam sharanam ayyappa ...2...
 
-malaya maarutham shabariki cheri challani nee! gudi sannidhi cheri
-vinjaamara veesthaanandi ayyappaa
-neeku vinjaamaraveesthaanandi ayyappaa
+malaya maarutam shabariki cheri challani nee! gudi sannidhi cheri
+vinjaamara veestaanandi ayyappaa
+neeku vinjaamaraveestaanandi ayyappaa
 sharanam sharanam svaami - sharanam sharanam ayyappa ...2...
 
-nemaliye neekai purule vippi pambaasundara theeram cheri
-naatyaalu chesthaanandi ayyappaa
-neekai naatyaalu chesthaanandi ayyappaa
+nemaliye neekai purule vippi pambaasundara teeram cheri
+naatyaalu chestaanandi ayyappaa
+neekai naatyaalu chestaanandi ayyappaa
 sharanam sharanam svaami - sharanam sharanam ayyappa ...2...
 
-vedamanthrame thandriga maari vishvavidhaatha virinchiga maari
+vedamantrame tandriga maari vishvavidhaata virinchiga maari
 padi poojalu cheyaga vachchaarayyappaa
 neeku padi poojalu cheyaga vachchaarayyappaa
 sharanam sharanam svaami - sharanam sharanam ayyappa ...2...`
@@ -1269,7 +1269,7 @@ sharanam sharanam svaami - sharanam sharanam ayyappa ...2...`
     {
   id: 'ayyapp10',
   title: "నిన్ను చూడక నేనుండగలనా",
-      titleEnglish: "ninnu choodaka nenundagalanaa",
+      titleEnglish: "Ninnu Choodaka Nenundagalanaa",
       lyrics: `నిన్ను చూడక నేనుండగలనా 
 నీ కొండకు రాకుండ గల నా 
 ఈ దేహం నీదు ప్రసాదం 
@@ -1305,24 +1305,24 @@ ee deham needu prasaadam
 naa praanam nee upakaaram naa praanam nee upakaaram|| 2 ||
 
 manasannadi nee dhyaana lone 
-thanuvunnadi nee seva lone|| 2 || 
-prathi nota nee charana naamam 
+tanuvunnadi nee seva lone|| 2 || 
+prati nota nee charana naamam 
 naa note nee madhura gaanam 
 naa note nee madhura gaanam|| 
 
 ninnu choodaka.... 2 ||
 
 aa brahmaku nee runapadanaa 
-raatha raashaadu ninu choodagaa|| 2 ||
-kanipinche daivaalu thallidandru lai 
+raata raashaadu ninu choodagaa|| 2 ||
+kanipinche daivaalu tallidandru lai 
 janmanichchaaru enaati phala mo 
 janmanichchaaru enaati phala mo|| 
 
 ninnu choodaka.... 2 ||
 
-ee ihamandu e koththa korikalu 
+ee ihamandu e kotta korikalu 
 ika raakundaa nuvvu choodavaa|| 2 || 
-ee janmanthaa ninnu kolichi sevinthunayyaa 
+ee janmantaa ninnu kolichi sevintunayyaa 
 ika marujanma naakivvakayya 
 ika marujanma naakivvakayya|| 
 
@@ -1332,7 +1332,7 @@ ninnu choodaka.... 2 ||
 {
   id: 'ayyapp11',
   title: "స్వామీ రా... రా రా రా ర",
-      titleEnglish: "svaamee raa... raa raa raa ra",
+      titleEnglish: "Svaamee Raa... Raa Raa Raa Ra",
       lyrics: `స్వామీ రా... రా రా రా రా 
 అయ్యా రా... రా రా రా రా 
 ||స్వామి రా||
@@ -1374,34 +1374,34 @@ ayyaa raa... raa raa raa raa
 ||svaami raa||
 
 manimaalaa dhaarudaa mahinele devudaa 
-nee bhakthula brovagaa konda digi raavayyaa 
+nee bhaktula brovagaa konda digi raavayyaa 
 
 ||svaami raa||
 
 shabari malai kondallo koluvai unnaavantaa 
 neeli malai needallo nilichi unnaavantaa 
-pampaa nadi theeraana pavalinchi unnaavantaa 
-pandala raajayya chentha chera raavayyaa 
+pampaa nadi teeraana pavalinchi unnaavantaa 
+pandala raajayya chenta chera raavayyaa 
 
 ||svaami raa||
 
 kaashaayam kattinollu kathina deekshalunnaaru 
-neeli vasthra mesinollu niyamantho unnaaru 
+neeli vastra mesinollu niyamanto unnaaru 
 nalla battalesinollu ninne nammukunnaaru 
-ayyaa orayyaa maa chintha theeracha raavaya
+ayyaa orayyaa maa chinta teeracha raavaya
 
 ||svaami raa|| 
 
-prakruthanthaa nee kosam pulakarinchi poyindi 
+prakrutantaa nee kosam pulakarinchi poyindi 
 punnaagalu viri mallelu kaachi viraga boochaayi 
 nee medalo undaalani nee sevale pondaalani 
-kondantha aashatho dandagaa maarindi 
+kondanta aashato dandagaa maarindi 
 
 ||svaami raa||
 
 panneeru chilakarinchi poo maalalu kattaamu 
-spatika bellam paayasaalu paalu pallu thechchaamu 
-kasthoori gandhaalu araga deesukochchaamu 
+spatika bellam paayasaalu paalu pallu techchaamu 
+kastoori gandhaalu araga deesukochchaamu 
 ayyaa orayyaa maa poojalandu kovayya 
 ||svaami raa||
 `
@@ -1409,7 +1409,7 @@ ayyaa orayyaa maa poojalandu kovayya
 {
   id: 'ayyapp12',
   title: "శబరి శైలా నివాస దేవ",
-      titleEnglish: "shabari shailaa nivaasa deva",
+      titleEnglish: "Shabari Shailaa Nivaasa Deva",
       lyrics: `శబరి శైలా నివాస దేవ శరణాగత పరిపాలక.. 
 తవచరణం మమ శరణం 
 అభయ దాయక అయ్యప్ప
@@ -1439,11 +1439,11 @@ ayyaa orayyaa maa poojalandu kovayya
 శబరిగిరీశ శరణం తరణం శరణమయ్యప్ప 
 {శబరి శైలా నివాస..}
 `,
-      lyricsEnglish: `shabari shailaa nivaasa deva sharanaagatha paripaalaka.. 
-thavacharanam mama sharanam 
+      lyricsEnglish: `shabari shailaa nivaasa deva sharanaagata paripaalaka.. 
+tavacharanam mama sharanam 
 abhaya daayaka ayyappa
 
-thavacharanam mama sharanam 
+tavacharanam mama sharanam 
 abhaya daayaka ayyappa
 
 ayyappa sharanam sharanamo ayyappa 
@@ -1453,26 +1453,26 @@ shabarigireesha sharanam sharanam sharanamayyappa
 {shabari shailaa nivaasa..}
 
 harichandanaabhisheka kalebara harihara nandhana ayyappa {2} 
-thava darshana sukha saanthulu kori thapisthunna bhakthula memu {2}
+tava darshana sukha saantulu kori tapistunna bhaktula memu {2}
 
 ayyappa sharanam sharanamo ayyappa 
 ayyappa sharanam sharanamo ayyappa 
 shabarigireesha sharanam sharanam sharanamayyappa 
 {shabari shailaa nivaasa..}
 
-manikanta mahishee mardhana makara sangkraanthi deepa priya {2} 
-kaliyuga varada kalmasha harana divya bharana prasobhitha charana {2}
+manikanta mahishee mardhana makara sangkraanti deepa priya {2} 
+kaliyuga varada kalmasha harana divya bharana prasobhita charana {2}
 
-ayyappa sharanam sharanamanthayyappa 
-ayyappa sharanam sharanamanthayyappa 
-shabarigireesha sharanam tharanam sharanamayyappa 
+ayyappa sharanam sharanamantayyappa 
+ayyappa sharanam sharanamantayyappa 
+shabarigireesha sharanam taranam sharanamayyappa 
 {shabari shailaa nivaasa..}
 `
 },
 {
   id: 'ayyapp13',
   title: "నోచుకున్న వారే కదా - అభిషేకం",
-      titleEnglish: "nochukunna vaare kadaa - abhishekang",
+      titleEnglish: "Nochukunna Vaare Kadaa - Abhishekang",
       lyrics: `నోచుకున్న వారే కదా చేస్తారు స్వామికి అభిషేకం
 భాగ్యమున్న వారే కదా చూస్తారు స్వామి అభిషేకం
 
@@ -1512,50 +1512,50 @@ shabarigireesha sharanam tharanam sharanamayyappa
 
 నోచుకున్న వారే కదా చేస్తారు స్వామికి అభిషేకం
 భాగ్యమున్న వారే కదా చూస్తారు స్వామి అభిషేకం`,
-      lyricsEnglish: `nochukunna vaare kadaa chesthaaru svaamiki abhishekam
-bhaagyamunna vaare kadaa choosthaaru svaami abhishekam
+      lyricsEnglish: `nochukunna vaare kadaa chestaaru svaamiki abhishekam
+bhaagyamunna vaare kadaa choostaaru svaami abhishekam
 
-velaadi svaamulu vedukatho cheyagaa
-ayyappa akkada koluvuna theerinaadugaa
+velaadi svaamulu vedukato cheyagaa
+ayyappa akkada koluvuna teerinaadugaa
 ayyappa svaamiki padi poojalu jarupaa
 
-nochukunna vaare kadaa chesthaaru svaamiki abhishekam
-bhaagyamunna vaare kadaa choosthaaru svaami abhishekam
+nochukunna vaare kadaa chestaaru svaamiki abhishekam
+bhaagyamunna vaare kadaa choostaaru svaami abhishekam
 
-gandaalu thechchi neeku chesinamayyaa svaami gandaabhishekam
-anni pallakotiki chesi chesinamayyaa panchaamruthaabhishekam
+gandaalu techchi neeku chesinamayyaa svaami gandaabhishekam
+anni pallakotiki chesi chesinamayyaa panchaamrutaabhishekam
 
-prematho neeku perugaabhishekam
-nishtatho neeku neyaabhishekam
-thanivi theera neeku thenaabhishekam
+premato neeku perugaabhishekam
+nishtato neeku neyaabhishekam
+tanivi teera neeku tenaabhishekam
 
-nochukunna vaare kadaa chesthaaru svaamiki abhishekam
-bhaagyamunna vaare kadaa choosthaaru svaami abhishekam
+nochukunna vaare kadaa chestaaru svaamiki abhishekam
+bhaagyamunna vaare kadaa choostaaru svaami abhishekam
 
-naarikela gangga thoni chesinamayyaa neeku ganggaabhishekam
-panneeru thechchi neeku chesinamayyaa svaami panneeraabhishekam
+naarikela gangga toni chesinamayyaa neeku ganggaabhishekam
+panneeru techchi neeku chesinamayyaa svaami panneeraabhishekam
 
-aavu paalathoni paalaabhishekam
-anni poola thoni poolaabhishekam
+aavu paalatoni paalaabhishekam
+anni poola toni poolaabhishekam
 ayyappa neeku chakkeraabhishekam
 
-nochukunna vaare kadaa chesthaaru svaamiki abhishekam
-bhaagyamunna vaare kadaa choosthaaru svaami abhishekam
+nochukunna vaare kadaa chestaaru svaamiki abhishekam
+bhaagyamunna vaare kadaa choostaaru svaami abhishekam
 
-sirisampada theeyamani chesinamayyaa neeku kanakaabhishekam
-vidhi raathanu maarchamani chesinamayyaa neeku bhasmaabhishekam
+sirisampada teeyamani chesinamayyaa neeku kanakaabhishekam
+vidhi raatanu maarchamani chesinamayyaa neeku bhasmaabhishekam
 
-korikatho neeku kungkumaabhishekam
-pavithranggaa neeku pasupaabhishekam
+korikato neeku kungkumaabhishekam
+pavitranggaa neeku pasupaabhishekam
 ayyappa neeku sarvaabhishekam
 
-nochukunna vaare kadaa chesthaaru svaamiki abhishekam
-bhaagyamunna vaare kadaa choosthaaru svaami abhishekang`
+nochukunna vaare kadaa chestaaru svaamiki abhishekam
+bhaagyamunna vaare kadaa choostaaru svaami abhishekang`
 },
 {
   id: 'ayyapp14',
   title: "స్వామి రారా… అయ్యప్ప రారా",
-      titleEnglish: "svaami raaraa… ayyappa raaraa",
+      titleEnglish: "Svaami Raaraa… Ayyappa Raaraa",
       lyrics: `స్వామి రారా… అయ్యప్ప రారా
 అయ్య రారా మణికంఠ రారా
 
@@ -1602,7 +1602,7 @@ nee karuna choopavemiraa… (2)
 charanam – 1
 nee maala veyaalani, nee deeksha cheyaalani,
 nee konda raavaalani, nee anda koraalani,
-manase laaguthundiraa…
+manase laagutundiraa…
 nee daariki cheraalani raaraa… aa… aa… aa… (2)
 
 pallavi
@@ -1612,13 +1612,13 @@ ayya raaraa manikantha raaraa…
 charanam – 2
 irumudi vetukaavaalani, vedukalaki cheraalani,
 adavilona nadavaalani, nee gudiki cheraalani,
-manase laaguthundiraa…
+manase laagutundiraa…
 nee darshaname kaavaaliraa… (2)
 
 charanam – 3
 nee sharanu vedaalani… nee shabari raavaalani,
 karamulu jodinchi nee karuna koraalani,
-manase laaguthundiraa…
+manase laagutundiraa…
 nee darshaname kaavaaliraa… (2)
 
 mugimpu – pallavi
@@ -1628,7 +1628,7 @@ ayya raaraa manikantha raaraa…`
 {
   id: 'ayyapp15',
   title: "ఓ జీవమా… నా ప్రాణ దీపమా",
-      titleEnglish: "o jeevamaa… naa praana deepamaa",
+      titleEnglish: "O Jeevamaa… Naa Praana Deepamaa",
       lyrics: `ఓ జీవమా… నా ప్రాణ దీపమా
 
 పల్లవి
@@ -1687,49 +1687,49 @@ pallavi
 evari koraku nee jananam
 endukoraku ee payanam
 o jeevamaa… naa praana deepamaa… (2)
-evarekkada thaane lokam…
-entha vethikinaa raadu gatham
+evarekkada taane lokam…
+enta vetikinaa raadu gatam
 o jeevamaa… naa praana deepamaa… (2)
 
 manasaaraa vesuko niyamaalaa…
 madilona nilichenu pasibaalaa… (2)
-nee janmaku paramaarthamu thelusunule aa shabarimala
+nee janmaku paramaarthamu telusunule aa shabarimala
 o jeevamaa… naa praana deepamaa… (2)
 
 charanam 1
 mandala poojalu… manikanthuni sevalu
-maruvaku paluku neeku sharanu haarathulaa
+maruvaku paluku neeku sharanu haaratulaa
 gundela baadhalu… moyaleni gaadhalu
-tholagaalante pettukoku aashalaa
-svaarthamune viduvu nisvaarthamutho niluvu… (2)
+tolagaalante pettukoku aashalaa
+svaarthamune viduvu nisvaarthamuto niluvu… (2)
 
 manasaaraa vesuko niyamaalaa…
 madilona nilichenu pasibaalaa
-nee janmaku paramaarthamu thelusunule aa shabarimala
+nee janmaku paramaarthamu telusunule aa shabarimala
 o jeevamaa… naa praana deepamaa… (2)
 
 charanam 2
 nallani battalu kattinadaka adugulu
 deekshanu boonu nalabhaiyokka dinamulu
-tholagunu paapamu… paandavaapu punyamu
+tolagunu paapamu… paandavaapu punyamu
 manchigaa naduchukunte kalugu mokshamaa
-jeevitha chadaranggam… adi chivariki ika shoonyam… (2)
+jeevita chadaranggam… adi chivariki ika shoonyam… (2)
 
 manasaaraa vesuko niyamaalaa…
 madilona nilichenu pasibaalaa
-nee janmaku paramaarthamu thelusunule aa shabarimala
+nee janmaku paramaarthamu telusunule aa shabarimala
 o jeevamaa… naa praana deepamaa… (2)
 
 charanam 3
 idu kondalu… dattamaina adavulu
 velisenu manikanthudu shabari kovelo
-bhakthula gundelo thaluchukunna thanuvulo
-untaadu ellappudoo bhakthi shraddhalo
-o aathma vinipinchuko… ikanainaa nuvu meluko… (2)
+bhaktula gundelo taluchukunna tanuvulo
+untaadu ellappudoo bhakti shraddhalo
+o aatma vinipinchuko… ikanainaa nuvu meluko… (2)
 
 manasaaraa vesuko niyamaalaa…
 madilona nilichenu pasibaalaa
-nee janmaku paramaarthamu thelusunule aa shabarimala
+nee janmaku paramaarthamu telusunule aa shabarimala
 o jeevamaa… naa praana deepamaa… (2)
 
 o jeevamaa… naa praana deepamaa`
@@ -1737,7 +1737,7 @@ o jeevamaa… naa praana deepamaa`
     {
       id: 'ayyappa-16',
       title: "రావయ్య మా అయ్యప్ప దేవా",
-      titleEnglish: "raavayya maa ayyappa devaa",
+      titleEnglish: "Raavayya Maa Ayyappa Devaa",
       lyrics: `రావయ్య మా అయ్యప్ప దేవా 
 నైవేద్య మొందగ రావయ్యా. ఆ.... ఆ.....(2)
 
@@ -1778,27 +1778,27 @@ o jeevamaa… naa praana deepamaa`
       lyricsEnglish: `raavayya maa ayyappa devaa 
 naivedya mondaga raavayyaa. aa.... aa.....(2)
 
-dhoopa deepam neeke thandri 
-atukulu bellam neeke thandri
-aaravanna paayasam neeke thandri 
-panchaamruthamulu neeke thandri 
+dhoopa deepam neeke tandri 
+atukulu bellam neeke tandri
+aaravanna paayasam neeke tandri 
+panchaamrutamulu neeke tandri 
 
 alakamaani raavayyaa......aa..aaaa.... 
 aaraginchi povayyaa... 
 //raavayaa//
 
-thelisee theliyaka chesinatti 
-thappulu enni unna gaani 
-thandrilaagaa aadarinchi 
-thappulannee manninchavayyaa.... 
+telisee teliyaka chesinatti 
+tappulu enni unna gaani 
+tandrilaagaa aadarinchi 
+tappulannee manninchavayyaa.... 
 
-bhaaramanthaa needayaa....... banggaaru thandri ayyappa 
+bhaaramantaa needayaa....... banggaaru tandri ayyappa 
 //raavayaa//
 
 kallakapatam leni svaamulu
-karamuleththi vedinaaru 
-aathma bandhuvu neeve nantu
-aarthitho ninu pilichinaaru 
+karamuletti vedinaaru 
+aatma bandhuvu neeve nantu
+aartito ninu pilichinaaru 
 alakamaani raavayyaa......aa..aaaa.... 
 aaraginchi povayyaa 
 //raavayaa//
@@ -1816,7 +1816,7 @@ aaraginchi povayyaa
     {
       id: 'ayyappa-17',
       title: "కార్తిక మాసములో నీ వ్రతమును బూనుకొని",
-      titleEnglish: "kaarthika maasamulo nee vrathamunu boonukoni",
+      titleEnglish: "Kaartika Maasamulo Nee Vratamunu Boonukoni",
       lyrics: `కార్తిక మాసములో నీ వ్రతమును బూనుకొని …
 కార్తిక మాసములో నీ వ్రతమును బూనుకొని …
 
@@ -1849,43 +1849,43 @@ aaraginchi povayyaa
 పాపం నాశనమైపోయి పవిత్రులమయ్యాము ॥
 
 ॥ కార్తీక ॥ స్వామి ॥`,
-      lyricsEnglish: `kaarthika maasamulo nee vrathamunu boonukoni …
-kaarthika maasamulo nee vrathamunu boonukoni …
+      lyricsEnglish: `kaartika maasamulo nee vratamunu boonukoni …
+kaartika maasamulo nee vratamunu boonukoni …
 
 maala dharinchina nishtaagarishtulu gumigoodi unnaaru. …
-svaami bhakthulu ayyaaru 
+svaami bhaktulu ayyaaru 
 maala dharinchina nishtaagarishtulu gumigoodi unnaaru. …
-svaami bhakthulu ayyaaru 
+svaami bhaktulu ayyaaru 
 
 svaamiye ayyappaa svaamiye ayyappaa | 
 svaamiye ayyappaa sharanu sharanu ayyappaa
 
-jaathibhedamemee ledu…………..
-jaathibhedamemee ledu… uchcha neecha memeeledu 
+jaatibhedamemee ledu…………..
+jaatibhedamemee ledu… uchcha neecha memeeledu 
 …
 maala vesukonnavaariki manasu lekamule…
 maala vesukonnavaariki manasu lekamule…
 
 svaami! 
-svaami naamageetham okkate manasulu mudivesi ...
-svaami naamageetham okkate manasulu mudivesi ...
+svaami naamageetam okkate manasulu mudivesi ...
+svaami naamageetam okkate manasulu mudivesi ...
 
-... kaartheeka ... svaami ...
+... kaarteeka ... svaami ...
 
-yaathralona paatapaadi………..
-yaathralona paatapaadi… adavilona kondalekki…
+yaatralona paatapaadi………..
+yaatralona paatapaadi… adavilona kondalekki…
 kootamiga paddhenmidi metlanekki ||
 
 svaami !
 svaamini choodanggaane korke siddinchu 
-paapam naashanamaipoyi pavithrulamayyaamu ...
+paapam naashanamaipoyi pavitrulamayyaamu ...
 
-... kaartheeka ... svaami ...`
+... kaarteeka ... svaami ...`
     },
     {
       id: 'ayyappa-18',
       title: "అయ్యా నిన్ను మరువను",
-      titleEnglish: "ayyaa ninnu maruvanu",
+      titleEnglish: "Ayyaa Ninnu Maruvanu",
       lyrics: `అయ్యా నిన్ను మరువను - అయ్యప్ప నిన్ను మరువను 
 స్వామి నిన్ను మరువను – మణికంఠ నిన్ను మరువను 
 
@@ -1979,7 +1979,7 @@ svaami ninnu maruvanu – manikantha ninnu maruvanu
 kashtakaalam vachchi kanneellu pettina kadadaakaa ninnu maruvanu ||
 [ayyaa ninnu maruvanu - ayyappa ninnu maruvanu]
 
-dushtashakthulannee patti peedinchina nee dhyaanam viduvanu ||
+dushtashaktulannee patti peedinchina nee dhyaanam viduvanu ||
 [svaami ninnu maruvanu - manikantha ninnu maruvanu]
 
 ayyaa ninnu maruvanu………
@@ -1992,9 +1992,9 @@ manikantha ninnu.. maruvanayyaa..
 ayyaa ninnu maruvanu - ayyappa ninnu maruvanu 
 svaami ninnu maruvanu – manikantha ninnu maruvanu 
 
-bandhaalenno baadhapettina banggaaru thandri maruvanu ||
+bandhaalenno baadhapettina banggaaru tandri maruvanu ||
 [ayyaa ninnu maruvanu ayyappa ninnu maruvanu]
-bhogabhaagyaalu illanthaa nindina bhoothanaathudaa viduvanu ||
+bhogabhaagyaalu illantaa nindina bhootanaathudaa viduvanu ||
 [svaami ninnu maruvanu manikantha ninnu maruvanu]
 
 ayyaa ninnu maruvanu………
@@ -2007,9 +2007,9 @@ manikantha ninnu.. maruvanayyaa..
 ayyaa ninnu maruvanu - ayyappa ninnu maruvanu 
 svaami ninnu maruvanu – manikantha ninnu maruvanu 
 
-raallu mullu thagili rakthaalu kaarina maaraaja ninnu maruvanu…||
+raallu mullu tagili raktaalu kaarina maaraaja ninnu maruvanu…||
 [ayyaa ninnu maruvanu ayyappa ninnu maruvanu]
-panchabhoothaalannee pattubattina panchageerisha viduvanu ||
+panchabhootaalannee pattubattina panchageerisha viduvanu ||
 [svaami ninnu maruvanu manikantha ninnu maruvanu]
 
 ayyaa ninnu maruvanu………
