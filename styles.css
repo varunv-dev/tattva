@@ -3106,7 +3106,7 @@ body.dark .topbar{background:var(--bg)}
 .collection-items-heading-actions{display:flex;align-items:center;gap:9px}
 .collection-detail-page .guided-start-button{display:grid;place-items:center;flex:none;width:34px;height:34px;min-height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold);font-size:13px;line-height:1}
 .collection-detail-page .guided-start-button:active{background:var(--surface-2)}
-.collection-arrange-done{border:0;background:transparent;color:var(--gold);font:600 11px/1.2 inherit;padding:7px 4px}
+.collection-arrange-done{border:0;background:transparent;color:var(--gold);font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;padding:7px 4px}
 .collection-item-order{display:flex;align-items:center;gap:4px;flex:none}
 .collection-item-order button{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:17px;line-height:1}
 .collection-item-order button:disabled{opacity:.28}
@@ -3142,6 +3142,6 @@ body.dark .topbar{background:var(--bg)}
 .collection-detail-menu-wrap{position:relative;flex:none;margin-left:auto}
 .collection-detail-popover{position:absolute;z-index:15;top:calc(100% + 5px);right:0;min-width:164px;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .collection-detail-popover[hidden]{display:none}
-.collection-detail-popover button{display:block;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:500 12px/1.25 inherit;text-align:left}
+.collection-detail-popover button{display:block;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font-family:inherit;font-size:12px;font-weight:500;line-height:1.25;text-align:left}
 .collection-detail-popover button:active{background:var(--surface-2)}
 .collection-detail-popover .collection-menu-danger{color:var(--danger,var(--muted))}
