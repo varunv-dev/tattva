@@ -66,6 +66,49 @@ function readSavedItems() {
   }
 }
 
+
+const COLLECTIONS_KEY='tattva-user-collections-v1',COLLECTION_TAB_KEY='tattva-saved-tab';
+function readUserCollections(){try{const x=JSON.parse(localStorage.getItem(COLLECTIONS_KEY)||'[]');return Array.isArray(x)?x:[]}catch(_){return []}}
+let userCollections=readUserCollections(),collectionSheetItem=null,activeCollectionId=null;
+let collectionSelectionMode=false,selectedCollectionIds=new Set(),collectionArrangeMode=false;
+function persistUserCollections(){localStorage.setItem(COLLECTIONS_KEY,JSON.stringify(userCollections))}
+function cEsc(v){return String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+function cKey(x){return [x.type,x.source,x.id,x.index??''].join(':')}
+function addCollectionAction(x){return '<button type="button" class="content-collection-action" data-add-collection="'+cEsc(JSON.stringify(x))+'" aria-label="Add to Collection">＋ <span>Add to Collection</span></button>'}
+function ensureCollectionSheet(){let e=document.getElementById('tattvaCollectionSheet');if(e)return e;e=document.createElement('div');e.id='tattvaCollectionSheet';e.className='collection-sheet-overlay';e.hidden=true;e.innerHTML='<button class="collection-sheet-backdrop" data-collection-close aria-label="Close"></button><section class="collection-sheet" role="dialog" aria-modal="true"><header><h2 id="collectionSheetTitle">Add to Collection</h2><button type="button" data-collection-close>×</button></header><div id="collectionSheetList"></div><button type="button" class="collection-primary" data-collection-confirm>Add to Selected</button><form class="collection-create-form" id="collectionCreateForm" hidden><label>Collection name<input name="name" maxlength="48" required placeholder="My Daily Sadhana"></label><label>Description (optional)<input name="description" maxlength="100" placeholder="A short description"></label><label>Choose icon<select name="icon"><option value="sunrise">Sunrise</option><option value="om">Om</option><option value="book-open">Book</option><option value="music">Music</option><option value="heart">Heart</option><option value="flower-2">Flower</option></select></label><button class="collection-primary" type="submit">Create Collection</button></form></section>';document.body.append(e);return e}
+function showCollectionSheet(item){collectionSheetItem=item;const e=ensureCollectionSheet(),list=e.querySelector('#collectionSheetList');list.innerHTML=userCollections.map(x=>'<label class="collection-select-row"><input type="checkbox" value="'+cEsc(x.id)+'" '+(x.items.some(y=>cKey(y)===cKey(item))?'checked':'')+'><span>▣</span><span><strong>'+cEsc(x.name)+'</strong><small>'+x.items.length+' items</small></span></label>').join('')||'<p class="page-note">Create a collection to save this item.</p>';e.hidden=false;e.classList.add('is-open')}
+
+let activeCollectionAction=null;
+function ensureCollectionActionDialog(){
+  let overlay=document.getElementById('tattvaCollectionActionDialog');if(overlay)return overlay;
+  overlay=document.createElement('div');overlay.id='tattvaCollectionActionDialog';overlay.className='collection-action-dialog-overlay';overlay.hidden=true;
+  overlay.innerHTML='<button type="button" class="collection-action-dialog-backdrop" data-collection-dialog-cancel aria-label="Close dialog"></button><section class="collection-action-dialog" role="dialog" aria-modal="true" aria-labelledby="collectionActionDialogTitle"><form id="collectionActionDialogForm"><h2 id="collectionActionDialogTitle"></h2><p id="collectionActionDialogMessage"></p><label id="collectionActionNameField" hidden>Collection name<input id="collectionActionNameInput" name="name" maxlength="48" autocomplete="off"></label><footer><button type="button" data-collection-dialog-cancel>Cancel</button><button type="submit" class="collection-dialog-primary" id="collectionActionDialogConfirm">Confirm</button></footer></form></section>';
+  document.body.append(overlay);
+  overlay.querySelector('form').addEventListener('submit',event=>{
+    event.preventDefault();if(!activeCollectionAction)return;
+    const state=activeCollectionAction,name=overlay.querySelector('#collectionActionNameInput').value.trim();
+    if(state.type==='rename'&&!name){overlay.querySelector('#collectionActionNameInput').focus();return}
+    if(state.type==='rename'){const c=userCollections.find(x=>x.id===state.id);if(!c)return closeCollectionActionDialog();c.name=name;persistUserCollections();closeCollectionActionDialog();if(currentRoute.type==='collection-detail')renderCollectionDetail(c.id);else renderSaved();return}
+    if(state.type==='delete'||state.type==='bulk-delete'){const ids=state.type==='bulk-delete'?new Set(state.ids):new Set([state.id]);userCollections=userCollections.filter(x=>!ids.has(x.id));persistUserCollections();if(ids.has(activeCollectionId)){activeCollectionId=null;collectionArrangeMode=false}collectionSelectionMode=false;selectedCollectionIds.clear();closeCollectionActionDialog();if(currentRoute.type==='collection-detail'&&state.type==='delete')navigate('#saved');else renderSaved();return}
+    if(state.type==='remove'){const c=userCollections.find(x=>x.id===state.id),i=state.index;if(!c||!Number.isInteger(i)||i<0||i>=c.items.length)return closeCollectionActionDialog();c.items.splice(i,1);persistUserCollections();closeCollectionActionDialog();renderCollectionDetail(c.id)}
+  });
+  return overlay;
+}
+function openCollectionActionDialog(type,id,index){
+  const overlay=ensureCollectionActionDialog(),c=userCollections.find(x=>x.id===id);if(type!=='bulk-delete'&&!c)return;
+  activeCollectionAction={type,id,index,ids:type==='bulk-delete'?[...selectedCollectionIds]:[]};
+  const title=overlay.querySelector('#collectionActionDialogTitle'),message=overlay.querySelector('#collectionActionDialogMessage'),field=overlay.querySelector('#collectionActionNameField'),input=overlay.querySelector('#collectionActionNameInput'),confirm=overlay.querySelector('#collectionActionDialogConfirm');
+  field.hidden=type!=='rename';
+  if(type==='rename'){title.textContent='Rename Collection';message.textContent='Choose a new name for this collection.';input.value=c.name;confirm.textContent='Save'}
+  else if(type==='delete'){title.textContent='Delete Collection?';message.textContent='Delete “'+c.name+'”? Items in your libraries and Favorites will remain unchanged.';confirm.textContent='Delete'}
+  else if(type==='remove'){title.textContent='Remove from Collection?';message.textContent='Remove “'+(c.items[index]?.title||'this item')+'” from “'+c.name+'”? The original library item will not be deleted.';confirm.textContent='Remove'}
+  else{const count=selectedCollectionIds.size;title.textContent='Delete '+count+' collection'+(count===1?'?':'s?');message.textContent='The selected collections and their saved lists will be removed. Original library content and Favorites will remain unchanged.';confirm.textContent='Delete'}
+  overlay.hidden=false;overlay.classList.add('is-open');if(type==='rename')requestAnimationFrame(()=>{input.focus();input.select()});
+}
+function closeCollectionActionDialog(){const overlay=document.getElementById('tattvaCollectionActionDialog');if(overlay){overlay.hidden=true;overlay.classList.remove('is-open')}activeCollectionAction=null}
+
+function createUserCollection(name,description,icon){if(!String(name||'').trim())return null;const x={id:'c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),name:String(name).trim(),description:String(description||'').trim(),icon:icon||'sunrise',items:[],createdAt:Date.now()};userCollections.push(x);persistUserCollections();return x}
+function renderSaved(){currentRoute={type:'saved'};setNavigation('saved');const tab=localStorage.getItem(COLLECTION_TAB_KEY)==='favorites'?'favorites':'collections';if(tab!=='collections'){collectionSelectionMode=false;selectedCollectionIds.clear()}const fav=allItems.filter(x=>saved.has(x.id));const icons={sunrise:'☼',om:'ॐ','book-open':'▤',music:'♫',heart:'♡','flower-2':'✿'};const collectionRows=userCollections.map(x=>'<div class="collection-list-row">'+(collectionSelectionMode?'<label class="collection-select-checkbox"><input type="checkbox" data-select-collection="'+cEsc(x.id)+'" '+(selectedCollectionIds.has(x.id)?'checked':'')+' aria-label="Select '+cEsc(x.name)+'"><span class="collection-select-checkmark"></span></label>':'')+(collectionSelectionMode?'<div class="collection-list-open collection-list-static">':'<button type="button" class="collection-list-open" data-open-collection="'+cEsc(x.id)+'">')+'<span class="collection-icon">'+(icons[x.icon]||'▣')+'</span><span class="collection-list-copy"><strong>'+cEsc(x.name)+'</strong><small>'+x.items.length+' items</small></span>'+(collectionSelectionMode?'</div>':'</button>')+(collectionSelectionMode?'':'<details class="collection-list-actions"><summary class="collection-more" aria-label="Actions for '+cEsc(x.name)+'">⋯</summary><div class="collection-list-popover"><button type="button" data-collection-list-action="rename" data-collection-id="'+cEsc(x.id)+'">Rename Collection</button><button type="button" data-collection-list-action="delete" data-collection-id="'+cEsc(x.id)+'">Delete Collection</button></div></details>')+'</div>').join('');const selectionFooter=collectionSelectionMode?'<div class="collection-selection-footer"><div class="collection-selection-copy"><strong>Select collections</strong><span>'+(selectedCollectionIds.size?selectedCollectionIds.size+' selected':'Choose collections to delete')+'</span></div><button type="button" data-cancel-collection-selection>Cancel</button><button type="button" class="collection-delete-selected" data-delete-selected-collections '+(selectedCollectionIds.size?'':'disabled')+'>Delete'+(selectedCollectionIds.size?' ('+selectedCollectionIds.size+')':'')+'</button></div>':'';main.innerHTML='<section class="inner-page saved-page"><header class="saved-heading"><h1>Saved</h1><details class="saved-actions-menu"><summary class="icon-menu-button" aria-label="Saved options" title="Saved options">⋯</summary><div class="saved-actions-popover"><button type="button" data-saved-create>Create Collection</button><button type="button" data-saved-select>Select Collections</button></div></details></header><div class="saved-tabs" role="tablist"><button data-saved-tab="collections" class="'+(tab==='collections'?'active':'')+'">My Collections <span class="saved-tab-count">'+userCollections.length+'</span></button><button data-saved-tab="favorites" class="'+(tab==='favorites'?'active':'')+'">Favorites</button></div>'+(tab==='collections'?selectionFooter+'<div class="collections-list">'+(collectionRows||'<p class="page-note collection-empty">No collections yet. Tap ⋯ to create your first collection.</p>')+'</div>':'<div class="page-entry-list">'+fav.map(x=>{const k=Object.keys(categories).find(z=>categories[z].items.some(y=>y.id===x.id));return itemCard(x,k)}).join('')+'</div>'+(fav.length?'':'<p class="page-note">Items you mark as Favorites will appear here.</p>'))+'</section>';window.TattvaLanguage.applyInterfaceTranslations(main)}function renderCollectionDetail(id){const x=userCollections.find(y=>y.id===id);if(!x)return renderSaved();if(activeCollectionId!==id)collectionArrangeMode=false;activeCollectionId=id;currentRoute={type:'collection-detail',id};setNavigation('saved');const icons={sunrise:'☼',om:'ॐ','book-open':'▤',music:'♫',heart:'♡','flower-2':'✿'};main.innerHTML='<section class="inner-page collection-detail-page"><header class="collection-detail-heading"><button class="back-link collection-detail-back" data-collection-back aria-label="Back to collections">‹</button><div class="collection-detail-identity"><span class="collection-cover">'+(icons[x.icon]||'▣')+'</span><div class="collection-detail-copy"><h1>'+cEsc(x.name)+'</h1>'+(x.description?'<p>'+cEsc(x.description)+'</p>':'')+'</div></div><details class="collection-detail-actions"><summary class="icon-menu-button collection-detail-menu" aria-label="Collection actions">⋯</summary><div class="collection-detail-popover"><button type="button" data-detail-collection-action="arrange">Arrange Items</button><button type="button" data-detail-collection-action="rename">Rename Collection</button><button type="button" data-detail-collection-action="delete">Delete Collection</button></div></details></header><div class="collection-items-heading"><strong>Items <span class="saved-tab-count">'+x.items.length+'</span></strong>'+(collectionArrangeMode?'<button type="button" class="collection-arrange-toggle" data-collection-arrange-toggle>Done</button>':'')+'</div><div class="collection-items-list'+(collectionArrangeMode?' is-arranging':'')+'">'+x.items.map((y,i)=>'<div class="collection-item-row'+(collectionArrangeMode?' is-arranging':'')+'" data-collection-drag-row="'+i+'"><button class="collection-item-open" data-collection-item="'+i+'"><span class="collection-item-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+cEsc(y.title)+'</strong><small>'+cEsc(y.subtitle||y.type)+'</small></span></button>'+(collectionArrangeMode?'<button type="button" class="collection-drag-handle" aria-label="Drag to reorder '+cEsc(y.title)+'" data-collection-drag-handle>⠿</button>':'<details class="collection-item-actions"><summary class="collection-item-more" aria-label="Item options">⋯</summary><div class="collection-item-popover"><button type="button" data-collection-item-action="remove" data-item-index="'+i+'">Remove from Collection</button></div></details>')+'</div>').join('')+'</div>'+(x.items.length?'':'<p class="page-note">Add individual mantras, bhajans and Pooja Vidhanam items from their libraries.</p>')+'</section>'}
 const saved = readSavedItems();
 const main = document.querySelector('main');
 
@@ -1677,7 +1720,8 @@ async function renderPoojaSection(id){
   const savedPoojaFont=Number(localStorage.getItem('tattva-pooja-mantra-font-size'))||14;
   const poojaFont=Math.max(12,Math.min(20,savedPoojaFont));
   setPoojaMantraFontSize(reader,poojaFont);
-  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div><label class="pooja-reader-complete" aria-label="Mark section completed"><input type="checkbox" class="check" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label></div><div class="pooja-reader-scroll"></div>';
+  const markReadLabel=progress[id]?'Mark as Unread':'Mark as Read';
+  reader.innerHTML='<div class="pooja-reader-heading"><button class="pooja-reader-back" type="button" data-pooja-list aria-label="Back to puja sections"><span aria-hidden="true">‹</span></button><h1>'+title+'</h1><details class="reader-actions-menu"><summary aria-label="More actions" title="More actions">⋯</summary><div class="reader-actions-popover"><div class="reader-settings-group"><strong class="reader-settings-title">Reading settings</strong><div class="reader-setting-row"><span>Text size</span><div class="mantra-reader-controls font-size-control pooja-font-controls" role="group" aria-label="Text size"><button type="button" data-pooja-font="down" aria-label="Decrease text size" '+(poojaFont<=12?'disabled':'')+'><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-pooja-font="up" aria-label="Increase text size" '+(poojaFont>=20?'disabled':'')+'><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div></div><div class="reader-actions-divider"></div><button type="button" class="content-collection-action" data-pooja-mark-read="'+cEsc(id)+'" aria-label="'+markReadLabel+'">✓ <span>'+markReadLabel+'</span></button>'+addCollectionAction({type:'pooja',source:'ayyappa-pooja',id,title,subtitle:'Pooja Vidhanam'})+'</div></details></div><div class="pooja-reader-scroll"></div>'
   const scrollArea=reader.querySelector('.pooja-reader-scroll');scrollArea.append(clone);
   if(bhavam)reader.append(bhavam);
   clone.classList.add('pooja-reader-content');await hydrateSharedMantras(clone);if(currentRoute.type!=='pooja-section'||currentRoute.id!==id)return;applyContentLanguage(clone);setPoojaMantraFontSize(reader,poojaFont);
@@ -1806,7 +1850,8 @@ async function renderBhajanReader(collectionId, index) {
       const teluguScriptLabel = isEnglishUi ? 'Telugu' : 'తెలుగు';
       const savedBhajanFont = Number(localStorage.getItem('tattva-bhajan-lyrics-font-size')) || 18;
       const bhajanFontSize = Math.max(16, Math.min(24, savedBhajanFont));
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div></div><p class="bhajan-reader-invocation">' + invocation + '</p><div class="bhajan-reader-toolbar"><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size" ' + (bhajanFontSize <= 16 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size" ' + (bhajanFontSize >= 24 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '" style="font-size:' + bhajanFontSize + 'px"></div>';
+      const collectionAddAction=addCollectionAction({type:'bhajan',source:collectionId,index,title:song.title||title,subtitle:collection.headingEnglish||collection.heading});
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-bhajan-return="' + collectionId + '" aria-label="Back to bhajan list"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + eyebrow + ' · ' + String(index + 1).padStart(2, '0') + '</p><h1>' + title + '</h1></div><span class="bhajan-reader-heading-spacer" aria-hidden="true"></span><details class="reader-actions-menu bhajan-reader-actions"><summary aria-label="More actions" title="More actions">⋯</summary><div class="reader-actions-popover"><div class="reader-settings-group"><strong class="reader-settings-title">Reading settings</strong><div class="reader-setting-block"><span>Lyrics language</span><div class="bhajan-script-toggle" role="group" aria-label="Lyrics script"><button type="button" data-bhajan-script="te" aria-pressed="' + (defaultScript === 'te') + '">' + teluguScriptLabel + '</button><button type="button" data-bhajan-script="en" aria-pressed="' + (defaultScript === 'en') + '">English</button></div></div><div class="reader-setting-row"><span>Text size</span><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-bhajan-font="down" aria-label="Decrease text size" ' + (bhajanFontSize <= 16 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-bhajan-font="up" aria-label="Increase text size" ' + (bhajanFontSize >= 24 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div></div><div class="reader-actions-divider"></div>' + collectionAddAction + '</div></details></div><div class="bhajan-reader-invocation"><span>' + invocation + '</span></div><div class="bhajan-reader-lyrics" data-script="' + defaultScript + '" style="font-size:' + bhajanFontSize + 'px"></div>';
       const lyricsNode = reader.querySelector('.bhajan-reader-lyrics');
       lyricsNode.textContent = defaultScript === 'en' ? (song.lyricsEnglish || '') : (song.lyrics || '');
       reader.querySelectorAll('[data-bhajan-script]').forEach(button => {
@@ -1840,7 +1885,7 @@ async function renderMantraLibrary(categoryKey = 'mantra') {
   }
 }
 function mantraMenuRow(id, title, purpose) {
-  return '<button class="mantra-menu-row" type="button" data-mantra-open="' + id + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>' + purpose + '</small></span><span class="entry-arrow">›</span></button>';
+  return '<div class="collection-source-row"><button class="mantra-menu-row" type="button" data-mantra-open="' + id + '"><span class="mantra-row-copy"><strong>' + title + '</strong><small>' + purpose + '</small></span><span class="entry-arrow">›</span></button></div>';
 }
 async function renderMantraList(listId) {
   currentRoute = {type:'mantra-list',listId};
@@ -1873,6 +1918,7 @@ async function renderMantraReader(id) {
     const entry = await mantraEntry(id);
     if (!entry || currentRoute.type !== 'mantra-read' || currentRoute.id !== id) return;
     const title = entry.dataset.title || entry.dataset.menuTitle || 'Mantra';
+    const collectionAddAction=addCollectionAction({type:'mantra',source:dailyMantraEntryGroups[id]||'daily',id,title,subtitle:entry.dataset.purpose||'Mantra'});
     const purpose = entry.dataset.purpose || '';
     let verse = entry.querySelector('.sanskrit')?.outerHTML || '';
     // Hanuman Chalisa couplets are composed of two readable lines; preserve their danda while separating the lines.
@@ -1885,7 +1931,7 @@ async function renderMantraReader(id) {
       reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
       const savedMantraFont = Number(localStorage.getItem('tattva-mantra-reader-font-size')) || 22;
       const mantraFontSize = Math.max(18, Math.min(30, savedMantraFont));
-      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div></div>' + '<div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
+      reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div><details class="reader-actions-menu"><summary aria-label="More actions" title="More actions">⋯</summary><div class="reader-actions-popover"><div class="reader-settings-group"><strong class="reader-settings-title">Reading settings</strong><div class="reader-setting-row"><span>Text size</span><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div></div><div class="reader-actions-divider"></div>' + collectionAddAction + '</div></details></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
       const mantraText = reader.querySelector('.mantra-reader-verse .sanskrit');
       if (mantraText) mantraText.style.setProperty('font-size', mantraFontSize + 'px', 'important');
       const bhavam=createReaderBhavam(meanings);
@@ -2141,6 +2187,7 @@ function navigate(hash, push = true) {
     return renderItem(parts[1], categoryKey);
   }
   if (parts[0] === 'saved') return renderSaved();
+  if (parts[0] === 'collection') return renderCollectionDetail(parts[1]);
   renderHome();
 }
 
@@ -2162,24 +2209,23 @@ function renderSettings(){
   window.TattvaLanguage.applyInterfaceTranslations(main);
 }
 
-function renderSaved() {
-  currentRoute = {type:'saved'};
-  const entries = allItems.filter(item => saved.has(item.id));
-  main.innerHTML = `
-    <section class="inner-page">
-      <button class="back-link" type="button" data-go-back><span>←</span> Back to TATTVA</button>
-      <div class="page-intro"><span class="page-symbol">♡</span><p class="eyebrow">YOUR PERSONAL LIBRARY</p><h1>My Favourites</h1><p>Keep the prayers and teachings you return to.</p></div>
-      <div class="page-entry-list">${entries.map(item => {
-        const key = Object.keys(categories).find(categoryKey => categories[categoryKey].items.some(entry => entry.id === item.id));
-        return itemCard(item, key);
-      }).join('')}</div>
-      ${entries.length ? '' : '<p class="page-note">Your saved collections will appear here. Tap the heart on any collection to save it.</p>'}
-    </section>`;
-  setNavigation('saved');
-  window.TattvaLanguage.applyInterfaceTranslations(main);
-}
+
+
+let activeCollectionDrag=null;
+function collectionDragScrollTarget(node){for(let p=node.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll/.test(s.overflowY)&&p.scrollHeight>p.clientHeight+2)return p}return window}
+function collectionDragAnimate(list,before){const rows=[...list.querySelectorAll('[data-collection-drag-row]')];rows.forEach(row=>{const first=before.get(row),last=row.getBoundingClientRect();if(!first)return;const dy=first.top-last.top;if(Math.abs(dy)>1){row.style.transition='none';row.style.transform='translateY('+dy+'px)'}});list.getBoundingClientRect();rows.forEach(row=>{if(row.style.transform){row.style.transition='transform 150ms ease';row.style.transform=''}})}
+main.addEventListener('pointerdown',event=>{const handle=event.target.closest('[data-collection-drag-handle]');if(!handle||!collectionArrangeMode||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;const row=handle.closest('[data-collection-drag-row]'),list=row?.parentElement;if(!row||!list)return;event.preventDefault();main.setPointerCapture?.(event.pointerId);const rect=row.getBoundingClientRect(),ghost=row.cloneNode(true),placeholder=document.createElement('div');placeholder.className='collection-drag-placeholder';placeholder.style.height=rect.height+'px';placeholder.style.width=rect.width+'px';const originalOrder=[...list.querySelectorAll('[data-collection-drag-row]')],scrollTarget=collectionDragScrollTarget(list);ghost.classList.add('collection-drag-ghost');Object.assign(ghost.style,{width:rect.width+'px',height:rect.height+'px',left:rect.left+'px',top:rect.top+'px',pointerEvents:'none'});ghost.removeAttribute('data-collection-drag-row');document.body.append(ghost);row.before(placeholder);row.remove();activeCollectionDrag={pointerId:event.pointerId,row,list,placeholder,ghost,originalOrder,scrollTarget,offsetY:event.clientY-rect.top};handle.classList.add('is-active')});
+document.addEventListener('pointermove',event=>{const drag=activeCollectionDrag;if(!drag||event.pointerId!==drag.pointerId)return;event.preventDefault();drag.ghost.style.top=(event.clientY-drag.offsetY)+'px';const before=new Map([...drag.list.querySelectorAll('[data-collection-drag-row]')].map(row=>[row,row.getBoundingClientRect()]));const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-collection-drag-row]');if(target&&target.parentElement===drag.list){const r=target.getBoundingClientRect();if(event.clientY>r.top+r.height/2){if(target.nextElementSibling!==drag.placeholder)target.after(drag.placeholder)}else if(target!==drag.placeholder.nextElementSibling)target.before(drag.placeholder);collectionDragAnimate(drag.list,before)}const edge=64;if(event.clientY<edge){const d=-Math.max(3,Math.ceil((edge-event.clientY)/4));if(drag.scrollTarget===window)window.scrollBy(0,d);else drag.scrollTarget.scrollTop+=d}else if(event.clientY>window.innerHeight-edge){const d=Math.max(3,Math.ceil((event.clientY-(window.innerHeight-edge))/4));if(drag.scrollTarget===window)window.scrollBy(0,d);else drag.scrollTarget.scrollTop+=d}},{passive:false});
+function finishCollectionDrag(event,cancelled=false){const drag=activeCollectionDrag;if(!drag||event.pointerId!==drag.pointerId)return;activeCollectionDrag=null;drag.ghost.remove();if(cancelled){drag.placeholder.remove();drag.originalOrder.forEach(row=>drag.list.append(row));renderCollectionDetail(activeCollectionId);return}drag.placeholder.replaceWith(drag.row);const c=userCollections.find(x=>x.id===activeCollectionId);if(c){const order=[...drag.list.querySelectorAll('[data-collection-drag-row]')].map(row=>Number(row.dataset.collectionDragRow));if(order.length===c.items.length&&new Set(order).size===c.items.length){c.items=order.map(i=>c.items[i]);persistUserCollections()}renderCollectionDetail(c.id)}}
+document.addEventListener('pointerup',event=>finishCollectionDrag(event,false));document.addEventListener('pointercancel',event=>finishCollectionDrag(event,true));document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(activeCollectionDrag)finishCollectionDrag({pointerId:activeCollectionDrag.pointerId},true);else if(activeCollectionAction)closeCollectionActionDialog()});
 
 document.addEventListener('click', event => {
+  // Dismiss any open three-dot action menu when a tap lands outside it.
+  const actionMenuSelector='.saved-actions-menu, .reader-actions-menu, .collection-detail-actions, .collection-item-actions, .collection-list-actions';
+  const clickedActionMenu=event.target.closest(actionMenuSelector);
+  document.querySelectorAll(actionMenuSelector+'[open]').forEach(menu=>{
+    if(menu!==clickedActionMenu)menu.removeAttribute('open');
+  });
   const infoPopoverSelector='details.library-info, details.category-info, details.sadhana-info, details.temple-info';
   const clickedInfoPopover=event.target.closest(infoPopoverSelector);
   document.querySelectorAll(infoPopoverSelector+'[open]').forEach(openPopover=>{if(openPopover!==clickedInfoPopover)openPopover.removeAttribute('open');});
@@ -2221,11 +2267,21 @@ document.addEventListener('click', event => {
   const poojaUseToggle=event.target.closest('[data-pooja-use-toggle]');
   if(poojaUseToggle){const panel=document.getElementById('poojaUseNoteContent');const expanded=poojaUseToggle.getAttribute('aria-expanded')==='true';poojaUseToggle.setAttribute('aria-expanded',String(!expanded));poojaUseToggle.querySelector('.pooja-use-plus').textContent=expanded?'+':'−';if(panel)panel.hidden=expanded;return;}
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
+  const poojaMarkRead=event.target.closest('[data-pooja-mark-read]');
+  if(poojaMarkRead){
+    const id=poojaMarkRead.dataset.poojaMarkRead,next=!Boolean(getPoojaProgress()[id]),label=next?'Mark as Unread':'Mark as Read';
+    savePoojaProgress(id,next);
+    document.querySelectorAll('[data-pooja-check="'+id+'"]').forEach(input=>{input.checked=next});
+    poojaMarkRead.querySelector('span').textContent=label;
+    poojaMarkRead.setAttribute('aria-label',label);
+    poojaMarkRead.closest('details')?.removeAttribute('open');
+    return;
+  }
   const poojaCheck=event.target.closest('[data-pooja-check]');
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
   const poojaOpen=event.target.closest('[data-pooja-section]');
   if(poojaOpen){navigate('#pooja-section/'+poojaOpen.dataset.poojaSection);return;}
-  if(event.target.closest('[data-pooja-list]')){navigateToParent('#item/ayyappa-pooja');return;}
+  if(event.target.closest('[data-pooja-list]')){navigateToParent();return;}
   const slideTab=event.target.closest('[data-pc-slide]');if(slideTab){pcSetActiveSlide(Number(slideTab.dataset.pcSlide));return;}
   if(event.target.closest('#pcCalendarToggle')){pcCalendarExpanded=!pcCalendarExpanded;const content=document.getElementById('pcCalendarContent'),toggle=document.getElementById('pcCalendarToggle');if(content)content.hidden=!pcCalendarExpanded;if(toggle){toggle.setAttribute('aria-expanded',String(pcCalendarExpanded));toggle.innerHTML='<span aria-hidden="true">'+(pcCalendarExpanded?'−':'+')+'</span>';toggle.setAttribute('aria-label',pcCalendarExpanded?'Collapse calendar':'Expand calendar');}return;}
   if(event.target.closest('#pcPrevMonth')){pcCalendarMonth=new Date(pcCalendarMonth.getFullYear(),pcCalendarMonth.getMonth()-1,1);renderPanchangam();return;}
@@ -2245,7 +2301,7 @@ document.addEventListener('click', event => {
   if (bhajanOpen) { navigate('#bhajan-read/' + bhajanOpen.dataset.bhajanOpen + '/' + bhajanOpen.dataset.bhajanIndex); return; }
   const bhajanReturn = event.target.closest('[data-bhajan-return]');
   if (bhajanReturn) {
-    navigateToParent('#bhajan-list/' + bhajanReturn.dataset.bhajanReturn);
+    navigateToParent();
     return;
   }
   const bhajanScript = event.target.closest('[data-bhajan-script]');
@@ -2289,7 +2345,7 @@ document.addEventListener('click', event => {
     if (mantraReturn.dataset.backPending === 'true') return;
     mantraReturn.dataset.backPending = 'true';
     mantraReturn.disabled = true;
-    navigateToParent(mantraParentHash(currentRoute.id));
+    navigateToParent();
     return;
   }
   const poojaFontButton = event.target.closest('[data-pooja-font]');
@@ -2322,6 +2378,30 @@ document.addEventListener('click', event => {
     return;
   }
 
+
+  const addCollection=event.target.closest('[data-add-collection]');
+  if(addCollection){event.stopPropagation();addCollection.closest('details')?.removeAttribute('open');try{showCollectionSheet(JSON.parse(addCollection.dataset.addCollection))}catch(_){}return}
+  if(event.target.closest('[data-collection-close]')){const e=document.getElementById('tattvaCollectionSheet');if(e){e.hidden=true;e.classList.remove('is-open')}return}
+  if(event.target.closest('[data-collection-dialog-cancel]')){closeCollectionActionDialog();return}
+  if(event.target.closest('[data-saved-tab]')){const nextTab=event.target.closest('[data-saved-tab]').dataset.savedTab;localStorage.setItem(COLLECTION_TAB_KEY,nextTab);if(nextTab!=='collections'){collectionSelectionMode=false;selectedCollectionIds.clear()}renderSaved();return}
+  if(event.target.closest('[data-saved-create]')){event.target.closest('.saved-actions-menu')?.removeAttribute('open');const e=ensureCollectionSheet();collectionSheetItem=null;e.querySelector('#collectionSheetTitle').textContent='Create Collection';e.querySelector('#collectionSheetList').hidden=true;e.querySelector('[data-collection-confirm]').hidden=true;e.querySelector('#collectionCreateForm').hidden=false;e.hidden=false;e.classList.add('is-open');return}
+  if(event.target.closest('[data-saved-select]')){event.target.closest('.saved-actions-menu')?.removeAttribute('open');localStorage.setItem(COLLECTION_TAB_KEY,'collections');collectionSelectionMode=true;selectedCollectionIds.clear();renderSaved();return}
+  const createForm=event.target.closest('#collectionCreateForm');if(createForm&&event.target===createForm.querySelector('button[type=submit]')){event.preventDefault();const fd=new FormData(createForm),x=createUserCollection(fd.get('name'),fd.get('description'),fd.get('icon'));if(x&&collectionSheetItem){if(!x.items.some(y=>cKey(y)===cKey(collectionSheetItem)))x.items.push(collectionSheetItem);persistUserCollections()}const e=document.getElementById('tattvaCollectionSheet');if(e){e.hidden=true;e.classList.remove('is-open');createForm.reset();createForm.hidden=true;e.querySelector('#collectionSheetList').hidden=false;e.querySelector('[data-collection-confirm]').hidden=false;e.querySelector('#collectionSheetTitle').textContent='Add to Collection'}if(currentRoute.type==='collection-detail')renderCollectionDetail(currentRoute.id);else renderSaved();return}
+  if(event.target.closest('[data-collection-confirm]')){const e=document.getElementById('tattvaCollectionSheet');const selected=[...(e?.querySelectorAll('input[type=checkbox]:checked')||[])].map(x=>x.value);selected.forEach(id=>{const c=userCollections.find(x=>x.id===id);if(c&&!c.items.some(y=>cKey(y)===cKey(collectionSheetItem)))c.items.push(collectionSheetItem)});persistUserCollections();if(e){e.hidden=true;e.classList.remove('is-open')}if(currentRoute.type==='collection-detail')renderCollectionDetail(currentRoute.id);return}
+  const collectionCheckbox=event.target.closest('[data-select-collection]');
+  if(collectionCheckbox){if(collectionCheckbox.checked)selectedCollectionIds.add(collectionCheckbox.dataset.selectCollection);else selectedCollectionIds.delete(collectionCheckbox.dataset.selectCollection);renderSaved();return}
+  if(event.target.closest('[data-cancel-collection-selection]')){collectionSelectionMode=false;selectedCollectionIds.clear();renderSaved();return}
+  if(event.target.closest('[data-delete-selected-collections]')){if(!selectedCollectionIds.size)return;openCollectionActionDialog('bulk-delete');return}
+  const openCollection=event.target.closest('[data-open-collection]');if(openCollection){navigate('#collection/'+openCollection.dataset.openCollection);return}
+  if(event.target.closest('[data-collection-back]')){navigate('#saved');return}
+  const openCollectionItem=event.target.closest('[data-collection-item]');if(openCollectionItem){const c=userCollections.find(x=>x.id===activeCollectionId),item=c?.items[Number(openCollectionItem.dataset.collectionItem)];if(item){if(item.type==='bhajan')navigate('#bhajan-read/'+item.source+'/'+item.index);else if(item.type==='pooja')navigate('#pooja-section/'+item.id);else navigate('#mantra-read/'+item.id)}return}
+  const listCollectionAction=event.target.closest('[data-collection-list-action]');
+  if(listCollectionAction){const id=listCollectionAction.dataset.collectionId,action=listCollectionAction.dataset.collectionListAction;listCollectionAction.closest('details')?.removeAttribute('open');if(action==='rename'||action==='delete')openCollectionActionDialog(action,id);return}
+  const detailAction=event.target.closest('[data-detail-collection-action]');
+  if(detailAction){const id=activeCollectionId,action=detailAction.dataset.detailCollectionAction;detailAction.closest('details')?.removeAttribute('open');if(action==='arrange'){collectionArrangeMode=true;renderCollectionDetail(id);return}if(action==='rename'||action==='delete')openCollectionActionDialog(action,id);return}
+  if(event.target.closest('[data-collection-arrange-toggle]')){collectionArrangeMode=!collectionArrangeMode;renderCollectionDetail(activeCollectionId);return}
+  if(event.target.closest('[data-collection-arrange-done]')){collectionArrangeMode=false;renderCollectionDetail(activeCollectionId);return}
+  const removeCollectionItem=event.target.closest('[data-collection-item-action="remove"]');if(removeCollectionItem){event.preventDefault();event.stopPropagation();removeCollectionItem.closest('details')?.removeAttribute('open');openCollectionActionDialog('remove',activeCollectionId,Number.parseInt(removeCollectionItem.dataset.itemIndex,10));return}
   const saveButton = event.target.closest('[data-save-item]');
   if (saveButton) {
     const id = saveButton.dataset.saveItem;
