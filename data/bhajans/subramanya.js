@@ -255,10 +255,10 @@ vel muruga vel.. vel muruga vel
 vel muruga vel.. vel muruga vel
 vel muruga vel.. vel muruga vel
 vel muruga vel.. vel muruga vel
-palanivel baala muruganaki.. haron hara
-skandanaki.. haron hara
-velanaki.. haron hara
-on swaamiye.. sharanamayyappa`
+palanivel baala muruganaki.. harom hara
+skandanaki.. harom hara
+velanaki.. harom hara
+om swaamiye.. sharanamayyappa`
     },
     {
       id: 'subramanya-02',
@@ -410,32 +410,32 @@ divyaa sundara naago naaganna ||`
 అయ్యప్ప సోదర సుబ్రహ్మణ్యం 
 శూలాయుధ నే సుబ్రహ్మణ్యం 
 వేలా యుదనే సుబ్రహ్మణ్యం`,
-      lyricsEnglish: `umaamaheshwara kumaaragurave vudipi subramanyan 
-bhaktajanapriya pankaja lochana baalasubramanyan
+      lyricsEnglish: `umaamaheshwara kumaaragurave vudipi subramanyam 
+bhaktajanapriya pankaja lochana baalasubramanyam
 
-subrahmanyan subrahmanyan 
-shanmukha naatha subrahmanyan 
-phalannivaasa subrahmanyan 
-paarvati putraa subrahmanyan
+subrahmanyam subrahmanyam 
+shanmukha naatha subrahmanyam 
+phalannivaasa subrahmanyam 
+paarvati putraa subrahmanyam
 
-hara hara hara hara subrahmanyan 
-shiva shiva shiva shiva subrahmanyan 
-on gurunaadhaa subrahmanyan 
-sadguru naatha subrahmanyan
+hara hara hara hara subrahmanyam 
+shiva shiva shiva shiva subrahmanyam 
+om gurunaadhaa subrahmanyam 
+sadguru naatha subrahmanyam
 
-gajamukha sodara subramanyan 
-guru van guruve subramanyan 
-valli malaala subrahmanyan 
-velaayudhane subrahmanyan
+gajamukha sodara subramanyam 
+guru van guruve subramanyam 
+valli malaala subrahmanyam 
+velaayudhane subrahmanyam
 
-sharavana bhavane subrahmanyan 
-shambhuvani bhavane subrahmanyan 
-shiva guru naatha subrahmanyan 
-shambhu kumaara subrahmanyan
+sharavana bhavane subrahmanyam 
+shambhuvani bhavane subrahmanyam 
+shiva guru naatha subrahmanyam 
+shambhu kumaara subrahmanyam
 
-ganapati sodara subrahmanyan 
-ayyappa sodara subrahmanyan 
-shoolaayudha ne subrahmanyan 
+ganapati sodara subrahmanyam 
+ayyappa sodara subrahmanyam 
+shoolaayudha ne subrahmanyam 
 velaa yudane subrahmanyam`
     }
   ]
