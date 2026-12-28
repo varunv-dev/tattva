@@ -3138,3 +3138,10 @@ body.dark .topbar{background:var(--bg)}
 .guided-completion-page>p:not(.eyebrow){margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .guided-completion-actions{display:grid;width:min(100%,320px);gap:9px;margin-top:24px}
 .guided-completion-actions button{min-height:43px;padding:10px 14px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2}
+
+.collection-detail-menu-wrap{position:relative;flex:none;margin-left:auto}
+.collection-detail-popover{position:absolute;z-index:15;top:calc(100% + 5px);right:0;min-width:164px;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.collection-detail-popover[hidden]{display:none}
+.collection-detail-popover button{display:block;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:500 12px/1.25 inherit;text-align:left}
+.collection-detail-popover button:active{background:var(--surface-2)}
+.collection-detail-popover .collection-menu-danger{color:var(--danger,var(--muted))}
