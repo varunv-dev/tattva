@@ -1,5 +1,7 @@
 # TATTVA Content Authoring Standards
 
+> **Mandatory:** Follow the canonical [TATTVA Library Rules](TATTVA-Library-Rules.md) for each Library's Telugu, English and Hybrid behaviour. Any approved rule change must update that document in the same development task/commit. These shared standards supplement, and do not override, Library-specific rules.
+
 ## Canonical content and references
 
 - Keep devotional source content separate from reader and application logic.
