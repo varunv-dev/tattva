@@ -25,13 +25,13 @@ const categories = {
     symbol: '🎶',
     intro: 'Find devotional songs by deity and language, with lyrics presented in a clear, readable format.',
     items: [
-      {id:'ayyappa-bhajans',title:'Ayyappa Bhajans',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'Telugu lyrics'},
-      {id:'shiva-bhajans',title:'Shiva Bhajans',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'Telugu lyrics'},
-      {id:'ganesh-bhajans',title:'Ganesh Bhajans',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
-      {id:'subramanya-bhajans',title:'Subramanya Bhajans',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
-      {id:'ammavari-bhajans',title:'Ammavari Bhajana',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
-      {id:'rama-bhajans',title:'Rama Bhajans',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
-      {id:'venkanna-bhajans',title:'Venkanna Bhajana',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
+      {id:'ayyappa-bhajans',title:'అయ్యప్ప భజనలు',subtitle:'Telugu devotional songs and lyrics',symbol:'🙏',status:'Telugu lyrics'},
+      {id:'shiva-bhajans',title:'శివ భజనలు',subtitle:'Telugu devotional songs to Lord Shiva',symbol:'🔱',status:'Telugu lyrics'},
+      {id:'ganesh-bhajans',title:'గణేశ భజనలు',subtitle:'Telugu devotional songs to Lord Ganesha',symbol:'🐘',status:'Telugu lyrics'},
+      {id:'subramanya-bhajans',title:'సుబ్రహ్మణ్య భజనలు',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
+      {id:'ammavari-bhajans',title:'అమ్మవారి భజనలు',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
+      {id:'rama-bhajans',title:'రామ భజనలు',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
+      {id:'venkanna-bhajans',title:'వేంకన్న భజనలు',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
     ]
   },
   scripture: {
