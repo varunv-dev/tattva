@@ -1525,7 +1525,7 @@ function renderPoojaSectionList(target,indexData){
  const progress=getPoojaProgress();
  const note=indexData.noteHtml||'';
  const sections=Array.isArray(indexData.sections)?indexData.sections:[];
- target.innerHTML=note+'<div class="pooja-list-toolbar"><span>'+localizedText('పూజా క్రమం','Pooja sequence','పూజా క్రమం')+'</span><button type="button" class="pooja-reset-button" data-pooja-reset aria-label="'+localizedText('పూర్తయిన విభాగాలను రీసెట్ చేయండి','Reset all completed sections','పూర్తయిన విభాగాలను రీసెట్ చేయండి')+'">'+localizedText('Reset','Reset','Reset')+'</button></div><div class="pooja-section-list">'+sections.map((section,index)=>{
+ target.innerHTML=note+'<div class="pooja-section-list">'+sections.map((section,index)=>{
   const id=section.id,title=section.title;
   return '<div class="pooja-section-row"><label class="pooja-list-check" aria-label="Mark '+title+' complete"><input class="check" type="checkbox" data-pooja-check="'+id+'" '+(progress[id]?'checked':'')+'></label><button class="pooja-section-open" type="button" data-pooja-section="'+id+'"><span class="pooja-section-number">'+String(index+1).padStart(2,'0')+'</span><strong>'+title+'</strong><span class="entry-arrow">›</span></button></div>';
  }).join('')+'</div>';
@@ -2218,6 +2218,8 @@ document.addEventListener('click', event => {
    const templeReading=event.target.closest('[data-temple-reading]');if(templeReading){const id=currentRoute.id;const route=templeReading.dataset.templeReading==='history'?'temple-history':'temple-sthala';navigate('#'+route+'/'+id);return;}
    const libraryCategory = event.target.closest('[data-library-category]');
   if (libraryCategory) { navigate('#category/' + libraryCategory.dataset.libraryCategory); return; }
+  const poojaUseToggle=event.target.closest('[data-pooja-use-toggle]');
+  if(poojaUseToggle){const panel=document.getElementById('poojaUseNoteContent');const expanded=poojaUseToggle.getAttribute('aria-expanded')==='true';poojaUseToggle.setAttribute('aria-expanded',String(!expanded));poojaUseToggle.querySelector('.pooja-use-plus').textContent=expanded?'+':'−';if(panel)panel.hidden=expanded;return;}
   if(event.target.closest('[data-pooja-reset]')){localStorage.removeItem(POOJA_PROGRESS_KEY);document.querySelectorAll('[data-pooja-check]').forEach(input=>{input.checked=false});return;}
   const poojaCheck=event.target.closest('[data-pooja-check]');
   if(poojaCheck){savePoojaProgress(poojaCheck.dataset.poojaCheck,poojaCheck.checked);document.querySelectorAll('[data-pooja-check="'+poojaCheck.dataset.poojaCheck+'"]').forEach(input=>{if(input!==poojaCheck)input.checked=poojaCheck.checked});return;}
