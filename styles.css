@@ -3404,3 +3404,7 @@ body.dark .topbar{background:var(--bg)}
 
 /* Home screen section headings share one consistent 21px scale. */
 #home .section-heading h2{font-size:21px;line-height:1.2}
+
+
+/* Home screen section headings use a consistent 20px scale. */
+#home .section-heading h2{font-size:20px;line-height:1.2}
