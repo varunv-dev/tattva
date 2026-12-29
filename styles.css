@@ -3349,3 +3349,29 @@ body.dark .topbar{background:var(--bg)}
 @media(max-width:360px){
   .saved-page .collection-list-open .collection-icon{flex-basis:47px;width:47px;height:47px}
 }
+
+
+/* Collection icons use the same responsive size, surface and accent as Library icons. */
+.saved-page .collection-list-open .collection-icon,
+.collection-detail-page .collection-cover{
+  flex:0 0 47px;
+  width:47px;
+  height:47px;
+  border-radius:13px;
+  background:var(--surface-2);
+  color:var(--gold);
+}
+.saved-page .collection-icon-art,
+.collection-detail-page .collection-cover .collection-icon-art{
+  width:22px;
+  height:22px;
+}
+@media(max-width:700px){
+  .saved-page .collection-list-open .collection-icon,
+  .collection-detail-page .collection-cover{
+    flex-basis:44px;
+    width:44px;
+    height:44px;
+    border-radius:11px;
+  }
+}
