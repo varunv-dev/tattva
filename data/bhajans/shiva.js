@@ -364,5 +364,5 @@ neeku vela vela vandanaale mallannoo (2)
 neeku koti koti dandale mallanna (2)
 neeku vela vela vela vela vela vandanaale mallanna`
     }
-  ];
+  ]
 };
