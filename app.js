@@ -2159,9 +2159,12 @@ function navigate(hash, push = true) {
   currentRouteHash = hash;
   resetAppScrollPosition();
   const route = hash.replace(/^#/, '');
-  if (!route.startsWith('bhajan-read/')) document.body.classList.remove('bhajan-reading-mode');
-  if (!route || route === 'home') { document.body.classList.remove('mantra-reading-mode'); return renderHome(); }
   const parts = route.split('/');
+  // Reader-only chrome is route-scoped. Leaving a reader must always restore
+  // the shared TATTVA header and bottom navigation on the destination screen.
+  document.body.classList.toggle('mantra-reading-mode', parts[0] === 'mantra-read');
+  document.body.classList.toggle('bhajan-reading-mode', parts[0] === 'bhajan-read');
+  if (!route || route === 'home') return renderHome();
   if (parts[0] === 'mantra-list') return renderMantraList(parts[1]);
   if (parts[0] === 'mantra-read') return renderMantraReader(parts[1]);
   if (parts[0] === 'bhajan-list') return renderBhajanList(parts[1]);
