@@ -31,7 +31,8 @@ const categories = {
       {id:'subramanya-bhajans',title:'Subramanya Bhajanalu',subtitle:'Telugu devotional songs to Lord Subramanya',symbol:'🦚',status:'Telugu lyrics'},
       {id:'ammavari-bhajans',title:'Ammavari Bhajanalu',subtitle:'Telugu devotional songs to the Divine Mother',symbol:'🌺',status:'Telugu lyrics'},
       {id:'rama-bhajans',title:'Rama Bhajanalu',subtitle:'Telugu devotional songs to Lord Rama',symbol:'🏹',status:'Telugu lyrics'},
-      {id:'venkanna-bhajans',title:'Venkanna Bhajanalu',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'}
+      {id:'venkanna-bhajans',title:'Venkanna Bhajanalu',subtitle:'Telugu devotional songs to Lord Venkateshwara',symbol:'🙏',status:'Telugu lyrics'},
+      {id:'anjaneya-bhajans',title:'Anjaneya Bhajanalu',subtitle:'Telugu devotional songs to Lord Hanuman',symbol:'🐒',status:'Telugu lyrics'}
     ]
   },
   scripture: {
@@ -1786,7 +1787,8 @@ const bhajanCollections = {
   'subramanya-bhajans': {module:'subramanya',heading:'సుబ్రహ్మణ్య భజనలు',headingEnglish:'Subramanya Bhajanalu',symbol:'🦚',invocation:'ఓం శరవణభవ',invocationEnglish:'Om Sharavanabhava'},
   'ammavari-bhajans': {module:'ammavari',heading:'అమ్మవారి భజనలు',headingEnglish:'Ammavari Bhajanalu',symbol:'🌺',invocation:'జై ఎల్లమ్మ తల్లి',invocationEnglish:'Jai Yellamma Thalli'},
   'rama-bhajans': {module:'rama',heading:'రామ భజనలు',headingEnglish:'Rama Bhajanalu',symbol:'🏹',invocation:'శ్రీరామ జయరామ జయ జయ రామ',invocationEnglish:'Sri Rama Jayarama Jaya Jaya Rama'},
-  'venkanna-bhajans': {module:'venkanna',heading:'వేంకన్న భజనలు',headingEnglish:'Venkanna Bhajanalu',symbol:'🙏',invocation:'గోవిందా గోవిందా',invocationEnglish:'Govinda Govinda'}
+  'venkanna-bhajans': {module:'venkanna',heading:'వేంకన్న భజనలు',headingEnglish:'Venkanna Bhajanalu',symbol:'🙏',invocation:'గోవిందా గోవిందా',invocationEnglish:'Govinda Govinda'},
+  'anjaneya-bhajans': {module:'anjaneya',heading:'ఆంజనేయ భజనలు',headingEnglish:'Anjaneya Bhajanas',symbol:'🐒',invocation:'జై శ్రీరామ్',invocationEnglish:'Jai Sri Ram'}
 };
 const bhajanDataCache = new Map();
 function loadBhajanSource(collectionId) {
