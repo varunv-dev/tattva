@@ -218,6 +218,151 @@ haraa haraa… shiva shiva… aahaa
 haraa haraa… oho… shiva shiva
 haraa haraa… shiva shiva
 haraa haraa… shiva shiva`
+    },
+    {
+      id: 'shiva-03',
+      title: "మల్లన్న మల్లన్న",
+      titleEnglish: "Mallanna Mallanna",
+      lyrics: `మల్లన్న మల్లన్న మల్లన్న నీకు కోటి కోటి దండాలే మల్లన్న (2)
+శ్రీశైల కొండమీద మల్లన్న మా సిరిగల్ల దేవుడవే మల్లన్న (2)
+
+గంగమ్మ లోలుడవు గౌరమ్మ వరదుడవు
+జంగమ దేవుడయ్యి జగమేలు తున్నావు
+నంది వాహన ఎక్కి నలుదిక్కులు తిరిగి
+భక్తుల బాధలు బాపుతున్నవయ్యా (2)
+
+గంగమ్మ లోలుడవు గౌరమ్మ వరదుడవు
+జంగమ దేవుడయ్యి జగమేలు తున్నావు
+నంది వాహన ఎక్కి నలుదిక్కులు తిరిగి
+భక్తుల బాధలు బాపుతున్నవయ్యా (2)
+
+మల్లన్న…
+ఎంత గొప్ప దేవుడవే మల్లన నిను ఏ తీరుగొలిచేమే మల్లన్న (2)
+
+మల్లన్న మల్లన్న మల్లన్న నీకు కోటి కోటి దండాలే మల్లన్న (2)
+
+పులి తోలు చుట్టుకుని పువ్వోలే మురిసేవు
+బూడిద పూసుకుని భూమండలం యేలేవు
+సంకన జోల బట్టి భిక్షాటన చేసేవు
+ఏమిటో నీ నీలా తెలియాదయ్య తండ్రి (2)
+
+పులి తోలు చుట్టుకుని పువ్వులే మురిసేవు
+బూడిద పూసుకుని భూమండలం యేలేవు
+సంకన జోల బట్టి భిక్షాటన చేసేవు
+ఏమిటో నీ నీలా తెలియాదయ్య తండ్రి (2)
+
+మల్లన్న…
+దిక్కు మొక్కు నీవయ్యా మల్లన్న మా సక్కనైన దేవుడవే మల్లన (2)
+
+మల్లన్న మల్లన్న మల్లన్న నీకు కోటి కోటి దండాలే మల్లన్న (2)
+
+లింగా రూపుడవైన జంగమయ్య నీకు
+గంగాజలములు తెచ్చి అభిషేకింతుము
+నంది వాహనుడైన ఇందు వదన నిన్ను
+గంధ పుష్పాలతో పూజింతుమయ్య తండ్రి (2)
+
+లింగా రూపుడవైన జంగమయ్య నీకు
+గంగాజలములు తెచ్చి అభిషేకింతుము
+నంది వాహనుడైన ఇందు వదన నిన్ను
+గంధ పుష్పాలతో పూజింతుమయ్య తండ్రి (2)
+
+మల్లన్న…
+పళ్ళ జడల దేవుడవే మల్లన నీకు పారి పారి దండాలే మల్లన (2)
+
+మల్లన్న మల్లన్న మల్లన్న నీకు కోటి కోటి దండాలే మల్లన్న (2)
+
+కైలాస వాసుడని కరుణించే దేవుడనీ
+నిన్నే నమ్ముకొని నీ భజన చేసుకొంటూ
+నల్లమల అడవుల్లో నడుచుకుంటమేము
+పిల్లాపాపలతోనీ శ్రీశైలం వస్తున్నాము (2)
+
+సాక్షి గణపతి కేమో గోత్రాలు తెప్పినాము
+పాలధార పంచదార కళ్ళారా చూసినాము
+అటకేశ్వరము కాడ అలసట తీర్చుకొని
+శనగల బసవన్నను శరనంటూ వేడినాము (2)
+
+మల్లన్న…
+అండగుండి ఆదుకోవా మల్లన్న మా తొడుగుండి బ్రోవరాద మల్లన్న (2)
+
+మల్లన్న మల్లన్న మల్లన్న నీకు కోటి కోటి దండలే
+నీకు కోటి కోటి దండలే
+నీకు కోటి కోటి దండలే
+నీకు వేల వేల వందనాలే మల్లన్న
+
+నీకు కోటి కోటి దండలే మల్లన్నో (2)
+నీకు వేల వేల వందనాలే మల్లన్నో (2)
+నీకు కోటి కోటి దండలే మల్లన్న (2)
+నీకు వేల వేల వేల వేల వేల వందనాలే మల్లన్న`,
+      lyricsEnglish: `mallanna mallanna mallanna neeku koti koti dandaale mallanna (2)
+shreeshaila kondameeda mallanna maa sirigalla devudave mallanna (2)
+
+gangamma loludavu gauramma varadudavu
+jangama devudayyi jagamelutunnaavu
+nandi vaahana ekki naludikkulu tirigi
+bhaktula baadhalu baaputunnavayyaa (2)
+
+gangamma loludavu gauramma varadudavu
+jangama devudayyi jagamelutunnaavu
+nandi vaahana ekki naludikkulu tirigi
+bhaktula baadhalu baaputunnavayyaa (2)
+
+mallannaa…
+enta goppa devudave mallanna ninu ye teerugolicheme mallanna (2)
+
+mallanna mallanna mallanna neeku koti koti dandaale mallanna (2)
+
+puli tolu chuttukuni puvvole murisevu
+boodida poosukuni bhoomandalam yelevu
+sankana jola batti bhikshaatana chesevu
+emito nee neela teliyadaya tandri (2)
+
+puli tolu chuttukuni puvvule murisevu
+boodida poosukuni bhoomandalam yelevu
+sankana jola batti bhikshaatana chesevu
+emito nee neela teliyadaya tandri (2)
+
+mallannaa…
+dikku mokku neevayyaa mallanna maa sakkanaina devudave mallanna (2)
+
+mallanna mallanna mallanna neeku koti koti dandaale mallanna (2)
+
+lingaa roopudavaina jangamayya neeku
+gangaajalamulu techchi abhishekintumu
+nandi vaahanudaina indu vadana ninnu
+gandha pushpaalato poojintumayyaa tandri (2)
+
+lingaa roopudavaina jangamayya neeku
+gangaajalamulu techchi abhishekintumu
+nandi vaahanudaina indu vadana ninnu
+gandha pushpaalato poojintumayyaa tandri (2)
+
+mallannaa…
+palla jadala devudave mallanna neeku paari paari dandaale mallanna (2)
+
+mallanna mallanna mallanna neeku koti koti dandaale mallanna (2)
+
+kailaasa vaasudani karuninche devudanee
+ninne nammkoni nee bhajana chesukontoo
+nallamala adavullo naduchukuntamu
+pillaapaapalato nee shreeshailam vastunnaamu (2)
+
+saakshi ganapati kemo gotraalu teppinaamu
+paaladhaara panchadaara kallaaraa choosinaamu
+atakeshwaramu kaada alasata teerchukoni
+shanagala basavannanu sharanantoo vedinaamu (2)
+
+mallannaa…
+and agundi aadukovaa mallanna maa tod agundi brovaraada mallanna (2)
+
+mallanna mallanna mallanna neeku koti koti dandale
+neeku koti koti dandale
+neeku koti koti dandale
+neeku vela vela vandanaale mallanna
+
+neeku koti koti dandale mallannoo (2)
+neeku vela vela vandanaale mallannoo (2)
+neeku koti koti dandale mallanna (2)
+neeku vela vela vela vela vela vandanaale mallanna`
     }
-  ]
+  ];
 };
