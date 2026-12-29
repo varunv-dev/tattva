@@ -6,9 +6,10 @@ const collectionDefinitions=[["ganesha","Ganesha","Ganesha","<path d=\"M20 25Q13
 const collectionGroups=[['all','All'],['Ganesha','Ganesha'],['Shiva','Shiva'],['Vishnu','Vishnu'],['Lakshmi','Lakshmi'],['Saraswati','Saraswati'],['Hanuman','Hanuman'],['Subramanya','Subramanya'],['Ayyappa','Ayyappa'],['Devi','Devi'],['General','General']];
 ;
 const legacyAliases={sunrise:'deepam','book-open':'scripture',music:'veena',heart:'prayer','flower-2':'lotus'};
-const glyphNames={'🙏':'prayer','🪔':'deepam','🎶':'bhajana','📖':'scripture','🧘':'meditation','🕉':'om','ॐ':'om','🔱':'trishul','🐘':'ganesha','🦚':'peacock','🌺':'devi','🏹':'rama','🛕':'temple','🌅':'sunrise','🌬️':'pranayama','🪷':'lotus','🌿':'nature'};
+const glyphNames={'🙏':'prayer','🪔':'deepam','🎶':'bhajana','📖':'scripture','🧘':'meditation','🕉':'om','ॐ':'om','🔱':'trishul','🐘':'ganesha','🦚':'peacock','🌺':'devi','🏹':'rama','🛕':'temple','🌅':'sunrise','🌬️':'pranayama','🪷':'lotus','🌿':'nature','⌂':'home','▤':'library','☼':'panchangam','♡':'saved'};
 function escapeText(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}
 function render(name,className='collection-icon-art'){const key=legacyAliases[name]||name;const entry=collectionDefinitions.find(item=>item[0]===key)||collectionDefinitions.find(item=>item[0]==='om');return '<svg class=\"'+escapeText(className)+'\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\">'+entry[3]+'</g></svg>'}
 function renderSymbol(symbol,className=''){const key=glyphNames[symbol]||'';return '<span class=\"tattva-icon-glyph '+escapeText(className)+'\"'+(key?' data-icon=\"'+key+'\"':'')+' aria-hidden=\"true\">'+escapeText(symbol)+'</span>'}
+document.querySelectorAll('[data-tattva-icon]').forEach(element=>{const fallback=element.textContent||'';element.innerHTML=renderSymbol(fallback);element.removeAttribute('data-tattva-icon')});
 global.TattvaIcons=Object.freeze({collectionDefinitions,collectionGroups,render,renderSymbol});
 })(window);
