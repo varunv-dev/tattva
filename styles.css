@@ -3154,7 +3154,7 @@ body.dark .topbar{background:var(--bg)}
 .collection-action-dialog h2{margin:0 0 9px;font-size:18px;line-height:1.35}
 .collection-action-dialog p{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.65}
 .collection-action-dialog label{display:grid;gap:7px;margin:0 0 18px;color:var(--muted);font-size:11px;font-weight:600}
-.collection-action-dialog input{width:100%;box-sizing:border-box;padding:11px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;outline:none}
+.collection-action-dialog input{width:100%;box-sizing:border-box;padding:11px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;outline:none}
 .collection-action-dialog input:focus{border-color:var(--gold)}
 .collection-action-dialog footer{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}
 .collection-action-dialog footer button{min-height:38px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:600}
