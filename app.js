@@ -2046,22 +2046,34 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'scripture-selected-verses') return '#item/bhagavad-gita';
   if (['scripture-passage','scripture-topic','scripture-story','scripture-bookmarks','scripture-glossary'].includes(parts[0])) return '#category/scripture';
   if (parts[0] === 'search') return '#library';
-  if (parts[0] === 'saved' || parts[0] === 'panchangam') return '#home';
-  if (parts[0] === 'settings') return '#home';
+  if (parts[0] === 'saved' || parts[0] === 'panchangam' || parts[0] === 'settings') return '#home';
+  if (parts[0] === 'collection') return '#saved';
   return '#home';
 }
 
-function navigateToParent(parentOverride) {
+// Resolve each screen's parent from the app hierarchy. Only routes with multiple
+// intentional entry points inherit that entry context.
+function resolveRouteParentHash(hash, fromHash) {
+  const parts = (hash || '#home').replace(/^#/, '').split('/');
+  const source = fromHash || '#home';
+  if (parts[0] === 'category') return source === '#home' ? '#home' : '#library';
+  if (parts[0] === 'collection') return '#saved';
+  if (['bhajan-read','mantra-read','pooja-section'].includes(parts[0]) && source.startsWith('#collection/')) return source;
+  return fallbackParentHash(hash);
+}
+
+function navigateToParent() {
   const state = history.state || {};
-  const parentHash = parentOverride || (state.tattva && state.parentHash) || fallbackParentHash(currentRouteHash);
-  const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack.slice() : [];
-  const parentIndex = routeStack.lastIndexOf(parentHash);
-  const parentAncestors = parentIndex >= 0 ? routeStack.slice(0, parentIndex) : [];
-  const nextParent = parentAncestors[parentAncestors.length - 1] || fallbackParentHash(parentHash);
+  const chain = Array.isArray(state.tattvaParentChain) && state.tattvaParentChain.length
+    ? state.tattvaParentChain.slice()
+    : [fallbackParentHash(currentRouteHash)];
+  const parentHash = chain[0] || fallbackParentHash(currentRouteHash);
+  const nextChain = chain.slice(1);
+  if (!nextChain.length) nextChain.push(fallbackParentHash(parentHash));
   history.replaceState({
     tattva:true,
-    parentHash:nextParent,
-    tattvaRouteStack:parentAncestors
+    parentHash:nextChain[0],
+    tattvaParentChain:nextChain
   }, '', parentHash);
   navigate(parentHash, false);
 }
@@ -2151,17 +2163,23 @@ function navigate(hash, push = true) {
   if (!isScriptureRouteHash(hash)) pendingScriptureNavigation=null;
   if (push) {
     const state = history.state || {};
-    const routeStack = Array.isArray(state.tattvaRouteStack) ? state.tattvaRouteStack : [];
+    const currentParentChain = Array.isArray(state.tattvaParentChain) && state.tattvaParentChain.length
+      ? state.tattvaParentChain
+      : [state.tattva && state.parentHash ? state.parentHash : fallbackParentHash(currentRouteHash)];
+    const parentHash = resolveRouteParentHash(hash, currentRouteHash);
+    const parentChain = [parentHash, ...currentParentChain].filter((value,index,items)=>index===0||value!==items[index-1]);
     history.pushState({
       tattva:true,
-      parentHash:currentRouteHash || '#home',
-      tattvaRouteStack:[...routeStack, currentRouteHash || '#home']
+      parentHash:parentChain[0],
+      tattvaParentChain:parentChain
     }, '', hash);
-  } else if (!history.state?.tattva) {
+  } else if (!history.state?.tattva || !Array.isArray(history.state.tattvaParentChain)) {
+    // Migrate older entries without trusting their legacy "previous screen" parent.
+    const parentHash = fallbackParentHash(hash);
     history.replaceState({
       tattva:true,
-      parentHash:fallbackParentHash(hash),
-      tattvaRouteStack:[]
+      parentHash,
+      tattvaParentChain:[parentHash]
     }, '', hash);
   }
   currentRouteHash = hash;
@@ -2409,7 +2427,7 @@ document.addEventListener('click', event => {
   if(event.target.closest('[data-cancel-collection-selection]')){collectionSelectionMode=false;selectedCollectionIds.clear();renderSaved();return}
   if(event.target.closest('[data-delete-selected-collections]')){if(!selectedCollectionIds.size)return;openCollectionActionDialog('bulk-delete');return}
   const openCollection=event.target.closest('[data-open-collection]');if(openCollection){navigate('#collection/'+openCollection.dataset.openCollection);return}
-  if(event.target.closest('[data-collection-back]')){navigate('#saved');return}
+  if(event.target.closest('[data-collection-back]')){navigateToParent();return}
   const openCollectionItem=event.target.closest('[data-collection-item]');if(openCollectionItem){const c=userCollections.find(x=>x.id===activeCollectionId),item=c?.items[Number(openCollectionItem.dataset.collectionItem)];if(item){if(item.type==='bhajan')navigate('#bhajan-read/'+item.source+'/'+item.index);else if(item.type==='pooja')navigate('#pooja-section/'+item.id);else navigate('#mantra-read/'+item.id)}return}
   const listCollectionAction=event.target.closest('[data-collection-list-action]');
   if(listCollectionAction){const id=listCollectionAction.dataset.collectionId,action=listCollectionAction.dataset.collectionListAction;listCollectionAction.closest('details')?.removeAttribute('open');if(action==='rename'||action==='delete')openCollectionActionDialog(action,id);return}
@@ -2439,29 +2457,7 @@ document.addEventListener('click', event => {
 
   const screenBack = event.target.closest('[data-go-back], .back-link');
   if (screenBack) {
-    // Back buttons follow the screen's logical parent, never whichever screen
-    // happened to be visited immediately before it.
-    const fallback = screenBack.dataset.goCategory
-      ? '#category/' + screenBack.dataset.goCategory
-      : currentRoute.type === 'category' || currentRoute.type === 'search' ? '#library'
-      : currentRoute.type === 'item' ? '#category/' + currentRoute.categoryKey
-      : currentRoute.type === 'sadhana' ? '#library'
-      : currentRoute.type === 'sadhana-read' ? '#sadhana-category/' + currentRoute.groupId
-       : currentRoute.type === 'sadhana-info' ? '#sadhana-category/' + currentRoute.id
-      : currentRoute.type === 'sadhana-category' || currentRoute.type === 'my-sadhana' ? '#sadhana'
-      : currentRoute.type === 'pooja-section' ? '#item/ayyappa-pooja'
-      : currentRoute.type === 'bhajan-list' ? '#category/' + (Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === currentRoute.collectionId)) || 'bhajan')
-      : currentRoute.type === 'bhajan-read' ? '#bhajan-list/' + currentRoute.collectionId
-      : currentRoute.type === 'mantra-library' || currentRoute.type === 'mantra-list' ? '#category/mantra'
-      : currentRoute.type === 'mantra-read' ? '#item/daily-mantras'
-      : currentRoute.type === 'temple-reading' ? '#temple/'+currentRoute.id
-      : currentRoute.type === 'temple-profile' ? (window.TattvaTemples.collections.find(c=>c.templeIds.includes(currentRoute.id)) ? '#temple-collection/'+window.TattvaTemples.collections.find(c=>c.templeIds.includes(currentRoute.id)).id : '#devalayaalu/prakhyata')
-      : currentRoute.type === 'temple-collection' ? '#devalayaalu/prakhyata'
-      : currentRoute.type === 'temple-prakhyata' ? '#devalayaalu'
-      : currentRoute.type === 'temple-home' ? '#library'
-      : currentRoute.type === 'saved' || currentRoute.type === 'panchangam' || currentRoute.type === 'settings' ? '#home'
-      : '#home';
-    navigateToParent(fallback);
+    navigateToParent();
     return;
   }
 
