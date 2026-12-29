@@ -3400,3 +3400,7 @@ body.dark .topbar{background:var(--bg)}
 .home-quick-access-tile>span svg{display:block;width:22px;height:22px}
 .home-quick-access-tile strong{font-size:11px;line-height:1.35}
 @media(min-width:700px){.home-quick-access{max-width:820px;margin:0 auto}.home-quick-access-grid{gap:12px}}
+
+
+/* Home screen section headings share one consistent 21px scale. */
+#home .section-heading h2{font-size:21px;line-height:1.2}
