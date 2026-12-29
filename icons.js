@@ -11,5 +11,6 @@ function escapeText(value){return String(value??'').replace(/&/g,'&amp;').replac
 function render(name,className='collection-icon-art'){const key=legacyAliases[name]||name;const entry=collectionDefinitions.find(item=>item[0]===key)||collectionDefinitions.find(item=>item[0]==='om');return '<svg class=\"'+escapeText(className)+'\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\">'+entry[3]+'</g></svg>'}
 function renderSymbol(symbol,className=''){const key=glyphNames[symbol]||'';return '<span class=\"tattva-icon-glyph '+escapeText(className)+'\"'+(key?' data-icon=\"'+key+'\"':'')+' aria-hidden=\"true\">'+escapeText(symbol)+'</span>'}
 document.querySelectorAll('[data-tattva-icon]').forEach(element=>{const fallback=element.textContent||'';element.innerHTML=renderSymbol(fallback);element.removeAttribute('data-tattva-icon')});
+document.querySelectorAll('[data-tattva-svg-icon]').forEach(element=>{element.innerHTML=render(element.dataset.tattvaSvgIcon,'home-quick-access-art');element.removeAttribute('data-tattva-svg-icon')});
 global.TattvaIcons=Object.freeze({collectionDefinitions,collectionGroups,render,renderSymbol});
 })(window);
