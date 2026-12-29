@@ -83,12 +83,12 @@ choodaamani gurtugaa ichchindo
 
 Charanam 2:
 nee naama dhyaanamuthone kotane kaalchaanayyaa
-raakshasi mookalane samh rinchaanayyaa (2)
+raakshasi mookalane samharinchaanayyaa (2)
 
 aa seeta raavanudu nannu bandhinchaadayyaa
 naa chinna thokake nippunu antinchaadayyaa
 lankane kaalchi vachchaanu raamayyaa
-seetamm nu kalisi vachchaanu
+seetammannu kalisi vachchaanu
 
 ||lankalo||
 
