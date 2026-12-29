@@ -3331,3 +3331,21 @@ body.dark .topbar{background:var(--bg)}
 .collection-detail-page .collection-items-list{gap:9px;padding-top:20px}
 .collection-detail-page .collection-item-row{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:none}
 .dark .saved-page .collection-list-row,.dark .collection-detail-page .collection-item-row{box-shadow:none}
+
+
+/* Match Saved collection icon dimensions to the Library entry icons. */
+.saved-page .collection-list-open .collection-icon,
+.collection-detail-page .collection-cover{
+  flex:0 0 47px;
+  width:47px;
+  height:47px;
+  border-radius:13px;
+}
+.saved-page .collection-icon-art,
+.collection-detail-page .collection-cover .collection-icon-art{
+  width:22px;
+  height:22px;
+}
+@media(max-width:360px){
+  .saved-page .collection-list-open .collection-icon{flex-basis:47px;width:47px;height:47px}
+}
