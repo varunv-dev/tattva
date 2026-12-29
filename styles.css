@@ -3349,3 +3349,43 @@ body.dark .topbar{background:var(--bg)}
 @media(max-width:360px){
   .saved-page .collection-list-open .collection-icon{flex-basis:47px;width:47px;height:47px}
 }
+
+
+/* Collection icons use the same responsive size, surface and accent as Library icons. */
+.saved-page .collection-list-open .collection-icon,
+.collection-detail-page .collection-cover{
+  flex:0 0 47px;
+  width:47px;
+  height:47px;
+  border-radius:13px;
+  background:var(--surface-2);
+  color:var(--gold);
+}
+.saved-page .collection-icon-art,
+.collection-detail-page .collection-cover .collection-icon-art{
+  width:22px;
+  height:22px;
+}
+@media(max-width:700px){
+  .saved-page .collection-list-open .collection-icon,
+  .collection-detail-page .collection-cover{
+    flex-basis:44px;
+    width:44px;
+    height:44px;
+    border-radius:11px;
+  }
+}
+
+/* Shared icon rendering baseline. Context classes own size and placement. */
+.tattva-icon-glyph{display:inline-grid;place-items:center;line-height:1;vertical-align:middle}
+
+/* Keep the shared collection icon picker compact inside the rename dialog. */
+.collection-action-dialog{max-height:90dvh;overflow-y:auto}
+.collection-action-icon-field{margin:0 0 14px}
+.collection-action-icon-field .collection-icon-grid{max-height:180px;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.collection-action-icon-field .collection-icon-option{min-height:68px;padding:5px 2px;gap:4px}
+.collection-action-icon-field .collection-icon-option-art{width:34px;height:34px}
+.collection-action-icon-field .collection-icon-option-art .collection-icon-art{width:25px;height:25px}
+.collection-action-icon-field .collection-icon-option small{font-size:8px}
+.collection-action-icon-field .collection-icon-categories{gap:5px}
+.collection-action-icon-field .collection-icon-categories button{min-height:29px;padding:5px 9px}

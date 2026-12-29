@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" href="styles.css?v=20261229-3" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
+  <link rel="preload" href="styles.css?v=20261229-4" as="style" onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('tattva-styles-ready');document.dispatchEvent(new Event('tattva-styles-ready'))">
   <noscript><link rel="stylesheet" href="styles.css?v=20261228-11"></noscript>
   <title>TATTVA — Devotion & Wisdom</title>
 </head>
@@ -101,12 +101,12 @@
   <aside class="side-drawer" id="sideDrawer" aria-label="Explore TATTVA" aria-hidden="true">
     <div class="drawer-heading"><span class="drawer-om">ॐ</span><div><strong>Explore TATTVA</strong><small>DEVOTION · WISDOM · TRADITION</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
     <nav class="drawer-links" aria-label="Library sections">
-      <button type="button" data-drawer-category="pooja"><span>🪔</span>Pooja Vidhanam<small>›</small></button>
-      <button type="button" data-drawer-category="mantra"><span>🙏</span>Mantras &amp; Stotrams<small>›</small></button>
-      <button type="button" data-drawer-category="bhajan"><span>🎶</span>Bhajana Lyrics<small>›</small></button>
-      <button type="button" data-drawer-category="scripture"><span>📖</span>Scriptures<small>›</small></button>
-      <button type="button" data-drawer-category="practice"><span>🧘</span>Daily Sadhana<small>›</small></button>
-      <button type="button" data-drawer-panchangam><span>☼</span>Daily Panchangam<small>›</small></button>
+      <button type="button" data-drawer-category="pooja"><span data-tattva-icon="deepam">🪔</span>Pooja Vidhanam<small>›</small></button>
+      <button type="button" data-drawer-category="mantra"><span data-tattva-icon="prayer">🙏</span>Mantras &amp; Stotrams<small>›</small></button>
+      <button type="button" data-drawer-category="bhajan"><span data-tattva-icon="bhajana">🎶</span>Bhajana Lyrics<small>›</small></button>
+      <button type="button" data-drawer-category="scripture"><span data-tattva-icon="scripture">📖</span>Scriptures<small>›</small></button>
+      <button type="button" data-drawer-category="practice"><span data-tattva-icon="meditation">🧘</span>Daily Sadhana<small>›</small></button>
+      <button type="button" data-drawer-panchangam><span data-tattva-icon="panchangam">☼</span>Daily Panchangam<small>›</small></button>
       <button type="button" data-drawer-saved><span class="drawer-heart">♡</span>My Favourites<small>›</small></button>
       <div class="drawer-divider" aria-hidden="true"></div>
       <button type="button" data-drawer-settings><span>⚙</span>Settings<small>›</small></button>
@@ -219,32 +219,33 @@
     <section class="section-wrap home-intentions" aria-labelledby="homeIntentionsTitle">
       <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT STEP</p><h2 id="homeIntentionsTitle">Explore by Intention</h2></div></div>
       <div class="home-intention-grid">
-        <button type="button" class="home-intention-card" data-library-category="mantra"><span>🙏</span><strong>Begin with Prayer</strong></button>
-        <button type="button" class="home-intention-card" data-library-category="mantra"><span>🕉</span><strong>Learn a Mantra</strong></button>
-        <button type="button" class="home-intention-card" data-library-category="scripture"><span>📖</span><strong>Read Wisdom</strong></button>
-        <button type="button" class="home-intention-card" data-sadhana-category="yoga"><span>🧘</span><strong>Practise Yoga</strong></button>
-        <button type="button" class="home-intention-card" data-library-category="bhajan"><span>🎶</span><strong>Explore Bhajans</strong></button>
-        <button type="button" class="home-intention-card" data-library-category="pooja"><span>🪔</span><strong>Learn a Pooja</strong></button>
+        <button type="button" class="home-intention-card" data-library-category="mantra"><span data-tattva-icon="prayer">🙏</span><strong>Begin with Prayer</strong></button>
+        <button type="button" class="home-intention-card" data-library-category="mantra"><span data-tattva-icon="om">🕉</span><strong>Learn a Mantra</strong></button>
+        <button type="button" class="home-intention-card" data-library-category="scripture"><span data-tattva-icon="scripture">📖</span><strong>Read Wisdom</strong></button>
+        <button type="button" class="home-intention-card" data-sadhana-category="yoga"><span data-tattva-icon="meditation">🧘</span><strong>Practise Yoga</strong></button>
+        <button type="button" class="home-intention-card" data-library-category="bhajan"><span data-tattva-icon="bhajana">🎶</span><strong>Explore Bhajans</strong></button>
+        <button type="button" class="home-intention-card" data-library-category="pooja"><span data-tattva-icon="deepam">🪔</span><strong>Learn a Pooja</strong></button>
       </div>
     </section>
     <section class="section-wrap library-teaser">
       <div class="section-heading"><div><p class="eyebrow">EXPLORE THE COLLECTION</p><h2>Explore TATTVA</h2></div><button class="text-button" id="showAll" type="button">Open Library <span>→</span></button></div>
       <p class="muted">Pooja Vidhanam, mantras, bhajans and timeless scriptures in one place.</p>
     </section>
-    <footer class="site-footer"><span class="footer-om">ॐ</span><p>Rooted in tradition. Open to every seeker.</p><small>© TATTVA · EXPLORE THE ESSENCE OF DHARMA</small></footer>
+    <footer class="site-footer"><span class="footer-om" data-tattva-icon="om">ॐ</span><p>Rooted in tradition. Open to every seeker.</p><small>© TATTVA · EXPLORE THE ESSENCE OF DHARMA</small></footer>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
-    <a class="active" href="#home" data-nav="home"><span>⌂</span>Home</a>
-    <button id="navLibrary" data-nav="library"><span>▤</span>Library</button>
-    <button id="navPanchangam" data-nav="panchangam"><span>☼</span>Panchangam</button>
-    <button id="navSaved" data-nav="saved"><span>♡</span>Saved</button>
+    <a class="active" href="#home" data-nav="home"><span data-tattva-icon="home">⌂</span>Home</a>
+    <button id="navLibrary" data-nav="library"><span data-tattva-icon="library">▤</span>Library</button>
+    <button id="navPanchangam" data-nav="panchangam"><span data-tattva-icon="panchangam">☼</span>Panchangam</button>
+    <button id="navSaved" data-nav="saved"><span data-tattva-icon="saved">♡</span>Saved</button>
   </nav>
+  <script src="icons.js?v=20261229-4"></script>
   <script src="language.js?v=20261222-7"></script>
   <script src="data/scriptures/shared-passages.js?v=20261224-1"></script>
   <script src="data/scriptures/loader.js?v=20261224-1"></script>
   <script src="temple-data.js?v=20261225-4"></script>
   <script src="temple-data-te.js?v=20261228-2"></script>
-  <script src="app.js?v=20261229-2"></script>
+  <script src="app.js?v=20261229-4"></script>
 </body>
 </html>
