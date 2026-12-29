@@ -126,6 +126,71 @@ manchivaadai karuna baalinchinavaadu ||
 
 kondalalo nelakonna koneti raayadu vaadu 
 kondalanta varamulu guppeduvaadu ||`
+    },
+    {
+      id: 'venkanna-03',
+      title: "అంతయు నీవే",
+      titleEnglish: "Antayu Neeve",
+      lyrics: `వినా వేంకటేశం న నాథో న నాథః
+సదా వేంకటేశం స్మరామి స్మరామి
+హరే వేంకటేశ ప్రసీద ప్రసీద
+ప్రియం వేంకటేశ ప్రయచ్ఛ ప్రయచ్ఛ
+
+పల్లవి:
+అంతయు నీవే హరి పుండరీకాక్ష (2)
+చెంత నాకు నీవే శ్రీ రఘురామ
+॥అంతయు॥
+
+చరణం 1:
+కులమును నీవే గోవిందుడా
+నా కలిమియు నీవే కరుణానిధి
+తలపును నీవే ధరణీధర
+నా నెలవును నీవే నీరజనాథ
+॥అంతయు॥
+
+చరణం 2:
+తనువును నీవే దామోదర
+నా మనికియు నీవే మధుసూదన
+వినికియు నీవే విరళుడా
+నా వెనక ముందు నీవే విష్ణుదేవుడా
+॥అంతయు॥
+
+చరణం 3:
+పుట్టుగు నీవే పురుషోత్తమ
+కొన నట్టు నడుము నీవే నారాయణ
+ఇట్టే శ్రీ వేంకటేశ్వరుడా
+నాకు నెట్టిన గతి ఇంక నీవే నీవే
+॥అంతయు॥`,
+      lyricsEnglish: `vinaa venkatesham na naatho na naathah
+sadaa venkatesham smaraami smaraami
+hare venkatesha praseeda praseeda
+priyam venkatesha prayachchha prayachchha
+
+Pallavi:
+antayu neeve hari pundareekaaksha (2)
+chenta naaku neeve shree raghu raam
+||antayu||
+
+Charanam 1:
+kulamunu neeve govindudaa
+naa kalimiyu neeve karunaanidhi
+talapunu neeve dharaneedhara
+naa nelavunu neeve neerajanaatha
+||antayu||
+
+Charanam 2:
+tanuvunu neeve daamodara
+naa manikiyu neeve madhusoodana
+vinikiyu neeve viraludaa
+naa venaka mundu neeve vishnudevudaa
+||antayu||
+
+Charanam 3:
+puttugu neeve purushottama
+kona natt(u) nadumu neeve naaraayana
+itte shree venkateshvarudaa
+naaku nettina gati inka neeve neeve
+||antayu||`
     }
   ]
 };
