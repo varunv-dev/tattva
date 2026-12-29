@@ -7,7 +7,7 @@ const collectionGroups=[['all','All'],['Ganesha','Ganesha'],['Shiva','Shiva'],['
 ;
 const legacyAliases={sunrise:'deepam','book-open':'scripture',music:'veena',heart:'prayer','flower-2':'lotus'};
 const glyphNames={'🙏':'prayer','🪔':'deepam','🎶':'bhajana','📖':'scripture','🧘':'meditation','🕉':'om','ॐ':'om','🔱':'trishul','🐘':'ganesha','🦚':'peacock','🌺':'devi','🏹':'rama','🛕':'temple','🌅':'sunrise','🌬️':'pranayama','🪷':'lotus','🌿':'nature'};
-function escapeText(value){return String(value??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]))}
+function escapeText(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}
 function render(name,className='collection-icon-art'){const key=legacyAliases[name]||name;const entry=collectionDefinitions.find(item=>item[0]===key)||collectionDefinitions.find(item=>item[0]==='om');return '<svg class=\"'+escapeText(className)+'\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\">'+entry[3]+'</g></svg>'}
 function renderSymbol(symbol,className=''){const key=glyphNames[symbol]||'';return '<span class=\"tattva-icon-glyph '+escapeText(className)+'\"'+(key?' data-icon=\"'+key+'\"':'')+' aria-hidden=\"true\">'+escapeText(symbol)+'</span>'}
 global.TattvaIcons=Object.freeze({collectionDefinitions,collectionGroups,render,renderSymbol});
