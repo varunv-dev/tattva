@@ -1933,8 +1933,10 @@ async function renderMantraReader(id) {
     const instruction = entry.querySelector('.mantra-instruction');
     const reader = document.getElementById('mantraReaderContent');
     if (reader) {
-      reader.classList.toggle('hanuman-mantra-reader', entry.dataset.mantraGroup === 'hanuman');
-      const savedMantraFont = Number(localStorage.getItem('tattva-mantra-reader-font-size')) || 22;
+      const isHanumanMantra = entry.dataset.mantraGroup === 'hanuman';
+      reader.classList.toggle('hanuman-mantra-reader', isHanumanMantra);
+      const mantraFontKey = isHanumanMantra ? 'tattva-hanuman-mantra-reader-font-size' : 'tattva-mantra-reader-font-size';
+      const savedMantraFont = Number(localStorage.getItem(mantraFontKey)) || (isHanumanMantra ? 20 : 22);
       const mantraFontSize = Math.max(18, Math.min(30, savedMantraFont));
       reader.innerHTML = '<div class="mantra-reader-heading"><button class="mantra-reader-back" type="button" data-mantra-return aria-label="Back to previous screen"><span aria-hidden="true">‹</span></button><div><p class="eyebrow">' + purpose + '</p><h1>' + title + '</h1></div><details class="reader-actions-menu"><summary aria-label="More actions" title="More actions">⋯</summary><div class="reader-actions-popover"><div class="reader-settings-group"><strong class="reader-settings-title">Reading settings</strong><div class="reader-setting-row"><span>Text size</span><div class="mantra-reader-controls font-size-control" role="group" aria-label="Text size"><button type="button" data-mantra-font="down" aria-label="Decrease text size" ' + (mantraFontSize <= 18 ? 'disabled' : '') + '><span class="font-size-control-symbol" aria-hidden="true">−</span><span class="font-size-control-label">A−</span></button><span class="font-size-control-divider" aria-hidden="true"></span><button type="button" data-mantra-font="up" aria-label="Increase text size" ' + (mantraFontSize >= 30 ? 'disabled' : '') + '><span class="font-size-control-label">A+</span><span class="font-size-control-symbol" aria-hidden="true">+</span></button></div></div></div><div class="reader-actions-divider"></div>' + collectionAddAction + '</div></details></div>' + '<div class="mantra-reader-scroll"><div class="mantra-reader-verse">' + verse + '</div>' + (instruction ? '<p class="mantra-reader-instruction">' + instruction.innerHTML + '</p>' : '') + (bhojanaVidhi ? '<details class="bhojana-vidhi-details"><summary><span>ఆచరణ విధానం</span><span class="bhojana-details-hint">విధానాన్ని చూడండి</span></summary>' + bhojanaVidhi.outerHTML + '</details>' : '') + '</div>';
       const mantraText = reader.querySelector('.mantra-reader-verse .sanskrit');
@@ -2376,10 +2378,11 @@ document.addEventListener('click', event => {
     const mantraText = reader?.querySelector('.mantra-reader-verse .sanskrit');
     const controls = fontButton.closest('.font-size-control');
     if (mantraText && controls) {
-      const current = parseFloat(mantraText.style.getPropertyValue('font-size')) || 22;
+      const isHanumanMantra = reader.classList.contains('hanuman-mantra-reader');
+      const current = parseFloat(mantraText.style.getPropertyValue('font-size')) || (isHanumanMantra ? 20 : 22);
       const next = Math.max(18, Math.min(30, current + (fontButton.dataset.mantraFont === 'up' ? 1 : -1)));
       mantraText.style.setProperty('font-size', next + 'px', 'important');
-      localStorage.setItem('tattva-mantra-reader-font-size', String(next));
+      localStorage.setItem(isHanumanMantra ? 'tattva-hanuman-mantra-reader-font-size' : 'tattva-mantra-reader-font-size', String(next));
       controls.querySelector('[data-mantra-font="down"]').disabled = next <= 18;
       controls.querySelector('[data-mantra-font="up"]').disabled = next >= 30;
     }
