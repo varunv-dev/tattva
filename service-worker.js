@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v226';
+const CACHE='tattva-shell-v227';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -26,7 +26,6 @@ const OPTIONAL_FILES=[
   './data/bhajans/ammavari.js',
   './data/bhajans/rama.js',
   './data/bhajans/venkanna.js',
-  './data/bhajans/anjaneya.js',
   './data/ayyappa-pooja-index.json',
   './data/mantras/index.json',
   './data/mantras/ganesha-ashtottara.html',
