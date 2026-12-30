@@ -731,7 +731,89 @@ function templeInfo(label,description){return '<details class="temple-info"><sum
 function templePageHeading(eyebrow,title,description,label,info){return '<div class="temple-heading-row"><div class="temple-heading-copy"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1>'+(description?'<p>'+description+'</p>':'')+'</div>'+templeInfo(label,info)+'</div>';}
 function renderDevalayaalu(){const te=templeLang()==='te';currentRoute={type:'temple-home'};setNavigation('library');const title=te?'దేవాలయాలు':'Devalayaalu',sub=te?'ప్రసిద్ధ దేవాలయాలు మరియు విశిష్ట పవిత్ర సంప్రదాయాలు':'Important temples and celebrated sacred traditions',explore=te?'ఉపవిభాగాన్ని చూడండి':'Explore subsection',about=te?'దేవాలయాల గురించి':'About Devalayaalu',info=te?'దేవాలయాల స్థానం, ప్రధాన దైవం, చరిత్ర, స్థలపురాణం, ఆధ్యాత్మిక ప్రాముఖ్యతను తెలుసుకోండి. ఆలయం ఎక్కడ ఉందో మాత్రమే కాకుండా, అది ఎందుకు పవిత్రంగా భావించబడుతుందో, పూజలు మరియు యాత్రల ద్వారా సంప్రదాయాలు ఎలా కొనసాగుతున్నాయో అన్వేషించండి.':'Explore sacred temples through their locations, presiding deities, histories, traditional accounts and spiritual significance. Learn not only where a temple is, but why it is revered and how its traditions continue through worship and pilgrimage.';const heading='<div class="pooja-reader-heading temple-profile-heading"><button class="pooja-reader-back" type="button" data-go-back aria-label="'+(te?'వెనక్కి వెళ్లండి':'Go back')+'"><span aria-hidden="true">‹</span></button><header class="temple-profile-heading-copy"><p class="eyebrow">'+(te?'గ్రంథాలయం · పవిత్ర స్థలాలు':'LIBRARY · SACRED PLACES')+'</p><h1>'+title+'</h1></header>'+templeInfo(about,info)+'</div>';main.innerHTML='<section class="inner-page library-page temple-page">'+heading+'<section class="temple-collections-section"><div class="library-category-list"><button class="library-category-card temple-collection-card" type="button" data-open-prakhyata><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+(te?'ప్రఖ్యాత దేవాలయాలు':'Prakhyata Devalayaalu')+'</strong><small>'+sub+'</small><em>'+explore+'</em></span><span class="entry-arrow">›</span></button></div></section></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
 function renderPrakhyataDevalayaalu(){const te=templeLang()==='te';currentRoute={type:'temple-prakhyata'};setNavigation('library');const cs=window.TattvaTemples.collections.map(templeCollectionData);const rows=cs.map(c=>'<button class="library-category-card temple-collection-card" type="button" data-temple-collection="'+c.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+c.title+'</strong><small>'+c.subtitle+'</small><em>'+(c.templeIds.length?(te?c.templeIds.length+' దేవాలయాలు':c.templeIds.length+' temples'):(te?'విభాగాన్ని చూడండి':'Explore collection'))+'</em></span><span class="entry-arrow">›</span></button>').join('');const title=te?'ప్రఖ్యాత దేవాలయాలు':'Prakhyata Devalayaalu',desc=te?'సంప్రదాయం మరియు ప్రాంతం ఆధారంగా ప్రసిద్ధ దేవాలయాల విభాగాలు.':'Collections of celebrated temples arranged by tradition and region.',about=te?'ప్రఖ్యాత దేవాలయాల గురించి':'About Prakhyata Devalayaalu',info=te?'ఈ ఉపవిభాగంలో ముఖ్యమైన దేవాలయ సంప్రదాయాలు మరియు ఎంపిక చేసిన దేవాలయాల సమాహారాలు ఉన్నాయి. దేవాలయాల విభాగంలో వీటితో పాటు మరిన్ని ఉపవిభాగాలను చేర్చవచ్చు.':'This subsection groups important temple traditions and curated temple collections. Additional subsections can be added alongside it under Devalayaalu.';main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'దేవాలయాలు':'DEVALAYAALU',title,desc,about,info)+'</header><div class="library-category-list">'+rows+'</div></section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
-function renderTempleCollection(id){const raw=window.TattvaTemples.collections.find(x=>x.id===id);if(!raw)return renderPrakhyataDevalayaalu();const te=templeLang()==='te',c=templeCollectionData(raw);currentRoute={type:'temple-collection',id};setNavigation('library');const rows=c.templeIds.map(id=>({id,t:templeRecord(id)})).filter(x=>x.t).map(x=>'<button class="library-category-card temple-collection-card" type="button" data-temple-open="'+x.id+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+x.t.title+'</strong></span><span class="entry-arrow">›</span></button>').join('');const empty='<section class="temple-empty-state"><h2>'+(te?'దేవాలయ వివరాలు సేకరణలో ఉన్నాయి':'Temple entries are being curated')+'</h2><p>'+(te?'పేర్లు, ప్రాంతాల వర్గీకరణ, ప్రతి దేవాలయ వివరాలను ఆధారాలతో సరిపోల్చిన తర్వాత చేర్చుతాము.':'Names, regional groupings and individual temple details will be added after their references have been cross-checked.')+'</p></section>';const info=te?'ఈ సంపుటిలో ఈ పవిత్ర సంప్రదాయానికి సంబంధించిన దేవాలయాలు ఉన్నాయి. ప్రతి దేవాలయ వివరాల్లో స్థానం, ప్రధాన దైవం, చారిత్రక నేపథ్యం, స్థలపురాణం ఉంటాయి.':'This collection brings together temples associated with this sacred tradition. Individual entries include location details, presiding deities, historical context and traditional accounts.';main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'ప్రఖ్యాత దేవాలయాలు':'PRAKHYATA DEVALAYAALU',c.title,c.subtitle,(te?'ఈ సంపుటి గురించి':'About '+c.title),info)+'</header>'+(rows?'<div class="library-category-list">'+rows+'</div>':empty)+'</section>';window.TattvaLanguage.applyInterfaceTranslations(main);}
+function renderTempleCollection(id){
+ const raw=window.TattvaTemples.collections.find(x=>x.id===id);
+ if(!raw)return renderPrakhyataDevalayaalu();
+ const te=templeLang()==='te',c=templeCollectionData(raw);
+ currentRoute={type:'temple-collection',id};setNavigation('library');
+ const templeRows=c.templeIds.map(templeId=>({id:templeId,t:templeRecord(templeId)})).filter(x=>x.t).map(x=>'<button class="library-category-card temple-collection-card" type="button" data-temple-open="'+templeText(x.id)+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+templeText(x.t.title)+'</strong></span><span class="entry-arrow">›</span></button>').join('');
+ const info=te?'ఈ సంపుటిలో ఈ పవిత్ర సంప్రదాయానికి సంబంధించిన దేవాలయాలు మరియు ప్రత్యేక ఆలయ విజ్ఞాన ప్రాజెక్టులు ఉన్నాయి.':'This collection brings together temples and dedicated temple knowledge projects.';
+ const renderRows=projectRows=>{
+  if(currentRoute.type!=='temple-collection'||currentRoute.id!==id)return;
+  const rows=templeRows+projectRows;
+  const empty='<section class="temple-empty-state"><h2>'+(te?'దేవాలయ వివరాలు సేకరణలో ఉన్నాయి':'Temple entries are being curated')+'</h2><p>'+(te?'పేర్లు, ప్రాంతాల వర్గీకరణ, ప్రతి దేవాలయ వివరాలను ఆధారాలతో సరిపోల్చిన తర్వాత చేర్చుతాము.':'Names, regional groupings and individual temple details will be added after their references have been cross-checked.')+'</p></section>';
+  main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'ప్రఖ్యాత దేవాలయాలు':'PRAKHYATA DEVALAYAALU',c.title,c.subtitle,(te?'ఈ సంపుటి గురించి':'About '+c.title),info)+'</header>'+(rows?'<div class="library-category-list">'+rows+'</div>':empty)+'</section>';
+  window.TattvaLanguage.applyInterfaceTranslations(main);
+ };
+ if(Array.isArray(raw.projectIds)&&raw.projectIds.length){
+  main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'ప్రఖ్యాత దేవాలయాలు':'PRAKHYATA DEVALAYAALU',c.title,c.subtitle,(te?'ఈ సంపుటి గురించి':'About '+c.title),info)+'</header><p class="page-note">'+(te?'విభాగాలు లోడ్ అవుతున్నాయి…':'Loading collections…')+'</p></section>';
+  window.TattvaTempleProjects.loadRegistry().then(registry=>{
+   const projectRows=(registry.projects||[]).filter(project=>project.collectionId===id).map(project=>{
+    const title=project.title?.[te?'te':'en']||project.id;
+    const status=te?'పరిశోధన కొనసాగుతోంది':'Research in progress';
+    return '<button class="library-category-card temple-collection-card" type="button" data-temple-project-open="'+templeText(project.id)+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+templeText(title)+'</strong><small>'+status+'</small><em>'+(te?'ప్రాజెక్ట్‌ను అన్వేషించండి':'Explore temple project')+'</em></span><span class="entry-arrow">›</span></button>';
+   }).join('');
+   renderRows(projectRows);
+  }).catch(()=>renderRows(''));
+ }else renderRows('');
+}
+function renderTempleProject(projectId,pagePath){
+ const path=Array.isArray(pagePath)?pagePath:[];
+ const requestedHash='#temple-project/'+projectId+(path.length?'/'+path.join('/'):'');
+ const renderToken=(window.__tattvaTempleProjectRenderToken||0)+1;
+ window.__tattvaTempleProjectRenderToken=renderToken;
+ const te=templeLang()==='te',locale=te?'te':'en';
+ currentRoute={type:'temple-project',projectId,pagePath:path.slice()};
+ setNavigation('library');
+ main.innerHTML='<section class="inner-page temple-page temple-project-page"><p class="page-note">'+(te?'దేవాలయ విజ్ఞాన ప్రాజెక్ట్ లోడ్ అవుతోంది…':'Loading temple knowledge project…')+'</p></section>';
+ const isCurrent=()=>window.__tattvaTempleProjectRenderToken===renderToken&&currentRouteHash===requestedHash;
+ const statusNote=te?'ఈ ప్రాజెక్ట్ పరిశోధన మరియు సంపాదకీయ సమీక్ష దశలో ఉంది. సమీక్ష పూర్తయ్యే వరకు వివరమైన విషయాలు ప్రచురించబడవు.':'This project is in research and editorial review. Detailed content will appear after it has been reviewed.';
+ const renderChildren=async(project,manifest,parentId)=>{
+  const nodes=(manifest.navigation||[]).filter(node=>node.parentId===parentId&&node.id!=='evidence-and-research').sort((a,b)=>(a.order||0)-(b.order||0));
+  const pages=await Promise.all(nodes.map(async node=>{
+   try{return {node,page:await window.TattvaTempleProjects.loadPage(projectId,node.pageId,locale)};}
+   catch(_){return {node,page:null};}
+  }));
+  return pages.map(({node,page})=>{
+   const title=page?.title||node.id;
+   const summary=page?.summary||'';
+   const route=window.TattvaTempleProjects.getPageRoute(projectId,manifest,node.pageId);
+   return '<button class="library-category-card temple-collection-card" type="button" data-temple-project-route="'+templeText(route)+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+templeText(title)+'</strong>'+(summary?'<small>'+templeText(summary)+'</small>':'')+'<em>'+(te?'విభాగాన్ని చూడండి':'Explore section')+'</em></span><span class="entry-arrow">›</span></button>';
+  }).join('');
+ };
+ window.TattvaTempleProjects.loadProject(projectId).then(async project=>{
+  if(!isCurrent())return;
+  const manifest=project.manifest;
+  const pageId=window.TattvaTempleProjects.getPageIdFromPath(manifest,path);
+  if(pageId==='evidence-and-research'){
+   main.innerHTML='<section class="inner-page temple-page temple-project-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><p class="page-note">'+(te?'పరిశోధన రికార్డులు అంతర్గత సంపాదకీయ వనరుగా ఉంచబడ్డాయి.':'Research records are maintained as an internal editorial resource.')+'</p></section>';
+   return;
+  }
+  const page=await window.TattvaTempleProjects.loadPage(projectId,pageId,locale);
+  if(!isCurrent())return;
+  const children=await renderChildren(project,manifest,pageId);
+  if(!isCurrent())return;
+  const isLanding=pageId===manifest.project.pageId;
+  const title=templeText(page.title||project.entry.title?.[locale]||'Temple');
+  const summary=page.summary?'<p class="temple-project-summary">'+templeText(page.summary)+'</p>':'';
+  const draft=page.editorial?.status!=='published';
+  const editorial=draft?'<section class="temple-empty-state temple-project-status"><h2>'+(te?'విషయాలు సిద్ధమవుతున్నాయి':'Content is being prepared')+'</h2><p>'+statusNote+'</p></section>':'';
+  const blocks=!draft&&Array.isArray(page.blocks)?page.blocks.map(block=>{
+   if(block.type==='paragraph')return '<p>'+templeText(block.text||'')+'</p>';
+   if(block.type==='heading')return '<h2>'+templeText(block.text||block.title||'')+'</h2>';
+   if(block.type==='quote')return '<blockquote>'+templeText(block.text||'')+'</blockquote>';
+   if(block.type==='list')return '<ul>'+((block.items||[]).map(item=>'<li>'+templeText(item)+'</li>').join(''))+'</ul>';
+   return '';
+  }).join(''):'';
+  const eyebrow=te?'దేవాలయ విజ్ఞాన ప్రాజెక్ట్':'TEMPLE KNOWLEDGE PROJECT';
+  const sectionHeading='<header class="page-intro"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1>'+summary+'</header>';
+  main.innerHTML='<article class="inner-page library-page temple-page temple-project-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button>'+sectionHeading+(isLanding?'<section class="temple-project-intro">'+editorial+'</section>':editorial)+(blocks?'<div class="temple-reading-content">'+blocks+'</div>':'')+(children?'<section class="temple-project-sections"><div class="library-category-list">'+children+'</div></section>':'')+'</article>';
+  window.TattvaLanguage.applyInterfaceTranslations(main);
+ }).catch(()=>{
+  if(!isCurrent())return;
+  main.innerHTML='<section class="inner-page temple-page temple-project-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><p class="page-note">'+(te?'దేవాలయ విజ్ఞాన ప్రాజెక్ట్ ప్రస్తుతం లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.':'The temple knowledge project could not be loaded. Check your connection and try again.')+'</p></section>';
+ });
+}
 function templeText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function renderTempleProfile(id){
  const t=templeRecord(id),te=templeLang()==='te';if(!t)return renderPrakhyataDevalayaalu();
@@ -2023,6 +2105,7 @@ function fallbackParentHash(hash) {
   if (parts[0] === 'temple-collection') return '#devalayaalu/prakhyata';
   if (parts[0] === 'temple') { const c=window.TattvaTemples.collections.find(x=>x.templeIds.includes(parts[1])); return c?'#temple-collection/'+c.id:'#devalayaalu/prakhyata'; }
   if (parts[0] === 'temple-history' || parts[0] === 'temple-sthala') return '#temple/'+parts[1];
+  if (parts[0] === 'temple-project') return parts.length<=2 ? '#temple-collection/major-temples' : '#temple-project/'+parts[1]+(parts.length>3?'/'+parts.slice(2,-1).join('/'):'');
   if (parts[0] === 'category') return '#library';
   if (parts[0] === 'item') {
     const categoryKey = Object.keys(categories).find(key => categories[key].items.some(entry => entry.id === parts[1]));
@@ -2200,6 +2283,7 @@ function navigate(hash, push = true) {
   if (parts[0] === 'temple') return renderTempleProfile(parts[1]);
   if (parts[0] === 'temple-history') return renderTempleReading(parts[1],'history');
   if (parts[0] === 'temple-sthala') return renderTempleReading(parts[1],'sthala');
+  if (parts[0] === 'temple-project') return renderTempleProject(parts[1],parts.slice(2));
   if (parts[0] === 'category') return renderCategory(parts[1]);
   if (parts[0] === 'library') return renderLibrary();
   if (parts[0] === 'panchangam') return renderPanchangam();
@@ -2289,6 +2373,8 @@ document.addEventListener('click', event => {
   if(event.target.closest('[data-open-devalayaalu]')){navigate('#devalayaalu');return;}
   if(event.target.closest('[data-open-prakhyata]')){navigate('#devalayaalu/prakhyata');return;}
    const templeCollection=event.target.closest('[data-temple-collection]');if(templeCollection){navigate('#temple-collection/'+templeCollection.dataset.templeCollection);return;}
+   const templeProjectOpen=event.target.closest('[data-temple-project-open]');if(templeProjectOpen){navigate('#temple-project/'+templeProjectOpen.dataset.templeProjectOpen);return;}
+   const templeProjectRoute=event.target.closest('[data-temple-project-route]');if(templeProjectRoute){navigate(templeProjectRoute.dataset.templeProjectRoute);return;}
    const templeOpen=event.target.closest('[data-temple-open]');if(templeOpen){navigate('#temple/'+templeOpen.dataset.templeOpen);return;}
    const templeReading=event.target.closest('[data-temple-reading]');if(templeReading){const id=currentRoute.id;const route=templeReading.dataset.templeReading==='history'?'temple-history':'temple-sthala';navigate('#'+route+'/'+id);return;}
    const libraryCategory = event.target.closest('[data-library-category]');
