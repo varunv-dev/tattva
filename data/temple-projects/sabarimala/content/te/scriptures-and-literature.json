@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "scriptures-and-literature",
+  "type": "section",
+  "locale": "te",
+  "title": "శాస్త్రాలు మరియు సాహిత్యం",
+  "summary": "శాస్త్రోక్త ఆధారాలు, సంప్రదాయ గ్రంథాలు, పాఠాంతరాలు, అనువాదాలు మరియు పరిశోధనా రచనలు.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
