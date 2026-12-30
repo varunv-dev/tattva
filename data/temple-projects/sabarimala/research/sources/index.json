@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sabarimala",
+  "description": "Initial source register for the Sabarimala research foundation. Records identify research material; they do not by themselves validate historical claims.",
+  "lastUpdated": "2026-12-30",
+  "sources": [
+    {
+      "id": "source-ward-conner-memoir",
+      "file": "source-ward-conner-memoir.json",
+      "stream": [
+        "historical",
+        "documentary"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-nagam-aiya-state-manual-1906",
+      "file": "source-nagam-aiya-state-manual-1906.json",
+      "stream": [
+        "historical",
+        "documentary",
+        "pilgrimage"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-sabarimala-master-plan-built-fabric",
+      "file": "source-sabarimala-master-plan-built-fabric.json",
+      "stream": [
+        "material",
+        "geography",
+        "architecture"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-sabarimala-master-plan-vision-guidelines",
+      "file": "source-sabarimala-master-plan-vision-guidelines.json",
+      "stream": [
+        "geography",
+        "architecture",
+        "contemporary"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-supreme-court-sabarimala-2018",
+      "file": "source-supreme-court-sabarimala-2018.json",
+      "stream": [
+        "legal",
+        "contemporary",
+        "history-of-interpretation"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-kerala-tourism-sabarimala-history",
+      "file": "source-kerala-tourism-sabarimala-history.json",
+      "stream": [
+        "institutional",
+        "traditional-narrative"
+      ],
+      "priority": "medium"
+    },
+    {
+      "id": "source-oxford-bibliography-sabarimala",
+      "file": "source-oxford-bibliography-sabarimala.json",
+      "stream": [
+        "academic",
+        "bibliography"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-radhika-sekar-pilgrimage-1992",
+      "file": "source-radhika-sekar-pilgrimage-1992.json",
+      "stream": [
+        "academic",
+        "pilgrimage",
+        "oral-tradition"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-nampoothiri-sanskrit-literature-kerala-1972",
+      "file": "source-nampoothiri-sanskrit-literature-kerala-1972.json",
+      "stream": [
+        "textual",
+        "bibliography"
+      ],
+      "priority": "critical"
+    }
+  ],
+  "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
+}
