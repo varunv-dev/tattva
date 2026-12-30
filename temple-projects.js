@@ -24,7 +24,7 @@
         const registry=await loadRegistry();
         const entry=(registry.projects||[]).find(item=>item.id===projectId);
         if(!entry)throw new Error('Temple project not found: '+projectId);
-        const manifest=await readJson(ROOT+entry.manifest);
+        const manifest=await readJson('./'+entry.manifest.replace(/^\\//,''));
         if(manifest.project?.id!==projectId)throw new Error('Temple project manifest ID mismatch');
         return {entry,manifest};
       })().catch(error=>{projectPromises.delete(projectId);throw error;});
