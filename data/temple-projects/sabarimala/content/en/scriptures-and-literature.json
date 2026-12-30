@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "scriptures-and-literature",
+  "type": "section",
+  "locale": "en",
+  "title": "Scriptures and Literature",
+  "summary": "Scriptural references, traditional texts, editions, translations and scholarship.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "Content for this section will be researched against sources and published after editorial review."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
