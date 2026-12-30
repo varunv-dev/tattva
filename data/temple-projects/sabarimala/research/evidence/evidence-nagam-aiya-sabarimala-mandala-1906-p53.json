@@ -1,0 +1,20 @@
+{
+  "id": "evidence-nagam-aiya-sabarimala-mandala-1906-p53",
+  "sourceId": "source-nagam-aiya-state-manual-1906",
+  "evidenceType": "documentary-statement",
+  "locator": {
+    "page": "Vol. II, printed p. 53",
+    "section": "Chapter VIII, Religion; Sasta or Aiyappan",
+    "urlFragment": "https://www.victoriainstitutions.com/books/read.php?book=tsm2#"
+  },
+  "extract": "The chief temples of Sasta are those at Achankovil, Kulattupuzha, Aryankavu and Sabarimala ... The most important of these is that at Sabarimala in the Chengannur Taluq. It attracts numerous pilgrims (over 10,000) early in the month of Makaram during the annual Mandala-puja which lasts for forty-one days. The temple is situated on the summit of a high and steep hill difficult of ascent.",
+  "summary": "The 1906 manual explicitly identifies Sabarimala as a major Sasta/Aiyappan temple and records a 41-day Mandala-puja and a large Makaram pilgrimage attendance. This documents the practice and scale as reported in 1906; it does not establish when the observance began.",
+  "supportsClaimIds": [],
+  "limitations": [
+    "The author’s figure of over 10,000 is a reported estimate; its counting method is not stated in the passage.",
+    "The passage documents the practice as described in 1906, not its origin date.",
+    "The page is from a modern transcription checked against scans; inspect the scan image before quoting in final published content.",
+    "The author's account of Parasurama temple foundations is a report of tradition, not independent historical evidence."
+  ],
+  "transcriptionStatus": "transcribed-checked"
+}
