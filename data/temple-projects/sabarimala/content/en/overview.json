@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sabarimala-home",
+  "type": "landing",
+  "locale": "en",
+  "title": "Sabarimala",
+  "summary": "A comprehensive temple knowledge project on the Sabarimala shrine of Sri Dharma Sastha.",
+  "blocks": [
+    {
+      "id": "project-scope",
+      "type": "paragraph",
+      "text": "This project is in research and editorial review. This page will remain unpublished until it has been reviewed."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
