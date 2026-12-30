@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "historical-research",
+  "type": "section",
+  "locale": "te",
+  "title": "చారిత్రక పరిశోధన",
+  "summary": "పత్రాధారాలు, ఆలయ చరిత్ర, పునర్నిర్మాణాలు మరియు మరింత పరిశీలన అవసరమైన అంశాలు.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
