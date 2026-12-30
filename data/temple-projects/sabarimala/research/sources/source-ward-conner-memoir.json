@@ -13,7 +13,7 @@
     "edition": "Volume I; survey conducted 1816–1820"
   },
   "locator": {
-    "page": "Reported as p. 100 in later court materials; original scan page and printed pagination not yet checked",
+    "page": "Vol. I, printed pp. 48 and 92 (OCR text checked; original page images still to be visually verified)",
     "chapter": null,
     "inscriptionNumber": null,
     "archiveReference": "Digital Library of India accession dli.ernet.212578"
@@ -22,5 +22,5 @@
   "accessedOn": "2026-12-30",
   "language": "en",
   "sourceStatus": "identified",
-  "notes": "Primary survey memoir printed in 1863; the survey work was conducted from 1816 to the end of 1820. A later Kerala High Court judgment quotes a passage about the Ayyappa shrine at Chowry Malay and cites Volume I, p. 100. Do not describe 1820 as the publication year. Inspect the original scan and verify exact wording, page numbering, and place-name before using the quotation as direct evidence."
+  "notes": "Primary survey memoir printed in 1863; the title page states that the survey was executed from July 1816 to the end of 1820. The digitised Volume I OCR contains two relevant passages: printed p. 48 describes a path ascending to Chowry-malay and says it was frequented by cattle during the festival there; printed p. 92 identifies an 'Iyappa' shrine at Chowry Malay, reports strong devotion and January festival attendance, and describes its remote setting. The memoir does not itself use the name 'Sabarimala' in these passages; identifying Chowry Malay with the present Sabarimala requires separate corroboration. OCR has been inspected, but the original page images and exact spellings still require visual verification. Do not conflate survey date (1816–1820) with publication date (1863)."
 }
