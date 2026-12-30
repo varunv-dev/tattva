@@ -1,0 +1,17 @@
+{
+  "id": "event-replace-with-stable-id",
+  "title": "",
+  "date": {
+    "start": null,
+    "end": null,
+    "precision": "unknown",
+    "calendar": null,
+    "display": "",
+    "isApproximate": true
+  },
+  "eventType": "",
+  "summary": "",
+  "claimIds": [],
+  "sourceIds": [],
+  "status": "draft"
+}
