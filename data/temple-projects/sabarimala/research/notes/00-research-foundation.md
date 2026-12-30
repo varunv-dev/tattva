@@ -98,3 +98,24 @@ The digitised Internet Archive full-text transcription for the 1863 Volume I has
 **Digital access:** https://archive.org/details/dli.ernet.212578 and https://archive.org/stream/dli.ernet.212578/212578-Geographical%20And%20Statistical%20Memoir%20Of%20The%20Survey%20Of%20The%20Travancore%20And%20Cochin%20States_djvu.txt
 
 **Secondary locator to compare, not substitute for the primary source:** Kerala High Court reproductions quote the “Chowry Malay (Sabarimala)” identification and cite the memoir as 1820/page 100. See https://www.apnilaw.com/judgments/high-court-of-kerala/2022/wp-c-15134-2021-of-saji-thomas-v-the-secretary-3f4c62b7-6748-4c12-bc44-4133bfca17df/ . The judgment is a later legal source quoting an earlier source; its parenthetical identification and locator are not primary-source wording.
+
+
+## Research log — V. Nagam Aiya, Travancore State Manual, Volume II (1906)
+
+A scan-checked digital transcription of the original 1906 Volume II has been located. Its publisher states that the text was transcribed from scans of the original printed pages and checked against them, while acknowledging that errors may remain. The Wellcome Collection independently catalogues the three-volume work as a 1906 publication.
+
+- **Printed p. 53, Chapter VIII, “Sasta or Aiyappan”:** identifies Sabarimala as the most important among the listed Sasta temples; records more than 10,000 pilgrims early in Makaram during an annual Mandala-puja lasting forty-one days; describes the temple as situated atop a high, steep hill.
+- **Printed p. 80, list of important temples:** records “Sabarimala — Aiyappan (Sasta)”.
+- **Printed pp. 416–417:** the manual also contains ethnographic material concerning Ullatans, Talpurakotta near Sabarimala, and Mannans worshipping Sasta of Sabarimala. These passages may help research the hill communities and local pilgrimage relationships, but must be read critically in their colonial-era ethnographic context and checked against the sources Aiya cites.
+- Aiya's statement that Parasurama established Sasta temples is explicitly presented as a traditional account associated with the Keralolpatti. It is evidence that this origin tradition was reported in 1906, not proof of the historical foundation date.
+
+**Current safe finding:** The 1906 manual independently and explicitly identifies Sabarimala as a Sasta/Aiyappan temple and documents a forty-one-day Mandala-puja with a substantial Makaram pilgrimage. It provides a strong dated record of the observance by 1906, but does not state when the practice originated.
+
+**Evidence records:**
+- `evidence-nagam-aiya-sabarimala-mandala-1906-p53`
+- `evidence-nagam-aiya-sabarimala-deity-list-1906-p80`
+
+**Digital access:** https://www.victoriainstitutions.com/books/read.php?book=tsm2
+**Independent catalogue:** https://wellcomecollection.org/works/nd55mycn
+
+**Next verification:** inspect the page images for printed pp. 53 and 80; locate and inspect the cited Travancore Census Report of 1901 and the underlying Keralolpatti tradition; then compare the manual's pilgrimage details with independent administrative or travel records.
