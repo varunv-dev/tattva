@@ -5,7 +5,12 @@
       "id": "sabarimala",
       "manifest": "data/temple-projects/sabarimala/manifest.json",
       "status": "draft",
-      "featured": false
+      "featured": false,
+      "collectionId": "major-temples",
+      "title": {
+        "te": "శబరిమల",
+        "en": "Sabarimala"
+      }
     }
   ]
 }
