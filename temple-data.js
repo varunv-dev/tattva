@@ -20,7 +20,7 @@ collections:[
 {id:'jyotirlingas',title:'Jyotirlingas',subtitle:'The twelve sacred Jyotirlinga shrines of Lord Shiva',templeIds:[]},
 {id:'shakti-peethas',title:'Shakti Peethas',subtitle:'The traditional eighteen celebrated Shakti Peethas',templeIds:[]},
 {id:'divya-desams',title:'Divya Desams',subtitle:'The 108 sacred Vishnu temples praised by the Azhwars',templeIds:[]},
-{id:'major-temples',title:'Major Temples Across India',subtitle:'A curated collection of prominent temples across India',templeIds:[]},
+{id:'major-temples',title:'Major Temples Across India',subtitle:'A curated collection of prominent temples across India',templeIds:[],projectIds:['sabarimala']},
 {id:'tirupati-temples',title:'Tirupati & Surrounding Sacred Temples',subtitle:'Sacred temples in and around Tirupati',templeIds:['tirumala-venkateswara','bhu-varaha-tirumala','govindaraja-tirupati','kalyana-venkateswara','prasanna-venkateswara','kapileswara','srikalahasti','varasiddhi-vinayaka']}
 ],
 temples:{
