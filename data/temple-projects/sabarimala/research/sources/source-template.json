@@ -1,0 +1,23 @@
+{
+  "id": "source-replace-with-stable-id",
+  "kind": "published-work",
+  "title": "",
+  "creator": [],
+  "publication": {
+    "publisher": null,
+    "place": null,
+    "year": null,
+    "edition": null
+  },
+  "locator": {
+    "page": null,
+    "chapter": null,
+    "inscriptionNumber": null,
+    "archiveReference": null
+  },
+  "url": null,
+  "accessedOn": null,
+  "language": "",
+  "sourceStatus": "identified",
+  "notes": ""
+}
