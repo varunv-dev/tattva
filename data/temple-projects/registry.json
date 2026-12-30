@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "sabarimala",
+      "manifest": "data/temple-projects/sabarimala/manifest.json",
+      "status": "draft",
+      "featured": false
+    }
+  ]
+}
