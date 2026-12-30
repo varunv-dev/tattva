@@ -1,0 +1,26 @@
+{
+  "id": "source-ward-conner-memoir",
+  "kind": "published-work",
+  "title": "Geographical and Statistical Memoir of the Survey of the Travancore and Cochin States",
+  "creator": [
+    "Benjamin Swain Ward",
+    "Peter Eyre Conner"
+  ],
+  "publication": {
+    "publisher": "Travancore Sircar Press",
+    "place": "Travancore / Madras (as catalogued)",
+    "year": 1863,
+    "edition": "Volume I; survey conducted 1816–1820"
+  },
+  "locator": {
+    "page": "Reported as p. 100 in later court materials; original scan page and printed pagination not yet checked",
+    "chapter": null,
+    "inscriptionNumber": null,
+    "archiveReference": "Digital Library of India accession dli.ernet.212578"
+  },
+  "url": "https://archive.org/download/dli.ernet.212578/212578-Geographical%20And%20Statistical%20Memoir%20Of%20The%20Survey%20Of%20The%20Travancore%20And%20Cochin%20States.pdf",
+  "accessedOn": "2026-12-30",
+  "language": "en",
+  "sourceStatus": "identified",
+  "notes": "Primary survey memoir printed in 1863; the survey work was conducted from 1816 to the end of 1820. A later Kerala High Court judgment quotes a passage about the Ayyappa shrine at Chowry Malay and cites Volume I, p. 100. Do not describe 1820 as the publication year. Inspect the original scan and verify exact wording, page numbering, and place-name before using the quotation as direct evidence."
+}
