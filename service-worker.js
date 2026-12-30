@@ -1,4 +1,4 @@
-const CACHE='tattva-shell-v242';
+const CACHE='tattva-shell-v243';
 const PANCHANGA_ENGINE_URL='https://cdn.jsdelivr.net/npm/panchang-ts@5.4.0/+esm';
 
 // These files are required for the app shell to start. If one is unavailable,
@@ -10,7 +10,8 @@ const CORE_FILES=[
   './data/scriptures/shared-passages.js?v=20261224-1',
   './data/scriptures/loader.js?v=20261224-1',
   './temple-data.js?v=20261225-4',
-  './app.js?v=20261229-7',
+  './temple-projects.js?v=20261230-1',
+  './app.js?v=20261230-1',
   './manifest.webmanifest'
 ];
 
@@ -19,6 +20,38 @@ const CORE_FILES=[
 const OPTIONAL_FILES=[
   './data/scriptures/index.json',
   './data/scriptures/library-reference.json',
+  './data/temple-projects/registry.json',
+  './data/temple-projects/sabarimala/manifest.json',
+  './data/temple-projects/sabarimala/content/te/overview.json',
+  './data/temple-projects/sabarimala/content/te/introduction.json',
+  './data/temple-projects/sabarimala/content/te/ayyappa-charitra.json',
+  './data/temple-projects/sabarimala/content/te/sthala-purana.json',
+  './data/temple-projects/sabarimala/content/te/historical-research.json',
+  './data/temple-projects/sabarimala/content/te/sacred-geography.json',
+  './data/temple-projects/sabarimala/content/te/temple-architecture.json',
+  './data/temple-projects/sabarimala/content/te/pathinettampadi.json',
+  './data/temple-projects/sabarimala/content/te/pilgrimage-and-vratham.json',
+  './data/temple-projects/sabarimala/content/te/festivals-and-observances.json',
+  './data/temple-projects/sabarimala/content/te/associated-deities.json',
+  './data/temple-projects/sabarimala/content/te/spiritual-philosophy.json',
+  './data/temple-projects/sabarimala/content/te/scriptures-and-literature.json',
+  './data/temple-projects/sabarimala/content/te/mantras-stotras-bhajans.json',
+  './data/temple-projects/sabarimala/content/te/evidence-and-research.json',
+  './data/temple-projects/sabarimala/content/en/overview.json',
+  './data/temple-projects/sabarimala/content/en/introduction.json',
+  './data/temple-projects/sabarimala/content/en/ayyappa-charitra.json',
+  './data/temple-projects/sabarimala/content/en/sthala-purana.json',
+  './data/temple-projects/sabarimala/content/en/historical-research.json',
+  './data/temple-projects/sabarimala/content/en/sacred-geography.json',
+  './data/temple-projects/sabarimala/content/en/temple-architecture.json',
+  './data/temple-projects/sabarimala/content/en/pathinettampadi.json',
+  './data/temple-projects/sabarimala/content/en/pilgrimage-and-vratham.json',
+  './data/temple-projects/sabarimala/content/en/festivals-and-observances.json',
+  './data/temple-projects/sabarimala/content/en/associated-deities.json',
+  './data/temple-projects/sabarimala/content/en/spiritual-philosophy.json',
+  './data/temple-projects/sabarimala/content/en/scriptures-and-literature.json',
+  './data/temple-projects/sabarimala/content/en/mantras-stotras-bhajans.json',
+  './data/temple-projects/sabarimala/content/en/evidence-and-research.json',
   './data/bhajans/ayyappa.js',
   './data/bhajans/shiva.js',
   './data/bhajans/ganesh.js',
@@ -126,7 +159,7 @@ self.addEventListener('fetch',event=>{
   if(url.origin!==self.location.origin)return;
 
   // Versioned devotional data is served cache-first after optional pre-cache or first successful access.
-  const isStaticContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/')||url.pathname.includes('/data/daily-mantras/')||url.pathname.includes('/data/scriptures/');
+  const isStaticContent=url.pathname.endsWith('/data/ayyappa-pooja-index.json')||url.pathname.includes('/data/pooja-sections/')||url.pathname.includes('/data/mantras/')||url.pathname.includes('/data/daily-mantras/')||url.pathname.includes('/data/scriptures/')||url.pathname.includes('/data/temple-projects/');
   if(isStaticContent){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
