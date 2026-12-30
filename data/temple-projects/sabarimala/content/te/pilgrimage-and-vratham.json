@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pilgrimage-and-vratham",
+  "type": "section",
+  "locale": "te",
+  "title": "యాత్ర మరియు వ్రతాచరణ",
+  "summary": "వ్రతాచరణ, ఇరుముడి, యాత్రా విధానాలు మరియు సంబంధిత ఆచారాలు.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
