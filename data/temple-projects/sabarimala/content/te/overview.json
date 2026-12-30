@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sabarimala-home",
+  "type": "landing",
+  "locale": "te",
+  "title": "శబరిమల",
+  "summary": "శబరిమల శ్రీ ధర్మశాస్తా క్షేత్రంపై సమగ్ర అధ్యయనం మరియు భక్తి విజ్ఞాన ప్రాజెక్ట్.",
+  "blocks": [
+    {
+      "id": "project-scope",
+      "type": "paragraph",
+      "text": "ఈ ప్రాజెక్ట్ పరిశోధన మరియు సంపాదకీయ సమీక్ష దశలో ఉంది. సమీక్ష పూర్తయ్యే వరకు ఈ పేజీ ప్రచురించబడదు."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
