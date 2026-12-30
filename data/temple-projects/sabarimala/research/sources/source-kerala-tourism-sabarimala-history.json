@@ -1,0 +1,25 @@
+{
+  "id": "source-kerala-tourism-sabarimala-history",
+  "kind": "official-institutional",
+  "title": "History of Sabarimala",
+  "creator": [
+    "Department of Tourism, Government of Kerala"
+  ],
+  "publication": {
+    "publisher": "Kerala Tourism",
+    "place": "Kerala, India",
+    "year": null,
+    "edition": null
+  },
+  "locator": {
+    "page": null,
+    "chapter": "History of Sabarimala",
+    "inscriptionNumber": null,
+    "archiveReference": null
+  },
+  "url": "https://www.keralatourism.org/sabarimala/history",
+  "accessedOn": "2026-12-30",
+  "language": "en",
+  "sourceStatus": "accessed",
+  "notes": "Official tourism overview combining traditional narrative and modern temple/pilgrimage history. Useful as an institutional presentation of the tradition and as a lead list. Individual historical claims require independent documentary verification; mythic narrative should be labelled as tradition."
+}
