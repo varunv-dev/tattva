@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pathinettampadi",
+  "type": "section",
+  "locale": "te",
+  "title": "పదునెనిమిది పవిత్ర మెట్లు",
+  "summary": "పదునెనిమిది పవిత్ర మెట్ల భౌతిక చరిత్ర మరియు సంప్రదాయ ఆధ్యాత్మిక భావనలు.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
