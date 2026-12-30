@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pathinettampadi",
+  "type": "section",
+  "locale": "en",
+  "title": "Pathinettampadi",
+  "summary": "The sacred eighteen steps, their physical history and traditional interpretations.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "Content for this section will be researched against sources and published after editorial review."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
