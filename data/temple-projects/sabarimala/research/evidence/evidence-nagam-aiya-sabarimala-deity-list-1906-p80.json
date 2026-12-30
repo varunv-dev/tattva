@@ -1,0 +1,18 @@
+{
+  "id": "evidence-nagam-aiya-sabarimala-deity-list-1906-p80",
+  "sourceId": "source-nagam-aiya-state-manual-1906",
+  "evidenceType": "documentary-statement",
+  "locator": {
+    "page": "Vol. II, printed p. 80",
+    "section": "List of important temples; place and deity",
+    "urlFragment": "https://www.victoriainstitutions.com/books/read.php?book=tsm2#"
+  },
+  "extract": "42. Sabarimala — Aiyappan (Sasta)",
+  "summary": "The manual's list of important temples explicitly names Sabarimala and records its deity as Aiyappan (Sasta). This is a concise contemporary administrative/bibliographic classification in the 1906 publication.",
+  "supportsClaimIds": [],
+  "limitations": [
+    "This is the terminology and classification used by the manual in 1906; do not impose later theological explanations on the parenthetical wording without separate sources.",
+    "The page is from a modern transcription checked against scans; inspect the scan image before quoting in final published content."
+  ],
+  "transcriptionStatus": "transcribed-checked"
+}
