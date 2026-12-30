@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sthala-purana",
+  "type": "section",
+  "locale": "te",
+  "title": "స్థల పురాణం",
+  "summary": "శబరిమల క్షేత్రానికి సంబంధించిన పవిత్ర ఆవిర్భావ గాథలు మరియు స్థానిక సంప్రదాయాలు.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
