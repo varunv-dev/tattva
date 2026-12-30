@@ -11,4 +11,4 @@ This directory contains internal research records. It is separate from published
 - `notes/` — working research notes; notes are not evidence.
 - `open-questions/` — unresolved questions and planned research steps.
 
-Use `docs/TATTVA-Temple-Content-Schema.md`. Do not promote research leads to verified claims without checking the underlying source and exact locator. Keep sacred tradition, historical evidence and philosophical interpretation distinct.
+Use `docs/TATTVA-Temple-Content-Schema.md`. The initial source register is in `sources/index.json`; individual records are stored beside it. The first research agenda is `notes/00-research-foundation.md`. Do not promote research leads to verified claims without checking the underlying source and exact locator. Keep sacred tradition, historical evidence and philosophical interpretation distinct.
