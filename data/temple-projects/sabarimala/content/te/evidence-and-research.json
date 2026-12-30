@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "evidence-and-research",
+  "type": "section",
+  "locale": "te",
+  "title": "ఆధారాలు మరియు పరిశోధన",
+  "summary": "మూలాలు, వాదనలు, ఆధారాలు, భిన్న కథనాలు మరియు ఇంకా పరిశీలించాల్సిన ప్రశ్నల పరిశోధనా సూచిక.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
