@@ -1,0 +1,25 @@
+{
+  "id": "source-oxford-bibliography-sabarimala",
+  "kind": "academic-study",
+  "title": "Śabarimala Pilgrimage",
+  "creator": [
+    "Liz Wilson"
+  ],
+  "publication": {
+    "publisher": "Oxford Bibliographies in Hinduism, Oxford University Press",
+    "place": null,
+    "year": 2022,
+    "edition": "Published 21 February 2022"
+  },
+  "locator": {
+    "page": null,
+    "chapter": "Reference article; Introduction and bibliography",
+    "inscriptionNumber": null,
+    "archiveReference": "DOI: 10.1093/obo/9780195399318-0247"
+  },
+  "url": "https://doi.org/10.1093/obo/9780195399318-0247",
+  "accessedOn": "2026-12-30",
+  "language": "en",
+  "sourceStatus": "identified",
+  "notes": "Scholarly bibliographic overview by a professor of Comparative Religion. The accessible abstract highlights the pilgrimage's textual, oral, regional and social dimensions. Full text is access-restricted; consult the complete article and bibliography before relying on detailed interpretations."
+}
