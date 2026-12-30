@@ -1,0 +1,16 @@
+{
+  "id": "evidence-replace-with-stable-id",
+  "sourceId": "",
+  "evidenceType": "documentary-statement",
+  "locator": {
+    "page": null,
+    "section": null,
+    "urlFragment": null,
+    "archiveReference": null
+  },
+  "extract": "",
+  "summary": "",
+  "supportsClaimIds": [],
+  "limitations": [],
+  "transcriptionStatus": "not-verified"
+}
