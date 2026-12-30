@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sthala-purana",
+  "type": "section",
+  "locale": "en",
+  "title": "Sthala Purana",
+  "summary": "Sacred-origin traditions and local narratives associated with Sabarimala.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "Content for this section will be researched against sources and published after editorial review."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
