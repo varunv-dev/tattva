@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "sabarimala",
+    "pageId": "sabarimala-home",
+    "locales": [
+      "te",
+      "en"
+    ],
+    "defaultLocale": "te"
+  },
+  "navigation": [
+    {
+      "id": "introduction",
+      "pageId": "introduction",
+      "parentId": "sabarimala-home",
+      "order": 1,
+      "children": []
+    },
+    {
+      "id": "ayyappa-charitra",
+      "pageId": "ayyappa-charitra",
+      "parentId": "sabarimala-home",
+      "order": 2,
+      "children": []
+    },
+    {
+      "id": "sthala-purana",
+      "pageId": "sthala-purana",
+      "parentId": "sabarimala-home",
+      "order": 3,
+      "children": []
+    },
+    {
+      "id": "historical-research",
+      "pageId": "historical-research",
+      "parentId": "sabarimala-home",
+      "order": 4,
+      "children": []
+    },
+    {
+      "id": "sacred-geography",
+      "pageId": "sacred-geography",
+      "parentId": "sabarimala-home",
+      "order": 5,
+      "children": []
+    },
+    {
+      "id": "temple-architecture",
+      "pageId": "temple-architecture",
+      "parentId": "sabarimala-home",
+      "order": 6,
+      "children": []
+    },
+    {
+      "id": "pathinettampadi",
+      "pageId": "pathinettampadi",
+      "parentId": "sabarimala-home",
+      "order": 7,
+      "children": []
+    },
+    {
+      "id": "pilgrimage-and-vratham",
+      "pageId": "pilgrimage-and-vratham",
+      "parentId": "sabarimala-home",
+      "order": 8,
+      "children": []
+    },
+    {
+      "id": "festivals-and-observances",
+      "pageId": "festivals-and-observances",
+      "parentId": "sabarimala-home",
+      "order": 9,
+      "children": []
+    },
+    {
+      "id": "associated-deities",
+      "pageId": "associated-deities",
+      "parentId": "sabarimala-home",
+      "order": 10,
+      "children": []
+    },
+    {
+      "id": "spiritual-philosophy",
+      "pageId": "spiritual-philosophy",
+      "parentId": "sabarimala-home",
+      "order": 11,
+      "children": []
+    },
+    {
+      "id": "scriptures-and-literature",
+      "pageId": "scriptures-and-literature",
+      "parentId": "sabarimala-home",
+      "order": 12,
+      "children": []
+    },
+    {
+      "id": "mantras-stotras-bhajans",
+      "pageId": "mantras-stotras-bhajans",
+      "parentId": "sabarimala-home",
+      "order": 13,
+      "children": []
+    },
+    {
+      "id": "evidence-and-research",
+      "pageId": "evidence-and-research",
+      "parentId": "sabarimala-home",
+      "order": 14,
+      "children": []
+    }
+  ],
+  "pages": {
+    "sabarimala-home": {
+      "type": "landing",
+      "files": {
+        "te": "content/te/overview.json",
+        "en": "content/en/overview.json"
+      }
+    },
+    "introduction": {
+      "type": "section",
+      "files": {
+        "te": "content/te/introduction.json",
+        "en": "content/en/introduction.json"
+      }
+    },
+    "ayyappa-charitra": {
+      "type": "section",
+      "files": {
+        "te": "content/te/ayyappa-charitra.json",
+        "en": "content/en/ayyappa-charitra.json"
+      }
+    },
+    "sthala-purana": {
+      "type": "section",
+      "files": {
+        "te": "content/te/sthala-purana.json",
+        "en": "content/en/sthala-purana.json"
+      }
+    },
+    "historical-research": {
+      "type": "section",
+      "files": {
+        "te": "content/te/historical-research.json",
+        "en": "content/en/historical-research.json"
+      }
+    },
+    "sacred-geography": {
+      "type": "section",
+      "files": {
+        "te": "content/te/sacred-geography.json",
+        "en": "content/en/sacred-geography.json"
+      }
+    },
+    "temple-architecture": {
+      "type": "section",
+      "files": {
+        "te": "content/te/temple-architecture.json",
+        "en": "content/en/temple-architecture.json"
+      }
+    },
+    "pathinettampadi": {
+      "type": "section",
+      "files": {
+        "te": "content/te/pathinettampadi.json",
+        "en": "content/en/pathinettampadi.json"
+      }
+    },
+    "pilgrimage-and-vratham": {
+      "type": "section",
+      "files": {
+        "te": "content/te/pilgrimage-and-vratham.json",
+        "en": "content/en/pilgrimage-and-vratham.json"
+      }
+    },
+    "festivals-and-observances": {
+      "type": "section",
+      "files": {
+        "te": "content/te/festivals-and-observances.json",
+        "en": "content/en/festivals-and-observances.json"
+      }
+    },
+    "associated-deities": {
+      "type": "section",
+      "files": {
+        "te": "content/te/associated-deities.json",
+        "en": "content/en/associated-deities.json"
+      }
+    },
+    "spiritual-philosophy": {
+      "type": "section",
+      "files": {
+        "te": "content/te/spiritual-philosophy.json",
+        "en": "content/en/spiritual-philosophy.json"
+      }
+    },
+    "scriptures-and-literature": {
+      "type": "section",
+      "files": {
+        "te": "content/te/scriptures-and-literature.json",
+        "en": "content/en/scriptures-and-literature.json"
+      }
+    },
+    "mantras-stotras-bhajans": {
+      "type": "section",
+      "files": {
+        "te": "content/te/mantras-stotras-bhajans.json",
+        "en": "content/en/mantras-stotras-bhajans.json"
+      }
+    },
+    "evidence-and-research": {
+      "type": "section",
+      "files": {
+        "te": "content/te/evidence-and-research.json",
+        "en": "content/en/evidence-and-research.json"
+      }
+    }
+  }
+}
