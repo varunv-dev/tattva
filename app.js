@@ -748,7 +748,7 @@ function renderTempleCollection(id){
  if(Array.isArray(raw.projectIds)&&raw.projectIds.length){
   main.innerHTML='<section class="inner-page library-page temple-page"><button class="back-link" type="button" data-go-back><span>←</span> '+(te?'వెనక్కి':'Back')+'</button><header class="page-intro">'+templePageHeading(te?'ప్రఖ్యాత దేవాలయాలు':'PRAKHYATA DEVALAYAALU',c.title,c.subtitle,(te?'ఈ సంపుటి గురించి':'About '+c.title),info)+'</header><p class="page-note">'+(te?'విభాగాలు లోడ్ అవుతున్నాయి…':'Loading collections…')+'</p></section>';
   window.TattvaTempleProjects.loadRegistry().then(registry=>{
-   const projectRows=(registry.projects||[]).filter(project=>project.collectionId===id).map(project=>{
+   const projectRows=(registry.projects||[]).filter(project=>project.collectionId===id&&project.status==='published').map(project=>{
     const title=project.title?.[te?'te':'en']||project.id;
     const status=te?'పరిశోధన కొనసాగుతోంది':'Research in progress';
     return '<button class="library-category-card temple-collection-card" type="button" data-temple-project-open="'+templeText(project.id)+'"><span class="library-category-symbol">🛕</span><span class="library-category-copy"><strong>'+templeText(title)+'</strong><small>'+status+'</small><em>'+(te?'ప్రాజెక్ట్‌ను అన్వేషించండి':'Explore temple project')+'</em></span><span class="entry-arrow">›</span></button>';
