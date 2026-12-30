@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ayyappa-charitra",
+  "type": "section",
+  "locale": "en",
+  "title": "Story of Lord Ayyappa",
+  "summary": "Traditional accounts of Lord Ayyappa, Manikanta and the establishment of the Sabarimala abode.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "Content for this section will be researched against sources and published after editorial review."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
