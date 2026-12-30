@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "spiritual-philosophy",
+  "type": "section",
+  "locale": "te",
+  "title": "ఆధ్యాత్మిక తత్త్వం",
+  "summary": "అయ్యప్ప ఆరాధనకు సంబంధించిన తాత్త్విక భావనలు, ప్రతీకలు మరియు ఆధ్యాత్మిక బోధనలు.",
+  "blocks": [
+    {
+      "id": "section-introduction",
+      "type": "paragraph",
+      "text": "ఈ విభాగంలోని విషయాలు ఆధారాలతో పరిశోధించి, సంపాదకీయ సమీక్ష అనంతరం ప్రచురించబడతాయి."
+    }
+  ],
+  "editorial": {
+    "status": "draft",
+    "reviewedBy": [],
+    "lastReviewed": null
+  }
+}
