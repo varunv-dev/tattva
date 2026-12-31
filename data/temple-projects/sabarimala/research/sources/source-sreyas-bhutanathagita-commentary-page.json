@@ -1,0 +1,25 @@
+{
+  "id": "source-sreyas-bhutanathagita-commentary-page",
+  "kind": "digital-resource",
+  "title": "Śrī Bhūtanāthagīta PDF — commentary attributed to Kurumullūr Nārāyaṇa Piḷḷai",
+  "creator": [
+    "Kurumullūr Nārāyaṇa Piḷḷai (commentator, as identified by hosting page)"
+  ],
+  "publication": {
+    "publisher": null,
+    "place": null,
+    "year": null,
+    "edition": null
+  },
+  "locator": {
+    "page": null,
+    "chapter": "Eight yoga chapters are listed by the hosting page",
+    "inscriptionNumber": null,
+    "archiveReference": null
+  },
+  "url": "https://sreyas.in/8588",
+  "accessedOn": "2026-12-31",
+  "language": "Sanskrit text with Malayalam commentary (reported; PDF not yet inspected)",
+  "sourceStatus": "identified",
+  "notes": "Hosting page describes this as a commentary on the Bhūtanāthagīta contained in Bhūtanāthopākhyānam and lists eight chapters: Brahmalakṣaṇa-yoga, Brahmajñāna-yoga, Guṇatraya-yoga, Tattvavijñāna-yoga, Karmavibhāga-yoga, Bhaktivibhāga-yoga, Karmākarmayoga and Varṇavibhāga-yoga. Download URL is https://ebooks.sreyas.in/sree-bhoothanatha-geetha-vyakhyanam.pdf; web reader could not retrieve it during this research session. Do not treat text or edition details as inspected."
+}
