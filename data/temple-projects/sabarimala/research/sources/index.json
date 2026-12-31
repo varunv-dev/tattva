@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "sabarimala",
   "description": "Initial source register for the Sabarimala research foundation. Records identify research material; they do not by themselves validate historical claims.",
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "sources": [
     {
       "id": "source-ward-conner-memoir",
@@ -89,6 +89,16 @@
         "bibliography"
       ],
       "priority": "critical"
+    },
+    {
+      "id": "source-ward-conner-memoir-1994-vol1",
+      "file": "source-ward-conner-memoir-1994-vol1.json",
+      "stream": [
+        "historical",
+        "documentary",
+        "edition-history"
+      ],
+      "priority": "high"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
