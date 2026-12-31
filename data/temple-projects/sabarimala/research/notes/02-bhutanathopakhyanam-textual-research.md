@@ -234,3 +234,52 @@ This provides another lead to the 1947 witness and the Trust's documentation pro
 The research has now moved beyond general secondary citations to two specific physical holdings at SNTSPT: the exact K S S C Volume IV cited by Nampoothiri, and a 57-page *Śrī Bhūtanāthagīta* attributed to Kurumullūr Nārāyaṇa Piḷḷai. A separate modern Sanskrit edition attributed to the work of V. Aravind Subramanyam offers a possible route to an accessible Sanskrit text and claims manuscript recovery, but its provenance remains to be verified.
 
 No actual manuscript shelfmark, manuscript colophon, or inspected Sanskrit witness has yet been established. The composition date and the work's relationship to the received *Brahmāṇḍa Purāṇa* remain open.
+
+
+## 17. Institutional catalogue confirms a modern trilingual Bhūtanātha Gītā edition
+
+The current book catalogue of Shri Maha Sasthru Seva Sangam lists **Sri Bhutanatha Gita** and describes it as a trilingual Sanskrit–Tamil–English text presenting Bhūthanātha's discourse to King Rājashekara of Pandalam.
+
+Catalogue: https://mahasasthru.com/sacred-books
+
+The same institution's contact page currently publishes:
+- Email: mahasasthru@gmail.com
+- Phone: +91-94870-19489; +91-88869-29289
+- Address: Flat No. 4, Ground Floor, Old No. 27, New No. 12, Arihant Flats, Vivekanandapuram 1st Street, West Mambalam, Chennai – 600033.
+
+Contact page: https://mahasasthru.com/contact-us
+
+This is a stronger bibliographic/access lead than the 2018 reader's report alone: the organization itself currently lists the title and language combination. However, the page gives no ISBN, publication year, edition statement, Sanskrit manuscript shelfmarks, or editorial method. The institutional listing does not establish that the edition is critical or that the underlying text is identical in every respect to the Bhūtanāthagīta mentioned by Nampoothiri.
+
+The 2018 reader's report says the edition has eight chapters and 132 verses, and that V. Aravind Subramanyam located old manuscripts. These remain reader-reported details until checked against the book and its preface.
+
+## 18. A separate Kannada *Bhūtanātha Upākhyāna* listing — keep distinct from the Gītā
+
+A commercial catalogue lists a Kannada book titled *Śrī Bhūtanātha Upākhyāna*, attributed to V. Aravind Subramanyam. Its description calls it “The Enchanting Story of Sabarimala Shastha with the Original Verses from the Purana Published for the First Time in History.”
+
+Retail catalogue: https://www.exoticindiaart.com/book/hindu/hindugod/
+
+This listing is useful for identifying a separate modern publication, but its promotional wording is not evidence that the verses belong to a received Purāṇa. It must not be conflated with the trilingual *Śrī Bhūtanātha Gītā*, the Sanskrit *Bhūtanāthopākhyānam* described by Nampoothiri, or the Malayalam Kilippāṭṭu. We need the physical book's title page, copyright page, preface, contents and actual Sanskrit source citations to determine its textual identity and editorial claims.
+
+### Updated research action
+
+Contact Shri Maha Sasthru Seva Sangam to request:
+1. Full bibliographic details and a copy/sample of *Śrī Bhūtanātha Gītā* (Sanskrit–Tamil–English).
+2. The edition's preface and any manuscript source descriptions, shelfmarks, dates, scripts and colophons.
+3. Clarification whether the separately listed Kannada *Śrī Bhūtanātha Upākhyāna* is a translation, an edition of the larger Sanskrit work, or a distinct modern composition/compilation.
+4. Whether the editor has collated the Gītā against the larger *Bhūtanāthopākhyānam*, and whether variants or omissions are documented.
+
+No request has been sent. These are research leads for a future enquiry, not a claim that the institution has supplied or authenticated a manuscript.
+
+## 19. Revised textual map and current conclusion
+
+The evidence now points to at least four potentially related but distinct objects:
+
+1. **Sanskrit Bhūtanāthopākhyānam** — the Purāṇa-style Sabarimala work mentioned by Nampoothiri; author, date, manuscript witnesses and Purāṇic affiliation remain unresolved.
+2. **Bhūtanāthagīta within that work** — the portion Nampoothiri says is present in the larger work; a Malayalam commentary is attributed to Kurumullūr Nārāyaṇa Piḷḷai.
+3. **Modern trilingual Śrī Bhūtanātha Gītā** — listed by Shri Maha Sasthru Seva Sangam as Sanskrit–Tamil–English; the 2018 reader reports eight chapters and 132 verses and credits V. Aravind Subramanyam with locating manuscripts. Edition details and manuscript provenance remain to be checked.
+4. **Modern Kannada Śrī Bhūtanātha Upākhyāna** — separately listed by a bookseller under V. Aravind Subramanyam, with a claim about original Purāṇic verses. Its relationship to object 1 and object 3 is unknown.
+
+The Malayalam Kilippāṭṭu remains a fifth distinct witness/adaptation requiring primary-copy comparison.
+
+The next high-value step is now a direct bibliographic enquiry to Shri Maha Sasthru Seva Sangam, alongside the planned SNTSPT consultation of HLM-10 and SBM-121. Until those copies and their paratexts are inspected, no modern edition should be treated as a critical text or as proof of the Sanskrit work's antiquity or Purāṇic provenance.
