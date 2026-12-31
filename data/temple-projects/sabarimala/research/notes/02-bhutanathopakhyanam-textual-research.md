@@ -141,3 +141,36 @@ This means catalogue silence must be treated cautiously. The next manuscript sea
 The bibliographic trail is now stronger: Nampoothiri's entry points to K S S C IV 269; a library catalogue identifies a specific 639-page Volume IV; and a separate digital page points to a commentary on the Bhūtanāthagīta attributed to Kurumullūr Nārāyaṇa Piḷḷai. A 1995 Malayalam discussion independently records the dispute over the work's alleged extraction from the *Brahmāṇḍa Purāṇa*.
 
 These findings do **not** yet identify a Sanskrit manuscript witness or establish the textual affiliation. The standalone-work description remains the cautious working label, not a final stemmatic or manuscript-based conclusion. The immediate next tasks are to inspect K S S C IV p.269, retrieve and examine the Bhūtanāthagīta commentary PDF, and obtain direct catalogue/manuscript information from the relevant Kerala collections.
+
+
+## 10. Additional institutional catalogue route and independent secondary citation (31 December 2026)
+
+### 10.1 University of Calicut catalogue holding
+
+The University of Calicut library catalogue independently lists *Keraliya Samskrita Sahitya Charitram* by Vadakkumkur Raja Raja Varma. Its record 370364 identifies a six-volume set and shows Volume IV as available at the C.H. Mohammed Koya Library Processing Center, with call-number family 891.209 RAJ/K.1–K.3. The catalogue lists a 1997 Kalady publication associated with Sree Sankaracharya Samskritha Sarvakalasala.
+
+Catalogue: https://find.uoc.ac.in/Record/370364
+
+This is a second institutional access route, in addition to SNTSPT's HLM-10 record for Volume IV (639 pages, rack 24A). The 1997 catalogue edition and the Mangalodayam edition should not be assumed textually identical without comparing title pages and pagination. The specific page 269 remains uninspected.
+
+### 10.2 Rémy Delage (2001): independent citation chain, not primary dating evidence
+
+Rémy Delage's French-language research paper *À la rencontre des lieux : une vision géographique de l'expérience de recherche* (doctoral research, March 2001) states in note 6 that the only Sanskrit text concerning Ayyappa's history is the nineteenth-century Bhūtanāthopākhyānam. The note explicitly directs readers to K. R. Vaidyanathan (1978), Radhika Sekar (1992), and Srikanth & Manoj (1998).
+
+PDF: https://ajei.hypotheses.org/files/2013/01/AJC01-delage.pdf
+
+This provides a further academic citation chain for the commonly repeated nineteenth-century classification. It is not independent manuscript dating: Delage's note relies on those earlier works. We must inspect the cited works, especially their exact wording, page locators and evidence, before treating the date as established.
+
+### 10.3 What is now known about access to K S S C IV
+
+Two library catalogues now identify holdings of the cited six-volume Malayalam literary history:
+- SNTSPT Library: HLM-10, Volume IV, 639 pages, rack 24A.
+- University of Calicut: record 370364, Volume IV listed as available at C.H. Mohammed Koya Library Processing Center.
+
+The next practical step is to request a scan or consultation of p.269 from either library, including the page immediately before and after it and the volume's title/copyright pages. Context is needed to identify whether Vadakkumkur gives a manuscript reference, a named scholar's opinion, or an inference from literary style.
+
+## 11. Current assessment after the additional search
+
+The nineteenth-century dating is now attested in several secondary references, including Sekar (as cited by later authors), Delage (2001), and Nampoothiri (1972's bibliographic estimate). These are not yet three independent primary proofs: Delage explicitly cites Sekar and Vaidyanathan, while Nampoothiri points back to Vadakkumkur's K S S C IV p.269. The actual reasoning chain therefore still converges on sources we have not inspected directly.
+
+No manuscript witness, colophon, dated copy, or critical edition has been located in this search. The work's exact date and Purāṇic affiliation remain unverified.
