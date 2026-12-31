@@ -17,15 +17,15 @@ The digitised copy identified as Digital Library of India accession `dli.ernet.2
 
 ### Passage and locator
 
-The OCR transcription of the 1863 scan identifies:
+The OCR transcription of the 1863 Volume II scan identifies:
 - Printed p. 48: a path ascending the hills south of Goodooloor to Chowry-malay, with a reference to cattle using it during the festival at that place.
 - Printed p. 92: an Iyappa shrine at Chowry Malay, particular devotion, January festival attendance and vows/offerings.
 
-The text located in the 1863 scan does not itself add “(Sabarimala)” after Chowry Malay. Later court material supplies that identification. It must therefore be treated as a later geographical identification, not a direct quotation from the 1863 source.
+The text located in the 1863 Volume II scan does not itself add “(Sabarimala)” after Chowry Malay. Later court material supplies that identification. It must therefore be treated as a later geographical identification, not a direct quotation from the 1863 source.
 
 ### Locator discrepancy to resolve
 
-- The accessible 1863 Volume I transcription locates the Iyappa passage at printed p. 92.
+- The accessible 1863 Volume II transcription locates the Iyappa passage at printed p. 92.
 - A 2022 Kerala High Court judgment quotes the passage as “Chowry Malay (Sabarimala)” and describes its source as “Volume I, 1820 A.D., page 100”: https://www.apnilaw.com/judgments/high-court-of-kerala/2022/wp-c-15134-2021-of-saji-thomas-v-the-secretary-3f4c62b7-6748-4c12-bc44-4133bfca17df/
 - The Supreme Court's 2018 judgment cites the Ward and Conner work at p. 137 of the 1994 Government of Kerala first reprint for a different passage: https://www.scobserver.in/wp-content/uploads/2021/10/18956_2006_Judgement_28-Sep-2018.pdf#page=350
 - The British Library catalogue describes a related Volume IV as published in 1893 and notes that Volume I was published in 1863 and Volume II in 1901, but not as part of that series: https://searcharchives.bl.uk/catalog/040-000134900
@@ -63,8 +63,13 @@ The exact relevant transcription is visible at:
 
 ## 3. Next verification actions
 
-1. Obtain the 1994 Ward and Conner reprint and compare its printed p. 137 with the 1863 scan.
+1. Obtain the 1994 Ward and Conner reprint and compare its printed p. 137 with the 1863 Volume II scan.
 2. Locate the original scan images corresponding to Ward and Conner printed pp. 48 and 92; visually check spelling and punctuation before quoting.
 3. Locate the original scan images corresponding to Nagam Aiya Volume II printed pp. 53 and 80; the online transcription has been checked against scans by its publisher, but the page images should still be retained as the audit trail.
 4. Trace the 1906 manual's references to the Keralolpatti and the Travancore Census Report of 1901 before creating claims about origin traditions or pilgrimage numbers.
 5. Keep all claims uncreated or at `unverified` until the evidence records and exact locators are reviewed against the original page images and edition history.
+
+
+## Erratum — volume identification
+
+The 1863 scan accession dli.ernet.212578 is **Volume II**, not Volume I. The KCHR catalogue lists Volume I as first edition 1901 and Volume II as first edition 1863. This correction applies to all page 48 and page 92 references above. Bibliographic source: https://klilf.niyamasabha.org/edition1/publishers-pdf/Catalogue%20of%20KCHR%20Publications%20.pdf.
