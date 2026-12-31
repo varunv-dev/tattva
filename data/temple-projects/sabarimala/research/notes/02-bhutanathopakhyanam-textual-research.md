@@ -283,3 +283,104 @@ The evidence now points to at least four potentially related but distinct object
 The Malayalam Kilippāṭṭu remains a fifth distinct witness/adaptation requiring primary-copy comparison.
 
 The next high-value step is now a direct bibliographic enquiry to Shri Maha Sasthru Seva Sangam, alongside the planned SNTSPT consultation of HLM-10 and SBM-121. Until those copies and their paratexts are inspected, no modern edition should be treated as a critical text or as proof of the Sanskrit work's antiquity or Purāṇic provenance.
+
+
+## 20. A 2022 printed Sanskrit edition of the larger Upākhyānam identified
+
+A specific printed edition of the **larger Sanskrit *Śrī Bhūtanātha Upākhyānam*** is now identifiable in a detailed bookseller catalogue:
+
+- Author: V. Aravind Subramanyam
+- Publisher: Sri Veda Publications, Coimbatore
+- Edition: 2022
+- Format: paperback
+- Extent: 232 pages
+- Language: Sanskrit text with English transliteration, translation and explanation
+- Catalogue identifier: HCD651
+
+Bookseller record: https://www.exoticindiaart.com/book/details/sri-bhutanatha-upakhyana-enchanting-story-of-sabarimala-shastha-with-original-verses-from-purana-published-for-first-time-in-history-hcd651/
+
+The publisher is also listed as having separate Telugu and Kannada editions of the same title family. Exotic India's publisher catalogue identifies the Sanskrit-English, Telugu and Kannada editions under Sri Veda Publications and V. Aravind Subramanyam. The Telugu Giri Trading Agency listing independently gives 240 pages and identifies Sri Veda Publications as publisher.
+
+Publisher catalogue: https://www.exoticindiaart.com/publisher/sri-veda-publications-coimbatore/  
+Telugu edition retailer record: https://giri.in/products/sri-bhoothanaatha-upakhyaanam-telugu-by-v-aravind-subramanyam
+
+### 20.1 What the author's reproduced foreword says
+
+The bookseller reproduces a foreword attributed to the author. It says:
+- his search began in 1997 and the printed book was ready after a 25-year effort;
+- he regards the episode as originally belonging to Kerala Māhātmya, which he places within the *Brahmāṇḍa Purāṇa*;
+- he says the available *Brahmāṇḍa Purāṇa* texts are incomplete and omit many portions;
+- he reports searching in Thanjavur, Salem, Tirunelveli, Alappuzha (including palm-leaf manuscripts), Thiruvananthapuram (handwritten notebooks), Palakkad, Poonjar and Pandalam, and also refers to a search in Varanasi;
+- he says the work was needed in litigation concerning Sabarimala ritual practices and that material from it was presented in court.
+
+These statements are important because they disclose the editor/author's own account of the recovery project and his theory of textual affiliation. They are **not yet independently verified manuscript facts**. The accessible bookseller record gives no manuscript shelfmarks, dates, scripts, folio counts, colophons, ownership histories, photographs, stemma, or account of how readings from multiple witnesses were reconciled. The foreword's claims must therefore be recorded as the editor's testimony, not as an independently established manuscript history.
+
+The same foreword makes interpretive claims about the historical status of Vavar-related observances and other pilgrimage practices. These are the author's conclusions and must not be presented as settled history without separate evidence from dated records, independent textual witnesses and historical scholarship.
+
+### 20.2 The Brahmāṇḍa Purāṇa question is now more precisely framed
+
+The 2022 editor asserts that the text belongs to Kerala Māhātmya within the *Brahmāṇḍa Purāṇa*, while explaining its absence from copies he consulted by saying those copies were incomplete. This is a substantive hypothesis, but it is not sufficient proof of Purāṇic affiliation.
+
+To verify it, the edition must be examined for:
+1. its own opening and closing colophons and any explicit *Brahmāṇḍa Purāṇa* / Kerala Māhātmya attribution;
+2. the editor's description of each manuscript witness, with repository, shelfmark, script, material, folio count and provenance;
+3. any dated colophons, scribal notes or ownership records;
+4. the textual boundaries and chapter sequence in each witness;
+5. parallel passages in independently catalogued Kerala Māhātmya and *Brahmāṇḍa Purāṇa* manuscripts;
+6. variant readings and editorial decisions where witnesses disagree.
+
+A title-page or colophon attribution is evidence of how a witness identifies itself, but still does not by itself establish that it belongs to the received text of the *Brahmāṇḍa Purāṇa*. That requires comparison with independent witnesses and the broader recension history.
+
+## 21. The Gītā edition is separately available through the publisher's own storefront
+
+A direct product page on the Sri Veda Books storefront lists *Sri Bhutanatha Gita* at ₹260 and describes it as the complete text of Bhagawan Manikanta's upadeśa to his father Rājashekara Pāṇḍya, from *Bhūtanātha Upākhyānam*, in Sanskrit, English and Tamil.
+
+Publisher storefront: https://srivedabooks.myinstamojo.com/product/sri-bhutanatha-gita
+
+Giri Trading Agency independently lists the same title and author and supplies the following bibliographic fields:
+- Publisher: Shri Maha Shasthru Seva Sangam
+- Extent: 198 pages
+- Binding: softbound
+- SKU: 921722
+
+Retailer record: https://giri.in/products/shri-bhutanatha-geetha-trilingual-sanskrit-tamil-english-by-v-aravind-subramanyam-hindu-puran-book
+
+The Giri page contains generic promotional text about Krishna and the Bhagavata tradition that does not match the title. Treat that portion as catalogue contamination; use only the title/author/publisher/extent/binding fields pending inspection of the physical copy.
+
+This Gītā edition is distinct from the 2022 232-page Sanskrit-English edition of the larger *Bhūtanāthopākhyānam*. The 2018 reader's report of 132 verses in eight chapters remains unverified until the actual Gītā is inspected.
+
+## 22. Catalogue ambiguity to avoid
+
+The Shri Maha Sasthru Seva Sangam website's general books page lists *Sri Bhutanatha Upakhyanam*, but the description immediately associated with that entry speaks of Goddess Lalitha Tripurasundari. That is inconsistent with the Sabarimala *Bhūtanāthopākhyānam* under study and may be a page-layout, image-caption or catalogue metadata mismatch. Do not cite that specific entry as proof of a Sabarimala Upākhyānam edition.
+
+The same page separately lists *Sri Bhutanatha Gita* as a Sanskrit–Tamil–English discourse to King Rājashekara, and the direct product storefront confirms that title. The Gītā listing is therefore the useful part of that catalogue trail; the Upākhyānam entry requires clarification from the publisher.
+
+Catalogue: https://mahasasthru.com/sacred-books
+
+## 23. Revised textual-object map
+
+The working map now distinguishes:
+
+1. **Sanskrit Bhūtanāthopākhyānam** — the larger Sanskrit narrative work known to Nampoothiri by 1972; exact composition date and textual history unresolved.
+2. **2022 Sanskrit-English printed edition of the larger Upākhyānam** — V. Aravind Subramanyam, Sri Veda Publications, 232 pages; editor's manuscript-recovery and Purāṇic-affiliation claims await inspection and independent verification.
+3. **Bhūtanāthagīta within the larger work** — the section Nampoothiri identifies; Malayalam commentary attributed to Kurumullūr Nārāyaṇa Piḷḷai.
+4. **Trilingual Śrī Bhūtanātha Gītā** — separate 198-page Sanskrit-Tamil-English publication listed by Shri Maha Shasthru Seva Sangam and sold through Sri Veda Books; described as Manikanta's discourse to Rājashekara Pāṇḍya.
+5. **Malayalam Kilippāṭṭu** — separate Malayalam rendering/adaptation attributed to Kallaraykkal Krishnan Kartha; first publication date and relation to the Sanskrit work require direct comparison.
+6. **Telugu and Kannada editions of Śrī Bhūtanātha Upākhyānam** — modern language editions listed under Sri Veda Publications; their translation base and relationship to the 2022 Sanskrit-English text need verification.
+
+These may be related editions, translations or partial renderings of the same textual tradition, but their relationships should be demonstrated through prefaces, contents, colophons and text collation—not inferred from similar titles.
+
+## 24. Immediate next research tasks
+
+1. Obtain the 2022 Sanskrit-English edition (HCD651) and inspect its title page, copyright page, foreword, table of contents, opening/closing colophons, bibliography and any manuscript descriptions.
+2. Request from V. Aravind Subramanyam/Sri Veda Publications the manuscript shelfmarks and repositories for the Thanjavur, Salem, Tirunelveli, Alappuzha, Thiruvananthapuram, Palakkad, Poonjar and Pandalam witnesses he mentions.
+3. Ask whether the editor prepared a critical edition, a conflated reading text, or a transcription of one principal witness supplemented by others; request the editorial method and variant apparatus.
+4. Obtain the 198-page trilingual Gītā and check whether it is exactly the Bhūtanāthagīta section of the larger 2022 edition, whether its chapter divisions match the reported eight chapters, and whether verse numbering is continuous or independent.
+5. Compare the 2022 Sanskrit text with the 1972 Nampoothiri description and the Kurumullūr commentary; record inclusions, omissions, sequence differences and any terminology that identifies a recension.
+6. Continue the independent manuscript search for Kerala Māhātmya / *Brahmāṇḍa Purāṇa* witnesses and verify the author's affiliation claim rather than accepting or rejecting it from the modern edition's foreword alone.
+
+## 25. Current conclusion after identifying the 2022 edition
+
+We now have a concrete, commercially catalogued 2022 Sanskrit-English printed edition of the larger *Bhūtanāthopākhyānam*, alongside a separately catalogued 198-page trilingual *Bhūtanātha Gītā*. This is a major improvement in access: the research can now move toward direct textual inspection rather than depending only on secondary descriptions.
+
+However, the 2022 edition's foreword is the editor's own account, not independent proof of the manuscript witnesses or the work's place in the received *Brahmāṇḍa Purāṇa*. The next evidentiary threshold is the physical book and its paratexts, followed by manuscript shelfmark verification and comparison with independent Purāṇic witnesses. Until then, retain “Purāṇic affiliation disputed/unverified” as the research status.
