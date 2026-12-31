@@ -101,3 +101,43 @@ At present, the safest description is “a standalone Sanskrit Purāṇa-style w
 The evidence currently supports the existence of a Sanskrit Purāṇa-style work called Bhūtanāthopākhyānam associated with Sabarimala Dharma Śāstā, known to Kerala Sanskrit bibliographic scholarship by 1972 and generally placed by secondary scholarship in the nineteenth century. Its author, precise date, manuscript history, relation to the received Brahmāṇḍa Purāṇa and exact relationship to the 1929 Malayalam Kilippāṭṭu remain open questions.
 
 No historical claim about the antiquity of Ayyappa worship, the origin of Sabarimala pilgrimage practices, or the historicity of the narrative should be treated as established solely from this text's reported date or contents.
+
+
+## 8. Further leads inspected on 31 December 2026
+
+### 8.1 The cited K S S C volume is locatable in a library catalogue
+
+The SNTSPT library catalogue lists *Keraliya Samskrita Sahitya Charitram*, Volume IV, by Vadakkumkur Raja Raja Varma, published by Mangalodayam, Thrissur, with 639 pages. Its catalogue record is HLM-10 and gives rack 24A. This is a concrete acquisition/consultation lead for the exact reference Nampoothiri cites as K S S C IV 269.
+
+Catalogue: https://sntspt.org/library/
+
+The catalogue entry does not reveal the content of p.269. That page remains uninspected and is still the highest-priority next check.
+
+### 8.2 A digital access lead for the Bhūtanāthagīta commentary
+
+A Sreyas e-book page identifies a work titled *Śrī Bhūtanāthagīta* as the commentary by Kurumullūr Nārāyaṇa Piḷḷai on the Bhūtanāthagīta portion of Bhūtanāthopākhyānam. It lists eight yoga chapters: Brahmalakṣaṇa, Brahmajñāna, Guṇatraya, Tattvavijñāna, Karmavibhāga, Bhaktivibhāga, Karmākarmayoga and Varṇavibhāga.
+
+Page: https://sreyas.in/8588  
+Reported PDF: https://ebooks.sreyas.in/sree-bhoothanatha-geetha-vyakhyanam.pdf
+
+The hosting page was accessible, but the PDF itself could not be retrieved by the web reader in this session. Therefore the chapter list is recorded as a hosting-page description only; no Sanskrit verses, commentary text, edition statement or colophon have yet been inspected.
+
+### 8.3 A 1995 Malayalam discussion of Purāṇic affiliation
+
+Sreeni Pattathanam's *Śabarimala Ayyappan: Saṅkalpavum Yāthārthyavum* (first published May 1989; second edition February 1995), printed pp. 21–22, discusses the claim that Bhūtanāthopākhyānam was taken from the *Brahmāṇḍa Purāṇa*. The author reports that some scholars regard it as an independent work and argues that its verses and style do not fit the *Brahmāṇḍa Purāṇa*.
+
+Digital copy: https://artifacts.keraladigitalarchive.org/public/1995-shabarimala-ayyappan-sankalpam-yatharthyam/1995-shabarimala-ayyappan-sankalpam-yatharthyam.pdf
+
+This is a useful lead documenting that the affiliation question was already being discussed in a 1989/1995 publication. However, the book is explicitly rationalist and polemical in approach; its statement is not a substitute for identifying the scholars it invokes or comparing manuscripts and editions. The online OCR is imperfect and the relevant page images should be checked before quoting the Malayalam passage.
+
+### 8.4 Manuscript-search limitation confirmed by Nampoothiri's preface
+
+Nampoothiri's 1972 preface explicitly notes that rare manuscripts remained in private collections, descriptive catalogues had not yet been prepared for all manuscripts held by the University of Kerala Oriental Manuscript Library and the Sanskrit College at Tripunithura, and access to some institutional holdings was difficult. He also explains that he consulted descriptive catalogues and manuscript indexes when compiling his work.
+
+This means catalogue silence must be treated cautiously. The next manuscript search should include both published catalogues and direct enquiries to relevant collections, and should capture exact shelfmarks and physical-description details whenever a witness is found.
+
+## 9. Revised working assessment
+
+The bibliographic trail is now stronger: Nampoothiri's entry points to K S S C IV 269; a library catalogue identifies a specific 639-page Volume IV; and a separate digital page points to a commentary on the Bhūtanāthagīta attributed to Kurumullūr Nārāyaṇa Piḷḷai. A 1995 Malayalam discussion independently records the dispute over the work's alleged extraction from the *Brahmāṇḍa Purāṇa*.
+
+These findings do **not** yet identify a Sanskrit manuscript witness or establish the textual affiliation. The standalone-work description remains the cautious working label, not a final stemmatic or manuscript-based conclusion. The immediate next tasks are to inspect K S S C IV p.269, retrieve and examine the Bhūtanāthagīta commentary PDF, and obtain direct catalogue/manuscript information from the relevant Kerala collections.
