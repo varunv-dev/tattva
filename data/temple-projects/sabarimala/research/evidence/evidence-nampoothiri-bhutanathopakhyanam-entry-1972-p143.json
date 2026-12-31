@@ -1,0 +1,21 @@
+{
+  "id": "evidence-nampoothiri-bhutanathopakhyanam-entry-1972-p143",
+  "sourceId": "source-nampoothiri-sanskrit-literature-kerala-1972",
+  "evidenceType": "bibliographic-description",
+  "locator": {
+    "page": "Printed p. 143",
+    "section": "Index of Anonymous Works; BHŪTANĀTHOPĀKHYĀNAM",
+    "urlFragment": "https://ksaorg.sgp1.cdn.digitaloceanspaces.com/uploads/2023/05/41658.pdf#page=157"
+  },
+  "extract": "BHŪTANĀTHOPĀKHYĀNAM – Purāṇa; it deals with the story of Śrīdharmā Sāsta at Sabarimala. It is written in the Purāṇa style. A portion called Bhūtanāthagīta is contained in it. There is a Malayalam commentary on this portion by Kurumullūr Nārāyana pillai. The work is composed not earlier than 100 or 150 years. See K S S C. IV 269.",
+  "summary": "The 1972 bibliographic index describes a Sanskrit Purāṇa-style work about Dharma Śāstā at Sabarimala, notes a Bhūtanāthagīta section and a Malayalam commentary by Kurumullūr Nārāyaṇa Piḷḷai, and reports an approximate age estimate while citing an earlier Kerala literary history.",
+  "supportsClaimIds": [],
+  "limitations": [
+    "This is a secondary bibliographic description, not a direct examination of the Sanskrit text or a dated manuscript.",
+    "The phrase 'not earlier than 100 or 150 years' is imprecise and must not be converted into a precise composition year.",
+    "The cited Keraliya Samskrita Sahitya Charitram, Volume IV, p. 269 has not yet been inspected.",
+    "The manuscript witness, author, colophon, recension history and first printed edition remain unidentified.",
+    "The Malayalam commentary attributed to Kurumullūr Nārāyaṇa Piḷḷai has not yet been located."
+  ],
+  "transcriptionStatus": "checked"
+}
