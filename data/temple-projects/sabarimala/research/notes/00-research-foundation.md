@@ -81,7 +81,7 @@ See `sources/index.json`. The first batch contains nine identified sources:
 
 ## Research log — Ward and Conner original text inspected (30 December 2026)
 
-The digitised Internet Archive full-text transcription for the 1863 Volume I has now been searched and the relevant passages located. The original title page states that the survey was executed from July 1816 to the end of 1820; the volume itself was printed by the Travancore Sircar Press in 1863. The two dates must remain distinct.
+The digitised Internet Archive full-text transcription for the 1863 Volume II has now been searched and the relevant passages located. The original title page states that the survey was executed from July 1816 to the end of 1820; the volume itself was printed by the Travancore Sircar Press in 1863. The two dates must remain distinct.
 
 - **Printed p. 48** (digital PDF page 50): describes a path ascending the hills south of Goodooloor to “Chowry-malay” and says the path was frequented by cattle during the festival held there.
 - **Printed p. 92** (digital PDF page 96): explicitly describes an “Iyappa” shrine at “Chowry Malay”, reports particular devotion, January festival attendance and vows/offerings, and describes the location as remote.
@@ -119,3 +119,8 @@ A scan-checked digital transcription of the original 1906 Volume II has been loc
 **Independent catalogue:** https://wellcomecollection.org/works/nd55mycn
 
 **Next verification:** inspect the page images for printed pp. 53 and 80; locate and inspect the cited Travancore Census Report of 1901 and the underlying Keralolpatti tradition; then compare the manual's pilgrimage details with independent administrative or travel records.
+
+
+## Bibliographic correction — Ward and Conner volume numbering (31 December 2026)
+
+The 1863 digitised edition previously described in the research log as Volume I is **Volume II**. The Kerala Council for Historical Research catalogue explicitly lists Volume I as first edition 1901 and Volume II as first edition 1863; the 1994 reprint retains these volume distinctions. This supersedes earlier Volume I labels in this note. See https://klilf.niyamasabha.org/edition1/publishers-pdf/Catalogue%20of%20KCHR%20Publications%20.pdf and https://opac.kila.ac.in/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=10360.
