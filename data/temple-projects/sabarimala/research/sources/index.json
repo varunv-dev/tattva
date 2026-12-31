@@ -149,6 +149,26 @@
         "catalogue"
       ],
       "priority": "critical"
+    },
+    {
+      "id": "source-uoc-ksscc-volume4-catalogue",
+      "file": "source-uoc-ksscc-volume4-catalogue.json",
+      "stream": [
+        "textual",
+        "bibliography",
+        "catalogue"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-delage-sabarimala-geographical-research-2001",
+      "file": "source-delage-sabarimala-geographical-research-2001.json",
+      "stream": [
+        "academic",
+        "textual",
+        "secondary-literature"
+      ],
+      "priority": "medium"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
