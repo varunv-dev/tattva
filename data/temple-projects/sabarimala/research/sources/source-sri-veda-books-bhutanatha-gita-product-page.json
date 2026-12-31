@@ -1,0 +1,29 @@
+{
+  "id": "source-sri-veda-books-bhutanatha-gita-product-page",
+  "kind": "publisher-sales-page",
+  "title": "Śrī Bhūtanātha Gītā — publisher's direct product listing",
+  "creator": [
+    "V. Aravind Subramanyam (bookstore attribution)"
+  ],
+  "publication": {
+    "publisher": "Sri Veda Publications / Sri Aravind Subramanyam's Books (storefront branding; imprint details to verify)",
+    "place": null,
+    "year": null,
+    "edition": "No year or edition statement on accessible product page"
+  },
+  "locator": {
+    "page": null,
+    "chapter": null,
+    "inscriptionNumber": null,
+    "archiveReference": null
+  },
+  "url": "https://srivedabooks.myinstamojo.com/product/sri-bhutanatha-gita",
+  "relatedUrls": [
+    "https://giri.in/products/shri-bhutanatha-geetha-trilingual-sanskrit-tamil-english-by-v-aravind-subramanyam-hindu-puran-book",
+    "https://mahasasthru.com/sacred-books"
+  ],
+  "accessedOn": "2026-12-31",
+  "language": "Sanskrit, English and Tamil (publisher product description)",
+  "sourceStatus": "identified",
+  "notes": "The direct Sri Veda Books storefront lists Sri Bhutanatha Gita at ₹260 and describes it as the complete text of Bhagawan Manikanta's upadesham to his father Rajashekara Pandiya, from Bhutanatha Upakhyanam, in Sanskrit, English and Tamil. Giri Trading Agency independently lists the same title/author/publisher and gives 198 pages, softbound, SKU 921722. Its page contains generic mismatched promotional copy about Krishna/Bhagavata; rely only on the bibliographic metadata, not that generic description. The storefront description does not supply edition year, ISBN, editor's preface, manuscript shelfmarks or textual apparatus. This Gītā must be kept distinct from the 2022 232-page Sanskrit-English edition of the larger Upākhyānam until direct collation confirms how the section and its text correspond."
+}
