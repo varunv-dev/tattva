@@ -199,6 +199,16 @@
         "institutional"
       ],
       "priority": "high"
+    },
+    {
+      "id": "source-aravind-subramanyam-sri-bhutanatha-upakhyana-kannada-retail-listing",
+      "file": "source-aravind-subramanyam-sri-bhutanatha-upakhyana-kannada-retail-listing.json",
+      "stream": [
+        "textual",
+        "modern-edition",
+        "commercial-catalogue"
+      ],
+      "priority": "medium"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
