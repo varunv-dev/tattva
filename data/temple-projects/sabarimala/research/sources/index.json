@@ -99,6 +99,26 @@
         "edition-history"
       ],
       "priority": "high"
+    },
+    {
+      "id": "source-kesari-bhutanathopakhyanam-article-2019",
+      "file": "source-kesari-bhutanathopakhyanam-article-2019.json",
+      "stream": [
+        "textual",
+        "secondary-literature",
+        "tradition"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-sekar-sabarimala-pilgrimage-1992",
+      "file": "source-sekar-sabarimala-pilgrimage-1992.json",
+      "stream": [
+        "academic",
+        "textual",
+        "pilgrimage"
+      ],
+      "priority": "critical"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
