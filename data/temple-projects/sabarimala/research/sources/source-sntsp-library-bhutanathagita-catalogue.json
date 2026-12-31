@@ -1,0 +1,25 @@
+{
+  "id": "source-sntsp-library-bhutanathagita-catalogue",
+  "kind": "catalogue-record",
+  "title": "Śrī Bhūtanāthagīta — SNTSPT Library catalogue record SBM-121",
+  "creator": [
+    "Kurumallūr Nārāyaṇa Piḷḷai (catalogued author)"
+  ],
+  "publication": {
+    "publisher": "Ayyappa Seva Sangam (catalogue attribution)",
+    "place": null,
+    "year": null,
+    "edition": null
+  },
+  "locator": {
+    "page": "57 pages (catalogue metadata)",
+    "chapter": null,
+    "inscriptionNumber": null,
+    "archiveReference": "SNTSPT Library, item SBM-121, rack 33A"
+  },
+  "url": "https://sntspt.org/library/",
+  "accessedOn": "2026-12-31",
+  "language": "Catalogue says Malayalam; text/commentary language to be verified from copy",
+  "sourceStatus": "identified",
+  "notes": "The SNTSPT catalogue explicitly lists item SBM-121 as SRI BHOOTHANATHAGITA, Malayalam title ശ്രീ ഭൂതനാഥഗീത, author KURUMALLUR NARAYANA PILLA, publisher AYYAPPA SEVA SANGAM, 57 pages, rack 33A. This is likely the commentary on Bhūtanāthagīta mentioned by Nampoothiri, but identity, edition, actual text, Sanskrit/Malayalam contents and relation to any standalone Sanskrit edition must be verified from the physical copy. The catalogue's language metadata is not sufficient to establish the language of the text."
+}
