@@ -169,6 +169,36 @@
         "secondary-literature"
       ],
       "priority": "medium"
+    },
+    {
+      "id": "source-sntsp-library-bhutanathagita-catalogue",
+      "file": "source-sntsp-library-bhutanathagita-catalogue.json",
+      "stream": [
+        "textual",
+        "commentary",
+        "catalogue"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-aravind-subramanyam-bhutanatha-gita-edition-lead",
+      "file": "source-aravind-subramanyam-bhutanatha-gita-edition-lead.json",
+      "stream": [
+        "textual",
+        "modern-edition",
+        "manuscript-access"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-sabari-sharanasramam-kilippattu-reprint-lead-2011",
+      "file": "source-sabari-sharanasramam-kilippattu-reprint-lead-2011.json",
+      "stream": [
+        "textual",
+        "edition-history",
+        "institutional"
+      ],
+      "priority": "high"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
