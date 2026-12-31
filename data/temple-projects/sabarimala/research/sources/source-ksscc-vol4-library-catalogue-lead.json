@@ -1,0 +1,25 @@
+{
+  "id": "source-ksscc-vol4-library-catalogue-lead",
+  "kind": "catalogue-record",
+  "title": "Keraliya Samskrita Sahitya Charitram, Volume IV — library catalogue listing",
+  "creator": [
+    "Vadakkumkur Raja Raja Varma"
+  ],
+  "publication": {
+    "publisher": "Mangalodayam Ltd.",
+    "place": "Thrissur",
+    "year": 1962,
+    "edition": "Volume IV"
+  },
+  "locator": {
+    "page": "639 pages (catalogue record); cited entry p. 269 remains to be inspected",
+    "chapter": null,
+    "inscriptionNumber": null,
+    "archiveReference": "SNTSPT Library catalogue, record HLM-10"
+  },
+  "url": "https://sntspt.org/library/",
+  "accessedOn": "2026-12-31",
+  "language": "Malayalam",
+  "sourceStatus": "identified",
+  "notes": "The SNTSPT library catalogue lists Volume IV, author Vadakkumkur Raja Raja Varma, publisher Mangalodayam Ltd., 639 pages, rack 24A. This matches the bibliographic lead cited as K S S C IV 269 by Nampoothiri. Catalogue listing does not establish the contents of p.269; obtain and inspect the volume."
+}
