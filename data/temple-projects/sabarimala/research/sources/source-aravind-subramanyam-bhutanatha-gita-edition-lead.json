@@ -1,25 +1,30 @@
 {
   "id": "source-aravind-subramanyam-bhutanatha-gita-edition-lead",
   "kind": "published-work",
-  "title": "Bhūtanātha Gītā — Sanskrit text with English and Tamil translations (edition lead)",
+  "title": "Śrī Bhūtanātha Gītā — Sanskrit text with Tamil and English translations (modern edition lead)",
   "creator": [
-    "V. Aravind Subramanyam (editor/translator, as reported by secondary account)"
+    "V. Aravind Subramanyam (attribution to author/editor on institutional catalogue; edition role not independently verified)"
   ],
   "publication": {
-    "publisher": "Shri Maha Sasthru Seva Sangam (reported)",
-    "place": "Coimbatore",
+    "publisher": "Shri Maha Sasthru Seva Sangam (institutional catalogue identifies the work in its book list)",
+    "place": null,
     "year": null,
-    "edition": "Edition details and date not verified"
+    "edition": "Edition details, ISBN, imprint and date not verified"
   },
   "locator": {
     "page": null,
-    "chapter": "Reported 8 chapters, 132 verses",
+    "chapter": "A 2018 reader reports 8 chapters and 132 verses; not independently checked against a copy",
     "inscriptionNumber": null,
     "archiveReference": null
   },
-  "url": "https://nellaishanmugam.wordpress.com/2018/11/06/bhoothanatha-geetha-the-song-of-ayyappa/",
+  "url": "https://mahasasthru.com/sacred-books",
+  "relatedUrls": [
+    "https://nellaishanmugam.wordpress.com/2018/11/06/bhoothanatha-geetha-the-song-of-ayyappa/",
+    "https://mahasasthru.com/contact-us",
+    "https://sanskritdocuments.org/telugu/gita/"
+  ],
   "accessedOn": "2026-12-31",
-  "language": "Sanskrit, English and Tamil (reported)",
+  "language": "Sanskrit, Tamil and English (institutional catalogue)",
   "sourceStatus": "identified",
-  "notes": "A 2018 reader's account says V. Aravind Subramanyam located old manuscripts, prepared a Sanskrit text with English and Tamil translations, and made it available through Shri Maha Sasthru Seva Sangam. The account reports 132 verses in eight chapters and quotes several transliterated Sanskrit verses. This is a modern edition lead and a potentially accessible witness to the Bhūtanāthagīta, not proof that the text or its recension is identical to the Bhūtanāthagīta commentary/catalogue item by Kurumullūr Nārāyaṇa Piḷḷai. Obtain the book, title page, editor's preface, manuscript descriptions, source shelfmarks and variant readings before treating it as a critical edition."
+  "notes": "The Shri Maha Sasthru Seva Sangam book catalogue lists Sri Bhutanatha Gita and describes it as a trilingual Sanskrit-Tamil-English discourse of Bhūthanātha to King Rājashekara of Pandalam. The institution's contact page publishes mahasasthru@gmail.com and phone contacts. A 2018 reader's account says V. Aravind Subramanyam located old manuscripts, prepared a Sanskrit text with English and Tamil translations, and reports 132 verses in eight chapters; this count and manuscript-recovery claim remain secondary reports. This is a modern edition lead and potentially accessible edited text, not proof that the text or its recension is identical to the Bhūtanāthagīta commentary/catalogue item attributed to Kurumullūr Nārāyaṇa Piḷḷai. Obtain the book, title page, editor's preface, manuscript descriptions, source shelfmarks, variant readings and publication details before treating it as a critical edition."
 }
