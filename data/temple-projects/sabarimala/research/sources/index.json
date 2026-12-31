@@ -119,6 +119,36 @@
         "pilgrimage"
       ],
       "priority": "critical"
+    },
+    {
+      "id": "source-pattathanam-sabarimala-sankalpam-yatharthyavum-1989-1995",
+      "file": "source-pattathanam-sabarimala-sankalpam-yatharthyavum-1989-1995.json",
+      "stream": [
+        "textual",
+        "secondary-literature",
+        "purana-affiliation"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-sreyas-bhutanathagita-commentary-page",
+      "file": "source-sreyas-bhutanathagita-commentary-page.json",
+      "stream": [
+        "textual",
+        "commentary",
+        "digital-access"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-ksscc-vol4-library-catalogue-lead",
+      "file": "source-ksscc-vol4-library-catalogue-lead.json",
+      "stream": [
+        "textual",
+        "bibliography",
+        "catalogue"
+      ],
+      "priority": "critical"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
