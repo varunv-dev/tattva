@@ -1,0 +1,25 @@
+{
+  "id": "source-uoc-ksscc-volume4-catalogue",
+  "kind": "catalogue-record",
+  "title": "Keraliya Samskrita Sahitya Charitram — University of Calicut catalogue record",
+  "creator": [
+    "Vadakkumkur Raja Raja Varma"
+  ],
+  "publication": {
+    "publisher": "Sree Sankaracharya Samskritha Sarvakalasala (catalogue edition)",
+    "place": "Kalady",
+    "year": 1997,
+    "edition": "Six-volume set; Volume IV holding listed"
+  },
+  "locator": {
+    "page": null,
+    "chapter": null,
+    "inscriptionNumber": null,
+    "archiveReference": "University of Calicut C.H. Mohammed Koya Library, record 370364; call number 891.209 RAJ/K.1–K.3"
+  },
+  "url": "https://find.uoc.ac.in/Record/370364",
+  "accessedOn": "2026-12-31",
+  "language": "Malayalam",
+  "sourceStatus": "identified",
+  "notes": "University of Calicut catalogue lists the six-volume work, including Volume IV as available at the C.H. Mohammed Koya Library Processing Center. This provides an additional institutional access route beyond the SNTSPT HLM-10 holding. The catalogue record does not provide the text of p.269; the edition/year details should be checked against the physical copy before citing its page."
+}
