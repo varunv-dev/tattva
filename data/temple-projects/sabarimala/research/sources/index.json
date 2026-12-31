@@ -209,6 +209,27 @@
         "commercial-catalogue"
       ],
       "priority": "medium"
+    },
+    {
+      "id": "source-aravind-subramanyam-bhutanathopakhyanam-2022-sanskrit-edition",
+      "file": "source-aravind-subramanyam-bhutanathopakhyanam-2022-sanskrit-edition.json",
+      "stream": [
+        "textual",
+        "modern-edition",
+        "manuscript-access",
+        "purana-affiliation"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "source-sri-veda-books-bhutanatha-gita-product-page",
+      "file": "source-sri-veda-books-bhutanatha-gita-product-page.json",
+      "stream": [
+        "textual",
+        "modern-edition",
+        "publisher-catalogue"
+      ],
+      "priority": "high"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
