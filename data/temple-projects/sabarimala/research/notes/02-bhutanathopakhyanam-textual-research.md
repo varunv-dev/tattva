@@ -174,3 +174,63 @@ The next practical step is to request a scan or consultation of p.269 from eithe
 The nineteenth-century dating is now attested in several secondary references, including Sekar (as cited by later authors), Delage (2001), and Nampoothiri (1972's bibliographic estimate). These are not yet three independent primary proofs: Delage explicitly cites Sekar and Vaidyanathan, while Nampoothiri points back to Vadakkumkur's K S S C IV p.269. The actual reasoning chain therefore still converges on sources we have not inspected directly.
 
 No manuscript witness, colophon, dated copy, or critical edition has been located in this search. The work's exact date and Purāṇic affiliation remain unverified.
+
+
+## 12. New physical-copy lead: SNTSPT holds a Bhūtanāthagīta volume
+
+A targeted search of the SNTSPT library catalogue located a second relevant item beyond K S S C IV:
+
+- Catalogue ID: **SBM-121**
+- Title: **SRI BHOOTHANATHAGITA** / ശ്രീ ഭൂതനാഥഗീത
+- Author as catalogued: **KURUMALLUR NARAYANA PILLA**
+- Publisher as catalogued: **AYYAPPA SEVA SANGAM**
+- Extent: **57 pages**
+- Location: **RACK-33A**
+
+Catalogue entry: https://sntspt.org/library/ (search for SBM-121)
+
+This is a concrete physical-copy lead for the Bhūtanāthagīta commentary Nampoothiri mentions. The catalogue labels the language Malayalam, but this metadata alone cannot establish whether the volume contains Sanskrit verses, Malayalam commentary, or both. Its edition date and relationship to any separate Sanskrit edition are also unknown. The physical copy should be inspected before identifying it conclusively with the commentary described in the 1972 bibliography.
+
+The same catalogue also confirms the K S S C Volume IV holding:
+- HLM-10, 639 pages, Mangalodayam Ltd., rack 24A.
+- HLM-7 through HLM-12 list the six-volume set, with Volume IV specifically HLM-10.
+
+This makes SNTSPT a particularly valuable single institution to approach for both the literary-history page and the commentary volume.
+
+## 13. A separate modern Sanskrit edition lead — do not conflate with the commentary
+
+A 2018 reader's report describes a Sanskrit *Bhūtanātha Gītā* edition prepared by V. Aravind Subramanyam, with English and Tamil translations. The writer says Subramanyam located old manuscripts and reports the Gītā as 132 verses in eight chapters. The report reproduces some transliterated Sanskrit verses and chapter headings.
+
+Reader's account: https://nellaishanmugam.wordpress.com/2018/11/06/bhoothanatha-geetha-the-song-of-ayyappa/
+
+The Sanskrit Documents Gītā index separately identifies the Bhūtanātha Gītā as a part of Bhūtanāthopākhyānam published by Shri Maha Sasthru Seva Sangam in Sanskrit, English and Tamil, and gives contact information for V. Aravind Subramanyam.
+
+Index: https://sanskritdocuments.org/telugu/gita/
+
+This appears to be a **separate modern edition/access route** from the 57-page SNTSPT catalogue item attributed to Kurumallūr Nārāyaṇa Piḷḷai. The two may be related through the same underlying Gītā, but we must not assume that they are the same publication or recension. The modern edition's title page, preface, manuscript provenance, shelfmarks, editorial principles and variant readings need to be obtained.
+
+The reported 132-verse count and the sample verses are secondary reports of a modern printed text, not independently verified readings from a manuscript. They must not yet be used as a definitive text for TATTVA.
+
+## 14. Further Kilippāṭṭu reprint lead
+
+A 2011 blog post by R. Sajan reports that the Ayyappa Documentation Project of Sabari Sharanasramam Trust obtained a copy of the 1947 edition of Kallaraykkal Krishnan Kartha's Malayalam Kilippāṭṭu and reprinted it. The post provides contact details current at the time, but they may now be outdated.
+
+Report: https://rsajannair.blogspot.com/2011/04/rare-bbook-on-ayyappaswami.html
+
+This provides another lead to the 1947 witness and the Trust's documentation project. It does not settle the conflicting publication dates reported elsewhere (1929 versus a 2020 recording's claim of 1926). The first-edition date must be checked from the title page or publisher's records, not inferred from later reports.
+
+## 15. Revised action list
+
+1. Request access to SNTSPT catalogue item **HLM-10** and inspect K S S C IV pp. 268–270, including title/copyright pages.
+2. Request access to SNTSPT catalogue item **SBM-121** and photograph/scan its title page, publication details, contents, first and final pages, and representative Sanskrit/Malayalam pages.
+3. Identify whether SBM-121 is the commentary on Bhūtanāthagīta cited by Nampoothiri or a later reprint/edition.
+4. Contact or trace the modern Sanskrit edition by V. Aravind Subramanyam; request bibliographic details and manuscript provenance. Compare its eight-chapter structure with the Kurumullūr commentary.
+5. Obtain the 1947 Malayalam Kilippāṭṭu reprint from Sabari Sharanasramam or its successor archive; record its title page, preface, colophon and chapter structure.
+6. Resolve the reported 1926/1929 first-publication discrepancy from primary edition evidence.
+7. Keep all text witnesses and editions separate in the source register until direct collation demonstrates their relationship.
+
+## 16. Current conclusion
+
+The research has now moved beyond general secondary citations to two specific physical holdings at SNTSPT: the exact K S S C Volume IV cited by Nampoothiri, and a 57-page *Śrī Bhūtanāthagīta* attributed to Kurumullūr Nārāyaṇa Piḷḷai. A separate modern Sanskrit edition attributed to the work of V. Aravind Subramanyam offers a possible route to an accessible Sanskrit text and claims manuscript recovery, but its provenance remains to be verified.
+
+No actual manuscript shelfmark, manuscript colophon, or inspected Sanskrit witness has yet been established. The composition date and the work's relationship to the received *Brahmāṇḍa Purāṇa* remain open.
