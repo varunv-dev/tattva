@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "source-ssus-ksscc-volume4-catalogue",
+  "title": "Keraleeya Samskritha Sahithya Charithram, Volume IV — Sree Sankaracharya University of Sanskrit OPAC",
+  "creator": "Vadakkumkoor Raja Raja Varma",
+  "date": "1997",
+  "sourceType": "library-catalogue",
+  "url": "https://opac.ssus.ac.in/cgi-bin/koha/opac-detail.pl?biblionumber=170636",
+  "accessDate": "2027-01-02",
+  "catalogueRecord": "170636",
+  "bibliographicDetails": {
+    "publication": "Kalady: Sree Sankaracharya University of Sanskrit, 1997",
+    "extent": "650 pages",
+    "callNumber": "M 891.209 548 3 RAJ/K.4",
+    "holding": "Regional Centre Thiruvananthapuram; available; barcode TV007249"
+  },
+  "relevance": "A third institutional access route to the exact Volume IV cited by Nampoothiri for Bhūtanāthopākhyānam, p.143.",
+  "limitations": [
+    "Catalogue metadata does not expose page 269 or establish that its pagination matches the Mangalodayam edition.",
+    "The cited passage and surrounding context remain to be inspected."
+  ],
+  "status": "catalogue-lead"
+}
