@@ -9,9 +9,20 @@
   "accessDate": "2027-01-02",
   "relevance": "A bibliographic list includes an entry OCR-transcribed as Bhūtanāthagha, described as an anonymous ātma-upadeśa by Śāstā to the Pandyan king, citing Keraliya Samskrita Sahitya Charitram IV, p.269.",
   "limitations": [
-    "Available web text is OCR/transcription and the exact title spelling must be checked against the page image.",
-    "The entry cites KSSC IV p.269 and does not independently establish a manuscript witness, date or textual relationship to Bhūtanāthopākhyānam.",
-    "Do not infer that Bhūtanāthagha is a distinct work; it may be a variant title, component or transcription error."
+    "The thesis scan OCR renders the title as 'Bhutanathagha'; inspect the page image to establish the exact Roman transliteration and, ideally, the original Malayalam/Sanskrit title.",
+    "The entry occurs in an appendix catalogue of stotra works and cites KSSC IV p.269; it does not independently establish a manuscript witness, date or textual relationship to Bhūtanāthopākhyānam.",
+    "Do not infer that this is a distinct work or equate it with Bhūtanāthopākhyānam until the cited KSSC page and original title are inspected."
   ],
-  "status": "research-lead"
+  "status": "research-lead",
+  "institution": "Oriental Research Institute and Manuscripts Library, University of Kerala, Kariavattom, Thiruvananthapuram",
+  "degree": "PhD thesis, Faculty of Oriental Studies",
+  "thesisYear": 2000,
+  "locator": {
+    "appendixPage": 188,
+    "entryNumber": 247,
+    "printedEntry": "Bhutanathagha",
+    "author": "Anonymous",
+    "description": "In the form of atmopadesa given to the Pandyan King by Sasta",
+    "citedReference": "KSSC, IV. 269"
+  }
 }
