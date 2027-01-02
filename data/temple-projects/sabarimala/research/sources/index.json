@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "sabarimala",
   "description": "Initial source register for the Sabarimala research foundation. Records identify research material; they do not by themselves validate historical claims.",
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-02",
   "sources": [
     {
       "id": "source-ward-conner-memoir",
@@ -230,6 +230,26 @@
         "publisher-catalogue"
       ],
       "priority": "high"
+    },
+    {
+      "id": "source-maheswari-stotras-ramapanivada-thesis-2000",
+      "file": "source-maheswari-stotras-ramapanivada-thesis-2000.json",
+      "stream": [
+        "textual",
+        "academic",
+        "bibliography"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "source-ssus-ksscc-volume4-catalogue",
+      "file": "source-ssus-ksscc-volume4-catalogue.json",
+      "stream": [
+        "textual",
+        "bibliography",
+        "catalogue"
+      ],
+      "priority": "critical"
     }
   ],
   "editorialRule": "Do not convert a source record into a corroborated claim without checking the relevant passage, its context, edition, locator, and limitations."
