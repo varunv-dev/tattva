@@ -384,3 +384,26 @@ These may be related editions, translations or partial renderings of the same te
 We now have a concrete, commercially catalogued 2022 Sanskrit-English printed edition of the larger *Bhūtanāthopākhyānam*, alongside a separately catalogued 198-page trilingual *Bhūtanātha Gītā*. This is a major improvement in access: the research can now move toward direct textual inspection rather than depending only on secondary descriptions.
 
 However, the 2022 edition's foreword is the editor's own account, not independent proof of the manuscript witnesses or the work's place in the received *Brahmāṇḍa Purāṇa*. The next evidentiary threshold is the physical book and its paratexts, followed by manuscript shelfmark verification and comparison with independent Purāṇic witnesses. Until then, retain “Purāṇic affiliation disputed/unverified” as the research status.
+
+
+## 26. A further bibliographic clue: Bhūtanāthagha and the Pandyan king
+
+A digitised 2000 thesis on the stotras of Rāmapāṇivāda contains a bibliography/list of works that includes an entry transcribed as **Bhūtanāthagha** (the OCR/transliteration may be imperfect). It describes the work as anonymous and “in the form of atmopadesa given to the Pandyan King by Sasta,” and cites *Keraliya Samskrita Sahitya Charitram*, Volume IV, p.269.
+
+Thesis scan/catalogue copy: https://www.scribd.com/document/419262032/2000-Stotras-of-R%C4%81map%C4%81%E1%B9%87iv%C4%81da-O-Maheswari
+
+This is a valuable independent bibliographic clue because it gives a short description of the work at the very same KSSC IV p.269 locator cited by Nampoothiri. It suggests that the page may identify a work as an anonymous Śāstā-to-Pandyan-king *ātma-upadeśa*. However, the thesis OCR is imperfect, the exact Sanskrit title form needs checking against the page image, and the thesis itself appears to repeat the KSSC reference rather than provide a separate manuscript witness. Do not yet assume that “Bhūtanāthagha” is a separate work from *Bhūtanāthopākhyānam*; it may be a variant title, a component, or a bibliographic misreading.
+
+A second institutional catalogue route has also been identified: the Sree Sankaracharya University of Sanskrit OPAC lists *Keraleeya Samskritha Sahithya Charithram*, Volume IV, by Vadakkumkoor Raja Raja Varma, as a 1997 Kalady publication, 650 pages, with a copy available at the Thiruvananthapuram Regional Centre library (call number M 891.209 548 3 RAJ/K.4; barcode TV007249).
+
+Catalogue: https://opac.ssus.ac.in/cgi-bin/koha/opac-detail.pl?biblionumber=170636
+
+This adds a third route to the key reference, alongside SNTSPT HLM-10 and the University of Calicut catalogue. The 1997 edition's page numbering and text must be compared with the Mangalodayam edition; do not assume p.269 is identical across editions.
+
+### Updated priority for the next consultation
+
+When obtaining KSSC IV, inspect the title/copyright pages and pp.268–270 in each available edition. Record the exact headword/title, author attribution, genre, synopsis, date estimate, manuscript or source references, and whether the text is described as *Bhūtanāthopākhyānam*, *Bhūtanāthagha*, or another form. Photograph the page image rather than relying on OCR. This should resolve whether the two bibliographic descriptions refer to one textual object.
+
+## 27. Research status after this search
+
+No new Sanskrit manuscript witness has been identified. The strongest new result is a more specific secondary description of the work at KSSC IV p.269 and a third institutional access route to that volume. The immediate bottleneck is now not further broad web searching but direct inspection of KSSC IV pp.268–270 in a clearly identified edition. Until that is done, the relation between the names *Bhūtanāthopākhyānam* and *Bhūtanāthagha* remains open.
