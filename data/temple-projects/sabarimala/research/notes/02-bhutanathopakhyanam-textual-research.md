@@ -407,3 +407,26 @@ When obtaining KSSC IV, inspect the title/copyright pages and pp.268–270 in ea
 ## 27. Research status after this search
 
 No new Sanskrit manuscript witness has been identified. The strongest new result is a more specific secondary description of the work at KSSC IV p.269 and a third institutional access route to that volume. The immediate bottleneck is now not further broad web searching but direct inspection of KSSC IV pp.268–270 in a clearly identified edition. Until that is done, the relation between the names *Bhūtanāthopākhyānam* and *Bhūtanāthagha* remains open.
+
+
+## 28. The 2000 thesis lead is now verified in its own document context
+
+The Scribd-hosted scan is the 2000 University of Kerala PhD thesis *Stotras of Rāmapāṇivāda* by O. Maheswari. Its title page identifies the Oriental Research Institute and Manuscripts Library, Thiruvananthapuram; the certificate records the thesis submission in the Faculty of Oriental Studies. The thesis appendix is a catalogue/list of stotra works.
+
+At thesis appendix p.188, entry no.247 is OCR-transcribed as **“Bhutanathagha”**. The adjacent fields identify the author as **Anonymous** and describe it as “In the form of atmopadesa given to the Pandyan King by Sasta”; the reference column gives **KSSC, IV.269**. This is now verified as a bibliographic entry in the thesis itself, rather than merely a search-result snippet.
+
+Thesis: https://www.scribd.com/document/419262032/2000-Stotras-of-R%C4%81map%C4%81%E1%B9%87iv%C4%81da-O-Maheswari
+
+The thesis provides a useful contextual distinction: its entry appears in an appendix catalogue of stotra works, whereas Nampoothiri's 1972 index labels *Bhūtanāthopākhyānam* as a Purāṇa-style work and says it contains a section called *Bhūtanāthagīta*. Both references point to KSSC IV p.269, but the title forms and descriptions are not identical. This could reflect a variant title, a work/section relationship, a bibliographic classification difference, or an OCR/transliteration problem. We cannot choose among these explanations yet.
+
+### Critical next verification
+
+The scanned thesis page image at appendix p.188 must be examined to establish whether the title really reads *Bhūtanāthagha*, *Bhūtanāthagāthā*, or another form. Then KSSC IV p.269 must be inspected in the actual 1997 and/or earlier edition to identify the exact headword and the context of its description. The thesis's entry number 247 is not a verse or chapter number.
+
+### New practical access route
+
+The thesis itself was prepared at the University of Kerala's Oriental Research Institute and Manuscripts Library, Kariavattom, Thiruvananthapuram. This institution is therefore a relevant contact point not only for the thesis record but also for possible manuscript-catalogue expertise. This does not mean it holds a manuscript of the work; no such holding has yet been identified.
+
+## 29. Revised assessment
+
+We can now say that two bibliographic sources independently point to KSSC IV p.269 while presenting the item differently: Nampoothiri's 1972 index gives *Bhūtanāthopākhyānam* as a Purāṇa-style Sabarimala narrative; Maheswari's 2000 thesis appendix gives an anonymous title OCR-transcribed as *Bhutanathagha*, described as Śāstā's *ātma-upadeśa* to the Pandyan king. The common page reference strongly justifies treating KSSC IV p.269 as the decisive next document. It does not yet prove that the two titles are identical.
